@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from rubrics.models import Criterion, Rubric, SourceReliability
+from rubrics.schemas import Criterion, Rubric, SourceReliability
 
 
 def rubric_to_txt(rubric: Rubric) -> str:

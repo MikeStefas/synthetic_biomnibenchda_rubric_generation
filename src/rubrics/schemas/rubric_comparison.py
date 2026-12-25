@@ -25,7 +25,8 @@ class CriterionAudit(BaseModel):
         ...,
         description=(
             "Requirements agree with <dataset_profile> and <reference_human_rubric> "
-            "(no wrong arms, filters, columns, counts, or directions; verified on-disk data overrides stale reference text)."
+            "(no wrong arms, filters, columns, counts, or directions; verified on-disk data overrides stale reference text; "
+            "computed stats not shown in <dataset_profile> pass unless inconsistent or contradicted)."
         ),
     )
     checkable: CheckItem = Field(
@@ -35,7 +36,12 @@ class CriterionAudit(BaseModel):
         ..., description="Two independent graders would reliably agree on [A] vs [B] vs [C] boundaries."
     )
     fair: CheckItem = Field(
-        ..., description="Accepts valid scientific alternatives and demands nothing arbitrary or overly brittle."
+        ...,
+        description=(
+            "Accepts valid scientific alternatives and demands nothing arbitrary or brittle (no quirky outlier/patient ID recitation). "
+            "False if [A] mandates BOTH of two equivalent paradigms, mandates a genuinely unasked extra follow-up analysis "
+            "(standard statistical hygiene is fine), or contradicts itself by calling a check 'optional' while requiring exact counts in [A]."
+        ),
     )
     unique: CheckItem = Field(
         ..., description="Does not duplicate or double-count another criterion in the candidate rubric."
@@ -49,12 +55,16 @@ class CriterionAudit(BaseModel):
     )
     proportional_weight: CheckItem = Field(
         ...,
-        description="Point weight matches how central this step is to <task_instruction> (neither bloated nor starved).",
+        description=(
+            "Point weight matches how central this step is to <task_instruction> (neither bloated nor starved; "
+            "False for any standalone >=12 pt criterion whose deliverable is not directly asked in <task_instruction>; "
+            "True for Source Reliability iff A=0 B=-5 C=-10)."
+        ),
     )
 
 
 class ReferenceCheckpoint(BaseModel):
-    """Recall check for one critical analytical checkpoint from <reference_human_rubric>."""
+    """Completeness check for one critical analytical checkpoint from <reference_human_rubric>."""
 
     checkpoint: str = Field(..., min_length=3, description="Short name of a critical checkpoint in the human rubric.")
     evidence: str = Field(
@@ -64,7 +74,7 @@ class ReferenceCheckpoint(BaseModel):
 
 
 class RubricComparison(BaseModel):
-    """Structured per-criterion checklist + rubric-level recall/gate audit."""
+    """Structured per-criterion correctness + rubric-level completeness/gate audit."""
 
     criteria_audits: list[CriterionAudit] = Field(
         ..., min_length=1, description="One 8-check CriterionAudit for EVERY criterion (1..N) in <candidate_synthetic_rubric>."
@@ -72,7 +82,12 @@ class RubricComparison(BaseModel):
     reference_coverage: list[ReferenceCheckpoint] = Field(
         ...,
         min_length=1,
-        description="Recall checklist over the major analytical checkpoints from <reference_human_rubric>.",
+        description=(
+            "Completeness checklist over the 5-9 critical analytical checkpoints from <reference_human_rubric> "
+            "(ignoring stale errors contradicted by <dataset_profile>, pure implementation details like long-vs-wide pivoting, "
+            "or redundant algebra). Mark covered=True whenever the candidate explicitly credits that valid method in [A], "
+            "even under 'EITHER' wording."
+        ),
     )
     fatal_contradictions: list[str] = Field(
         default_factory=list,
@@ -92,6 +107,6 @@ class RubricComparison(BaseModel):
     )
     process_heavy_balance: CheckItem = Field(
         ...,
-        description="True if >=75 of the 100 positive points grade data/stats/quantitative execution and <=25 grade prose.",
+        description="Show exact arithmetic in evidence. True ONLY if >=65 of the 100 positive points grade data/stats/quantitative execution (including computed quantitative direct-answer criteria) and <=35 grade pure prose (narrative interpretation, limitations, generic framing, formatting).",
     )
     verdict: str = Field(..., min_length=10, description="2-sentence overall summary and top actionable fix if any.")

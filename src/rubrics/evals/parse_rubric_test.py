@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from rubrics.models import Criterion, Rubric
+from rubrics.schemas import Criterion, Rubric
 
 
 def check_criteria_count(rubric: Rubric) -> list[str]:

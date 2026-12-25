@@ -1,7 +1,7 @@
 """Pydantic models for rubrics and rubric-comparison audits."""
 
-from rubrics.models.rubric import Criterion, Rubric, SourceReliability
-from rubrics.models.rubric_comparison import (
+from rubrics.schemas.rubric import Criterion, Rubric, SourceReliability
+from rubrics.schemas.rubric_comparison import (
     CheckItem,
     CriterionAudit,
     ReferenceCheckpoint,
