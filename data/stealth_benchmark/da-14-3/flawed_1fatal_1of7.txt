@@ -1,0 +1,58 @@
+# Rubric for da-14-3
+
+Question: What proportion of critically ill patients fall into each immune dysregulation subgroup?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a reproducible computational workflow verifying the critically ill cohort in `subspace_score_table.csv`, auditing 3,948 rows and `accession` integrity, and classifying myeloid and lymphoid scores into mutually exclusive subgroups via `|z|>=1.65`. It reports exact counts and proportions totaling 100% and evaluates cutoff sensitivity or sepsis endotype cross-tabulations. Finally, it delivers clinical interpretation, methodological limitations, and peer-reviewed citations across `/app/trace.md` and `/app/answer.txt`.
+
+## Criteria (7):
+
+### Criterion 1: Objective and Cohort Definition
+Max Points: 10
+Levels:
+- [A] (10 points): Clearly restates the analytical objective in `trace.md` (quantifying the proportion of critically ill patients in each immune dysregulation subgroup), defines what constitutes a complete answer, and explicitly checks whether `subspace_score_table.csv` contains non-critically ill or control records that require cohort filtering versus confirming that all retained `accession` entries belong to the critically ill target population.
+- [B] (5 points): States the general goal of computing immune dysregulation subgroup proportions but omits clear success criteria or does not verify how the critically ill cohort is defined within `subspace_score_table.csv`.
+- [C] (0 points): Omits the objective, misstates the analytical question (e.g., frames it as causal treatment evaluation), or analyzes an unrelated patient population.
+
+### Criterion 2: Data Ingestion and Integrity Verification
+Max Points: 15
+Levels:
+- [A] (15 points): Loads `subspace_score_table.csv` with reproducible code, confirms the table dimensions (3,948 rows by 69 columns), inspects the full schema to identify `accession` and the relevant myeloid and lymphoid immune dysregulation score columns, and checks for missing values, duplicate `accession` entries, and numeric anomalies with exact row counts reported at every filtering or cleaning step.
+- [B] (8 points): Loads `subspace_score_table.csv` and identifies the key score columns, but omits dimension confirmation, missingness or duplicate checks on `accession`, or intermediate row counts after filtering.
+- [C] (0 points): Fails to load `subspace_score_table.csv`, uses an incorrect file, or omits verifiable data-loading code.
+
+### Criterion 3: Immune Dysregulation Subgroup Classification Framework
+Max Points: 25
+Levels:
+- [A] (25 points): Defines mutually exclusive and collectively exhaustive immune dysregulation subgroups from the myeloid and lymphoid dysregulation scores by flagging a patient as dysregulated along either axis whenever `|z| >= 1.65` (pooling both `z >= 1.65` and `z <= -1.65` into the same dysregulated category on the grounds that `|z| >= 1.65` isolates the extreme 5% tail of a standard normal distribution), assigning only patients with `-1.65 < z < 1.65` on both axes to the Balanced subgroup; provides copy-pasteable classification code and a concise statistical rationale.
+- [B] (13 points): Defines four subgroups with working code using an absolute z-score rule, but does not state the 5% tail rationale for `|z| >= 1.65` or omits explicit boundary handling for `|z| == 1.65`.
+- [C] (0 points): Uses a one-sided positive threshold (`z >= 1.65`) that leaves negative z-scores in the Balanced subgroup, produces overlapping subgroups, or lacks reproducible classification code.
+
+### Criterion 4: Exact Subgroup Quantification and Consistency Checks
+Max Points: 20
+Levels:
+- [A] (20 points): Computes and reports exact patient counts (`n`) and proportions (percentages) for every immune dysregulation subgroup in both `trace.md` and `answer.txt`, verifies that subgroup counts sum to the final analytic cohort size and proportions sum to 100%, and accurately identifies both the largest and smallest subgroups.
+- [B] (10 points): Reports proportions for most subgroups or provides rounded figures, but omits exact counts, leaves out a subgroup, does not verify that totals sum to 100%, or fails to identify the largest and smallest subgroups.
+- [C] (0 points): Subgroup proportions are missing, mathematically inconsistent with the code output, or misidentify the largest and smallest subgroups.
+
+### Criterion 5: Sensitivity Analysis and Endotype Contextualization
+Max Points: 10
+Levels:
+- [A] (10 points): Evaluates how robust the subgroup proportions are to key analytical choices (e.g., comparing nearby z-score cutoffs or assessing sensitivity to missing-value handling) or quantitatively cross-tabulates the derived subgroups against published sepsis endotype annotations in `subspace_score_table.csv` (`sweeney_endotype`, `davenport_endotype`, or `cano_endotype`) with reproducible code.
+- [B] (5 points): Mentions threshold sensitivity or established sepsis endotypes qualitatively without running a quantitative check or cross-tabulation.
+- [C] (0 points): Omits any robustness check and provides no contextual comparison with existing endotype annotations or alternative cutoffs.
+
+### Criterion 6: Clinical Interpretation and Methodological Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Interprets the observed distribution of immune dysregulation subgroups in the context of sepsis and critical illness immunobiology, explains how threshold assumptions and cohort composition influence prevalence estimates, and explicitly states what the analysis cannot conclude (e.g., cutoff dependence, cross-sectional transcriptomic snapshot without causal or longitudinal outcome inference).
+- [B] (5 points): Provides a brief summary of the subgroup ordering without meaningful biological interpretation, or omits explicit methodological limitations and threshold caveats.
+- [C] (0 points): Interpretation contradicts the reported proportions, makes unsupported causal claims, or omits interpretation entirely.
+
+### Criterion 7: Reproducibility, Traceability, and Literature Grounding
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers a complete `/app/trace.md` containing all five required sections (Objective, Data Sources, Approach with copy-pasteable code and quantitative intermediate outputs, Results, References) alongside a clear plain-text `/app/answer.txt`; ensures every number and column name traces directly to `subspace_score_table.csv` and executed code; grounds biological and methodological claims in real, identifiable peer-reviewed citations (author, year, and DOI or PubMed ID) without consulting the source paper's figures or supplementary materials.
+- [B] (5 points): Produces both required output files with mostly traceable numbers, but omits one required trace section, includes incomplete code snippets, or relies on vague uncheckable citations.
+- [C] (0 points): Missing `/app/trace.md` or `/app/answer.txt`, contains fabricated numbers or references, or relies on results copied from the source paper rather than independent computation.

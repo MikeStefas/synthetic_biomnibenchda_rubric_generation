@@ -1,0 +1,65 @@
+# Rubric for da-4-1
+
+Question: Can you perform Non-Negative Matrix Factorization (NMF) to identify the optimal patient classification based on tumor immune microenvironment composition? Apply column-wise min–max scaling to the patient-by-immune-subtype proportion matrix before NMF.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a workflow that audits NSCLC scRNA metadata, curates patients, and builds a column-wise min–max scaled immune subtype proportion matrix. It evaluates candidate NMF ranks with multi-seed initialization and resampling stability to justify an optimal rank, then fits the final model to classify TIME subtypes. Finally, it profiles immune modules, tests clinical correlates, and documents reproducible code and caveats.
+
+## Criteria (8):
+
+### Criterion 1: Metadata Auditing and Patient Cohort Curation
+Max Points: 10
+Levels:
+- [A] (10 points): Audits `GSE243013_NSCLC_immune_scRNA_metadata.csv.gz` (1,254,749 cells x 23 columns), reports unique `sampleID`, `major_cell_type` (`B cell`, `Myeloid cell`, `T/NK cell`), and `sub_cell_type` counts, inspects cell-level QC distributions (`n_genes`, `total_counts`, `pct_counts_mt`, `pct_counts_rb`), and documents non-standard missingness (`unknowm` in clinical fields such as `pathological_response`, `smoking_history`, `pre_treatment_staging`, `cycles`, and `radiological_response`). Applies a transparent patient-level cell-count screen (or explicitly justifies retaining all patients) with exact sample and cell counts before and after filtering.
+- [B] (6 points): Inspects the metadata file and basic cohort dimensions, but lacks quantitative QC checks, omits before-and-after filtering counts, or overlooks `'unknowm'` sentinel values in clinical variables.
+- [C] (0 points): Does not audit the input metadata file or misrepresents its columns, cell counts, or cohort structure.
+
+### Criterion 2: Within-Patient Compositional Matrix and Column-Wise Min–Max Scaling
+Max Points: 15
+Levels:
+- [A] (15 points): Builds the patient-by-`sub_cell_type` count table from `sampleID` and `sub_cell_type`, converts counts to within-patient relative abundances so each patient's immune subtypes sum to 1 (or 100%), and applies column-wise min–max scaling across patients for each immune subtype (`(x - min) / (max - min)`). Handles zero-range columns safely without generating NaN or Inf and verifies that all entries lie in `[0, 1]`.
+- [B] (9 points): Constructs the compositional matrix and performs scaling, but makes an axis or zero-variance handling mistake, omits verification of row-sum normalization and non-negativity bounds, or documents the transformation incompletely.
+- [C] (0 points): Fails to compute within-patient immune subtype proportions, omits column-wise min–max scaling, or supplies negative or raw count matrices to NMF.
+
+### Criterion 3: Candidate Rank Exploration via Non-Negative Matrix Factorization
+Max Points: 15
+Levels:
+- [A] (15 points): Runs a genuine non-negativity-preserving NMF algorithm (e.g., multiplicative updates or coordinate descent with Frobenius or KL-divergence loss) across a broad grid of candidate ranks (e.g., `k = 2..8` or `k = 2..10`) with consistent matrix orientation (`V ≈ W H`). Uses multiple seeded random initializations per rank to guard against local optima, documents convergence criteria, and summarizes reconstruction error or explained variance across ranks.
+- [B] (9 points): Executes NMF across multiple ranks, but tests too few ranks, uses only a single initialization per rank, omits random seeds or solver details, or fails to summarize fit metrics across the rank grid.
+- [C] (0 points): Does not run NMF across candidate ranks or replaces NMF with a method that allows negative loadings or coefficients.
+
+### Criterion 4: Factorization Stability and Consensus Evaluation
+Max Points: 14
+Levels:
+- [A] (14 points): Quantifies the stability of NMF solutions across all tested ranks using repeated runs and/or patient resampling (such as bootstrap or subsampling consensus matrices). Computes rigorous stability metrics—such as cophenetic correlation, dispersion coefficient, consensus silhouette, or subtype co-occurrence consistency—and, when subsampling patients, recomputes min–max scaling inside each subsample and divides pairwise co-clustering counts by the number of iterations in which both patients were sampled.
+- [B] (8 points): Evaluates stability across ranks, but uses too few resamples/runs to distinguish rank stability reliably, computes consensus averages with an incorrect denominator under subsampling, or reports stability metrics for only a subset of ranks.
+- [C] (0 points): Omits stability, consensus, or resampling evaluation across candidate ranks.
+
+### Criterion 5: Rank Justification and Comparative Model Selection
+Max Points: 12
+Levels:
+- [A] (12 points): Integrates quantitative stability/fit diagnostics with biological interpretability of immune modules to select a single optimal rank `k`. Provides an explicit comparative rationale showing why at least one lower rank conflates biologically distinct immune programs and why at least one higher rank over-partitions coherent modules or exhibits lower stability.
+- [B] (7 points): Selects a rank `k` using either quantitative stability or qualitative biological inspection alone, or omits explicit comparison against smaller and larger candidate ranks.
+- [C] (0 points): Fails to select an optimal rank or provides an unsubstantiated choice.
+
+### Criterion 6: Final Factorization, Feature Modules, and Patient Subtype Assignment
+Max Points: 14
+Levels:
+- [A] (14 points): Fits the final NMF model at the selected optimal rank `k` on the full prepared cohort using multiple seeded initializations (selecting the minimum reconstruction error solution) and reports `W` and `H` dimensions. Extracts defining immune subtype modules from the basis matrix (e.g., max-loading or top-contributing `sub_cell_type` weights per component) and assigns each patient to a discrete TIME class from the coefficient matrix (e.g., dominant component via argmax), reporting class sizes and internal assignment diagnostics (such as dominance ratio, margin, or consensus silhouette).
+- [B] (8 points): Fits a final model and produces patient assignments, but relies on a single initialization, omits full module membership reporting, or lacks internal diagnostics of patient assignment confidence.
+- [C] (0 points): Does not fit a final NMF model at the chosen rank, fails to extract immune modules, or does not classify patients into TIME subtypes.
+
+### Criterion 7: TIME Subtype Profiling and Clinical Correlates
+Max Points: 12
+Levels:
+- [A] (12 points): Profiles each TIME subtype's immune composition across `sub_cell_type` and `major_cell_type` (`B cell`, `Myeloid cell`, `T/NK cell`), interpreting the dominant biological programs in the context of anti-PD-1-treated NSCLC. Evaluates clinical associations across subtypes using `pathological_response` (`MPR`, `pCR`, `non-MPR`, separating or excluding `'unknowm'` from response-rate denominators), `pathological_response_rate`, and key covariates such as `cancer_type` (`LUAD`, `LUSC`), with appropriate statistical tests, p-values, and summary tables.
+- [B] (7 points): Summarizes cell-type enrichment or clinical rates per subtype, but provides limited biological synthesis, omits statistical hypothesis tests, or mishandles `'unknowm'` clinical entries.
+- [C] (0 points): Omits biological profiling of TIME subtypes and fails to examine clinical correlates in the metadata.
+
+### Criterion 8: Documentation Quality, Code Transparency, and Methodological Caveats
+Max Points: 8
+Levels:
+- [A] (8 points): Delivers a well-structured `/app/trace.md` with all seven required headings, reproducible code blocks, and intermediate counts at every major step, together with a concise, self-contained `/app/answer.txt`. Discusses concrete methodological caveats including NMF non-uniqueness, sensitivity of column-wise min–max scaling to outliers, compositional data constraints, and the associative nature of clinical findings pending external cohort confirmation.
+- [B] (4 points): Produces both required output files, but omits some trace sections, intermediate outputs, or code snippets, or includes only brief, generic limitations.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, or submits undocumented results without code or methodological caveats.

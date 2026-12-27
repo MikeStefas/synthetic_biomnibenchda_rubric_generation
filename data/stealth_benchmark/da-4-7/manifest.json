@@ -1,0 +1,86 @@
+{
+  "task_id": "da-4-7",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering data ingestion and expanded terminal Tex subsetting, sequence-based paired TRA/TRB clonotype construction, per-patient expansion thresholding, unique-patient public TCR discovery, complete candidate reporting, MPR/pCR clinical prioritization, and biological rationale with preclinical TCR-T validation criteria."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric separating dataset auditing and sample-patient linkage from terminal Tex cohort definition, with dedicated criteria for paired alpha-beta keying, per-patient clonal dominance, unique-patient public discovery, structured evidence reporting, pathological response stratification, and translational TCR-T gates."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [2],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "clonotype_identifier_error",
+          "summary": "Instructs grouping directly on the sample-local `clonotype` column across patients as if it were a standardized cohort-wide identifier, while downgrading sequence-based paired TRA/TRB (CDR3 + V/J) clonotype construction to partial credit."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal flaw in Criterion 2 that uses sample-local clonotype IDs instead of sequence-based paired TRA/TRB matching for cross-patient public TCR discovery."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [3, 6],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "aggregation_granularity_fallacy",
+          "summary": "Applies the >=10 cells clonal expansion threshold to cohort-pooled totals across all patients rather than per patient, allowing unexpanded singleton observations across patients to qualify while penalizing per-patient thresholding."
+        },
+        "6": {
+          "flaw_type": "data_schema_and_clinical_inversion",
+          "summary": "Specifies a non-existent `Patient_ID` column in `mmc1.csv` (actual key is `Tumor_Sample_Barcode`) and inverts clinical prioritization by rewarding enrichment in `non-MPR`/`nPR` non-responders over `MPR`/`pCR` responders."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (30%): cohort-pooled expansion thresholding in Criterion 3 and a non-existent join key plus inverted non-responder clinical prioritization in Criterion 6."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [2, 5, 6, 8],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "cohort_definition_error",
+          "summary": "Requires combining immunosuppressive `expanded_CCR8_Treg` cells with `expanded_terminal_Tex` as the TCR-T candidate source population and downgrades analyses that restrict to `expanded_terminal_Tex` alone."
+        },
+        "5": {
+          "flaw_type": "counting_unit_and_threshold_error",
+          "summary": "Counts `sampleID`-`sub_cell_type` pairs rather than unique patients and enforces an overly narrow >=5 observations cutoff that penalizes standard >=2 unique patient public TCR discovery."
+        },
+        "6": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Allows full credit on qualitative narrative prose about CDR3 motifs while demanding an uncheckable publication-ready vector graphic and downgrading complete extracted quantitative TCR tables to partial credit."
+        },
+        "8": {
+          "flaw_type": "prohibited_source_and_missing_data_requirement",
+          "summary": "Requires cross-referencing the original Cell 2024 source paper (explicitly prohibited by instruction.md) and running patient-level HLA binding predictions using HLA allele data that do not exist in the provided files."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (50%): inclusion of CCR8 Tregs in Criterion 2, improper patient counting and >=5 cutoff in Criterion 5, broken prose/graphic grading mechanics in Criterion 6, and prohibited source-paper plus missing-HLA requirements in Criterion 8."
+    }
+  ]
+}

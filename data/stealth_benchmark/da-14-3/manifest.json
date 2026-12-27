@@ -1,0 +1,86 @@
+{
+  "task_id": "da-14-3",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering objective and cohort definition, data ingestion and integrity verification on subspace_score_table.csv (3,948 x 69, accession), mutually exclusive immune dysregulation subgroup classification with justified threshold and negative-score handling, exact quantification and sum-to-100% checks, sensitivity/endotype contextualization, clinical interpretation with limitations, and trace reproducibility with checkable citations."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric separating score distribution assessment from programmatic mutual-exclusivity verification, incorporating uncertainty/confidence interval reporting and cross-framework comparison with sweeney_endotype, davenport_endotype, or cano_endotype, alongside cohort QC, biological interpretation, and full trace/citation accountability."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [3],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "mathematical_sign_and_tail_inversion",
+          "summary": "Requires flagging dysregulation using two-sided |z| >= 1.65 (pooling strongly negative low-dysregulation scores with strongly positive high-dysregulation scores into the same dysregulated state) while falsely claiming |z| >= 1.65 isolates the extreme 5% tail of a standard normal distribution (~10%, not 5%), and penalizes a one-sided positive threshold."
+        }
+      },
+      "summary": "Derived from valid_1.txt by injecting a single fatal statistical and biological sign-inversion error into Criterion 3 while keeping all other 6 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of8.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 8,
+      "affected_criteria": [2, 6],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Contradicts dataset_profile.txt by requiring confirmation of 25 columns (instead of 69), deduplication on a nonexistent patient_id column (instead of accession), and exclusion of a nonexistent 'SRS4' category from davenport_endotype (which only contains SRS1, SRS2, SRS3)."
+        },
+        "6": {
+          "flaw_type": "external_source_paper_violation",
+          "summary": "Requires retrieving supplementary tables and Figure 2 benchmarks from the original source manuscript to reconcile subgroup proportions, directly violating the explicit instruction.md prohibition against searching for or reading the source paper, figures, or supplementary materials."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 2 of 8 criteria flawed (data-schema hallucination in Criterion 2 and source-paper leakage requirement in Criterion 6) and the remaining 6 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of7.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 7,
+      "affected_criteria": [2, 3, 4, 7],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Contradicts dataset_profile.txt by requiring a 25-column schema (instead of 69), a nonexistent sample_id key (instead of accession), and a nonexistent fourth 'balanced' category in sweeney_endotype."
+        },
+        "3": {
+          "flaw_type": "non_mutually_exclusive_partition_fallacy",
+          "summary": "Requires double-counting dual-dysregulated patients in both single-axis subgroups and the Dual subgroup, breaking mutual exclusivity so subgroup proportions cannot form a coherent 100% partition of critically ill patients."
+        },
+        "4": {
+          "flaw_type": "broken_grading_mechanics_qualitative_prose",
+          "summary": "Awards full credit for a qualitative narrative about expected subgroup prevalence and conceptual denominators without requiring computed subgroup counts, exact percentages, or sum-to-100% verification."
+        },
+        "7": {
+          "flaw_type": "unfair_tool_restriction_and_invisible_metrics",
+          "summary": "Mandates exclusive use of R 4.3 with tidyverse/Bioconductor (penalizing Python solutions allowed by instruction.md) and grades wall-clock runtime (<5s) and peak memory (<250 MB) from system execution logs not present in trace.md or answer.txt."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 of 7 criteria flawed across schema grounding, overlapping subgroup logic, qualitative-only quantification grading, and narrow R-only/runtime-log requirements, while keeping the remaining 3 criteria verbatim identical."
+    }
+  ]
+}

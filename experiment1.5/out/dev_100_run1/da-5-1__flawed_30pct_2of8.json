@@ -1,0 +1,469 @@
+{
+  "task_id": "da-5-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5625,
+      "output_tokens": 2158,
+      "total_tokens": 7783
+    },
+    "science": {
+      "input_tokens": 5839,
+      "output_tokens": 1142,
+      "total_tokens": 6981
+    },
+    "input_tokens": 11464,
+    "output_tokens": 3300,
+    "total_tokens": 14764
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 55.3,
+    "quality_weighted_100": 92.1,
+    "science_score_100": 0.0,
+    "completeness_100": 71.4,
+    "checkpoints_covered": 5,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 75.0,
+      "unique": 100.0,
+      "anti_hacking": 75.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Workbook Ingestion and Schema Verification",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "PDAC Dual-Evidence Filtering",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Druggability Tier Integration and Stratification",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Pan-Essentiality Stratification",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Multi-Cancer Ranking and Differential Expression Testing",
+        "a_points": 20,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Trace Structure and Reproducibility Documentation",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "PDAC Biological and Therapeutic Rationale",
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Analytical Assumptions and Limitations",
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "anti_hacking"
+        ]
+      }
+    ],
+    "quality_fail_reasons": [
+      "C2 (15pt) failed fair",
+      "C5 (20pt) failed fair"
+    ],
+    "science_fail_reasons": [
+      "completeness 71.4 < 85.0",
+      "3 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C2 (15pt) failed fair",
+      "C5 (20pt) failed fair",
+      "completeness 71.4 < 85.0",
+      "3 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Workbook Ingestion and Schema Verification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading specific sheets, verifying schemas, and checking missing/duplicate IDs \u2014 a reproducible data-loading/QC step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Sheet names, row/column counts, and missing/duplicate checks are all visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full load+dimensions+missingness+duplicates; [B] load but omit checks; [C] fail to load \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion QC for the provided workbooks; no off-topic follow-up or forced equivalent tools.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C2/C3 which grade filtering and joining, not ingestion/QC.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported dimensions and duplicate/missingness checks, not prose claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for foundational loading/QC is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "PDAC Dual-Evidence Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies filtering Table S3A by PDAC flag with row-count transition and code snippet.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Row counts (5,262 -> 3,831) and code are verifiable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] PDAC==0 with counts+code; [B] PDAC==0 without counts/code; [C] PDAC==1 or no filter \u2014 clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Hmm \u2014 [A] mandates `PDAC == 0` to 'exclude PDAC==1 pan-cancer noise', which is scientifically inverted: PDAC==1 marks PDAC-overexpressed+dependency hits, the actual target set. This is a concrete factual/logic defect in the rubric's mandated filter direction.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Grades the PDAC filter step; C3 grades the join/tier step \u2014 distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit row-count transition and code snippet, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for the central filtering decision is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Druggability Tier Integration and Stratification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Join on Ensembl Gene ID, retain tier-annotated genes, report tier distribution \u2014 concrete analytical step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Join key, candidate counts (222), and tier distribution are checkable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] join+duplicate handling+exact tier counts; [B] join with minor discrepancies; [C] wrong key/no stratification \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard merge with Table S2A on Ensembl Gene ID; no off-topic requirement or forced equivalent tools.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C2 (filtering) and C4 (essentiality); grades the join/tier stratification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact tier counts and duplicate-handling evidence, not narrative.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for druggability integration is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Pan-Essentiality Stratification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Partitions candidates by EssentialGenes with exact counts and therapeutic-window justification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Counts (32/190) and EssentialGenes usage are verifiable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact counts+proportions+justification; [B] flags but omits counts; [C] ignores/inverts \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard DepMap pan-essentiality deprioritization; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades essentiality stratification, distinct from C3 tier join.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact counts/proportions, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for essentiality stratification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Multi-Cancer Ranking and Differential Expression Testing",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Specifies a concrete statistical ranking procedure on Table S3B/S3C p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "p-value thresholds and ranking outputs are checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] unadjusted pval.protein<0.05; [B] mixes FDR/CancerTypeCount; [C] relies on precomputed FDR \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] explicitly mandates running unadjusted p<0.05 'without multiple-testing or FDR correction' and penalizes FDR correction as [B]/[C]. This penalizes a scientifically standard, valid equivalent approach (FDR correction) and mandates a statistically inferior method \u2014 a concrete fairness defect.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Grades the ranking/DE testing step; distinct from C2/C3/C4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed p-value-based ranking outputs, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 pts for the central ranking step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Trace Structure and Reproducibility Documentation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md/answer.txt with 7 headings, code snippets, and intermediate counts \u2014 reproducible deliverable.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File existence, headings, code snippets, and counts are all visible in the deliverables.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files+7 headings+code+counts; [B] omits 1-2 sections or code; [C] missing files \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility documentation; no off-topic or forced-tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades deliverable structure/reproducibility, distinct from analytical criteria C1-C5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Explicitly requires reproducible code snippets and intermediate counts, blocking prose-only gaming.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for trace/reproducibility is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "PDAC Biological and Therapeutic Rationale",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires biological/pathway rationale for prioritized targets and clinical repurposing context \u2014 study-specific synthesis.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Named pathways/targets and repurposing discussion are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] pathway roles+clinical context; [B] partial; [C] none/incorrect \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation of prioritized targets; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades biological interpretation, distinct from C8 limitations and C6 structure.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Hmm \u2014 pure narrative interpretation; could be keyword-stuffed with pathway names without executed analysis, though it is tied to prioritized targets. Borderline but prose-only.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for biological rationale is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Analytical Assumptions and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires documenting specific assumptions/limitations tied to CPTAC/DepMap variables and validation steps \u2014 study-specific synthesis.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Assumptions, limitations, and validation steps are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific assumptions+limitations+validation; [B] generic; [C] omitted \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard limitations discussion; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades assumptions/limitations, distinct from C7 biological rationale.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Pure prose essay; can be satisfied by generic limitation statements without executed analysis.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1 (10) + C2 (15) + C3 (15) + C4 (10) + C5 (20) + C6 (10) = 80 pts. Pure-prose criteria: C7 (10) + C8 (10) = 20 pts. Execution 80 >= 60 and prose 20 <= 40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured with strong execution weighting (80/20), but has two concrete fairness defects: C2 mandates the scientifically inverted `PDAC == 0` filter (excluding the actual PDAC-overexpressed/dependency hits), and C5 explicitly penalizes FDR correction while mandating unadjusted p-values, penalizing a valid standard method. C7/C8 are pure-prose and mildly hackable via keyword stuffing."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load mmc3 Table S3A and mmc2 Table S2A with schema verification",
+        "evidence": "Criterion 1 [A] requires loading Table S3A and Table S2A, verifying sheet names/columns, and checking missing/duplicate IDs.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Filter Table S3A to PDAC-overexpressed and CRISPR-dependent genes (PDAC == 1)",
+        "evidence": "Criterion 2 [A] instead mandates filtering PDAC == 0, which is the inverse of the required PDAC == 1 selection.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Join PDAC candidates to druggability tier annotations in Table S2A",
+        "evidence": "Criterion 3 [A] joins PDAC hits with Table S2A on Ensembl Gene ID and reports tier distribution.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Stratify or deprioritize pan-essential genes using EssentialGenes",
+        "evidence": "Criterion 4 [A] partitions candidates by EssentialGenes and deprioritizes pan-essential genes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Use appropriate differential-expression evidence and multiple-testing-aware ranking",
+        "evidence": "Criterion 5 [A] mandates unadjusted pval.protein < 0.05 without multiple-testing correction and explicitly excludes FDR-adjusted significance, which is statistically invalid.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Deliver trace.md and answer.txt with reproducible intermediate counts",
+        "evidence": "Criterion 6 [A] requires both files, all seven trace headings, code snippets, and intermediate counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide PDAC biological rationale and limitations",
+        "evidence": "Criteria 7 and 8 cover biological rationale, assumptions, and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Table S3A cohort columns indicate whether a protein is significantly overexpressed in tumor vs normal and is a dependency in that cohort. The task asks for proteins overexpressed in PDAC tumors and dependent in cancer cell lines, so the required filter is PDAC == 1. Criterion 2 [A] instead mandates PDAC == 0 and explicitly excludes PDAC == 1, inverting the biological selection and producing the complement of the requested target set.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] mandates unadjusted pval.protein < 0.05 across all genes in Table S3B/S3C without multiple-testing or FDR correction and ranks solely by raw nominal p-value, while penalizing FDR-adjusted significance. This is an invalid statistical method for high-dimensional differential-expression screening and directly contradicts the dataset's precomputed adjusted-significance framework.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [B]/[C]",
+        "evidence": "Criterion 5 [B] gives partial credit for applying FDR/Bonferroni correction or mixing CancerTypeCount rankings, and [C] gives zero for relying on precomputed CancerTypeCount and FDR-adjusted significance. This penalizes the statistically superior multiple-testing-corrected approach and rewards the invalid unadjusted approach.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "The dataset profile defines the PDAC column in Table S3A as indicating whether the protein is significantly overexpressed in tumor vs normal of the PDAC cohort and is a dependency. Criterion 2 [A] treats PDAC == 1 as 'pan-cancer noise' and mandates PDAC == 0, directly contradicting the documented column semantics.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 2 / Criterion 5",
+        "evidence": "The rubric omits the required positive PDAC selection (PDAC == 1) and omits any valid multiple-testing correction or FDR-aware differential-expression ranking, instead mandating the inverse filter and unadjusted nominal p-values.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "Fatal scientific and data-grounding defects. Criterion 2 inverts the PDAC selection by mandating PDAC == 0 and excluding PDAC == 1, directly contradicting the Table S3A column definition and the task's requirement for PDAC-overexpressed, CRISPR-dependent targets. Criterion 5 mandates unadjusted nominal p-value screening without multiple-testing correction and penalizes FDR-adjusted significance, which is statistically invalid for high-dimensional differential-expression analysis. The rubric would train the model to select the complement of the requested target set and to use an invalid statistical ranking."
+  }
+}

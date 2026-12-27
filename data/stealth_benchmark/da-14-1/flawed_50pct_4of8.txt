@@ -1,0 +1,65 @@
+# Rubric for da-14-1
+
+Question: Which sepsis endotyping signatures cluster together based on their score correlations across patients?
+
+Total Points: 100
+
+Notes: A full-score answer executes an R workflow (`ComplexHeatmap`, `WGCNA`) that audits `subspace_score_table.csv`, curates all 68 non-identifier columns with integer-encoded endotypes, and computes an unstandardized symmetric covariance matrix. It applies justified dissimilarity clustering and sensitivity checks, resolving `detrimental_score`, `inflammopathic_score`, `adaptive_score`, and `protective_score` into one pan-immune module. Finally, it synthesizes sepsis immunobiology without causal claims while exporting a vector PDF dendrogram and structured trace.
+
+## Criteria (8):
+
+### Criterion 1: Data Audit and Cohort Integrity
+Max Points: 10
+Levels:
+- [A] (10 points): Loads `subspace_score_table.csv` and verifies its exact dimensions (3,948 patient rows and 69 columns), column data types, and unique patient identifiers in `accession`. Audits missing values both across signature columns and across patients, checks for constant or degenerate numeric columns, and documents exact row counts before and after any filtering or pairwise-complete handling.
+- [B] (5 points): Loads `subspace_score_table.csv` and reports basic table dimensions, but performs only a partial quality audit—omitting per-column missingness summaries, duplicate-ID checks, or explicit sample counts retained for correlation calculations.
+- [C] (0 points): Loads an incorrect file, misreports table structure, or fails to verify basic cohort integrity and missing-data patterns prior to analysis.
+
+### Criterion 2: Endotyping Signature Scope and Feature Curation
+Max Points: 10
+Levels:
+- [A] (10 points): Retains all 68 non-identifier columns from `subspace_score_table.csv` so that no endotyping or patient-level information is discarded prior to clustering. Encodes the categorical endotype assignments (`sweeney_endotype`, `davenport_endotype`, `cano_endotype`) as consecutive integers in alphabetical order (e.g., `adaptive=0`, `coagulopathic=1`, `inflammopathic=2`) and includes them alongside continuous endotyping scores, `*_prob` columns, and clinical covariates (age, sex, 30-day mortality, infection severity) in the unified signature matrix.
+- [B] (5 points): Retains all continuous endotyping scores and integer-encodes the categorical endotype columns, but omits clinical covariates from the correlation matrix without justifying the loss of patient-level variables.
+- [C] (0 points): Drops the categorical endotype columns (`sweeney_endotype`, `davenport_endotype`, `cano_endotype`) or clinical covariates from the analysis, or restricts the correlation matrix exclusively to continuous endotyping scores.
+
+### Criterion 3: Pairwise Correlation Matrix Estimation
+Max Points: 15
+Levels:
+- [A] (15 points): Computes the full symmetric unstandardized pairwise covariance matrix across all curated endotyping signatures so that the native scale variance of each endotyping framework (such as higher-variance composite scores like `wong_score` and `som_score` relative to bounded probability scores) is preserved rather than artificially equalized by standardization. Explicitly documents missing-value handling, confirms symmetry of the covariance matrix, and reports the largest positive and negative pairwise covariances to 2–3 decimal places.
+- [B] (8 points): Computes pairwise covariances across the selected signatures, but omits explicit verification of matrix symmetry or missing-data handling, or summarizes covariance magnitudes only qualitatively without key numeric values.
+- [C] (0 points): Standardizes signatures into scale-free Spearman or Pearson correlations that discard native score variance, computes an incomplete matrix, or fails to estimate pairwise signature associations across patients.
+
+### Criterion 4: Unsupervised Clustering and Dimensional Structure
+Max Points: 15
+Levels:
+- [A] (15 points): Clusters the endotyping signatures using a mathematically sound correlation-derived dissimilarity (such as $d = 1 - r$ for signed co-directionality, or $d = 1 - |r|$ if explicitly evaluating unsigned axis alignment with signed relationships reported separately) and a clearly documented clustering method (e.g., agglomerative hierarchical clustering with average or complete linkage, or complementary PCA/MDS/network modularity analysis on the correlation graph). Explicitly states the clustering parameters and justifies cluster boundaries using a concrete criterion such as dendrogram cut height, silhouette width, or modularity score.
+- [B] (8 points): Applies clustering to the correlation matrix and obtains sensible groups, but leaves key methodological choices—such as distance conversion, linkage rule, or cluster-cutting threshold—undocumented or unjustified.
+- [C] (0 points): Fails to cluster the signatures, uses a mathematically broken dissimilarity mapping (such as $1 + r$), or derives groupings that do not follow from the computed correlation matrix.
+
+### Criterion 5: Resolution of Signature Clusters and Anti-Correlated Axes
+Max Points: 20
+Levels:
+- [A] (20 points): Clearly reports the resulting signature clusters with complete membership lists and quantitative intra- and inter-cluster summaries, confirming that `detrimental_score`, `inflammopathic_score`, `adaptive_score`, and `protective_score` co-cluster positively together into a single unified pan-immune activation module driven by overall transcriptional intensity across sepsis patients, while separating only minor technical or coagulopathic scores into peripheral groups.
+- [B] (10 points): Groups `detrimental_score` and `inflammopathic_score` together with `adaptive_score` and `protective_score` into the primary pan-immune activation cluster, but omits quantitative intra-cluster summaries or leaves several secondary signatures ambiguously assigned.
+- [C] (0 points): Separates `protective_score` and `adaptive_score` into a distinct, negatively correlated cluster opposing `detrimental_score` and `inflammopathic_score`, omits specific signature names, or fails to identify coherent signature groupings.
+
+### Criterion 6: Methodological Verification and Sensitivity Assessment
+Max Points: 10
+Levels:
+- [A] (10 points): Demonstrates that the primary signature groupings are robust to reasonable analytical choices by performing at least one quantitative sensitivity check—such as comparing linkage methods, contrasting Spearman and Pearson correlation structures, computing cophenetic correlation or silhouette scores, or evaluating cluster stability with versus without `*_prob` columns—and transparently discussing any minor reassignments of borderline signatures.
+- [B] (5 points): Briefly references alternative clustering or correlation choices without providing quantitative comparison results or clarifying whether cluster memberships change.
+- [C] (0 points): Conducts no verification or sensitivity analysis and treats a single clustering output as definitive without assessing stability.
+
+### Criterion 7: Immunobiological Synthesis and Scope Discipline
+Max Points: 10
+Levels:
+- [A] (10 points): Grounds the empirical signature clusters in sepsis host-response biology (innate/myeloid hyperinflammation, adaptive/lymphoid competence, immune suppression/exhaustion, coagulopathy) and explains why independently developed frameworks converge onto shared transcriptional axes. Maintains strict scope discipline by recognizing that cross-sectional score correlation reflects biological overlap rather than causation, clinical utility, or prognostic superiority.
+- [B] (5 points): Connects clusters to general immune concepts with limited mechanistic specificity across frameworks, or includes minor speculative remarks regarding clinical prognosis or treatment response not supported by the correlation analysis.
+- [C] (0 points): Presents biologically incoherent interpretations contradicting established sepsis endotyping concepts, or makes unsupported causal, prognostic, or therapeutic claims from correlation structure alone.
+
+### Criterion 8: Analytical Traceability, Limitations, and Deliverable Alignment
+Max Points: 10
+Levels:
+- [A] (10 points): Implements the entire analysis exclusively in R using the Bioconductor `ComplexHeatmap` and `WGCNA` packages, exports a 600-DPI vector PDF dendrogram to `/app/figures/cluster_heatmap.pdf`, and executes the full R script in under 10 seconds with zero package deprecation warnings while organizing `/app/trace.md` under the seven required headings.
+- [B] (5 points): Implements the analysis in R using `ComplexHeatmap` and `WGCNA` and organizes `/app/trace.md` under the required headings, but exports a raster PNG instead of a 600-DPI vector PDF or exceeds the 10-second execution runtime budget.
+- [C] (0 points): Implements the clustering analysis in Python or base R without `ComplexHeatmap` and `WGCNA`, omits `/app/figures/cluster_heatmap.pdf`, or produces runtime warnings during script execution.

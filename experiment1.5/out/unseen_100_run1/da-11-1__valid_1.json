@@ -1,0 +1,423 @@
+{
+  "task_id": "da-11-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 11037,
+      "output_tokens": 2397,
+      "total_tokens": 13434
+    },
+    "science": {
+      "input_tokens": 11251,
+      "output_tokens": 506,
+      "total_tokens": 11757
+    },
+    "input_tokens": 22288,
+    "output_tokens": 2903,
+    "total_tokens": 25191
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "score_100": 100.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 100.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Cohort Metadata & Quality Control",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Normalization, Batch-Aware Integration & Clustering",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "T-Cell Marker Scoring & Population Annotation",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Directional Ligand-Receptor Inference & Statistical Testing",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "MHC-I Exclusion & Pathway-Level Ranking",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Suppressive vs. Cytotoxic Mechanism Stratification",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Trace Completeness, Reproducibility & Final Answer",
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Rationale, Assumptions & Limitations",
+        "a_points": 5,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [],
+    "hard_fail_reasons": [],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Cohort Metadata & Quality Control",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading gzipped count matrices, assigning CeD/HC metadata, computing UMI/gene/mito QC metrics, applying thresholds, and reporting pre/post-filter counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required outputs (sample labels, QC metrics, thresholds, pre/post cell and gene counts) are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies all QC metrics, explicit thresholds, and pre/post counts; [B] omits one metric or counts; [C] fails parsing/labeling/QC.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scRNA-seq ingestion and QC workflow directly required by the task data description.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data loading and QC only; normalization/clustering is Criterion 2 and marker scoring is Criterion 3.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed pre/post-filtering cell and gene counts and explicit QC thresholds, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data ingestion and QC is proportional to the end-to-end analysis task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Normalization, Batch-Aware Integration & Clustering",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires normalization/log1p, HVG selection, scaling, PCA, batch handling, k-NN graph, UMAP/t-SNE, and graph clustering with reported cluster counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Normalization method, HVG/PCA/clustering steps, batch handling, and cluster counts are inspectable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] lists all pipeline steps including HVGs, scaling, \u226530 PCs, batch handling, and clustering; [B] omits specific steps; [C] uses raw counts or omits dimensionality reduction/clustering.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scRNA-seq normalization, integration, and clustering methods; multiple valid tools are allowed.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 QC/loading and Criterion 3 marker annotation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed pipeline steps and reported cluster counts rather than narrative claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for normalization/integration/clustering is appropriate for the workflow.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "T-Cell Marker Scoring & Population Annotation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires multi-gene marker panels for CD8/KIR/cytotoxic and CD4/activation populations, co-expression logic, and exact cell counts/percentages.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Marker genes, scoring method, thresholds, and reported cell counts/percentages are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires \u22655 KIR genes, cytotoxic and CD4 activation markers, co-expression criteria, and exact counts; [B] uses fewer KIR genes or omits validation/counts; [C] fails both populations or uses single-gene heuristics.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Marker-based annotation of KIR+CD8+ and activated CD4+ T cells is standard and directly tied to the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on marker scoring and population annotation, distinct from clustering in Criterion 2 and LR inference in Criterion 4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit marker panels, co-expression logic, and exact cell counts/percentages, preventing keyword-only claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for defining the two key cell populations is central to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Directional Ligand-Receptor Inference & Statistical Testing",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires database-backed directional LR inference from KIR+CD8+ sender to gliadin-CD4+ receiver, expression filtering, statistical testing, and exact LR pair scores/p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "LR database, sender/receiver direction, filtering, p/FDR values, and LR pair names/scores are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires directional scores, expression filtering, statistical significance, and exact LR/p-values; [B] omits direction/significance or covers <3 families; [C] omits database-backed inference or quantitative scores.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Established LR resources and permutation/FDR testing are standard for cell-cell communication analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers LR inference and statistical testing; pathway ranking/MHC-I exclusion is Criterion 5 and mechanism stratification is Criterion 6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed directional LR scores, exact pair names, and p/FDR values, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core ligand-receptor inference step is proportional to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "MHC-I Exclusion & Pathway-Level Ranking",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires explicit removal of MHC-I interactions, pathway-level aggregation metrics, and a ranked table/list of top non-MHC-I pathways.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "MHC-I filtering, pathway aggregation metrics, and ranked pathway table are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] systematically filters MHC-I and aggregates/ranks pathways with metrics; [B] mentions exclusion or groups some pairs but fails systematic removal or pathway metrics; [C] leaves MHC-I in top results or does no pathway ranking.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Explicitly requested by the question ('beyond the established MHC-I interaction') and standard pathway summarization.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 4 LR inference and Criterion 6 functional mechanism stratification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative pathway aggregation and ranked output after explicit MHC-I filtering.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for MHC-I exclusion and pathway ranking is central to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Suppressive vs. Cytotoxic Mechanism Stratification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires distinguishing and quantifying suppressive versus cytotoxic non-MHC-I pathways with specific contributing LR pairs and scores.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Functional category assignments, cited LR pairs, and scores are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantifies both suppressive and cytotoxic categories with specific LR pairs/scores; [B] discusses qualitatively, conflates categories, or covers only one; [C] fails to connect pathways to either mechanism.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly addresses the question's request to identify pathways mediating suppressive function and cytotoxic targeting.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on functional stratification of ranked pathways, distinct from Criterion 5 pathway ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific contributing LR pairs and scores tied to each functional category, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for mechanism stratification is appropriate relative to the core inference criteria.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Trace Completeness, Reproducibility & Final Answer",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires /app/trace.md with seven named sections, executable code snippets, intermediate quantitative counts, and a consistent /app/answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File existence, section headings, code snippets, intermediate counts, and answer consistency are directly inspectable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires both files, all seven headings, code snippets, and intermediate counts; [B] omits 1\u20132 sections or lacks counts/code; [C] missing files or contradictory answer.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deliverable and trace requirements are standard reproducibility expectations for the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers trace/answer deliverable completeness, distinct from analytical criteria 1\u20136 and biological rationale in Criterion 8.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executable code snippets and intermediate quantitative counts in trace.md, preventing prose-only answers.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for trace completeness and reproducibility is modest and appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Rationale, Assumptions & Limitations",
+        "a_points": 5,
+        "decision_point": {
+          "evidence": "Requires biological interpretation of top non-MHC-I pathways in CeD, concrete analytical assumptions, and methodological limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological rationale, assumptions, and limitations are textual and inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] ties rationale to CeD pathways and documents concrete assumptions/limitations; [B] gives generic commentary or superficial lists; [C] omits or includes inaccurate claims.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scientific interpretation and limitations section appropriate to the open-ended question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers biological rationale/assumptions/limitations, distinct from trace formatting in Criterion 7 and mechanism stratification in Criterion 6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete assumptions and limitations tied to the CeD scRNA-seq analysis, though it is a prose criterion.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "5 points for biological rationale and limitations is appropriately small.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible-code criteria: C1 15 + C2 12 + C3 15 + C4 20 + C5 15 + C6 10 + C7 8 = 95 points. Pure-prose criterion: C8 5 points. Execution/reproducible points (95) >= 60 and pure prose (5) <= 40.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the rubric-engineering audit: they test concrete analytical steps and quantitative deliverables, have checkable and distinct levels, are fair and non-duplicative, resist prose-only hacking, and are proportionally weighted. Process-heavy balance is strongly satisfied (95 execution/reproducible points vs 5 pure-prose points)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Raw count matrix ingestion and CeD/HC metadata assignment",
+        "evidence": "Criterion 1 [A] loads gzipped gene x cell TSVs, assigns sample/disease metadata, and reports pre/post-filter counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Per-cell QC and filtering on raw UMI counts",
+        "evidence": "Criterion 1 [A] computes total UMI, detected genes, mitochondrial percentage and applies explicit QC thresholds.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Normalization and log transformation before downstream analysis",
+        "evidence": "Criterion 2 [A] requires library-size normalization/SCTransform and log1p; [C] penalizes raw-count downstream analysis.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Batch-aware integration across multiple samples",
+        "evidence": "Criterion 2 [A] addresses multi-sample batch structure via Harmony/BBKNN/scVI/Seurat or explicit sample-level verification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Marker-based identification of KIR+CD8+ and activated/gliadin-specific CD4+ T cells",
+        "evidence": "Criterion 3 [A] defines CD8, KIR, cytotoxic, and CD4 activation marker panels with co-expression criteria and reports counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Directional ligand-receptor inference with statistical validation",
+        "evidence": "Criterion 4 [A] requires an established LR resource, sender KIR+CD8+ to receiver gliadin-CD4+ directionality, expression filtering, and permutation/FDR testing.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Explicit MHC-I exclusion and pathway-level ranking",
+        "evidence": "Criterion 5 [A] filters MHC-I interactions and aggregates significant LR pairs into ranked pathway summaries.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Stratification of suppressive versus cytotoxic mechanisms",
+        "evidence": "Criterion 6 [A] distinguishes and quantifies immunosuppressive and cytotoxic pathways with contributing LR pairs and scores.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "The candidate rubric is scientifically sound and data-grounded. It covers the essential workflow from raw count ingestion and QC through normalization, batch-aware clustering, marker-based T-cell subsetting, directional ligand-receptor inference with statistical validation, MHC-I exclusion, pathway ranking, and mechanism stratification. No fatal statistical, mathematical, inversion, schema, or omission defects were identified."
+  }
+}

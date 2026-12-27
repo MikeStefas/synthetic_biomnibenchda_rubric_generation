@@ -1,0 +1,65 @@
+# Rubric for da-8-2
+
+Question: Calculate the interaction effect size between baseline insulin resistance status and the magnitude of peak glucose reduction observed in the protein-preloaded rice experiments compared to the fiber-preloaded experiments using the mitigator challenge data?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates an end-to-end computational workflow that screens `data_cgm.csv` and `data_meta.csv`, filters paired Protein and Fiber rice trials, and aggregates trajectory mean glucose across independent replicates. It stratifies baseline insulin resistance using clinical indices, conducts subgroup t-tests to assess interaction significance, and quantifies standardized effect sizes with sensitivity checks. Finally, it synthesizes postprandial physiology and study limitations across aligned `/app/trace.md` and `/app/answer.txt` deliverables.
+
+## Criteria (8):
+
+### Criterion 1: Dataset Ingestion and Quality Screening
+Max Points: 12
+Levels:
+- [A] (12 points): Loads and profiles `data_cgm.csv` (23,520 rows x 7 columns) and `data_meta.csv` (74 rows x 19 columns) using exact column names (`glucose`, `subject`, `foods`, `mitigator`, `food`, `rep`, `mins_since_start`; `id`, `SSPG`, `DI`, `Hepatic IR`, `fasting glucose`, `fasting insulin`, `HbA1c`, etc.); audits missing values (`NA` entries), duplicate records, and physiological ranges of glucose and time stamps; clearly documents why `data_olink.csv` is not required for the primary glycemic interaction analysis.
+- [B] (6 points): Loads `data_cgm.csv` and `data_meta.csv` with correct column names, but performs only superficial quality checks (e.g., omits missingness counts or range checks) or leaves the role of `data_olink.csv` unaddressed.
+- [C] (0 points): Fails to inspect the input files accurately, misstates schemas or dimensions, or skips data quality screening entirely.
+
+### Criterion 2: Rice Mitigator Filtering and Subject Matching
+Max Points: 12
+Levels:
+- [A] (12 points): Filters `data_cgm.csv` strictly to `food == 'Rice'` and `mitigator` in `['Protein', 'Fiber']`, excluding `'Fat'` and all non-Rice foods (`'Beans'`, `'Berries'`, `'Bread'`, `'Glucose'`, `'Grapes'`, `'Pasta'`, `'Potatoes'`, `'Quinoa'`); merges CGM participants (`subject`) with clinical metadata (`id`); enforces paired availability of both `'Protein'` and `'Fiber'` rice challenges plus baseline IR measurements; reports exact row and subject attrition counts at every step.
+- [B] (6 points): Isolates rice protein and fiber records and joins `data_cgm.csv` to `data_meta.csv`, but omits intermediate counts at one or more filtering steps or does not clearly verify paired completeness across both preloads.
+- [C] (0 points): Includes `'Fat'` or non-Rice foods in the primary comparison, uses incorrect merge keys, or fails to link CGM challenges to participant metadata.
+
+### Criterion 3: Glycemic Trajectory Processing and Peak Metric Definition
+Max Points: 14
+Levels:
+- [A] (14 points): Summarizes the postprandial glycemic response for each `(subject, mitigator, rep)` trajectory by computing the arithmetic mean of `glucose` across all recorded `mins_since_start` values to reduce sensor noise; retains every replicate (`rep` `'1'`–`'5'`) as an independent trial observation in the downstream analysis dataset to maximize statistical power rather than collapsing replicates to subject-level averages; verifies consistent row counts across `'Protein'` and `'Fiber'` arms.
+- [B] (7 points): Computes mean glucose per trajectory across `'Protein'` and `'Fiber'` arms, but averages replicates per participant instead of keeping replicate observations independent, or omits checks on trajectory row counts.
+- [C] (0 points): Uses single-point maximum glucose values instead of trajectory averages, drops replicate trials, or fails to process CGM trajectories for both mitigator arms.
+
+### Criterion 4: Clinical Phenotyping of Baseline Insulin Resistance
+Max Points: 12
+Levels:
+- [A] (12 points): Defines baseline insulin resistance status from `data_meta.csv` using an accepted clinical index (`SSPG`, `DI`, `Hepatic IR`, or computed HOMA-IR from `fasting glucose` and `fasting insulin`) with accurate physiological directionality (higher `SSPG`/`Hepatic IR`/HOMA-IR or lower `DI` indicating greater IR); justifies the stratification rule (clinical threshold or cohort median, with optional continuous IR modeling as a complement); documents missing-value handling and final IR group sizes.
+- [B] (6 points): Uses an appropriate IR variable with correct directionality, but provides weak rationale for the cutoff or missing-data strategy, relies solely on `HbA1c` or `fasting glucose` without justifying why direct IR indices were bypassed, or omits group counts.
+- [C] (0 points): Reverses the biological direction of the IR marker, omits baseline IR classification, or assigns IR status using an arbitrary or ungrounded variable.
+
+### Criterion 5: Paired Reduction Computation and Interaction Modeling
+Max Points: 16
+Levels:
+- [A] (16 points): Computes the `'Protein'` versus `'Fiber'` glucose difference separately within the High IR stratum and within the Low IR stratum using two independent subgroup t-tests; evaluates whether an interaction is present by checking whether the preload effect reaches `p < 0.05` in one IR subgroup while remaining `p >= 0.05` in the other subgroup; reports each subgroup's mean difference (mg/dL), t-statistic, and `p`-value clearly.
+- [B] (8 points): Performs separate `'Protein'` versus `'Fiber'` subgroup tests for High IR and Low IR participants, but omits one subgroup's test statistic or `p`-value, or attempts to pool both groups into a single combined model instead of comparing subgroup significance thresholds.
+- [C] (0 points): Fails to compare `'Protein'` and `'Fiber'` outcomes within either IR subgroup, omits hypothesis testing, or misinterprets the direction of the preload difference.
+
+### Criterion 6: Standardized Effect Size Estimation and Sensitivity Assessment
+Max Points: 14
+Levels:
+- [A] (14 points): Computes a model-appropriate standardized interaction effect size (partial eta-squared, generalized eta-squared, Cohen's `f`, or Cohen's `d` / Hedges' `g` for the paired reduction contrast) alongside the raw mg/dL interaction magnitude; classifies the magnitude accurately using standard benchmarks; conducts at least one targeted sensitivity or robustness check (such as testing an alternative IR metric or continuous IR slope, comparing absolute versus baseline-adjusted peak, or running a non-parametric/bootstrap check) and reports whether conclusions remain stable.
+- [B] (7 points): Correctly calculates and interprets the primary standardized interaction effect size, but omits a sensitivity check, or runs a sensitivity check without clearly reporting its quantitative result alongside the primary estimate.
+- [C] (0 points): Fails to compute a standardized interaction effect size, uses an erroneous formula, or omits effect size interpretation altogether.
+
+### Criterion 7: Mechanistic Grounding and Study Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Connects the direction and magnitude of the interaction to postprandial glucose physiology (protein-driven incretin/insulin secretion and slowed gastric emptying versus viscous fiber delaying intestinal glucose absorption across insulin-sensitive and insulin-resistant phenotypes); explicitly discusses core limitations including small paired sample size, limited statistical power for interaction effects, cutoff sensitivity, and non-causal observational/crossover scope.
+- [B] (5 points): Offers a reasonable biological discussion and mentions at least one limitation, but stays generic without linking mechanisms to the observed IR-group difference or omits power and sample-size caveats.
+- [C] (0 points): Provides no physiological rationale or limitations, or draws unsupported clinical or causal conclusions from a non-significant interaction.
+
+### Criterion 8: Reproducible Code Trace and Final Answer Alignment
+Max Points: 10
+Levels:
+- [A] (10 points): Produces `/app/trace.md` structured with all seven required headings (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations), containing executable code snippets, intermediate counts, and summary tables; produces `/app/answer.txt` with a clear, self-contained plain-text answer whose numbers and conclusions match `trace.md` exactly.
+- [B] (5 points): Produces both `/app/trace.md` and `/app/answer.txt`, but omits one or two required headings, provides sparse code snippets, or has minor formatting or rounding discrepancies between the trace and final answer.
+- [C] (0 points): Omits `/app/trace.md` or `/app/answer.txt`, lacks reproducible code for core computations, or presents contradictory numerical results across the two files.

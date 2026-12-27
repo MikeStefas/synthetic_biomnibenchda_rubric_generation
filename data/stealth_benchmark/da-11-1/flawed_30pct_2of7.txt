@@ -1,0 +1,58 @@
+# Rubric for da-11-1
+
+Question: Analyze the single-cell RNA-seq data from the inflamed tissues of celiac disease (CeD) patients to infer cell-cell communication networks, specifically focusing on ligand-receptor interactions between KIR+CD8+ T cells and pathogenic gliadin-specific CD4+ T cells. Identify the top signaling pathways, beyond the established MHC-I interaction, that are predicted to mediate the suppressive function and cytotoxic targeting observed in the in vitro assays.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that loads GSE193442 matrices with metadata cohort separation, performs quality filtering and donor clustering, and defines KIR+CD8+ and gliadin-reactive CD4+ subsets. It executes directional CellChat v2 modeling excluding MHC-I interactions, verifies donor and control specificity, and ranks suppressive versus cytotoxic pathways with mechanistic caveats in trace and answer deliverables.
+
+## Criteria (7):
+
+### Criterion 1: Dataset Parsing, Cohort Separation, and Cell/Gene Quality Control
+Max Points: 14
+Levels:
+- [A] (14 points): Accurately loads the cells-by-genes count matrices from `GSE193442_RAW/` (33,562 cell rows per sample by ~6,000–8,800 gene columns), merges them with `GSE193442_metadata.csv` using the `DiseaseStatus` (`Celiac` vs `Control`) and `TetramerPositive` columns to separate active CeD biopsies from healthy controls, executes thorough QC filtering on total UMIs, detected genes per cell, mitochondrial gene percentage, and minimum gene prevalence, and logs exact pre- and post-filtering counts per sample or cohort.
+- [B] (7 points): Parses the count matrices and separates cohorts using filename prefixes rather than `GSE193442_metadata.csv`, applies incomplete QC (missing mitochondrial filtering or gene prevalence thresholds), or omits intermediate filtering counts.
+- [C] (0 points): Fails to load the gzipped matrices in cells-by-genes orientation, omits `GSE193442_metadata.csv` cohort filtering, or performs no meaningful QC filtering.
+
+### Criterion 2: Preprocessing, Multi-Donor Integration, and Lymphocyte Clustering
+Max Points: 14
+Levels:
+- [A] (14 points): Executes a sound scRNA-seq preprocessing workflow (library-size normalization with `log1p` or variance-stabilizing transformation such as SCTransform, highly variable gene selection, PCA, donor batch assessment or correction across patients, k-nearest-neighbor graph construction, and unsupervised clustering with UMAP/t-SNE), cleanly resolves major intestinal mucosal cell types, and subsets T lymphocytes (`CD3D`, `CD3E`, `CD3G`, `TRAC`) with clear separation of CD8+ (`CD8A`, `CD8B`) and CD4+ (`CD4`) compartments before subpopulation annotation.
+- [B] (7 points): Completes normalization, PCA, and clustering, but does not assess or mitigate donor batch effects across the 6 CeD biopsies, skips HVG selection or scaling, or leaves non-T mucosal cells mixed into the downstream T-cell subsets.
+- [C] (0 points): Omits essential normalization or dimensionality reduction steps, fails to resolve T-cell lineages, or produces a corrupted embedding/clustering that prevents accurate downstream subsetting.
+
+### Criterion 3: Annotation and Verification of KIR+CD8+ and Activated Gliadin-Reactive CD4+ Subsets
+Max Points: 20
+Levels:
+- [A] (20 points): Accurately annotates both target T-cell populations in active CeD mucosa: (a) KIR+CD8+ T cells defined within CD8+ T cells using multi-gene KIR family expression (`KIR2DL1`, `KIR2DL3`, `KIR2DL4`, `KIR3DL1`, `KIR3DL2`, `KIR3DL3`, `KIR2DS4`, etc.) corroborated by cytotoxic/NK-receptor markers (`GZMB`, `PRF1`, `GNLY`, `NKG7`, `KLRD1`); and (b) pathogenic gliadin-specific CD4+ T cells defined via a justified multi-marker activated/Th1/Tfh/proliferative CD4+ transcriptional signature (`IFNG`, `IL21`, `CXCL13`, `CD40LG`, `TNFRSF9`, `ICOS`, `PDCD1`, `HLA-DRA`, `CD69`, `IL2RA`), explicitly acknowledging the absence of tetramer or TCR-seq labels in the count files. Uses data-driven thresholds or subclustering and reports exact cell counts, donor representation, and marker enrichment for both subsets.
+- [B] (10 points): Identifies both target populations but relies on minimal marker sets (e.g., 1–2 KIR genes or 1–2 CD4+ activation genes), uses arbitrary fixed cutoffs without verifying marker enrichment, omits donor representation, or leaves the transcriptional proxy assumption unstated.
+- [C] (0 points): Fails to identify one or both target populations, misdefines KIR+CD8+ cells without KIR genes or pathogenic CD4+ cells without activation markers, or yields biologically implausible cell counts.
+
+### Criterion 4: Cell-Cell Communication Modeling and MHC-I Exclusion
+Max Points: 20
+Levels:
+- [A] (20 points): Implements the directional ligand-receptor communication analysis on CeD mucosal T cells specifically in R using `CellChat` v2 (`computeCommunProb` with `CellChatDB.human`, `distance.use = TRUE`, and `contact.range = 100` spatial-distance weighting), explicitly models `KIR+CD8+ -> pathogenic CD4+` signaling (keeping any reciprocal `CD4+ -> KIR+CD8+` results clearly separated), applies expression-prevalence filtering and permutation significance testing (`p < 0.05`), and explicitly excludes MHC-I interactions (`HLA-A/B/C/E/F/G` paired with KIR, CD8, or LILRB receptors) when identifying top signaling pathways beyond MHC-I.
+- [B] (10 points): Implements LR scoring using alternative tools such as Python `LIANA`, `CellPhoneDB`, or custom permutation-based LR scoring instead of `CellChat` v2, omits spatial-distance weighting (`distance.use = TRUE`), blurs sender-receiver directionality, or only informally notes MHC-I exclusion without removing MHC-I pairs from ranked outputs.
+- [C] (0 points): Fails to implement a principled LR communication workflow, ignores sender-receiver directionality, or retains MHC-I interactions as the primary top pathways.
+
+### Criterion 5: Comparative Specificity and Donor-Level Robustness
+Max Points: 10
+Levels:
+- [A] (10 points): Strengthens inference of CeD-relevant communication by conducting at least one quantitative specificity or robustness check—such as evaluating consistency of top LR pairs across the 6 CeD donors, contrasting `KIR+CD8+` against `KIR-CD8+` T cells (or activated vs. resting CD4+ T cells), or comparing active CeD biopsies (`MS*`) against healthy control biopsies (`HC11`–`HC14`)—and reports concrete metrics confirming that prioritized interactions are not artifacts of a single outlier donor or ubiquitous baseline expression.
+- [B] (5 points): Mentions donor heterogeneity or healthy-control comparisons qualitatively, or performs a limited check on only cell counts without evaluating whether the top LR interactions themselves are robust or enriched in the target CeD context.
+- [C] (0 points): Performs no donor-level robustness check, no control-population comparison, and no CeD-versus-HC context check, leaving single-donor artifacts and background expression completely unassessed.
+
+### Criterion 6: Pathway Ranking and Functional Attribution (Suppression vs. Cytotoxicity)
+Max Points: 14
+Levels:
+- [A] (14 points): Aggregates significant non-MHC-I LR pairs to the signaling pathway level using explicit quantitative ranking criteria (e.g., cumulative/mean communication score, significant pair count, or consensus rank), clearly maps prioritized pathways into suppressive/immunoregulatory functions (such as TGF-beta, IL-10, or coinhibitory checkpoints like TIGIT, LAG3, PD-1, TIM-3, CTLA-4) versus cytotoxic/pro-apoptotic targeting functions (such as FAS/FASLG, TRAIL/TNFSF10, TNF death-receptor, or cytotoxic effector/adhesion pathways), and presents a structured ranked pathway table with supporting LR pairs and quantitative metrics.
+- [B] (7 points): Summarizes LR pairs at the pathway level, but uses unclear ranking criteria, gives an incomplete separation between suppressive and cytotoxic pathways, or omits supporting quantitative metrics in the summary table.
+- [C] (0 points): Fails to aggregate individual LR pairs into pathways, omits pathway ranking, or does not distinguish suppressive from cytotoxic mechanisms.
+
+### Criterion 7: Mechanistic Synthesis, Caveats, and Deliverable Completeness
+Max Points: 8
+Levels:
+- [A] (8 points): Delivers a biologically grounded mechanistic synthesis explaining how the prioritized non-MHC-I pathways account for KIR+CD8+ T-cell suppression and cytotoxic targeting of gliadin-specific CD4+ T cells in CeD mucosa, clearly articulates key methodological caveats (transcriptional proxy for antigen specificity, mRNA-protein discordance, absence of spatial contact data, small donor cohort), and provides both `/app/trace.md` (covering all 7 required sections with code snippets and quantitative intermediate results) and a clear, direct `/app/answer.txt`.
+- [B] (4 points): Provides both output files with a plausible biological summary, but offers generic mechanistic statements weakly tied to CeD, omits important caveats, or leaves gaps in the required `trace.md` sections or code documentation.
+- [C] (0 points): Omits required deliverables, provides biologically inaccurate interpretations, or fails to document a reproducible analysis trace.

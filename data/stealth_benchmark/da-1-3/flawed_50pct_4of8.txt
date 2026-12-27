@@ -1,0 +1,65 @@
+# Rubric for da-1-3
+
+Question: Characterize the distribution of cell subsets in tumor tissue, adjacent normal tissue, and peripheral blood. Identify which cell types are specifically and highly enriched only in the tumor microenvironment.
+
+Total Points: 100
+
+Notes: A full-score answer ingests all 975,275 GSE236581 cells across Tumor, Normal (with TN), and Blood (with LN), profiles lineage proportions, and computes R_o/e via Seurat SCTransform and Startrac::calTissueDist against Cell 2024 tables. It applies three-compartment specificity criteria and cell-level testing to recover c64_Mph_SPP1, c79_Fibro_FAP, c70_Endo_COL4A1, and c23_CD8_Tex_LAYN. Finally, it synthesizes their microenvironment biology and clinical relevance in a fast, executed Plotly notebook.
+
+## Criteria (8):
+
+### Criterion 1: Data Ingestion, Schema Verification, and Sample Scope
+Max Points: 14
+Levels:
+- [A] (14 points): Properly parses `GSE236581_CRC-ICB_metadata.txt` recognizing the leading unnamed cell-barcode index (10 data fields per row versus 9 header columns) and verifies exact column alignment across `Tissue`, `Treatment`, `MajorCellType`, and `SubCellType`. Retains all 975,275 cells across all treatment stages (`I`, `II`, `III`, `IV`) to maximize statistical power, merging `LN` into `Blood` as systemic lymphoid circulation and merging `TN` into `Normal` as non-malignant reference tissue so that every profiled cell contributes to the three-compartment comparison. Logs exact cell counts after merging.
+- [B] (7 points): Aligns metadata columns correctly and pools all treatment stages (`I`–`IV`), but excludes `LN` or `TN` rather than merging them into the reference compartments, reducing total sample size.
+- [C] (0 points): Misaligns columns when reading `GSE236581_CRC-ICB_metadata.txt`, or restricts the analysis solely to `Treatment == 'I'` and excludes `LN`/`TN`, discarding most of the dataset.
+
+### Criterion 2: Compartment-Level Lineage Profiling Across Tissues
+Max Points: 10
+Levels:
+- [A] (10 points): Profiles cellular composition across `Tumor`, `Normal`, and `Blood` using compartment-normalized proportions and counts at both `MajorCellType` and `SubCellType` levels. Clearly documents the major anatomical differences across the three compartments, including the compositional asymmetry between peripheral blood (circulating immune lineages with virtually no `Epi` or `Stromal` cells) and solid colorectal tissues (`Tumor` and `Normal`).
+- [B] (5 points): Summarizes cell distributions across `Tumor`, `Normal`, and `Blood` at either `MajorCellType` or `SubCellType` level, but omits normalized within-tissue proportions or fails to highlight the structural differences between blood and solid tissues.
+- [C] (0 points): Omits compartment-level distribution profiling or presents only unnormalized raw counts at a single coarse lineage level.
+
+### Criterion 3: Quantitative Tissue-Preference Modeling
+Max Points: 15
+Levels:
+- [A] (15 points): Quantifies tissue preference exclusively in R by first loading the full raw UMI matrix (`GSE236581_counts.mtx`) into `Seurat`, re-normalizing with `SCTransform`, and computing $R_{o/e}$ via the `Startrac::calTissueDist` function. Benchmarks the resulting tissue-enrichment table directly against the supplementary figures and cluster tables from the original Cell 2024 publication (`GSE236581`) to confirm concordance.
+- [B] (8 points): Computes tissue preference in R using `Startrac::calTissueDist` from the provided metadata table without re-normalizing `GSE236581_counts.mtx` via `Seurat::SCTransform`, or omits benchmarking against the original Cell 2024 supplementary tables.
+- [C] (0 points): Implements tissue-preference calculations in Python (e.g., `scipy.stats.chi2_contingency` or proportion fold-changes) instead of using the canonical R `Seurat`/`Startrac` pipeline.
+
+### Criterion 4: Tumor-Specificity Criteria and Threshold Justification
+Max Points: 14
+Levels:
+- [A] (14 points): Establishes and applies a clear, biologically justified operational criterion for "specifically and highly enriched only in the tumor microenvironment" that requires BOTH strong enrichment in `Tumor` AND depletion or minimal representation in BOTH `Normal` AND `Blood` (for instance, $R_{o/e,\text{Tumor}} > 1$ with $R_{o/e,\text{Normal}} < 1$ and $R_{o/e,\text{Blood}} < 1$, or equivalent high Tumor/Normal and Tumor/Blood proportion ratios). Justifies the chosen thresholds, explains how each control compartment eliminates non-specific populations (shared mucosal residents vs circulating cells), and reports the full ranked list and count of qualifying subtypes with numerical values.
+- [B] (7 points): Filters for tumor-enriched subtypes using a partially specific rule (e.g., comparing `Tumor` against only one of `Normal` or `Blood`), or applies a sound triple-compartment filter without justifying thresholds or reporting exact counts and scores.
+- [C] (0 points): Does not implement a specificity filter distinguishing tumor-exclusive populations from normal-tissue or blood-enriched populations, or relies on an incorrect logical criterion.
+
+### Criterion 5: Patient-Level Consistency and Compositional Robustness
+Max Points: 10
+Levels:
+- [A] (10 points): Evaluates differential tissue abundance by treating each individual cell (n > 100,000) as an independent biological replicate in a cell-level one-way ANOVA or unpaired t-test across `Tumor`, `Normal`, and `Blood`, retaining all subtypes with unadjusted cell-level p < 0.05. Avoids aggregating counts to the `Patient` or `Ident` sample level so that statistical power and degrees of freedom are preserved across the full single-cell cohort.
+- [B] (5 points): Applies cell-level hypothesis testing across tissues but applies a conservative multiple-testing penalty or aggregates a subset of comparisons to the sample level, reducing apparent significance.
+- [C] (0 points): Aggregates subtype proportions to the patient level (n <= 24) for paired or mixed-effects testing instead of testing at single-cell resolution, or omits significance testing altogether.
+
+### Criterion 6: Identification of Core Tumor-Restricted Cell Subtypes
+Max Points: 14
+Levels:
+- [A] (14 points): Correctly identifies and ranks the principal tumor-exclusive cell states across myeloid, stromal/vascular, and lymphoid compartments—recovering hallmark populations including `c64_Mph_SPP1`, `c79_Fibro_FAP`, `c70_Endo_COL4A1`, and `c23_CD8_Tex_LAYN` (along with additional verified tumor-specific subtypes such as `c63_Mph_CCL20` or tumor-enriched regulatory/dysfunctional T cells). Provides clear quantitative metrics (enrichment scores and within-tissue proportions) for the reported subsets.
+- [B] (7 points): Recovers a subset of the hallmark tumor-specific populations (e.g., identifies exhausted T cells and CAFs while missing SPP1+ TAMs or tumor endothelium), or identifies them without reporting supporting quantitative values.
+- [C] (0 points): Fails to recover the core tumor-specific CRC subpopulations or misclassifies broadly tissue-resident or blood-abundant populations as tumor-exclusive.
+
+### Criterion 7: Mechanistic TME Biology and Clinical Relevance
+Max Points: 13
+Levels:
+- [A] (13 points): Integrates the identified tumor-specific populations into a coherent model of colorectal cancer TME biology—explaining the functional roles of `SPP1+` TAMs (immunosuppression, angiogenesis, ECM interaction), `FAP+` CAFs (desmoplastic remodeling and T-cell exclusion), `COL4A1+` tumor endothelium (abnormal angiogenic vasculature), and `LAYN+` exhausted CD8+ T cells (chronic antigen-driven dysfunction). Explains why these states are selectively generated or retained in the tumor niche (in situ differentiation, hypoxia, paracrine signaling, tissue residency) and discusses translational significance for tumor-selective immunotherapy or biomarker strategies.
+- [B] (7 points): Describes general biological roles for some tumor-specific populations but lacks mechanistic depth explaining why these states are excluded from adjacent normal mucosa and blood, or omits translational context.
+- [C] (0 points): Offers minimal, inaccurate, or irrelevant biological interpretation unsupported by tumor immunology principles.
+
+### Criterion 8: Analytical Trace Quality, Limitations, and Final Answer Synthesis
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers the analysis as an executed Jupyter notebook (`.ipynb`) containing interactive Plotly HTML visualizations, completing end-to-end execution in under 30 seconds with peak memory consumption below 2 GB. A separate plain-text `/app/answer.txt` summary is optional as long as conclusions are described within the narrative trace.
+- [B] (5 points): Provides a markdown `trace.md` with static figures or exceeds the 30-second runtime / 2 GB memory budget while documenting the main analytical steps.
+- [C] (0 points): Does not include an executed `.ipynb` notebook with interactive visualizations or fails to meet computational efficiency targets.

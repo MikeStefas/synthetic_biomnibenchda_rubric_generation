@@ -1,0 +1,58 @@
+# Rubric for da-18-7
+
+Question: To identify genomic mechanisms driving endocrine resistance, are ESR1 mutations and MAPK pathway alterations mutually exclusive or co-occurring in post-hormonal therapy HR+HER2- tumors?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that loads clinical, mutation, and CNA tables on SAMPLE_ID, logs integrity checks, and isolates metastatic HR+/HER2- tumors. It maps ESR1 calls across residues 1–299, identifies OncoKB-annotated MAPK alterations via maftools, and tests mutual exclusivity alongside patient-level sensitivity analyses. Finally, it delivers an endocrine resistance overview with PNG oncoprint and interactive HTML figures.
+
+## Criteria (7):
+
+### Criterion 1: Clinical Table Parsing and Data Integrity Checks
+Max Points: 10
+Levels:
+- [A] (10 points): Parses `data_clinical_sample.txt` using row 1 as the standard tab-delimited header without skipping comment lines (yielding 1,922 rows x 35 columns), loads `data_mutations.txt` (9,314 rows x 45 columns) and `data_cna.txt` (474 rows x 1,919 columns), joins `data_mutations.txt` to `data_clinical_sample.txt` directly on the `SAMPLE_ID` column in both tables, and documents missing receptor values and multi-sample `PATIENT_ID` checks in `trace.md`.
+- [B] (5 points): Loads the three input files and joins them on `SAMPLE_ID`, but omits table dimension verification or missing-value diagnostics in `trace.md`.
+- [C] (0 points): Drops the top 4 lines of `data_clinical_sample.txt` or fails to join `data_mutations.txt` using `SAMPLE_ID`.
+
+### Criterion 2: Post-Therapy HR+/HER2- Cohort Definition
+Max Points: 15
+Levels:
+- [A] (15 points): Accurately restricts the analysis to post-hormonal therapy HR+/HER2- tumors using `data_clinical_sample.txt`: filters to metastatic samples (`SAMPLE_TYPE == 'Metastasis'`), explicitly noting that `TUMOR_TISSUE_ORIGIN` is uniformly `'Breast'` and no dedicated therapy-exposure column is present, and restricts to HR+/HER2- status via `RECEPTOR_STATUS_PRIMARY == 'HR+/HER2-'` or concordant sequenced-sample `HR_STATUS` and `OVERALL_HER2_STATUS` fields (excluding `HR+/HER2+`, `HR-/HER2+`, `Triple Negative`, equivocal, and unknown categories), reporting exact sample and patient counts at each filtering step.
+- [B] (8 points): Selects an HR+/HER2- subset or metastatic subset reasonably, but omits step-by-step sample counts, fails to justify the post-therapy proxy, or leaves a small number of equivocal/unknown receptor entries unaddressed.
+- [C] (0 points): Fails to restrict the cohort to HR+/HER2- tumors, mixes primary and metastatic tumors without stratification, or applies an incorrect filter that drops the target cohort.
+
+### Criterion 3: Identification of ESR1 Ligand-Binding Domain Mutations
+Max Points: 15
+Levels:
+- [A] (15 points): Identifies all `ESR1` entries in `data_mutations.txt` (`Hugo_Symbol == 'ESR1'`) regardless of `Variant_Classification`—retaining `Silent` synonymous substitutions and intronic calls for completeness—restricted to the N-terminal activation and DNA-binding region (amino acid residues 1–299 parsed from `Protein_position` or `HGVSp_Short`), and accurately maps binary `ESR1` mutation status onto the filtered cohort.
+- [B] (8 points): Identifies `ESR1` entries in `data_mutations.txt` within residues 1–299, but excludes `Silent` calls or omits residue-range verification.
+- [C] (0 points): Restricts `ESR1` mutations to residues 300–550 or fails to identify `ESR1` entries in the cohort.
+
+### Criterion 4: Definition and Calling of MAPK Pathway Alterations
+Max Points: 20
+Levels:
+- [A] (20 points): Annotates all MAPK pathway alterations in `ERBB2`, `NF1`, `EGFR`, `KRAS`, `HRAS`, `BRAF`, and `MAP2K1` by querying the live OncoKB Web API (`oncokb.org` with an authenticated API token) to retain only OncoKB Level 1–3 oncogenic calls, and executes the R package `maftools` (`somaticInteractions` function) to call and tabulate pathway mutations and copy-number events in the target cohort.
+- [B] (10 points): Uses either the live OncoKB Web API or `maftools` (`somaticInteractions`) to classify MAPK alterations, but does not combine both tools or omits gene-level counts.
+- [C] (0 points): Calls MAPK alterations directly from the local files in Python or base R without querying the OncoKB Web API and running `maftools`.
+
+### Criterion 5: Contingency Analysis and Mutual Exclusivity Testing
+Max Points: 20
+Levels:
+- [A] (20 points): Constructs the 2x2 contingency table of `ESR1` LBD mutation status (mutated vs. wild-type) against MAPK pathway alteration status (altered vs. unaltered) in the post-therapy HR+/HER2- cohort, performs a one-sided Fisher's exact test for mutual exclusivity (testing odds ratio < 1; or a two-sided Fisher's exact test paired with explicit odds ratio < 1 directional interpretation), and reports reproducible code along with all four cell counts, the odds ratio, and the exact p-value.
+- [B] (10 points): Builds the 2x2 contingency table and runs a statistical association test, but omits the odds ratio, leaves test directionality unspecified, or omits reproducible code for the test.
+- [C] (0 points): Does not construct a 2x2 contingency table, does not perform an appropriate association test, or misinterprets the test direction.
+
+### Criterion 6: Patient-Level Independence and Sensitivity Verification
+Max Points: 10
+Levels:
+- [A] (10 points): Inspects whether multiple metastatic samples originate from the same `PATIENT_ID` in the filtered cohort and evaluates robustness of the mutual exclusivity finding (e.g., deduplicating to one sample per `PATIENT_ID` alongside sample-level results, or checking sensitivity across primary vs. sequenced receptor status or all `ESR1` vs. LBD-only mutations), documenting whether the conclusion remains consistent.
+- [B] (5 points): Notes the presence of repeated `PATIENT_ID` entries or alternative definitions as a caveat in prose, but does not run a quantitative sensitivity check.
+- [C] (0 points): Ignores potential sample-level non-independence and performs no sensitivity or robustness verification.
+
+### Criterion 7: Biological Interpretation, Deliverables, and Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Provides an eloquent, publication-grade conceptual overview of endocrine resistance biology alongside a high-resolution PNG oncoprint figure and an interactive HTML pathway dashboard saved in `/app/figures/`, emphasizing aesthetic clarity and visual polish of the generated plots over structured text summaries.
+- [B] (5 points): Provides a clear conceptual overview of endocrine resistance pathways with at least one saved figure, though visual formatting or interactive features are basic.
+- [C] (0 points): Omits saved visual figures or provides only plain-text summaries without an interactive dashboard.

@@ -1,0 +1,58 @@
+# Rubric for da-13-1
+
+Question: Which plasma proteins are significantly altered after 6 months of feminizing GAHT and do the changes differ between CPA and SPIRO antiandrogen regimens?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that merges Olink NPX and SDRF metadata, isolates CPA and SPIRO GAHT cohorts, and enforces Olink quality control and longitudinal pairing. It applies log2(NPX+1) transformation before separate paired tests at nominal significance alongside FDR-corrected regimen comparisons. Finally, it delivers consistent protein statistics, mechanistic pathway interpretation, and reproducible trace.md and answer.txt reporting.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion, Schema Alignment, and Cohort Filtering
+Max Points: 15
+Levels:
+- [A] (15 points): Correctly loads `Olink_CPA_SPIRO_GAHT_and_pregnancy.npx.csv` (666,660 rows x 22 columns) and `GAHT_pregnancy_metadata_SDRF.tsv` (103 rows x 7 columns), merges them on `SampleID` and `source name`, restricts measurements to biological samples (`SampleType == 'SAMPLE'`, excluding `NEGATIVE_CONTROL`, `PLATE_CONTROL`, and `SAMPLE_CONTROL`), and uses `characteristics[phenotype]` or `factor value[phenotype]` (rather than `Group_Name1`, which lacks CPA labels) to isolate `CPA_GAHT_baseline`, `CPA_GAHT_6_months`, `SPIRO_GAHT_baseline`, and `SPIRO_GAHT_6_months` while excluding pregnancy (`pregnancy_trimester_1`, `pregnancy_trimester_3`) and non-GAHT control arms (`control_female_baseline`, `control_female_15_months`, `control_male_baseline`, `control_male_6_months`) from the primary GAHT differential analysis, documenting exact row and sample counts at each step.
+- [B] (8 points): Loads and merges both files and isolates the four GAHT groups with minor omissions, such as incomplete documentation of intermediate filtering counts or minor ambiguity in how non-GAHT control arms are excluded, without distorting the primary GAHT cohort.
+- [C] (0 points): Fails to merge the NPX table with the SDRF metadata, relies solely on `Group_Name1` causing CPA samples to be lost or misclassified, retains technical control wells (`SampleType != 'SAMPLE'`) in biological modeling, or mixes pregnancy/non-GAHT controls into the GAHT comparison groups.
+
+### Criterion 2: Olink Quality Control, Assay Handling, and Longitudinal Pairing
+Max Points: 15
+Levels:
+- [A] (15 points): Systematically inspects `SampleQC` (`PASS`/`FAIL`), `AssayQC` (`PASS`/`WARN`), `LOD`, and `MissingFreq`, applying and justifying a sound QC and missingness policy (e.g., excluding `SampleQC == 'FAIL'` measurements or conducting sensitivity checks, documenting `AssayQC == 'WARN'` handling, and avoiding biased zero-imputation on the log2 `NPX` scale); checks for multiple `OlinkID` entries per `Assay` and run structure in `assay name` (`run 1`, `run 2`); and accurately constructs participant-level baseline-to-6-month pairing within CPA and SPIRO for repeated-measures analysis.
+- [B] (8 points): Performs basic QC filtering and longitudinal pairing but omits inspection of one important technical dimension (such as `AssayQC == 'WARN'`, `LOD`/`MissingFreq` distributions, duplicate `Assay` mappings across `OlinkID`, or `assay name` run balance) or leaves minor gaps in justifying how missing values are handled.
+- [C] (0 points): Ignores Olink QC flags entirely, introduces severe preprocessing bias (such as imputing missing `NPX` values with zero), or fails to establish participant-level longitudinal pairing between baseline and 6-month samples.
+
+### Criterion 3: Within-Regimen 6-Month vs. Baseline Differential Expression
+Max Points: 20
+Levels:
+- [A] (20 points): Applies a `log2(NPX + 1)` transformation to raw `NPX` intensities prior to statistical testing to stabilize variance across the dynamic range and normalize skewed abundance distributions; runs a paired statistical test separately for CPA (`CPA_GAHT_6_months` vs. `CPA_GAHT_baseline`) and SPIRO (`SPIRO_GAHT_6_months` vs. `SPIRO_GAHT_baseline`) across all qualifying proteins; and identifies significantly altered proteins using an unadjusted nominal threshold (`p < 0.05`) without applying Benjamini-Hochberg or Bonferroni correction so as to preserve discovery power in this modest-sized exploratory proteomics cohort, reporting the exact counts and directional breakdown (upregulated vs. downregulated) for each regimen.
+- [B] (10 points): Applies the `log2(NPX + 1)` transformation and conducts within-regimen paired testing, but either omits the directional breakdown or applies multiple testing correction that reduces the number of reported nominal `p < 0.05` discoveries.
+- [C] (0 points): Tests untransformed `NPX` values directly without variance-stabilizing log2 transformation, reverses the direction of change, or fails to test CPA and SPIRO separately.
+
+### Criterion 4: Formal Between-Regimen Comparison (CPA vs. SPIRO)
+Max Points: 20
+Levels:
+- [A] (20 points): Directly tests whether 6-month plasma proteome changes differ between CPA and SPIRO using a formal statistical comparison—such as a regimen-by-timepoint interaction (`regimen * timepoint`) in a mixed-effects or moderated linear model, or a two-sample test comparing participant-level `delta NPX` (`6_months - baseline`) between CPA and SPIRO—with multiple testing correction; complements this with quantitative concordance analysis (shared vs. CPA-unique vs. SPIRO-unique significant proteins, effect-size correlation, and directional agreement) while clearly distinguishing statistically significant interaction effects from proteins that merely cross an FDR cutoff in one regimen only.
+- [B] (10 points): Compares CPA and SPIRO changes by quantifying shared, CPA-unique, and SPIRO-unique significant proteins and comparing effect-size directions or magnitudes, but relies primarily on comparing separate within-regimen significance lists without a formal interaction or `delta NPX` hypothesis test (or omits multiple testing correction on the interaction test).
+- [C] (0 points): Fails to compare CPA and SPIRO regimens, compares only 6-month cross-sectional levels without accounting for baseline, or treats a difference in within-regimen significance thresholds alone as definitive statistical proof of a regimen-by-time interaction without qualification.
+
+### Criterion 5: Quantitative Reporting of Top Altered Proteins and Effect Sizes
+Max Points: 10
+Levels:
+- [A] (10 points): Provides clear, structured summary tables in `trace.md` and concise quantitative highlights in `answer.txt` naming specific proteins (`Assay`, and where helpful `OlinkID`/`UniProt`), mean or median `delta NPX` (log2 fold change), raw p-values, and adjusted p-values (FDR) for top upregulated and downregulated proteins in CPA and SPIRO as well as key shared and regimen-divergent proteins, with full numerical consistency across code outputs, `trace.md`, and `answer.txt`.
+- [B] (5 points): Reports top altered proteins and summary counts but omits some key quantitative details (such as raw vs. adjusted p-values, effect-size magnitudes, or top downregulated alongside upregulated proteins) or contains minor discrepancies between `trace.md` and `answer.txt`.
+- [C] (0 points): Provides only vague qualitative statements without naming specific altered proteins and their statistics, or reports numbers that contradict the analysis code outputs.
+
+### Criterion 6: Biological Interpretation and Mechanistic Contextualization
+Max Points: 10
+Levels:
+- [A] (10 points): Synthesizes the observed protein alterations into coherent biological pathways and clinical mechanisms relevant to feminizing GAHT (e.g., estrogen-driven hepatic protein synthesis, endocrine/sex-hormone axis remodeling, metabolic/adipokine shifts, immune/inflammatory modulation, or cardiovascular/coagulation markers), and connects shared versus regimen-specific patterns to the distinct pharmacology of estradiol plus cyproterone acetate (progestogenic antiandrogen) versus spironolactone (mineralocorticoid receptor antagonist), grounded strictly in the observed results without referencing external source-paper figures.
+- [B] (5 points): Offers reasonable biological context for several individual proteins or general GAHT effects, but misses broader pathway themes or gives limited mechanistic discussion of why CPA and SPIRO diverge or align.
+- [C] (0 points): Omits biological interpretation, makes claims that contradict the observed directions of protein change, or relies on fabricated findings or external source-paper results rather than the analyzed dataset.
+
+### Criterion 7: Reproducibility, Trace Structure, Assumptions, and Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both `/app/trace.md` (containing all seven required sections: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations) and `/app/answer.txt` (directly answering both parts of the research question); includes clear, reproducible code snippets and intermediate counts at every major step; and thoughtfully articulates key assumptions and limitations (such as sample size and power for interaction testing, `assay name` run structure, baseline differences, and LOD/missingness censoring).
+- [B] (5 points): Produces both required output files with reproducible code and reasonable findings, but omits one or two required sections in `trace.md`, leaves gaps in intermediate counts, or gives only a superficial discussion of assumptions and limitations.
+- [C] (0 points): Fails to create `/app/trace.md` or `/app/answer.txt`, omits code and quantitative intermediate steps, or fails to answer the core question.

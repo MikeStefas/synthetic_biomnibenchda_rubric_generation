@@ -1,0 +1,65 @@
+# Rubric for da-25-1
+
+Question: For the TCGA prostate cancer dataset, focusing only on pathogenic/oncogenic alterations (defined as functional non-silent mutations in the union of CGC-annotated and MUTSIG_Published_Results genes), what are the top mutated genes, how can the results be visualized, and are any gene alterations associated with T stage (using pathological T stage as the primary endpoint and clinical T stage as a secondary analysis)?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a workflow that parses TCGA prostate clinical and mutation tables, matches exact 15-character sample barcodes, filters non-silent mutations across CGC and MUTSIG_Published_Results genes, and ranks deduplicated patient alterations. It curates T-stage strata, runs recurrence-filtered association tests with Benjamini-Hochberg FDR adjustment, and reports effect sizes. Finally, it generates 600-DPI TIFF oncoplots and synthesizes staging biology.
+
+## Criteria (8):
+
+### Criterion 1: TCGA File Parsing and Cohort Alignment
+Max Points: 10
+Levels:
+- [A] (10 points): Parses `data_clinical_patient_TCGA.txt` directly from row 1 as a standard tab-delimited table (without skipping header lines), loads `data_mutations_TCGA.txt` (40,731 somatic records across 97 columns), joins mutation records to clinical data on the exact 15-character `Tumor_Sample_Barcode` against the `SAMPLE_ID` column in `data_clinical_patient_TCGA.txt`, and keeps the analysis scoped to TCGA DNA-seq and clinical data.
+- [B] (5 points): Loads both TCGA files and aligns records, but truncates `Tumor_Sample_Barcode` to a 12-character `PATIENT_ID` prefix or skips initial metadata lines rather than matching on exact 15-character sample IDs.
+- [C] (0 points): Fails to load `data_mutations_TCGA.txt` or `data_clinical_patient_TCGA.txt`, or uses the wrong input files for the TCGA mutation query.
+
+### Criterion 2: Operationalizing the Pathogenic/Oncogenic Alteration Proxy
+Max Points: 15
+Levels:
+- [A] (15 points): Recognizes that `data_mutations_TCGA.txt` lacks a direct mutation-level oncogenicity label (e.g., `Hotspot` contains no positive calls) and constructs the exact requested proxy by intersecting functional non-silent `Variant_Classification` classes with the union of CGC-annotated and `MUTSIG_Published_Results` genes, documenting pre- and post-filter mutation and gene counts.
+- [B] (8 points): Applies a non-silent filter together with CGC and/or `MUTSIG_Published_Results` gene annotations, but does not explicitly verify the union operation or omits filtering summary counts.
+- [C] (0 points): Fails to implement a clear pathogenic/oncogenic filtering rule or treats all raw MAF rows as oncogenic alterations.
+
+### Criterion 3: Gene-Level Recurrence Quantification and Ranking
+Max Points: 15
+Levels:
+- [A] (15 points): Deduplicates filtered records to unique `(PATIENT_ID, Hugo_Symbol)` pairs to compute patient-level alteration percentages across the sequenced TCGA PRAD cohort, correctly ranking `TP53` (~12.0%) and `SPOP` (~11.5%) as the leading mutated genes followed by recurrent drivers such as `SYNE1`, `LRP1B`, `ATM`, `CSMD3`, and `PTEN`.
+- [B] (7 points): Identifies `TP53` and `SPOP` among the top mutated genes, but omits exact patient-level frequencies or fails to document patient-level deduplication clearly.
+- [C] (0 points): Ranks genes incorrectly, counts duplicate hits within the same patient as distinct patients, or bases frequencies on unfiltered mutation data.
+
+### Criterion 4: T-Stage Variable Curation (Pathological Primary, Clinical Secondary)
+Max Points: 12
+Levels:
+- [A] (12 points): Designates `CLIN_T_STAGE` as the primary endpoint to reflect pre-treatment staging free of surgical selection bias, treats `PATH_T_STAGE` as a secondary sensitivity check, collapses sub-stages (`T2a`/`T2b`/`T2c` to `T2`, `T3a`/`T3b` to `T3`), and retains `[Not Available]` entries as an explicit "Unknown" stage stratum in the contingency tables to preserve the full 500-patient cohort size.
+- [B] (6 points): Cleans and collapses T-stage categories reasonably, but prioritizes `PATH_T_STAGE` over `CLIN_T_STAGE` or drops `[Not Available]` records from the contingency tables.
+- [C] (0 points): Misclassifies T-stage categories or fails to extract `CLIN_T_STAGE` and `PATH_T_STAGE` from the clinical table.
+
+### Criterion 5: Association Modeling, Recurrence Filtering, and FDR Adjustment
+Max Points: 18
+Levels:
+- [A] (18 points): Evaluates associations between binary patient-level gene alteration status and T stage using a rigorous statistical method (e.g., two-sided Fisher's exact test, logistic regression, or Cochran-Armitage trend test for ordered stages), limits testing to genes meeting a stated minimum patient-count filter within each evaluated clinical subset (e.g., >=5 altered patients), and adjusts p-values using Benjamini-Hochberg FDR separately for each endpoint.
+- [B] (9 points): Uses an appropriate statistical test and FDR correction, but omits the subset-specific recurrence threshold or applies incomplete testing to the secondary `CLIN_T_STAGE` endpoint.
+- [C] (0 points): Uses an inappropriate statistical procedure, omits multiple-testing correction, or fails to specify how tested genes were selected.
+
+### Criterion 6: Quantitative Association Results and Effect-Size Reporting
+Max Points: 14
+Levels:
+- [A] (14 points): Reports effect sizes (such as odds ratios and stage-specific mutation frequencies), nominal p-values, and FDR-adjusted q-values for both endpoints, accurately demonstrating that `SPOP` is the sole FDR-significant gene enriched in locally advanced `T3/T4` tumors (OR > 2.5, FDR < 0.05) while `TP53` shows no statistically significant stage association after multiple-testing correction.
+- [B] (7 points): Reports stage-association statistics for both endpoints, but omits effect-size metrics (odds ratios or stage-specific percentages) or reports `TP53` rather than `SPOP` as the leading stage-associated gene.
+- [C] (0 points): Reports inaccurate association results or omits quantitative test statistics altogether.
+
+### Criterion 7: Genomic Visualization Design
+Max Points: 8
+Levels:
+- [A] (8 points): Generates publication-ready figures specifically using R's `maftools::oncoplot()` alongside `cBioPortal` web-exported OncoPrinter SVGs, saving all plots as 600-DPI TIFF files in `/app/figures/` with embedded color-blind-safe legends for both `PATH_T_STAGE` and `CLIN_T_STAGE`.
+- [B] (4 points): Produces appropriate visualizations using alternative libraries such as Python `matplotlib`/`seaborn` or `ggplot2`, or describes a visualization plan in `trace.md` without exporting 600-DPI TIFF files via `maftools` and `cBioPortal`.
+- [C] (0 points): Proposes unsuitable visualizations for somatic mutation cohorts or omits visualization recommendations altogether.
+
+### Criterion 8: Biological Synthesis and Staging Endpoint Comparison
+Max Points: 8
+Levels:
+- [A] (8 points): Synthesizes the prostate cancer biology accurately—explaining that `TP53` alterations track with aggressive, locally advanced pathological stage (`T3/T4`), whereas `SPOP` mutations are frequent early events without significant stage enrichment—and explains why `PATH_T_STAGE` yields stronger signal than `CLIN_T_STAGE` (higher completeness and greater precision of surgical pathology over clinical staging).
+- [B] (4 points): Provides a reasonable biological summary of `TP53` and `SPOP` or compares pathological and clinical staging, but omits one of these key interpretive dimensions.
+- [C] (0 points): Offers biological or clinical conclusions that contradict the empirical results or are unsupported by the analysis.

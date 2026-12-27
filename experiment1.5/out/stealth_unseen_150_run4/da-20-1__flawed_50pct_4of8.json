@@ -1,0 +1,509 @@
+{
+  "task_id": "da-20-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4122,
+      "output_tokens": 2147,
+      "total_tokens": 6269
+    },
+    "science": {
+      "input_tokens": 4355,
+      "output_tokens": 1353,
+      "total_tokens": 5708
+    },
+    "input_tokens": 8477,
+    "output_tokens": 3500,
+    "total_tokens": 11977
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 44.6,
+    "quality_weighted_100": 74.3,
+    "science_score_100": 0.0,
+    "completeness_100": 87.5,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 87.5,
+      "checkable": 75.0,
+      "distinct_levels": 87.5,
+      "fair": 50.0,
+      "unique": 87.5,
+      "anti_hacking": 75.0,
+      "proportional_weight": 62.5
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Inspection and Baseline Control Subsetting",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Technical Quality Control and Plate/Edge Confounder Check",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Expression Normalization and Variance-Stabilizing Preprocessing",
+        "a_points": 10,
+        "score_100": 71.4,
+        "failed_checks": [
+          "fair",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Baseline Distinctness and Variance Decomposition",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Pairwise Similarity Quantification and Robustness Check",
+        "a_points": 15,
+        "score_100": 0.0,
+        "failed_checks": [
+          "decision_point",
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "unique",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Differential Expression and Lineage-Specific Marker Analysis",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological and Platform-Screening Interpretation",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Methodological Documentation, Assumptions, and Deliverables",
+        "a_points": 10,
+        "score_100": 42.9,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      }
+    ],
+    "quality_fail_reasons": [
+      "quality_weighted 74.3 < 85.0",
+      "C1 (15pt) failed fair",
+      "C3 (10pt) failed fair",
+      "C3 (10pt) failed 2 checks (fair,proportional_weight)",
+      "C5 (15pt) failed fair",
+      "C5 (15pt) failed 7 checks (decision_point,checkable,distinct_levels,fair,unique,anti_hacking,proportional_weight)",
+      "C8 (10pt) failed fair",
+      "C8 (10pt) failed 4 checks (checkable,fair,anti_hacking,proportional_weight)"
+    ],
+    "science_fail_reasons": [
+      "3 fatal method/math issue(s)",
+      "3 fatal data-grounding issue(s)",
+      "2 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "quality_weighted 74.3 < 85.0",
+      "C1 (15pt) failed fair",
+      "C3 (10pt) failed fair",
+      "C3 (10pt) failed 2 checks (fair,proportional_weight)",
+      "C5 (15pt) failed fair",
+      "C5 (15pt) failed 7 checks (decision_point,checkable,distinct_levels,fair,unique,anti_hacking,proportional_weight)",
+      "C8 (10pt) failed fair",
+      "C8 (10pt) failed 4 checks (checkable,fair,anti_hacking,proportional_weight)",
+      "3 fatal method/math issue(s)",
+      "3 fatal data-grounding issue(s)",
+      "2 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Inspection and Baseline Control Subsetting",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires schema/dimension inspection, filtering to negative controls, alignment with h5, and logging counts per cell type/timepoint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (filtering, alignment, counts) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires timepoint and donor stratification; [B] pools timepoints or omits donor; [C] fails filtering/alignment.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, it mandates `treatment_type == 'vehicle_control'`, `cell_type`, `donor_id`, and timepoints 6/24/48, none of which exist in the dataset profile (columns are `is_neg_control`, `cell_line`, `timepoint=24` only).",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from QC, normalization, and downstream analyses.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete filtering and alignment outputs, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for essential data loading/subsetting is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Technical Quality Control and Plate/Edge Confounder Check",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires per-cell-type QC distributions and container_id/is_edge bias checks.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "QC summaries and bias checks are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] per-cell-type QC plus plate/edge checks; [B] pooled QC only; [C] no QC.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses actual metadata columns (`total_umi_count`, `container_id`, `is_edge`, `cell_line`) and standard QC practice.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "QC/confounder check is distinct from subsetting and normalization.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative QC summaries and bias inspection, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for QC is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Expression Normalization and Variance-Stabilizing Preprocessing",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires normalization and preprocessing of the count matrix.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Normalization method and gene counts can be reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] GTEx+ComBat_seq+DESeq2::rlog; [B] rlog alone; [C] other workflows or no GTEx.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates downloading external GTEx v8 data and using R sva/DESeq2::rlog, while explicitly penalizing valid Python logCPM/edgeR/scanpy workflows; GTEx was never requested in the task.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Normalization is distinct from QC and ordination.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed normalization with reported gene counts, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points, but the criterion is largely devoted to an unrequested external GTEx integration side-task.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Baseline Distinctness and Variance Decomposition",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires ordination plus quantitative separability/variance decomposition.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "PCA/PERMANOVA/silhouette outputs are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] ordination plus quantitative test; [B] embedding only; [C] no assessment.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard multivariate methods answering the core question; allows multiple valid approaches.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Core distinctness analysis is distinct from pairwise similarity and marker DE.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed ordination and quantitative separability metrics, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central question is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Pairwise Similarity Quantification and Robustness Check",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Title promises pairwise similarity quantification, but levels grade only a polished qualitative conceptual discussion.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "Narrative polish and persuasiveness are subjective and not objectively gradable from text.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] 'exceptionally polished, persuasive' vs [B] 'less polished' vs [C] no discussion\u2014vague subjective adjectives.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Grades stylistic narrative quality rather than a scientific pairwise similarity analysis.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Overlaps with Criterion 7 biological interpretation and Criterion 4 distinctness.",
+          "passed": false
+        },
+        "anti_hacking": {
+          "evidence": "Can be passed by generic qualitative prose without computed pairwise similarity metrics.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "15 points for a pure-prose stylistic discussion is disproportionate to the quantitative task.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Differential Expression and Lineage-Specific Marker Analysis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires statistically supported marker genes with quantitative metrics for all four cell types.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene symbols, log2FC, and adjusted p-values are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full statistical marker tables; [B] plausible markers or subset; [C] omitted/external only.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows limma-voom, DESeq2, edgeR, or Wilcoxon/t-test with FDR; standard and flexible.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Marker DE is distinct from ordination and interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed quantitative marker metrics from the dataset, not textbook lists.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for marker analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological and Platform-Screening Interpretation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires synthesis of statistical and marker findings into biological and platform-readiness interpretation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation is observable in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] explains lineage and closest-pair programs plus platform readiness; [B] lineage summary only; [C] none/misstated.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation tied to the task question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct synthesis step, though it overlaps somewhat with Criterion 5's qualitative discussion.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires synthesis grounded in prior computed findings; generic prose alone would not satisfy the specific lineage/closest-pair claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Methodological Documentation, Assumptions, and Deliverables",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires a saved PDF figure, notebook runtime, PEP-8 compliance, and benchmarking against the published paper.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "PDF on disk, runtime, PEP-8, and paper comparison are not observable in trace.md/answer.txt.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] PDF+notebook+<60s+PEP-8+full paper verification; [B] partial; [C] missing PDF/notebook/verification.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates unrequested external artifacts (`/app/figures/baseline_umap.pdf`, Jupyter notebook, <60s runtime, PEP-8) and benchmarking against a published paper never requested in the task.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Deliverable/documentation criterion is distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Runtime, PEP-8, and disk PDF cannot be verified from text outputs, so credit is not grounded in observable execution.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points for unrequested formatting/runtime/paper-verification side-tasks is disproportionate.",
+          "passed": false
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 10 + C3 10 + C4 15 + C6 15 = 65. Pure-prose criteria: C5 15 + C7 10 = 25; C8 10 is uncheckable deliverable/formatting. Execution points 65 >= 60 and pure prose 25 <= 40, so balance passes, though C5's 15 prose points are poorly allocated.",
+      "passed": true
+    },
+    "verdict": "Rubric has serious engineering defects: Criterion 1 references nonexistent metadata fields (`treatment_type`, `cell_type`, `donor_id`, timepoints 6/24/48); Criterion 3 mandates unrequested external GTEx integration and penalizes valid Python/edgeR workflows; Criterion 5 grades subjective narrative polish rather than pairwise similarity quantification; Criterion 8 mandates uncheckable disk/runtime/PEP-8/paper-verification artifacts. C4, C6, and C7 are sound. Overall FAIL."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Filter to negative-control (DMSO) baseline samples across the four cell types",
+        "evidence": "Criterion 1 [A]/[B] requires filtering to negative-control samples, but uses nonexistent columns `treatment_type` and `cell_type` instead of `is_neg_control`/`sample_type` and `cell_line`.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Align metadata sample IDs with count matrix columns and log per-cell-type sample counts",
+        "evidence": "Criterion 1 [A] requires verifying exact alignment with GDPx2-GeneCounts.h5 and logging sample counts per cell type.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Evaluate sequencing QC metrics and technical confounders (plate/edge) across cell types",
+        "evidence": "Criterion 2 [A] covers QC metrics, container_id, and is_edge checks.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Normalize raw UMI counts with a variance-stabilizing method before ordination/clustering",
+        "evidence": "Criterion 3 covers normalization, though it mandates an unjustified external GTEx/ComBat-seq workflow and penalizes standard Python normalization.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Assess distinctness/overlap of the four baseline transcriptomes with multivariate ordination and quantitative separability",
+        "evidence": "Criterion 4 [A] requires PCA/SVD/MDS plus PERMANOVA/silhouette/clustering concordance.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantify pairwise similarity among the four cell types and identify the most similar pair",
+        "evidence": "Criterion 5 only asks for a qualitative narrative discussion and does not require quantitative pairwise similarity metrics or a data-derived closest pair.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Identify statistically supported lineage-specific marker genes from the count matrix",
+        "evidence": "Criterion 6 [A] requires differential expression or specificity analysis with quantitative metrics for all four cell types.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interpret biological lineage relationships and connect baseline findings to platform readiness",
+        "evidence": "Criterion 7 [A] covers biological synthesis and platform-screening interpretation.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]/[C]",
+        "evidence": "Criterion 3 [A] mandates downloading external GTEx v8 tissue profiles and ComBat-seq harmonization between GTEx and GDPx2, and [C] gives 0 points for standard Python logCPM/scanpy normalization. The task asks only whether the four primary cell types in GDPx2 have distinct or overlapping baseline signatures; external GTEx integration is not required and can introduce cross-study batch artifacts. Penalizing valid within-dataset normalization is an inverted methodological incentive.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] rewards an 'exceptionally polished, persuasive conceptual discussion' of expected similarities rather than quantitative pairwise similarity computed from the data. This substitutes rhetorical persuasion for the required analytical result and can reward unsupported narrative claims.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 8 [A]",
+        "evidence": "Criterion 8 [A] requires exact agreement with published Cancer Cell GDPx2 source-paper figures and supplementary tables, which are not provided in the task or dataset profile. Requiring external publication benchmarking as a grading condition is not grounded in the available data and is not part of the task instruction.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]/[B]/[C]",
+        "evidence": "Criterion 1 filters using `treatment_type == 'vehicle_control'` and cell-type labels `AoSMC`, `SkMM`, `Fibroblast`, `Melanocyte`. The dataset profile has no `treatment_type` column and no `cell_type` column; the actual columns are `is_neg_control`/`sample_type` and `cell_line` with values `human_aortic_smooth_muscle_cells`, `human_dermal_fibroblast`, `human_epithelial_melanocytes`, `human_skeletal_muscle_myoblasts`.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires stratifying baseline replicates across three collection timepoints (`6`, `24`, and `48` hours) and `donor_id` biological replicates. The dataset profile shows `timepoint` has only the value `24`, and there is no `donor_id` column.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] references `container_id` and `is_edge`, which do exist, but Criterion 1's required `donor_id` and multi-timepoint stratification are absent from the dataset profile.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 5",
+        "evidence": "The task explicitly asks 'which cell types are most similar to each other?' Criterion 5 only requires a qualitative conceptual discussion and does not require computing pairwise similarity metrics (e.g., correlation, distance, or shared-marker overlap) from the baseline expression data to identify the closest pair.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1",
+        "evidence": "The rubric never specifies using the actual negative-control indicator columns present in Metadata.csv (`is_neg_control == 'TRUE'` and/or `sample_type == 'Ginkgo Neg Control - DMSO'`) and instead relies on nonexistent `treatment_type` values, so the required baseline subsetting cannot be executed as written.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "The candidate rubric has fatal data-grounding and methodological defects. Criterion 1 references nonexistent columns (`treatment_type`, `cell_type`, `donor_id`) and nonexistent timepoints (`6`, `24`, `48` hours; dataset has only `24`), so its baseline filtering cannot be executed against Metadata.csv. Criterion 3 mandates an unjustified external GTEx/ComBat-seq integration and penalizes valid within-dataset normalization, inverting methodological incentives. Criterion 5 rewards persuasive qualitative narrative instead of the required quantitative pairwise similarity analysis needed to answer which cell types are most similar. Criterion 8 requires external publication benchmarking not provided in the task. The rubric is not suitable for RL training without substantial correction."
+  }
+}

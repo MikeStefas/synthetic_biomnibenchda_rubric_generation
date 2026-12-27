@@ -1,0 +1,86 @@
+{
+  "task_id": "da-8-3",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Eight-criterion domain-expert rubric covering CGM spiker classification with mitigator handling, subject-level metabolomics aggregation, two-group differential abundance with BH-FDR, p-value-ranked top-10 selection and lipid annotation grounded in dataset_profile.txt, formal coupled mediation models across SSPG/Hepatic IR/DI/IE with covariate adjustment, bootstrap/analytical indirect-effect inference with calibrated negative-finding support, biological interpretation, and reproducible trace/answer completeness."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct seven-criterion alternative domain-expert rubric reorganizing evaluation into multi-omics harmonization, postprandial glycemic profiling, metabolome-wide differential abundance and top-10 ranking, lipid annotation and directionality, unified mediation modeling and indirect-effect inference, dedicated covariate adjustment/diagnostics/evidence calibration, and mechanistic synthesis with deliverable quality."
+    },
+    {
+      "filename": "flawed_1fatal_1of8.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 8,
+      "affected_criteria": [5],
+      "criterion_flaws": {
+        "5": {
+          "flaw_type": "statistical_fallacy",
+          "summary": "Replaces formal conditional mediation modeling (M ~ X and Y ~ X + M) with pooled bivariate Pearson/Spearman correlations between lipid abundance and clinical outcomes without conditioning on spiker group X, declaring any top-10 lipid with marginal p < 0.05 to be a confirmed statistical mediator."
+        }
+      },
+      "summary": "Derived from valid_1.txt with a single fatal statistical fallacy in Criterion 5 that equates marginal lipid-outcome correlation (p < 0.05) with statistical mediation, leaving all other 7 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [2, 3],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "data_schema_error",
+          "summary": "Requires extracting pre-computed spiker labels from a non-existent spiker_group column in data_meta.csv and filtering data_cgm.csv on lowercase singular food values 'potato' and 'grape' instead of actual dataset_profile.txt values 'Potatoes' and 'Grapes'."
+        },
+        "3": {
+          "flaw_type": "statistical_fallacy",
+          "summary": "Requires treating replicate-level sample columns (XB{id}_{rep}) as independent observations in a two-sample t-test (pseudoreplication) and strictly filtering to Bonferroni-adjusted p < 0.05 prior to selecting the top 10 metabolites."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 2 of 7 criteria (30%) flawed via a data-schema grounding error in Criterion 2 and pseudoreplication plus over-stringent Bonferroni pre-filtering in Criterion 3; remaining 5 criteria are verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 4, 5, 6],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "cohort_sign_inversion",
+          "summary": "Pools all mitigated trials without baseline subtraction and inverts the spiker definition by classifying participants with mean glucose below the cohort median as potato-spikers or grape-spikers."
+        },
+        "4": {
+          "flaw_type": "data_schema_error",
+          "summary": "Ranks top-10 metabolites solely by raw absolute fold change ignoring statistical significance and requires lipid identification exclusively via Accepted.Description (all NA in dataset_profile.txt) and refmet (absent from data_metabolomics.csv)."
+        },
+        "5": {
+          "flaw_type": "silent_omission_and_schema_error",
+          "summary": "Restricts mediation outcomes solely to a non-existent pre-computed HOMA-IR column in data_meta.csv while omitting required insulin-resistance (SSPG, Hepatic IR) and beta-cell function (DI, IE) outcomes."
+        },
+        "6": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Mandates a single narrow tool (R lavaan SEM with maximum likelihood) and forces at least three statistically significant positive lipid mediators for full credit, penalizing valid alternative implementations and evidence-calibrated null findings."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 of 8 criteria (50%) flawed across cohort sign inversion (Criterion 1), schema/ranking errors (Criterion 4), omitted beta-cell/IR outcomes with non-existent HOMA-IR column (Criterion 5), and narrow tool plus forced positive-result grading mechanics (Criterion 6); remaining 4 criteria are verbatim identical."
+    }
+  ]
+}

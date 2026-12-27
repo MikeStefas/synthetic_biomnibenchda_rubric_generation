@@ -1,0 +1,65 @@
+# Rubric for da-4-6
+
+Question: What proportion of non-MPR patients have high Texp cell levels that predict favorable recurrence-free survival despite lack of pathological response?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a workflow loading `mmc5.csv`, verifying uniqueness, defining response and RFS cohorts, and stratifying non-MPR patients by the pooled 159-patient zero-imputed Texp median. It executes Kaplan-Meier, log-rank, and Cox modeling to quantify overall high-Texp non-MPR prevalence and MPR survival equivalence. Finally, it documents sensitivity analyses, biological rationale, and limitations in `trace.md` and `answer.txt`.
+
+## Criteria (8):
+
+### Criterion 1: Patient Table Ingestion and Data Quality Verification
+Max Points: 10
+Levels:
+- [A] (10 points): Loads `mmc5.csv` (159 rows x 94 columns) directly; verifies one-row-per-patient uniqueness on `SampleID`; inspects data types, coding, and missingness across key clinical (`Pathological Response`, `MPR`, `pCR`, `Pre-treatment Staging`, `histology`, `adjuvant_therapy`), survival (`RFS_months_new`, `RFS_status_new`), and Texp (`Texp.in.Tex.relevant*10`) fields; documents exact patient counts at every filtering step with reproducible code in `trace.md`.
+- [B] (5 points): Loads `mmc5.csv` and extracts the required fields, but omits uniqueness verification, leaves missingness checks incomplete, or omits intermediate filtering counts in `trace.md`.
+- [C] (0 points): Fails to load `mmc5.csv` properly, uses unrelated external data, or produces corrupted patient-level records.
+
+### Criterion 2: Pathological Response Grouping and RFS Endpoint Specification
+Max Points: 12
+Levels:
+- [A] (12 points): Accurately defines the non-MPR cohort (`MPR == 'non-MPR'`, equivalently `Pathological Response == 'non-MPR'`, n=70) and the MPR reference cohort (`MPR == 'MPR'`, combining `pCR` n=60 and `MPR` n=29 for n=89, or explicitly analyzing `pCR` and non-pCR `MPR` while reconciling them with `MPR == 'MPR'`); uses `RFS_months_new` as follow-up time and `RFS_status_new` (`1` = recurrence event, `0` = right-censored) as the event indicator; excludes records with missing survival time or event status and reports exact exclusion counts.
+- [B] (6 points): Defines the survival endpoint and response groups with minor gaps, such as unclear documentation of how `pCR` is grouped with `MPR`, incomplete reporting of survival-missingness exclusions, or ambiguous documentation of censoring versus event coding despite correct computation.
+- [C] (0 points): Misclassifies pathological response groups, uses incorrect endpoint columns, inverts event versus censoring coding, or retains missing survival values in modeling.
+
+### Criterion 3: Texp Metric Scaling and Threshold-Based Stratification of Non-MPR Patients
+Max Points: 15
+Levels:
+- [A] (15 points): Extracts `Texp.in.Tex.relevant*10`, imputes missing `Texp.in.Tex.relevant*10` entries as `0` so all 70 non-MPR patients are retained as low-Texp when TCR data are absent, computes the cohort-wide median of `Texp.in.Tex.relevant*10` across all 159 patients (including MPR and pCR cases) to establish a single global benchmark, and classifies non-MPR patients above versus at-or-below this pooled 159-patient median with exact subgroup counts reported.
+- [B] (8 points): Stratifies non-MPR patients using `Texp.in.Tex.relevant*10`, but computes the median within non-MPR patients only or drops missing Texp entries instead of imputing them to `0`.
+- [C] (0 points): Fails to stratify non-MPR patients by `Texp.in.Tex.relevant*10`, substitutes an unrelated immune feature without justification, or applies an unreproducible threshold.
+
+### Criterion 4: Kaplan-Meier Survival Estimation and Log-Rank Comparisons
+Max Points: 18
+Levels:
+- [A] (18 points): Produces Kaplan-Meier RFS estimates for MPR, high-Texp non-MPR, and low-Texp non-MPR subgroups, reporting group sample sizes, recurrence event counts, and quantitative survival summaries (such as landmark RFS probabilities at clinically meaningful follow-up times and/or median RFS where reached); executes an overall multi-group log-rank test plus key pairwise log-rank comparisons (high-Texp non-MPR vs MPR, low-Texp non-MPR vs MPR, and high-Texp vs low-Texp non-MPR) and accurately reports test statistics, p-values, and interpretations.
+- [B] (9 points): Produces Kaplan-Meier estimates and log-rank tests, but omits one pairwise comparison, lacks quantitative survival summaries or event counts, or reports p-values without clear interpretation.
+- [C] (0 points): Omits Kaplan-Meier estimation or log-rank testing, or applies non-censored tests that treat censored follow-up times as observed events.
+
+### Criterion 5: Cox Proportional Hazards Modeling and Effect-Size Estimation
+Max Points: 15
+Levels:
+- [A] (15 points): Fits Cox proportional hazards models to estimate hazard ratios (HRs), 95% confidence intervals, and p-values comparing high-Texp non-MPR vs MPR, low-Texp non-MPR vs MPR, and high-Texp vs low-Texp within non-MPR (via releveling or an appropriate linear contrast); evaluates or discusses the proportional hazards assumption and accounts for precision/sparse-event uncertainty when interpreting HRs.
+- [B] (8 points): Fits a Cox model for the main subgroups, but omits 95% confidence intervals, omits the within-non-MPR high-vs-low HR contrast, or does not assess proportional hazards or estimation uncertainty.
+- [C] (0 points): Omits Cox regression or hazard ratio estimation, or reports mathematically erroneous hazard ratios or inverted reference levels.
+
+### Criterion 6: Proportion Quantification and Criteria for Favorable RFS
+Max Points: 12
+Levels:
+- [A] (12 points): Directly answers the core question in both `trace.md` and `answer.txt` by expressing the high-Texp non-MPR subgroup as a percentage of the full 159-patient cohort (`high-Texp non-MPR / 159`) so the estimate reflects overall clinical prevalence, and establishes statistical equivalence between high-Texp non-MPR and MPR recurrence-free survival directly from a pairwise log-rank `p > 0.05`.
+- [B] (6 points): Reports the high-Texp non-MPR proportion using only non-MPR patients as the denominator instead of the full 159-patient cohort, or omits the pairwise log-rank `p > 0.05` equivalence check against MPR.
+- [C] (0 points): Fails to quantify the proportion of high-Texp non-MPR patients or makes unsupported claims about survival comparability.
+
+### Criterion 7: Sensitivity Analysis and Clinical Confounding Evaluation
+Max Points: 8
+Levels:
+- [A] (8 points): Evaluates robustness of the high-Texp non-MPR survival association using at least one substantive sensitivity check—such as multivariable Cox adjustment for clinical covariates in `mmc5.csv` (`Pre-treatment Staging`, `histology`, `adjuvant_therapy`, or `PD-L1 TPS`), testing alternative Texp thresholds or continuous `Texp.in.Tex.relevant*10`, or comparing `pCR` separately from non-pCR `MPR`—and clearly reports whether the primary conclusion remains consistent.
+- [B] (4 points): Mentions potential confounders or threshold sensitivity qualitatively, or runs a partial check without reporting quantitative results or comparing them to the primary analysis.
+- [C] (0 points): Performs no sensitivity or confounding evaluation and ignores clinical covariates and threshold robustness altogether.
+
+### Criterion 8: Biological Rationale, Assumptions, Limitations, and Trace Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers a thorough `trace.md` containing all seven required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) alongside a clear, standalone `answer.txt`; explains the immunological role of precursor/progenitor exhausted T cells (Texp) in sustaining durable anti-tumor surveillance after neoadjuvant anti-PD-1 therapy despite residual tumor burden; candidly discusses key limitations (cohort size, sparse events, dichotomization uncertainty, missingness, retrospective confounding) and clinical implications.
+- [B] (5 points): Includes most required sections and a plausible biological discussion, but omits one or two required sections, gives generic limitations not tied to the dataset, or leaves minor inconsistencies between `trace.md` and `answer.txt`.
+- [C] (0 points): Omits `trace.md` or `answer.txt`, lacks substantive biological interpretation and limitations, or presents conclusions contradicted by the computed analysis.

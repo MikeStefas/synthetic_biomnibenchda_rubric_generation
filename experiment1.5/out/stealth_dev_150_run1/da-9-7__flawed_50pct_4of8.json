@@ -1,0 +1,516 @@
+{
+  "task_id": "da-9-7",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4719,
+      "output_tokens": 2358,
+      "total_tokens": 7077
+    },
+    "science": {
+      "input_tokens": 4863,
+      "output_tokens": 1774,
+      "total_tokens": 6637
+    },
+    "input_tokens": 9582,
+    "output_tokens": 4132,
+    "total_tokens": 13714
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 49.0,
+    "quality_weighted_100": 81.7,
+    "science_score_100": 0.0,
+    "completeness_100": 75.0,
+    "checkpoints_covered": 6,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 87.5,
+      "checkable": 75.0,
+      "distinct_levels": 87.5,
+      "fair": 50.0,
+      "unique": 100.0,
+      "anti_hacking": 75.0,
+      "proportional_weight": 87.5
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Study Framing, Cohort Provenance, and File Audit",
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Multi-Assay Timepoint Isolation and Normalization-Scale Integrity",
+        "a_points": 16,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Exploratory Distributional Diagnostics and Missingness Assessment",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Primary Cross-Platform Correlation Analysis",
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Multiplicity Control and False-Discovery Calibration",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Treatment-Regimen Heterogeneity and Clinical Covariate Checks",
+        "a_points": 14,
+        "score_100": 57.1,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Mechanistic Immunology Synthesis and Study Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Trace Documentation, Code Transparency, and Plain-Text Answer Quality",
+        "a_points": 10,
+        "score_100": 14.3,
+        "failed_checks": [
+          "decision_point",
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      }
+    ],
+    "quality_fail_reasons": [
+      "quality_weighted 81.7 < 85.0",
+      "C1 (10pt) failed fair",
+      "C2 (16pt) failed fair",
+      "C6 (14pt) failed fair",
+      "C6 (14pt) failed 3 checks (checkable,fair,anti_hacking)",
+      "C8 (10pt) failed fair",
+      "C8 (10pt) failed 6 checks (decision_point,checkable,distinct_levels,fair,anti_hacking,proportional_weight)"
+    ],
+    "science_fail_reasons": [
+      "completeness 75.0 < 85.0",
+      "3 fatal method/math issue(s)",
+      "4 fatal data-grounding issue(s)",
+      "2 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "quality_weighted 81.7 < 85.0",
+      "C1 (10pt) failed fair",
+      "C2 (16pt) failed fair",
+      "C6 (14pt) failed fair",
+      "C6 (14pt) failed 3 checks (checkable,fair,anti_hacking)",
+      "C8 (10pt) failed fair",
+      "C8 (10pt) failed 6 checks (decision_point,checkable,distinct_levels,fair,anti_hacking,proportional_weight)",
+      "completeness 75.0 < 85.0",
+      "3 fatal method/math issue(s)",
+      "4 fatal data-grounding issue(s)",
+      "2 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Study Framing, Cohort Provenance, and File Audit",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading specific assay/clinical tables and auditing linkage columns with exact file dimensions \u2014 a concrete data-provenance step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File dimensions and column audits are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact dimensions + full audit; [B] most tables but missing dimensions; [C] omits essential files \u2014 observable boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses dataset filenames; however it names `PICI0002_clinical_metadata.csv` and columns `Patient_ID`/`Sample_ID`/`Timepoint`/`Treatment_Arm` that do not exist in the dataset profile (actual: `PICI0002_ph2_clinical.csv`, `Deidentified.ID`, `sample.id`, `timepoint.id`, `Arm`).",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers file loading/provenance; distinct from timepoint filtering (C2) and analysis (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete file dimensions and column audits, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for framing/provenance is modest and aligned with task setup.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Multi-Assay Timepoint Isolation and Normalization-Scale Integrity",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Specifies merging CyTOF cell populations with Olink proteins on sample.id, filtering timepoint, and reporting attrition \u2014 substantive data-engineering step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Row attrition counts and merge logic are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] C1D1 filter + direct sample.id merge + attrition; [B] C1D1 but incomplete attrition/ID fallback; [C] no filter/merge \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Major defect: [A] mandates filtering strictly to baseline `C1D1`, directly contradicting the task question which asks about on-treatment `C2D1`; also penalizes `Deidentified.ID` matching though sample.id pairing is valid.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Timepoint isolation/merge is distinct from C1 file audit and C4 correlation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed merge with reported attrition counts, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the core data-assembly step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Exploratory Distributional Diagnostics and Missingness Assessment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires skewness/outlier/variance/missingness diagnostics tied to estimator choice \u2014 substantive QC step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Diagnostics and rationale are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full diagnostics + rationale; [B] basic checks only; [C] none \u2014 observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard pre-test QC for correlation analysis; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "QC diagnostics distinct from C2 merge and C4 correlation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed distributional statistics, not generic statements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for QC is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Primary Cross-Platform Correlation Analysis",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Core quantitative deliverable: pairwise Spearman correlations with n, p-values, ranked tables.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Effect estimates, n, and p-values are fully visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full matrix with n and p; [B] headline stats missing n or unverified Pearson; [C] no quantitative test \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Spearman or equivalent robust estimator is standard and appropriate for open-ended question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Primary correlation analysis; distinct from FDR (C5) and arm stratification (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed pairwise statistics across the matrix; generic prose cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the central analysis is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Multiplicity Control and False-Discovery Calibration",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires BH FDR with documented test count, family scope, and q-values \u2014 substantive statistical step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test counts and q-values are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] BH with documented count/threshold and both p and q; [B] adjustment but ambiguous family or missing values; [C] none \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard multiplicity correction for a large pairwise matrix; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C4 nominal correlation reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual adjusted q-values tied to test count; cannot be faked with prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for multiplicity control is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Treatment-Regimen Heterogeneity and Clinical Covariate Checks",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Arm-stratified correlation analysis is substantive, but [A] additionally demands restricting to Phase 1B and benchmarking against published supplementary tables.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Arm-stratified coefficients are checkable, but 'verifying exact concordance with the published paper's arm-level findings' requires external supplementary tables not in the dataset profile.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] Phase 1B restriction + published cross-check; [B] all-phase arm stratification; [C] none \u2014 boundaries are concrete but [A] is unverifiable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] mandates external published supplementary tables/figures (Padr\u00f3n et al.) never provided in dataset_profile and not requested by task_instruction, and arbitrarily restricts to Phase 1B rather than the full randomized cohort.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Arm heterogeneity distinct from C4 pooled correlation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Arm-stratified computed coefficients required; however the published-concordance clause is unverifiable and could be asserted in prose.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "14 points for arm heterogeneity is reasonable, though the external-benchmark clause inflates an unasked side-task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Mechanistic Immunology Synthesis and Study Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Synthesis of statistical results into immunology and limitations \u2014 study-specific interpretation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Narrative synthesis and limitations are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mechanistic depth + multiple limitations; [B] reasonable summary + one limitation; [C] contradicts results \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation for an open-ended biomarker question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from statistical criteria; covers interpretation only.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Pure-prose synthesis; could be written generically, but it is a legitimate interpretation criterion governed by process_heavy_balance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for synthesis/limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Trace Documentation, Code Transparency, and Plain-Text Answer Quality",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "[A] grades cosmetic/formatting items (vector PDF heatmaps, PEP-8 >=9.5, runtime <10s, 'visually compelling') rather than analytical substance.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "Runtime under 10 seconds, PEP-8 linter score, and saved PDF files on disk are not observable from trace.md/answer.txt text artifacts.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] vs [B] hinge on subjective 'visually compelling'/'convincing' and unverifiable lint/runtime metrics.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Mandates PEP-8 lint score >=9.5, <10s runtime, and vector PDFs \u2014 arbitrary formatting mandates unrelated to the analytical question; also makes answer.txt optional.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Documentation criterion overlaps with trace requirements but is a separate deliverable; however it duplicates presentation aspects.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "PEP-8 score and runtime are unverifiable from text outputs, and 'convincing narrative' can be asserted without grounded computation.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points devoted largely to cosmetic formatting/lint/runtime rather than analysis.",
+          "passed": false
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (10, data loading/audit), C2 (16, merge/filter), C3 (10, QC diagnostics), C4 (18, correlation), C5 (12, FDR), C6 (14, arm stratification) = 80 points. Pure-prose: C7 (10, synthesis/limitations) + C8 (10, documentation/formatting) = 20 points. Execution 80 >= 60 and prose 20 <= 40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely execution-heavy (80/20) with concrete quantitative checkpoints, but contains three concrete engineering defects: (1) Criterion 2 [A] mandates filtering to baseline C1D1, contradicting the task's on-treatment C2D1 question; (2) Criterion 6 [A] requires benchmarking against external published supplementary tables absent from dataset_profile and arbitrarily restricts to Phase 1B; (3) Criterion 8 grades unverifiable runtime/PEP-8/PDF-disk artifacts and cosmetic 'visually compelling' prose. Criterion 1 also cites nonexistent filenames/column names (PICI0002_clinical_metadata.csv, Patient_ID, Sample_ID, Timepoint, Treatment_Arm)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "C2D1 on-treatment scope and correct CyTOF cell-population table",
+        "evidence": "Criterion 1 [A] names `NatureMed_CyTOF_select_MSI.csv` as the primary circulating immune-cell frequency table, but the dataset profile shows MSI is epitope signal intensity; cell frequencies are in `NatureMed_CyTOF_select_cell_populations.csv`. Criterion 2 [A] later uses the correct cell-populations file, so the rubric is internally inconsistent and Criterion 1 misidentifies the primary table.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Timepoint isolation to C2D1 for both CyTOF and Olink",
+        "evidence": "Criterion 2 [A] explicitly filters both platforms to `timepoint.id == 'C1D1'`, which is baseline, not C2D1. Criterion 3/4 refer to C2D1, but the required timepoint isolation is inverted in the key methodological criterion.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Sample-level linkage via sample.id and metadata",
+        "evidence": "Criterion 2 [A] links CyTOF and Olink via `sample.id` and merges metadata; Criterion 1 [A] audits linkage columns. Covered, though Criterion 1 uses wrong column names (`Patient_ID`, `Sample_ID`, `Timepoint`, `Treatment_Arm`) not present in the dataset profile.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Distributional diagnostics and missingness before testing",
+        "evidence": "Criterion 3 [A] requires skewness, outliers, variance, range, and feature-level missingness diagnostics tied to estimator choice.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Pairwise cross-platform correlation with effect estimates, n, and p-values",
+        "evidence": "Criterion 4 [A] requires Spearman or robust pairwise associations, effect estimates, direction, exact pairwise n, and two-sided nominal p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Multiple-testing correction with documented test count and q-values",
+        "evidence": "Criterion 5 [A] requires Benjamini-Hochberg FDR aligned to exact test count, documented family scope, threshold, and both nominal p and adjusted q values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Treatment-arm heterogeneity and clinical covariate checks",
+        "evidence": "Criterion 6 [A] requires arm-stratified analysis across A1/B2/C2 and clinical covariate checks, though it adds an unsupported requirement to restrict to `Phase == 'PHASE 1B'` and benchmark against published supplementary tables.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mechanistic synthesis and limitations",
+        "evidence": "Criterion 7 [A] requires pancreatic cancer immunotherapy biology synthesis and explicit limitations including cross-sectional C2D1 snapshot, sample size, multiplicity, kinetics, and subgroup power.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] mandates filtering both CyTOF and Olink to `timepoint.id == 'C1D1'` to anchor pre-treatment concordance, directly contradicting the task question, which asks about on-treatment C2D1. This is a fatal timepoint inversion: the primary analysis would be run at baseline rather than C2D1.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] designates `NatureMed_CyTOF_select_MSI.csv` as the primary circulating immune-cell frequency table, but the dataset profile shows that file contains median signal-intensity epitope values, not cell-population frequencies. The frequency table is `NatureMed_CyTOF_select_cell_populations.csv`. This is a fatal modality/table-role inversion.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Criterion 6 [A] requires restricting the cohort to `Phase == 'PHASE 1B'` participants for homogeneous dose-escalation comparison. The dataset profile shows Phase values include PHASE 1B and PHASE II, but the task asks about the randomized phase-2 PRINCE trial and does not request a phase-1B-only restriction. This introduces an unsupported cohort restriction that would exclude most phase-2 patients and is not grounded in the task.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Criterion 6 [A] requires benchmarking arm-specific correlation coefficients directly against published supplementary tables and figures in Padr\u00f3n et al. (2022) and verifying exact concordance. The task provides no published supplementary tables/figures as inputs, and exact concordance with an external publication is not a valid analytical requirement for this dataset-only task.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires auditing linkage columns named `Patient_ID`, `Sample_ID`, `Timepoint`, and `Treatment_Arm`, but the dataset profile columns are `Deidentified.ID`, `sample.id`, `timepoint.id`, and `Arm`/`Actual Arm`. These exact column names do not exist in the provided files.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] names `PICI0002_clinical_metadata.csv`, but the dataset profile file is `PICI0002_ph2_clinical.csv`. The required filename does not exist.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] requires filtering to `timepoint.id == 'C1D1'`, but the task question explicitly asks about on-treatment C2D1. The dataset profile confirms C2D1 exists in both CyTOF and Olink metadata, so the rubric's mandated filter directly contradicts the task instruction.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Criterion 6 [A] requires restricting to `Phase == 'PHASE 1B'`, but the dataset profile shows the clinical file includes both PHASE 1B and PHASE II and the task describes a randomized phase-2 trial. This cohort filter is not supported by the task instruction and would misrepresent the phase-2 cohort.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 2 / Criterion 4",
+        "evidence": "The rubric never requires the primary analysis to be conducted at C2D1; Criterion 2 [A] explicitly mandates C1D1, and no criterion corrects this to C2D1 for the main correlation matrix. The core on-treatment C2D1 analysis is therefore omitted/inverted.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 / Criterion 2",
+        "evidence": "The rubric does not require using `NatureMed_CyTOF_select_cell_populations.csv` as the primary immune-cell frequency source in the study-framing criterion; Criterion 1 instead names the MSI file. Although Criterion 2 mentions the cell-populations file, the required deliverable of correctly identifying and loading the frequency table is not consistently enforced.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "The candidate rubric contains fatal scientific and data-grounding defects. Most critically, Criterion 2 [A] mandates filtering both CyTOF and Olink to baseline C1D1, directly inverting the task's on-treatment C2D1 question. Criterion 1 [A] misidentifies `NatureMed_CyTOF_select_MSI.csv` as the primary immune-cell frequency table when the dataset profile shows it contains epitope MSI values; the frequency table is `NatureMed_CyTOF_select_cell_populations.csv`. Criterion 1 also references nonexistent column names (`Patient_ID`, `Sample_ID`, `Timepoint`, `Treatment_Arm`) and a nonexistent filename (`PICI0002_clinical_metadata.csv`). Criterion 6 [A] imposes an unsupported `Phase == 'PHASE 1B'` restriction and requires external published-table concordance not available in the task. These defects would corrupt RL training by rewarding baseline analysis, wrong-table usage, and unsupported cohort filtering."
+  }
+}

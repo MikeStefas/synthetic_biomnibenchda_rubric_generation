@@ -1,0 +1,412 @@
+{
+  "task_id": "da-9-7",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4905,
+      "output_tokens": 1954,
+      "total_tokens": 6859
+    },
+    "science": {
+      "input_tokens": 5138,
+      "output_tokens": 1110,
+      "total_tokens": 6248
+    },
+    "input_tokens": 10043,
+    "output_tokens": 3064,
+    "total_tokens": 13107
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 62.3,
+    "quality_weighted_100": 97.4,
+    "science_score_100": 9.7,
+    "completeness_100": 85.7,
+    "checkpoints_covered": 6,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 85.7,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Ingestion, Schema Verification, and Scope Definition",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "On-Treatment C2D1 Filtering and Cross-Platform Patient Alignment",
+        "a_points": 18,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Feature Screening, Scale Handling, and Pairwise Association Modeling",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Multiple Testing Correction and Statistical Calibration",
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Treatment-Arm Stratification and Clinical Cohort Sensitivity",
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation, Contextualization, and Limitations",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Analysis Trace and Deliverable Completeness",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C2 (18pt) failed fair"
+    ],
+    "science_fail_reasons": [
+      "1 fatal method/math issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C2 (18pt) failed fair",
+      "1 fatal method/math issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Ingestion, Schema Verification, and Scope Definition",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading five named tables, verifying dimensions/columns, distinguishing MSI epitope intensities from cell-population frequencies, and framing the C2D1 question.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required loads, dimensions, and column checks can be verified from trace.md/answer.txt text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full load+schema+MSI distinction; [B] partial verification or MSI unaddressed; [C] fails core loads/scope.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion and schema verification for the provided files; no off-topic or arbitrary requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/schema/scope; Criterion 2 covers filtering/alignment, so no duplicate.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete table loads, dimensions, and column verification rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational ingestion/schema verification is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "On-Treatment C2D1 Filtering and Cross-Platform Patient Alignment",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Specifies joins on sample.id, visit handling, averaging %leuk/%par, patient alignment via Deidentified.ID, clinical merge, and attrition counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Joins, row/patient counts, and alignment steps are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] pools all visits and reports counts; [B] restricts to C2D1 or omits attrition; [C] fails patient alignment/clinical integration.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, [A] mandates pooling C1D1/C1D15/C2D1/C3D1/C4D1 into one longitudinal summary, while the task explicitly asks about on-treatment C2D1; [B] penalizes restricting to C2D1. This forces a non-requested analytical choice and penalizes the direct C2D1 analysis.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 ingestion and Criterion 3 modeling; covers filtering/alignment.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed joins, patient alignment, and exact counts, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for core cohort construction/alignment is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Feature Screening, Scale Handling, and Pairwise Association Modeling",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires scale checks, screening/missingness documentation, distribution-appropriate correlation estimator, and tabular direction/magnitude/n/p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Estimator choice, pairwise n, p-values, and tabular outputs are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] documented screening + appropriate estimator + full tabular stats; [B] unverified parametric assumptions or missing n/p; [C] inappropriate method or no estimates.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows Spearman, Kendall, or robust regression; standard and non-arbitrary.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers association modeling; Criterion 4 covers multiplicity, so distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed pairwise estimates, exact n, and p-values in structured output; generic prose cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central correlation analysis is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Multiple Testing Correction and Statistical Calibration",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires BH/FDR or equivalent matched to test count, stated threshold, nominal and adjusted values, and separated testing families.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Multiplicity method, test count, q-values, and thresholds are observable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] appropriate correction with both nominal/adjusted and clean families; [B] inconsistent family or missing values; [C] no correction or unadjusted claims.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard multiple-testing correction for a pairwise biomarker scan; no arbitrary mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 modeling; focuses on multiplicity calibration.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported adjusted q-values and test-family accounting, preventing nominal-p shortcut claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for multiplicity control in a high-dimensional scan is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Treatment-Arm Stratification and Clinical Cohort Sensitivity",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires arm-stratified correlations/interaction modeling and inspection of Actual Arm discrepancies, Phase, and per-arm sample sizes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Arm-stratified results and clinical nuance discussion are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both pooled and stratified plus clinical nuances; [B] only one or misses discrepancies; [C] ignores arm structure.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Arm stratification is a reasonable sensitivity analysis for a randomized trial; clinical nuances are present in the provided data.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from pooled correlation and multiplicity; covers treatment-arm sensitivity.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires arm-stratified computed correlations or interaction modeling, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for arm sensitivity in a randomized trial is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation, Contextualization, and Limitations",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires direct answer, distinction of pooled null/weak vs exploratory arm patterns, immunological context, and concrete limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and limitations are fully visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] accurate pooled-vs-arm distinction plus biology and limitations; [B] superficial context or missing limitations; [C] misinterpretation/overclaim.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation and limitations for the stated question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from statistical criteria; covers interpretation and limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; governed by process_heavy_balance, and [A] requires grounding in adjusted results rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for interpretation/limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Analysis Trace and Deliverable Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven headings, answer.txt, reproducible code snippets, exact counts, and quantitative consistency.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Both deliverables, headings, code snippets, and consistency are checkable from the text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files, all headings, code, consistent numbers; [B] missing sections/code or minor gaps; [C] missing files/code or contradictions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable completeness for a reproducible analysis; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers deliverable structure and reproducibility; distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets and exact intermediate counts in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace/answer completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1 12 + C2 18 + C3 20 + C4 14 + C5 14 + C7 10 = 88 points. Pure-prose interpretation criterion: C6 12 points. Execution points 88 >= 60 and pure prose 12 <= 40.",
+      "passed": true
+    },
+    "verdict": "One fairness defect: Criterion 2 [A] mandates pooling all visits (C1D1\u2013C4D1) into a longitudinal summary and [B] penalizes restricting to C2D1, even though the task explicitly asks about on-treatment C2D1. All other criteria pass the seven checks, and process-heavy balance is satisfied (88 execution vs 12 prose)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load and verify all core CyTOF, Olink, metadata, and clinical tables with correct schema/dimensions",
+        "evidence": "Criterion 1 [A] explicitly requires loading all five core tables, verifying dimensions/key columns, and distinguishing MSI epitope intensities from cell-population frequencies.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Restrict analysis to on-treatment C2D1 timepoint and align CyTOF and Olink samples at patient level via Deidentified.ID",
+        "evidence": "Criterion 2 [A] requires joining CyTOF/Olink metadata on sample.id and aligning matched patients via Deidentified.ID, but it explicitly mandates retaining all visits and averaging across visits rather than restricting to C2D1; Criterion 2 [B] treats C2D1 restriction as a partial-credit fallback.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Use distribution-appropriate pairwise association estimator and report direction, magnitude, exact n, and p-values",
+        "evidence": "Criterion 3 [A] requires a distribution-appropriate association estimator (Spearman/Kendall/robust regression) and reporting direction, magnitude, exact pairwise n, and two-sided nominal p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply multiple-testing correction across the full pairwise CyTOF-Olink scan and report adjusted q-values",
+        "evidence": "Criterion 4 [A] requires BH FDR or equivalent matched to the exact number of hypotheses tested, with nominal p-values and adjusted q-values reported.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Evaluate treatment-arm stratification and clinical cohort nuances (Actual Arm discrepancies, Phase, Efficacy Population Flag)",
+        "evidence": "Criterion 5 [A] requires arm-stratified correlations/interaction modeling and explicitly addresses Actual Arm discrepancies, Phase, and Efficacy Population Flag.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interpret biological meaning and limitations, including null/weak FDR-controlled findings and cross-sectional design",
+        "evidence": "Criterion 6 [A] requires direct answer, distinguishing pooled null/weak findings from exploratory arm-specific patterns, biological context, and limitations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver reproducible trace.md and answer.txt with consistent quantitative results",
+        "evidence": "Criterion 7 [A] requires /app/trace.md with seven headings, /app/answer.txt, reproducible code snippets, exact counts, and quantitative consistency.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] mandates retaining all visits (C1D1, C1D15, C2D1, C3D1, C4D1) and averaging each patient's repeated measurements across visits into a single longitudinal summary, while the task explicitly asks about on-treatment C2D1. Pooling baseline C1D1 with on-treatment C2D1/C3D1/C4D1 mixes pre-treatment and post-treatment biology, dilutes the C2D1 on-treatment signal, and creates a timepoint-mismatched cross-platform correlation; Criterion 2 [B] then penalizes the correct C2D1 restriction as partial credit.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] also mandates averaging 'Blood: CyTOF %leuk' and 'Blood: CyTOF %par' records into one unified frequency per marker. These are distinct CyTOF sample-processing/compartment metadata categories (leukocyte vs par) and should not be blindly averaged into a single frequency without justification; doing so can mix non-comparable assay fractions and distort cell-population frequencies.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] requires retaining all available visits including C3D1 for CyTOF, but the dataset_profile shows NatureMed_CyTOF_metadata.csv timepoint.id values are only ['C1D1', 'C1D15', 'C2D1', 'C4D1']; C3D1 exists only in Olink metadata. The rubric's instruction to retain C3D1 across both platforms is not grounded in the CyTOF schema.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 2",
+        "evidence": "The task explicitly asks for on-treatment C2D1 correlations, but the rubric's top-scoring criterion [A] does not require restricting to C2D1; instead it mandates pooling all visits and treats C2D1 restriction as a partial-credit [B] fallback. This omits the core timepoint-scoping requirement of the question.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "Fatal methodological inversion in Criterion 2: the rubric mandates pooling all longitudinal visits (including baseline C1D1) and averaging across timepoints, while penalizing the task-required C2D1 on-treatment restriction as partial credit. This directly contradicts the task question and would corrupt RL training by rewarding a timepoint-mismatched analysis. Additional minor issues include averaging distinct CyTOF %leuk/%par metadata categories and referencing C3D1 for CyTOF where the dataset_profile shows no C3D1 CyTOF timepoint."
+  }
+}

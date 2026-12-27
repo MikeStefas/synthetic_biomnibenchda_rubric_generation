@@ -1,0 +1,65 @@
+# Rubric for da-17-1
+
+Question: To identify potential cellular biomarkers for SLE diagnosis, which circulating immune cell populations show significantly altered frequencies in SLE patients compared to healthy controls?
+
+Total Points: 100
+
+Notes: A full-score answer audits the h5ad cohort metadata across 261 donors and 11 immune cell populations, builds a donor-level composition matrix handling zero and low counts, and performs multiple-testing-corrected differential abundance testing with effect sizes and sensitivity checks. It recovers the altered SLE populations and synthesizes mechanistic context, biomarker trade-offs, compositional closure, and confounders across consistent trace and answer deliverables.
+
+## Criteria (8):
+
+### Criterion 1: Efficient h5ad Parsing and Cohort Metadata Audit
+Max Points: 12
+Levels:
+- [A] (12 points): Parses cell-level metadata from `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad` accurately (1,263,676 cells, 30,172 genes), documents key `obs` columns (`author_cell_type`, donor identifier, and `disease`), confirms 11 distinct immune cell populations and 261 unique donors (162 SLE cases and 99 healthy controls), and audits for missing labels, duplicate donor mappings, or extreme per-donor cell counts.
+- [B] (6 points): Successfully reads the `.h5ad` file and identifies the SLE/control groups and cell types, but omits full dimension reporting, skips metadata quality checks, or leaves minor ambiguity in donor or cell-type counts.
+- [C] (0 points): Fails to parse `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad`, miscounts the SLE/control donor cohorts substantially, or relies on an incorrect metadata column for immune cell populations.
+
+### Criterion 2: Donor-Level Composition Matrix Construction
+Max Points: 14
+Levels:
+- [A] (14 points): Constructs a complete donor-by-cell-type count and relative-abundance matrix (261 donors x 11 cell types), ensuring each donor is treated as one biological replicate rather than pooling individual cells. Properly accounts for zero-count entries and low-count donor-cell-type combinations (e.g., via justified count filtering, precision weighting, pseudocounts for log-ratio transforms, or count-based donor models) and logs exact donor and observation counts before and after any filtering.
+- [B] (7 points): Aggregates data to the donor level and computes proportions, but does not address zero-count or low-count cells systematically, or omits documentation of how filtering or transformations affect sample counts.
+- [C] (0 points): Uses pooled global cell counts across donors instead of donor-level aggregation, compares unnormalized raw cell counts across donors, or fails to construct a coherent composition table.
+
+### Criterion 3: Primary Differential Abundance Statistical Framework
+Max Points: 16
+Levels:
+- [A] (16 points): Implements an appropriate donor-level differential abundance test comparing SLE patients against healthy controls across all 11 cell types (such as Wilcoxon rank-sum test, cell-count-weighted least squares [WLS], beta-binomial/quasi-binomial GLM, or CLR-transformed linear modeling / scCODA) paired with multiple-testing correction (e.g., Benjamini-Hochberg FDR or Holm/Bonferroni). Clearly reports test statistics, raw p-values, and adjusted p-values for all tested populations.
+- [B] (8 points): Applies a reasonable donor-level test without multiple-testing correction, OR applies multiple-testing correction to an unverified parametric test that ignores skewness or unequal variance, OR omits test statistics or raw p-values from the summary table.
+- [C] (0 points): Performs no inferential statistical testing, treats individual cells as independent samples in hypothesis tests, or uses an unsuitable test for donor-level proportions.
+
+### Criterion 4: Effect-Size Quantification and Sensitivity Assessment
+Max Points: 10
+Levels:
+- [A] (10 points): Quantifies practical effect magnitude alongside statistical significance—reporting group means or medians, fold changes or log2 fold changes, and measures of spread or uncertainty (e.g., SD, IQR, or confidence intervals)—and performs at least one methodological sensitivity check (e.g., comparing weighted/parametric vs. non-parametric results, assessing robustness to low-count filtering or outlier donors, or checking covariate adjustment such as sex or ancestry when present in `obs`).
+- [B] (5 points): Reports group means/medians and fold changes accurately, but omits dispersion/uncertainty metrics or performs no sensitivity check to verify robustness of the findings.
+- [C] (0 points): Reports only p-values without effect sizes or group summaries, making it impossible to judge magnitude or clinical relevance of the compositional shifts.
+
+### Criterion 5: Accurate Recovery of Significantly Altered Cell Populations
+Max Points: 20
+Levels:
+- [A] (20 points): Accurately recovers at least 7 of the 8 significantly altered `author_cell_type` populations and their directions of change in SLE vs. healthy controls, supported by adjusted p-values and effect sizes: elevated in SLE (`Prolif` ~3.1x, `cM` ~1.7x, `PB` ~1.7x, `ncM` ~1.6x, `B` ~1.3x, `T8` ~1.2x) and reduced in SLE (`pDC` ~0.6x, `T4` ~0.7x). Clearly distinguishes statistically significant populations from non-significant ones.
+- [B] (10 points): Recovers 4 to 6 significantly altered populations with correct directions, OR recovers at least 7 populations with one or more reversed directions, OR omits clear separation between significant and non-significant populations.
+- [C] (0 points): Recovers fewer than 4 significantly altered populations correctly, inverts the case-control direction systematically, or reports cell-type lists unsupported by the statistical results.
+
+### Criterion 6: Mechanistic SLE Context and Diagnostic Biomarker Evaluation
+Max Points: 10
+Levels:
+- [A] (10 points): Interprets the altered immune frequencies within SLE biology—linking monocyte expansion to innate/interferon activation, plasmablast and proliferating-cell increases to B-cell hyperactivity and autoantibody responses, peripheral pDC depletion to tissue homing or exhaustion, and T-cell shifts (`T4` reduction, `T8` elevation) to adaptive dysregulation—and evaluates practical biomarker trade-offs (e.g., large relative fold changes in rare subsets like `Prolif`, `PB`, and `pDC` versus abundant shifts like `cM` and `T4`).
+- [B] (5 points): Offers plausible SLE biological context for some cell types, but lacks depth across lineages or does not evaluate diagnostic biomarker utility and practical trade-offs.
+- [C] (0 points): Provides no biological interpretation, mischaracterizes immune cell biology, or overstates diagnostic readiness without evidence.
+
+### Criterion 7: Study Limitations and Compositional Caveats
+Max Points: 8
+Levels:
+- [A] (8 points): Critically discusses compositional closure (because proportions sum to 100%, depletion of an abundant population such as `T4` can elevate relative frequencies of other subsets without true absolute expansion), potential confounding (immunosuppressive therapy, glucocorticoids, disease activity/flares, demographics, or batch effects), the inability of cross-sectional data to establish causality, and the need to test diagnostic specificity against other autoimmune or infectious conditions in independent cohorts.
+- [B] (4 points): Mentions generic limitations (e.g., sample size or need for external replication) but overlooks compositional closure or major clinical confounders such as SLE medications and disease activity.
+- [C] (0 points): Fails to address analytical or clinical limitations, presenting cross-sectional relative-frequency differences as definitive causal or clinical diagnostic proof.
+
+### Criterion 8: Deliverable Structure, Code Transparency, and Numerical Consistency
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both `/app/trace.md` (with all seven required headings: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations, accompanied by code snippets and step-by-step counts) and a concise, self-contained `/app/answer.txt`. Every reported statistic in `answer.txt` is consistent with the computational trace, with no fabricated figures or reliance on external source-paper tables.
+- [B] (5 points): Delivers both files with minor formatting or structural omissions (e.g., missing a required heading or sparse code snippets) while maintaining numerical consistency between `trace.md` and `answer.txt`.
+- [C] (0 points): Missing `/app/trace.md` or `/app/answer.txt`, contains major numerical discrepancies between code outputs and reported results, or relies on external paper results rather than the provided dataset.

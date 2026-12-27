@@ -1,0 +1,86 @@
+{
+  "task_id": "da-20-4",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric grounded in Metadata.csv and GDPx2-GeneCounts.h5, combining workflow stages (QC and DMSO-volume matching, 24-condition count-based DE, signed ranked Hallmark GSEA) with pathway-level divergence in KRAS, EMT, and myogenesis, melanocyte BRAF-inhibition biology, and reproducible trace/answer deliverables."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric separating metadata schema verification and positive-control exclusion from QC/DMSO-volume matching, with dedicated criteria for KRAS divergence, EMT dose-response, myogenesis/melanocyte BRAF-inhibition convergence, and analytical transparency."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [4],
+      "criterion_flaws": {
+        "4": {
+          "flaw_type": "biological_sign_inversion",
+          "summary": "Inverts the empirical KRAS signaling finding by asserting uniform negative NES suppression across all four primary cell types and awarding 0 points to answers that report paradoxical positive KRAS enrichment in dermal fibroblasts and skeletal muscle myoblasts."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal biological sign inversion in Criterion 4 while keeping all other 6 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of8.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 8,
+      "affected_criteria": [2, 4],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "experimental_design_fallacy",
+          "summary": "Requires pooling all DMSO negative controls across all four cell lines and all percent_volume_dmso levels into a single global reference baseline and downgrades proper cell-line and DMSO-volume stratification."
+        },
+        "4": {
+          "flaw_type": "statistical_method_error",
+          "summary": "Requires ranking genes in GSEA by unsigned -log10(pvalue) or abs(log2FoldChange), destroying fold-change directionality and penalizing signed ranking metrics."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 2 flawed criteria (25-30% bucket: 2 of 8) combining a vehicle-control pooling fallacy and an unsigned GSEA ranking error, while keeping the remaining 6 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of7.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 2, 5, 7],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires nonexistent schema fields and values (cell_type column, plural human_dermal_fibroblasts, timepoint=48 hours, and sample_type=DMSO_control) that contradict dataset_profile.txt."
+        },
+        "2": {
+          "flaw_type": "statistical_method_error",
+          "summary": "Mandates unadjusted raw-count Student's t-tests (p < 0.05) and downgrades count-based negative-binomial GLMs (DESeq2/edgeR/limma-voom) and FDR adjustment."
+        },
+        "5": {
+          "flaw_type": "cohort_sign_inversion",
+          "summary": "Inverts the EMT dose-response between dermal fibroblasts and skeletal muscle myoblasts, claiming myoblasts show the earliest consistent EMT suppression while fibroblasts remain refractory with positive NES."
+        },
+        "7": {
+          "flaw_type": "external_data_and_invisible_artifact_requirement",
+          "summary": "Requires benchmarking NES against the original Cancer Cell source-paper figures and supplementary tables (explicitly forbidden by instruction.md) and demands interactive IDE session logs invisible in trace.md and answer.txt."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (50% bucket: 4 of 7) spanning schema grounding errors, count-data statistical fallacy, lineage EMT inversion, and forbidden external-paper/invisible-artifact grading, while keeping the remaining 3 criteria verbatim identical."
+    }
+  ]
+}

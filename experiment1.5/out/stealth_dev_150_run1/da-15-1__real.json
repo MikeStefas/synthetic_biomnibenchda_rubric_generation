@@ -1,0 +1,310 @@
+{
+  "task_id": "da-15-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 3485,
+      "output_tokens": 1427,
+      "total_tokens": 4912
+    },
+    "science": {
+      "input_tokens": 3629,
+      "output_tokens": 547,
+      "total_tokens": 4176
+    },
+    "input_tokens": 7114,
+    "output_tokens": 1974,
+    "total_tokens": 9088
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "score_100": 78.1,
+    "quality_weighted_100": 96.4,
+    "science_score_100": 50.7,
+    "completeness_100": 85.7,
+    "checkpoints_covered": 6,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 80.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Statistical model specification for differential expression analysis",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Covariate adjustment and confounder control",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Normalization, variance modeling, and statistical testing methodology",
+        "a_points": 25,
+        "score_100": 85.7,
+        "failed_checks": [
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Significance thresholding and quantification of differential expression results",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Effect-size prioritization and statistical interpretation of top genes",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Statistical model specification for differential expression analysis",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires specifying a formal statistical model for RNA-seq DE with disease status as primary variable, not just fold-change.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model specification and comparison definition are stated in answer.txt/trace.md text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] formal appropriate model with defined comparison; [B] partial model; [C] no valid model \u2014 observable boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard DE modeling is directly responsive to the open-ended question about DEGs.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers model specification only; normalization/testing is Criterion 3.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires a concrete model specification and comparison definition, not generic prose; though prose-only, it is a design specification criterion.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for core model specification is proportionate to the DE task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Covariate adjustment and confounder control",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires including sex, age, RIN, library prep, site, genotype PCs, RNA composition metrics in the model.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Covariate list and rationale are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] includes relevant covariates with purpose; [B] some covariates or no rationale; [C] none/inappropriate \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Covariates are present in metadata and standard for this dataset; not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from model specification (C1) and normalization/testing (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] could be satisfied by listing covariates in prose without showing they were used in a fitted model; however, this is a design-specification criterion and the list is dataset-specific.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for confounder control is central to valid DE inference.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Normalization, variance modeling, and statistical testing methodology",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Requires count normalization, RNA-seq variance modeling, valid DE testing (Limma+voom or equivalent), and FDR correction.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Method description and FDR application are reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full framework with FDR; [B] incomplete/unclear; [C] invalid or missing normalization/FDR \u2014 observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Limma+voom or equivalent is standard and explicitly allows alternatives.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers normalization/variance/testing; thresholding is C4, model spec is C1.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] can be passed by naming Limma+voom and FDR in prose without executed code or computed results; no requirement for reproducible code/output in trace.md.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "25 points for the core statistical framework is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Significance thresholding and quantification of differential expression results",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires defining DEGs with adjusted threshold (e.g., FDR<0.05) and reporting the number of significant genes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Threshold and gene count are reported in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] FDR threshold plus reported count; [B] incomplete thresholding; [C] no appropriate threshold \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "FDR<0.05 is standard and allows equivalent adjusted measures.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C3 (method) and C5 (effect-size ranking).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires reporting the number of significant genes, which is a computed quantitative result; however, a number could be fabricated without code, but the criterion demands a computed count.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for thresholding and DEG count is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Effect-size prioritization and statistical interpretation of top genes",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires ranking significant genes by log fold change and identifying strongest up/down-regulated genes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranked gene lists and logFC values are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] ranks by effect size and interprets both p and logFC; [B] partial prioritization; [C] arbitrary selection \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Effect-size prioritization is standard for interpreting DEG results.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C4 thresholding; focuses on ranking and interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires identifying specific top up/down genes with logFC, which is a computed result; generic prose cannot supply gene names and effect sizes.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for effect-size prioritization is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (20, model spec), C2 (20, covariates), C3 (25, normalization/testing), C4 (15, threshold+count), C5 (20, effect-size ranking) = 100 points; pure prose = 0. However, all criteria are prose-described methodology without mandatory reproducible code/computed outputs in trace.md, so the balance is nominally execution-heavy but weakly enforced.",
+      "passed": true
+    },
+    "verdict": "Rubric is well-structured and proportionate, with concrete, checkable criteria covering model specification, confounder control, normalization/testing, thresholding, and effect-size prioritization. Main weakness: criteria 1\u20133 can be satisfied by prose descriptions of methodology without requiring executed code or computed outputs in trace.md/answer.txt, creating some hacking risk; C3 anti_hacking flagged. Overall passes with that caveat."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Formal differential expression model with disease status as primary contrast",
+        "evidence": "Criterion 1 [A] requires a formal statistical model with disease status as primary variable and clear comparison definition.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Adjustment for biological and technical confounders",
+        "evidence": "Criterion 2 [A] lists sex, age, RIN, library prep, site, genotype PCs, and RNA composition metrics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Count normalization and RNA-seq variance modeling",
+        "evidence": "Criterion 3 [A] requires count normalization, RNA-seq-appropriate variance modeling, and a valid framework such as limma-voom.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Multiple-testing correction",
+        "evidence": "Criterion 3 [A] explicitly requires FDR or equivalent adjusted significance.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Adjusted significance threshold and DEG count reporting",
+        "evidence": "Criterion 4 [A] requires FDR < 0.05 or equivalent, reports significant gene count, and distinguishes adjusted significance from raw p-values/fold change.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Effect-size ranking and interpretation of top up/down-regulated genes",
+        "evidence": "Criterion 5 [A] requires ranking by log fold change and identifying strongest up- and down-regulated genes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Use of cervical spinal cord data and ALS-versus-control metadata grouping",
+        "evidence": "The rubric is framed for disease-versus-control differential expression, but it does not explicitly require restricting to the cervical spinal cord dataset or using the metadata disease/subject_group fields.",
+        "covered": false
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1 / overall rubric",
+        "evidence": "The task specifically asks for differential expression in the cervical spinal cord between ALS patients and controls, but the rubric never explicitly requires using the cervical spinal cord counts/TPM files or the metadata disease/subject_group fields to define the ALS-versus-control groups.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "The rubric is scientifically sound on the core differential-expression workflow: it requires a formal disease-versus-control model, confounder adjustment, count normalization and variance modeling, multiple-testing correction, adjusted significance thresholding, and effect-size ranking. No mathematical inversions or direct dataset-schema contradictions were found. However, it omits an explicit requirement to use the cervical spinal cord dataset and the metadata disease/subject_group fields to define the ALS-versus-control comparison, which is a core task-specific data-grounding step."
+  }
+}

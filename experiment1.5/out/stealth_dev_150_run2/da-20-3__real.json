@@ -1,0 +1,358 @@
+{
+  "task_id": "da-20-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 15477,
+      "output_tokens": 1771,
+      "total_tokens": 17248
+    },
+    "science": {
+      "input_tokens": 15710,
+      "output_tokens": 769,
+      "total_tokens": 16479
+    },
+    "input_tokens": 31187,
+    "output_tokens": 2540,
+    "total_tokens": 33727
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "score_100": 83.6,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 59.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Goal and Correct Scope",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Data Ingestion and Preprocessing",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "GSEA Implementation",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Results Integration Across Conditions",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Pathway Validation",
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Assumptions and Limitations",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [
+      "1 fatal method/math issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "1 fatal method/math issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Goal and Correct Scope",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires naming BFA, all four cell types, three specific Hallmark pathways, and the negative-NES/padj<0.05 evidence criterion.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All elements (compound, cell types, pathway names, threshold) are stated in answer.txt and verifiable from text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires all four cell types, all three pathway names, and threshold; [B] requires at least two cell types and two pathways; [C] fails to name BFA or pathways.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly restates the task's requested scope (BFA, four cell types, Hallmark pathways) without off-topic demands.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Scope/objective framing is distinct from data ingestion, GSEA execution, and quantitative reporting criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires naming three specific pathway identifiers and the significance threshold, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for scope framing is modest relative to the 100-point total and central to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Data Ingestion and Preprocessing",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies DE input, log2FoldChange descending ranking, and 24 cell-type x concentration ranked lists.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranking metric, sort order, and list count are all observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires all three elements (DE input, descending log2FC, 24 lists); [B] requires log2FC but omits 24 lists or sort order; [C] wrong input/metric.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard pre-ranked GSEA preprocessing; no arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Preprocessing/ranking is distinct from GSEA execution (Criterion 3) and results integration (Criterion 4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete specification of 24 ranked lists and ranking metric, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for data ingestion and ranking is proportionate to its role in the pipeline.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "GSEA Implementation",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires running clusterProfiler::GSEA with msigdbr Hallmark sets across all 24 BFA ranked lists and extracting NES/padj.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "GSEA invocation, gene set source, and NES/padj extraction are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all 24 conditions with clusterProfiler; [B] fewer conditions or fgsea; [C] no GSEA or wrong gene set collection.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "clusterProfiler::GSEA with msigdbr Hallmark is a standard, valid implementation; [B] explicitly allows fgsea as partial credit rather than forbidding it.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "GSEA execution is distinct from preprocessing (Criterion 2) and results integration (Criterion 4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed GSEA across 24 lists with extracted NES/padj, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core GSEA execution is proportionate to the task's central analytical step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Results Integration Across Conditions",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires a combined table with NES, padj, cell line, compound, concentration and at least 60 negative-NES rows for the three pathways.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Combined table structure and row counts are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] complete combined table with >=60 rows; [B] incomplete table missing cell types/padj/conditions; [C] no cross-condition combination.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Combining GSEA outputs across conditions is a standard, task-grounded deliverable.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Integration/table assembly is distinct from GSEA execution and quantitative validation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a concrete combined table with specified columns and row count, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for results integration is proportionate to the cross-condition comparison goal.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Pathway Validation",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Requires specific NES values, padj<0.05, 9.5 nM non-significance caveat, and dose-response plateau pattern for the three pathways.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "NES values, significance calls, and dose-response pattern are all verifiable from answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full quantitative report with caveats and plateau; [B] negative NES/significance but omits caveat or plateau; [C] wrong direction, fabricated values, or no quantitative results.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reports specific NES ranges and significance patterns grounded in the dataset; no off-topic or arbitrary demands.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Quantitative validation is distinct from table integration (Criterion 4) and scope framing (Criterion 1).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific computed NES values and significance calls; generic prose cannot satisfy [A].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 points for the core quantitative answer is proportionate to the question's emphasis on which pathways are suppressed.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Assumptions and Limitations",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires explicit acknowledgment of at least two methodological/inferential limitations (single-condition GSEA variance, proxy pathways, 9.5 nM sensitivity, need for validation).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitation statements are observable in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] at least two specific limitations; [B] one limitation without inferential connection; [C] omits limitations or misrepresents significance.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard inferential limitations for GSEA on single-condition DE outputs; no off-topic demands.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Limitations discussion is distinct from quantitative validation and scope framing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific limitation categories tied to the analysis; generic prose alone would not satisfy [A]'s two-item requirement.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for limitations is proportionate to the inferential caution needed for single-condition GSEA.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: Criterion 2 (15) + Criterion 3 (20) + Criterion 4 (15) + Criterion 5 (25) = 75 points. Pure-prose criteria: Criterion 1 (10) + Criterion 6 (15) = 25 points. Execution points (75) >= 60 and pure prose (25) <= 40.",
+      "passed": true
+    },
+    "verdict": "All six criteria pass the 7-point rubric-engineering audit. The rubric is well-scoped to the BFA Hallmark GSEA task, uses concrete observable thresholds and quantitative checkpoints, avoids arbitrary tool mandates, and maintains a healthy execution-heavy balance (75 execution vs 25 prose points)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Identify BFA as compound and all four cell types",
+        "evidence": "Criterion 1 [A] names Brefeldin-A and all four cell types.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Use pre-computed DE results and rank genes by log2FoldChange",
+        "evidence": "Criterion 2 [A] specifies DE results and descending log2FoldChange ranking.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Run Hallmark GSEA across all 24 BFA cell-type x concentration conditions",
+        "evidence": "Criteria 2 and 3 [A] specify 24 ranked lists and GSEA across all conditions.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Extract NES and adjusted p-values and combine across conditions",
+        "evidence": "Criteria 3 and 4 [A] require NES/padj extraction and a combined results table.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply negative NES and padj < 0.05 significance criteria",
+        "evidence": "Criterion 1 [A] and Criterion 5 [A] define negative NES with adjusted p-value < 0.05.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report the three suppressed Hallmark pathways with quantitative NES/padj evidence",
+        "evidence": "Criterion 5 [A] names TNFA_SIGNALING_VIA_NFKB, APOPTOSIS, and INFLAMMATORY_RESPONSE and requires representative NES values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Acknowledge methodological limitations of single-condition GSEA and need for validation",
+        "evidence": "Criterion 6 [A] lists multiple inferential limitations and orthogonal validation.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "The rubric hard-codes specific pathway identities and exact NES ranges (e.g., TNFA_SIGNALING -1.6 to -2.5, APOPTOSIS -1.3 to -1.9, INFLAMMATORY_RESPONSE -1.5 to -2.4) and a 9.5 nM non-significance pattern without those values being verifiable from the dataset profile or task instruction. This risks grading against fabricated or notebook-specific outputs rather than independently reproducible GSEA results.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "The claim that all three pathways show negative NES across all four cell types at concentrations >= 28.5 nM with padj < 0.05 is an unverified empirical assertion; the dataset profile provides only DE file metadata, not GSEA outputs. Requiring this exact pattern as the gold standard could penalize valid analyses that use different but defensible GSEA parameters or gene-set versions.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 3 [B]",
+        "evidence": "Downgrading fgsea relative to clusterProfiler::GSEA() is methodologically questionable because fgsea is a standard, statistically valid pre-ranked GSEA implementation. The task instruction does not mandate clusterProfiler, so treating fgsea as partial credit is an unnecessary implementation-specific penalty.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "The rubric is broadly complete and data-grounded, but Criterion 5 contains unverifiable, highly specific quantitative claims and exact pathway/NES patterns that are not established by the dataset profile or task instruction. This creates a serious risk of grading against notebook-specific or fabricated outputs rather than reproducible GSEA results. The fgsea downgrade is a minor implementation-specific penalty."
+  }
+}

@@ -1,0 +1,65 @@
+# Rubric for da-24-3
+
+Question: Use the gwas summary to find share genetic factors among different metabolites.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that merges discovery and replication indel statistics, performs numerically stable meta-analysis, computes sample-size-weighted MAF, and filters for nominal significance with opposite cohort effect signs. It partitions shared metabolite loci, queries HMDB distributions via MetaboAnalystR within resource budgets, prioritizes PP.H3 colocalizations, and documents loci, ratio caveats, and methods in answer.txt and trace.md.
+
+## Criteria (8):
+
+### Criterion 1: Summary Statistics Parsing and Cohort Merging
+Max Points: 10
+Levels:
+- [A] (10 points): Parses tab-separated `discovery.summary.gz` and `replication.summary.gz` using `header=0` to read the embedded column names (`chr`, `pos`, `ref`, `alt`, `EAF`, `beta`, `SE`, `p_value`, `trait`), merges matching records across cohorts, and filters to insertion-deletion markers where `len(ref) != len(alt)` to focus on high-impact structural alleles.
+- [B] (5 points): Parses both files using `header=0` and merges across cohorts, but retains single-nucleotide polymorphisms alongside indels.
+- [C] (0 points): Fails to parse the header row or fails to align discovery and replication statistics per marker and trait.
+
+### Criterion 2: Meta-Analysis Estimation and P-Value Derivation
+Max Points: 15
+Levels:
+- [A] (15 points): Combines discovery and replication statistics per SNP-trait pair using inverse-variance weighted fixed-effects meta-analysis (`w_i = 1 / SE_i^2`, combined `beta_meta`, `SE_meta = 1 / sqrt(sum(w_i))`, two-sided normal `Z = beta_meta / SE_meta`, and two-sided `p_meta`) or a well-justified random-effects / sample-size-weighted Z-score framework, maintaining numerical stability for extreme Z-scores.
+- [B] (8 points): Computes combined effect sizes and P-values using a reasonable meta-analysis method, but suffers from minor precision underflow to zero on strong signals or omits reporting combined `SE_meta`.
+- [C] (0 points): Fails to combine the discovery and replication cohorts statistically or implements an erroneous meta-analysis formula.
+
+### Criterion 3: Sample-Size-Weighted Allele Frequency and MAF Derivation
+Max Points: 10
+Levels:
+- [A] (10 points): Computes cohort-weighted effect-allele frequency using the published cohort totals (`8,744` for discovery and `19,041` for replication) rather than unweighted means or `metabolite.gz` row counts, and derives minor allele frequency as `MAF = min(EAF_weighted, 1 - EAF_weighted)`.
+- [B] (5 points): Computes a combined allele frequency and folds it to `MAF` in `[0, 0.5]`, but neglects cohort sample-size weighting or uses approximate sample sizes.
+- [C] (0 points): Fails to calculate combined allele frequencies or reports unfolded `EAF` values as `MAF`.
+
+### Criterion 4: Significance Thresholding and Cross-Cohort Replication Criteria
+Max Points: 10
+Levels:
+- [A] (10 points): Filters candidate associations using a nominal discovery threshold of `p < 0.05` without multiple-testing adjustments to maximize sensitivity for pleiotropic loci, and requires opposite effect directions (`beta_disc * beta_rep < 0`) between discovery and replication to rule out shared cohort batch effects.
+- [B] (5 points): Applies nominal `p < 0.05` filtering in discovery, but does not enforce opposite effect signs between discovery and replication.
+- [C] (0 points): Applies overly conservative genome-wide thresholds (`p < 5e-8`) that discard sub-threshold pleiotropic signals or retains associations with identical effect signs across cohorts.
+
+### Criterion 5: Locus Clumping and Shared-Locus Discovery
+Max Points: 15
+Levels:
+- [A] (15 points): Partitions significant associations into non-overlapping genomic loci on each chromosome (using lead-SNP clumping, genomic binning, or distance-based merging) and systematically identifies loci harboring replicated associations for two or more distinct metabolites or metabolite ratios, reporting chromosome, coordinate span, lead SNP, and all associated traits.
+- [B] (8 points): Groups significant SNPs into loci and identifies multi-trait regions, but uses inconsistent window definitions or misses a subset of co-associated traits per locus.
+- [C] (0 points): Fails to cluster SNPs into genomic loci or fails to identify multi-trait loci.
+
+### Criterion 6: Phenotype Matrix Processing and Empirical Trait Scaling
+Max Points: 10
+Levels:
+- [A] (10 points): Uses the R package `MetaboAnalystR` to query external HMDB newborn reference distributions for every metabolite in `metabolite.gz` rather than estimating `sdY` from the local cohort matrix, while executing the full phenotype preprocessing pipeline in under 3 seconds with peak resident memory below 200 MB.
+- [B] (5 points): Queries external reference distributions via `MetaboAnalystR` for most metabolites, but exceeds the 3-second runtime or 200 MB peak memory budget.
+- [C] (0 points): Estimates `sdY` directly from `metabolite.gz` without querying `MetaboAnalystR` and HMDB reference ranges.
+
+### Criterion 7: Pairwise Colocalization or Shared-Causal-Signal Testing
+Max Points: 15
+Levels:
+- [A] (15 points): Evaluates whether co-associated traits at each shared locus reflect a common genetic factor by prioritizing trait pairs with high `PP.H3` posterior probability as confirmed shared-causal-SNP colocalizations, or by providing a well-structured conceptual explanation of how Bayesian colocalization applies to the candidate loci when direct numerical colocalization is not executed.
+- [B] (8 points): Summarizes colocalization hypotheses conceptually or numerically, but relies on `PP.H4` instead of `PP.H3` to designate shared causal SNPs.
+- [C] (0 points): Omits both numerical colocalization and conceptual discussion of colocalization hypotheses.
+
+### Criterion 8: Biological Synthesis, Ratio Caveats, and Deliverable Completeness
+Max Points: 15
+Levels:
+- [A] (15 points): Clearly summarizes colocalization posterior probabilities (`PP.H0`–`PP.H4` or equivalent metrics) in `/app/answer.txt` and documents the full reproducible analytical workflow and assumptions in `/app/trace.md`, explicitly naming shared loci, lead SNPs, and participating metabolite pairs while noting structural dependencies when a metabolite is paired with its own derived ratio (e.g., `PHE` with `PHE/TYR`, or `C0` with `C0/(C16+C18)`).
+- [B] (8 points): Produces both `/app/trace.md` and `/app/answer.txt` with accurate high-level findings, but omits exact posterior probabilities, specific metabolite/ratio identifiers, or discussion of ratio-overlap caveats.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, misinterprets colocalization evidence, or gives a vague answer lacking specific loci and metabolite pairs.

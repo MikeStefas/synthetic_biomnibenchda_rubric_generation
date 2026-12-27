@@ -1,0 +1,86 @@
+{
+  "task_id": "da-5-3",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 8-criterion domain-expert rubric grounded in mmc2.xlsx and mmc4.xlsx schemas, covering ingestion/schema checks, activating-site and T1-T5 druggability filtering, joint tumor-upregulation and matched-lineage CRISPR dependency cohort expansion, tier/cohort synthesis, S2B/S4B contextualization, biological/pan-essentiality interpretation, caveats, and reproducible trace/answer deliverables."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Alternative 7-criterion domain-expert rubric with distinct criterion groupings and point weights, combining the three core selection filters into a unified 20-point criterion, elevating pan-essentiality stratification alongside biological mechanism, and pairing caveats with concrete experimental follow-up."
+    },
+    {
+      "filename": "flawed_1fatal_1of8.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 8,
+      "affected_criteria": [3],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "cohort_dependency_misinterpretation",
+          "summary": "Requires filtering candidates to EssentialGenes == 1 as the DepMap CRISPR dependency criterion, misinterpreting the pan-cancer essentiality flag and ignoring that the eight cohort indicators in Table S4A already jointly encode tumor upregulation and lineage-matched CRISPR dependency, thereby discarding all selectively dependent (EssentialGenes == 0) therapeutic targets."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal scientific/data-interpretation error in Criterion 3 conflating pan-cancer EssentialGenes with lineage-matched CRISPR dependency."
+    },
+    {
+      "filename": "flawed_30pct_2of8.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 8,
+      "affected_criteria": [2, 5],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "data_schema_and_filtering_error",
+          "summary": "Requires non-existent Table S4A schema names and values (ActivatingSite == 'Yes' instead of 1, Pharos_family instead of Family, joining directly on Gene Symbol instead of GeneSymbol, and matching Tier strings 'Tier 1'-'Tier 5' instead of T1-T5) while improperly restricting targets to kinases alone."
+        },
+        "5": {
+          "flaw_type": "forbidden_external_source_and_tool_requirement",
+          "summary": "Requires cross-checking results against Figure 3 of the original 2024 Cell source publication (explicitly forbidden by instruction.md), running live ClinicalTrials.gov queries, and building an interactive HTML dashboard not requested in the task."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 of 8 criteria flawed: Criterion 2 introduces Table S4A schema/value grounding errors and over-filtering, and Criterion 5 demands forbidden source-paper lookups, live external API queries, and an unrequested interactive HTML dashboard."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 3, 5, 8],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Swaps the source Excel workbooks (expects Table S4A in mmc2.xlsx and Table S2A in mmc4.xlsx), specifies wrong Table S4A column names (Gene Symbol and Pharos_family instead of GeneSymbol and Family), and expects boolean True/False instead of Yes/No strings in Table S2B."
+        },
+        "3": {
+          "flaw_type": "cohort_dependency_and_cutoff_error",
+          "summary": "Conflates pan-cancer EssentialGenes == 1 with lineage-matched CRISPR dependency and imposes an arbitrary CancerTypeCount >= 4 pan-cancer majority cutoff, discarding selectively dependent and lineage-specific activating phosphosites."
+        },
+        "5": {
+          "flaw_type": "forbidden_source_and_invalid_ksea_filter",
+          "summary": "Requires verifying results against Figure 3 of the forbidden 2024 Cell source paper and mandates filtering all candidate phosphosites by Table S4B KSEA Z Score > 2.0 and adjusted p < 0.01, improperly dropping non-kinase druggable targets and sites without KSEA coverage."
+        },
+        "8": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Requires unrequested R Markdown/Jupyter notebooks with ggplot2 figures and an arbitrary 250-word cap on answer.txt while granting full credit to narrative-only traces that omit executable code snippets and intermediate filtering counts required by instruction.md."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 of 8 criteria flawed across schema grounding (Criterion 1), dependency/cohort selection logic (Criterion 3), forbidden source-paper lookup and over-restrictive KSEA filtering (Criterion 5), and broken grading mechanics (Criterion 8)."
+    }
+  ]
+}

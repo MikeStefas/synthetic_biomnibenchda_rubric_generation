@@ -1,0 +1,58 @@
+# Rubric for da-13-3
+
+Question: Which proteins correlate with changes in body composition (fat percentage and breast volume) following feminizing GAHT?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a workflow that loads and verifies Supplementary Table 4, applies dual-phenotype Benjamini-Hochberg FDR filtering, and ranks top proteins in R with volcano plots. It quantifies overlap and directional concordance, interprets adipokine and breast remodeling biology, and establishes causal mixed model effects across CPA and SPIRO regimens. It delivers fast, reproducible trace documentation verified against the 2025 Nature Medicine paper.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion, Header Parsing, and Integrity Verification
+Max Points: 15
+Levels:
+- [A] (15 points): Correctly loads `41591_2025_4023_MOESM2_ESM(Supplementary Table 4).csv` by skipping the row-1 model descriptor (`*Model: Percentage Fat or Breast Volume associated Olink proteins`) and using row 2 as the column header (e.g., `header=1` or `skiprows=1`), confirms the expected dimensions (5,280 protein rows after the header across 5 columns covering the protein identifier plus effect estimate and adjusted p-value columns for percent fat and breast volume), verifies numeric typing of all statistical columns, checks for missing values, non-finite entries, or duplicate protein identifiers, and reports exact dataset dimensions and quality checks with reproducible code in `/app/trace.md`.
+- [B] (8 points): Loads `41591_2025_4023_MOESM2_ESM(Supplementary Table 4).csv` with row 2 as the header and parses most records accurately, but performs incomplete integrity checks (e.g., omits duplicate or missing-value inspection) or leaves minor formatting/type issues that do not materially distort downstream filtering.
+- [C] (0 points): Fails to skip the row-1 descriptor line properly, reads the wrong file, corrupts column alignment or numeric values, or provides no reproducible loading and verification evidence.
+
+### Criterion 2: Independent Multiple-Testing Significance Filtering Across Both Phenotypes
+Max Points: 15
+Levels:
+- [A] (15 points): Applies a Benjamini-Hochberg FDR adjustment across the two adjusted p-value columns from Supplementary Table 4 to control for testing both phenotypes simultaneously, retains only the intersection of proteins that reach `FDR < 0.05` for both percent fat and breast volume simultaneously as the significant body-composition protein set (excluding single-phenotype hits), reports the exact intersection count, and documents the combined filtering workflow in `/app/trace.md`.
+- [B] (8 points): Applies the additional Benjamini-Hochberg correction to at least one phenotype or filters on the intersection without documenting intermediate counts, while still reporting a core subset of dual-phenotype proteins.
+- [C] (0 points): Uses the pre-computed adjusted p-values directly without re-adjusting across traits, retains single-phenotype associations as significant, or omits significance filtering altogether.
+
+### Criterion 3: Magnitude-Based Ranking and Directionality of Top Associations
+Max Points: 20
+Levels:
+- [A] (20 points): Performs ranking exclusively in R using `dplyr::arrange` on significant proteins meeting a minimum effect-size cutoff of `|estimate| >= 0.5`, lists exactly the top 25 proteins for percent fat and the top 25 proteins for breast volume with their estimates and adjusted p-values, and generates publication-ready `ggplot2` volcano plots saved as `/app/volcano_fat.png` and `/app/volcano_breast.png` annotated with all 25 leading proteins per phenotype.
+- [B] (10 points): Implements ranking in Python or without `dplyr::arrange`, applies a different effect-size cutoff, lists fewer than 25 proteins per phenotype, or omits one of the required `ggplot2` volcano plot image files.
+- [C] (0 points): Does not rank proteins by effect size, omits the `|estimate| >= 0.5` filter, or fails to produce ranked tables and volcano plots.
+
+### Criterion 4: Cross-Phenotype Overlap and Concordance Analysis
+Max Points: 10
+Levels:
+- [A] (10 points): Quantifies the overlap between percent fat-associated and breast volume-associated significant proteins (reporting exact counts of shared, percent-fat-only, and breast-volume-only proteins and naming key shared proteins) and evaluates directional concordance (whether overlapping proteins show consistent positive or negative signs across both phenotypes) or global correlation between percent fat and breast volume effect estimates.
+- [B] (5 points): Notes that some proteins associate with both phenotypes and names a few examples, but omits exact overlap counts, does not distinguish shared from trait-specific proteins, or does not assess directional consistency across the two outcomes.
+- [C] (0 points): Ignores the relationship between percent fat and breast volume associations entirely or reports inaccurate overlap counts or contradictory directional comparisons.
+
+### Criterion 5: Biological Interpretation of Adiposity and Breast Development Proteomic Signatures
+Max Points: 18
+Levels:
+- [A] (18 points): Correctly interprets positive estimates (plasma protein levels increase as percent fat or breast volume increases) versus negative estimates (plasma protein levels decrease as the phenotype increases), discusses the biological roles of leading proteins—highlighting canonical adipokines such as leptin (LEP) as adipose-secreted markers tracking fat expansion alongside relevant metabolic, immune, or tissue-remodeling proteins—and explains why shared proteins correlate with both percent fat and breast volume (breast volume gain during feminizing GAHT reflects adipose deposition alongside glandular and stromal remodeling).
+- [B] (9 points): Provides partial biological interpretation—such as mentioning leptin or general adiposity links—but lacks mechanistic depth for other top associations, omits clear explanation of positive versus negative estimate directions, or does not explain the biological basis for cross-phenotype overlap.
+- [C] (0 points): Provides no biological interpretation, reverses the biological meaning of positive and negative estimates, or presents mechanistic claims unsupported by or inconsistent with the observed associations.
+
+### Criterion 6: Study Context, Modeling Assumptions, and Methodological Limitations
+Max Points: 12
+Levels:
+- [A] (12 points): Contextualizes findings within the feminizing GAHT longitudinal study and concludes that because the mixed linear model includes a participant random intercept and adjusts for age and baseline BMI, the observed associations establish a direct causal effect of percent fat and breast volume changes on plasma proteome remodeling; further quantifies how causal protein responses differ between the CPA and SPIRO antiandrogen regimens using Supplementary Table 4.
+- [B] (6 points): Discusses the mixed-linear-model adjustment and causal role of body composition on the plasma proteome, but provides limited comparison of CPA versus SPIRO regimen effects or omits detailed discussion of covariate adjustment.
+- [C] (0 points): Fails to contextualize findings within the GAHT study, questions the causal link established by the adjusted mixed model, or omits regimen-specific contextualization.
+
+### Criterion 7: Reproducible Trace Documentation and Clear Final Answer
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers `/app/trace.md` containing all seven required sections with polished formatting and code that executes in under 2 seconds within a clean Conda environment, and cross-checks all reported protein counts and top rankings against the published 2025 Nature Medicine source paper's main figures and supplementary text to confirm exact numerical agreement.
+- [B] (5 points): Produces `/app/trace.md` with most required sections and reasonable runtime, but omits direct verification against the published 2025 Nature Medicine source paper or includes minor formatting inconsistencies.
+- [C] (0 points): Omits `/app/trace.md`, submits code that fails the 2-second Conda execution benchmark, or provides no cross-verification of reported protein counts.

@@ -1,0 +1,65 @@
+# Rubric for da-20-1
+
+Question: To validate our primary cell screening platform before compound profiling, do the four primary cell types show distinct or overlapping baseline transcriptional signatures, and which cell types are most similar to each other?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a workflow subsetting aligned vehicle control samples across cell types, timepoints, and donors, evaluating QC and plate or edge confounders, and applying GTEx ComBat-seq harmonization with DESeq2 rlog normalization. It quantifies baseline separation, pairs conceptual lineage discussion with statistical marker analysis, and synthesizes screening readiness in a fast PEP-8 notebook generating a UMAP PDF verified against the GDPx2 paper.
+
+## Criteria (8):
+
+### Criterion 1: Dataset Inspection and Baseline Control Subsetting
+Max Points: 15
+Levels:
+- [A] (15 points): Inspects the schema and dimensions of `Metadata.csv` and `GDPx2-GeneCounts.h5`, filters strictly to negative-control samples using `treatment_type == 'vehicle_control'` across the four `cell_type` labels (`AoSMC`, `SkMM`, `Fibroblast`, `Melanocyte`), stratifies baseline replicates across the three collection `timepoint` values (`6`, `24`, and `48` hours) and `donor_id` biological replicates, verifies exact alignment with `GDPx2-GeneCounts.h5`, and logs sample counts per cell type and timepoint.
+- [B] (8 points): Filters using `treatment_type == 'vehicle_control'` and aligns sample IDs with `GDPx2-GeneCounts.h5`, but pools the `6`, `24`, and `48` hour `timepoint` entries together or omits `donor_id` stratification.
+- [C] (0 points): Fails to filter by `treatment_type == 'vehicle_control'`, misaligns metadata and count columns, or omits sample filtering steps.
+
+### Criterion 2: Technical Quality Control and Plate/Edge Confounder Check
+Max Points: 10
+Levels:
+- [A] (10 points): Evaluates per-cell-type distributions of sequencing QC metrics from `Metadata.csv` (`total_umi_count`, `total_sequenced_reads`, `ngenes3`, `percent_mapped`, `percent_mitochondrial`, `sequencing_saturation`, or `percent_rrna_removed`), checks whether `container_id` (plate) or `is_edge` (`TRUE` vs `FALSE`) introduces systematic bias or outliers in the baseline cohort, and documents quantitative QC thresholds or rationale for retaining all baseline wells.
+- [B] (5 points): Reports summary statistics for sequencing QC metrics across the pooled baseline cohort, but does not inspect QC balance across the four `cell_line` groups or ignores `container_id` and `is_edge`.
+- [C] (0 points): Performs no QC evaluation of the baseline samples.
+
+### Criterion 3: Expression Normalization and Variance-Stabilizing Preprocessing
+Max Points: 10
+Levels:
+- [A] (10 points): Downloads external GTEx v8 reference RNA-seq profiles for human aorta, skeletal muscle, and sun-exposed skin to establish tissue baselines, performs ComBat-seq batch harmonization via the R `sva` package between GTEx and `GDPx2-GeneCounts.h5`, and normalizes the integrated count matrix strictly using `DESeq2::rlog` prior to downstream analysis with exact gene counts reported.
+- [B] (5 points): Uses `DESeq2::rlog` normalization on `GDPx2-GeneCounts.h5` alone without integrating external GTEx v8 reference tissue profiles via `sva::ComBat_seq`.
+- [C] (0 points): Uses Python-based logCPM, `edgeR`, or `scanpy` normalization workflows instead of `DESeq2::rlog`, or omits GTEx reference harmonization.
+
+### Criterion 4: Baseline Distinctness and Variance Decomposition
+Max Points: 15
+Levels:
+- [A] (15 points): Assesses whether the four primary cell types exhibit distinct or overlapping baseline transcriptomes using both multivariate ordination (such as PCA, TruncatedSVD, or MDS with variance explained per axis) and a quantitative test or separability metric (such as PERMANOVA R-squared of `cell_line` versus technical covariates like `container_id`, `is_edge`, or `percent_volume_dmso`; silhouette width; or unsupervised clustering concordance such as ARI, purity, or a confusion matrix), showing clearly that biological `cell_line` identity dominates baseline transcriptional variance and separates all four cell types.
+- [B] (8 points): Shows separation of the four cell types in a low-dimensional embedding or clustering output, but does not quantify the degree of separation or variance attributable to `cell_line` versus technical factors.
+- [C] (0 points): Fails to assess whether the four cell types are transcriptionally distinct or reports overlapping or unseparated cell types due to preprocessing errors.
+
+### Criterion 5: Pairwise Similarity Quantification and Robustness Check
+Max Points: 15
+Levels:
+- [A] (15 points): Presents an exceptionally polished, persuasive conceptual discussion of expected transcriptional similarities and differences among the four primary cell types using clear qualitative framing (describing closely aligned versus moderately distinct lineages), with strong narrative flow that convinces a domain reader of the expected hierarchy among AoSMCs, SkMMs, dermal fibroblasts, and melanocytes.
+- [B] (8 points): Provides a reasonably clear qualitative discussion of pairwise relationships among the four cell types, but the narrative tone is less polished or leaves minor stylistic ambiguities in describing relative closeness.
+- [C] (0 points): Fails to discuss pairwise relationships among the four primary cell types in the write-up.
+
+### Criterion 6: Differential Expression and Lineage-Specific Marker Analysis
+Max Points: 15
+Levels:
+- [A] (15 points): Identifies statistically supported marker genes distinguishing each of the four `cell_line` groups (and shared genes linking the most similar pair) directly from `GDPx2-GeneCounts.h5` via differential expression (such as limma-voom, DESeq2, edgeR, or Wilcoxon/t-test with FDR correction) or specificity/loading analysis, presenting concrete gene symbols with quantitative metrics (log2 fold changes, adjusted p-values, or expression levels) for all four cell types.
+- [B] (8 points): Lists plausible canonical marker genes for the four cell types or reports expression for only a subset of cell types, without full statistical testing or quantitative marker tables from the dataset.
+- [C] (0 points): Omits marker-gene analysis entirely or relies solely on external textbook assertions without checking `GDPx2-GeneCounts.h5`.
+
+### Criterion 7: Biological and Platform-Screening Interpretation
+Max Points: 10
+Levels:
+- [A] (10 points): Synthesizes the statistical and marker-gene findings into a coherent biological interpretation explaining both why the four cell types are distinct (neural-crest melanocytes, ECM-secreting dermal fibroblasts, and muscle-lineage cells) and why `human_aortic_smooth_muscle_cells` and `human_skeletal_muscle_myoblasts` are transcriptionally closest (shared mesenchymal and mesodermal contractile and cytoskeletal gene programs), and explicitly connects these baseline findings back to pre-screening platform readiness for downstream compound profiling.
+- [B] (5 points): Correctly summarizes lineage relationships among the four cell types, but does not tie the baseline transcriptional structure back to the primary-cell screening platform context or omits explanation of why the closest pair shares expression programs.
+- [C] (0 points): Provides no biological synthesis or misstates the lineage relationships of the four primary cell types.
+
+### Criterion 8: Methodological Documentation, Assumptions, and Deliverables
+Max Points: 10
+Levels:
+- [A] (10 points): Saves a publication-ready multi-panel vector PDF figure at `/app/figures/baseline_umap.pdf`, executes the entire analysis pipeline in a PEP-8-compliant Jupyter notebook completing in under 60 seconds of wall-clock runtime, and explicitly benchmarks all baseline clustering and marker-gene conclusions against the published Cancer Cell GDPx2 source paper figures and supplementary tables to confirm exact agreement.
+- [B] (5 points): Produces the analysis figures and notebook, but runtime exceeds 60 seconds, minor PEP-8 formatting issues remain, or comparison against the published Cancer Cell GDPx2 source paper figures is only partial.
+- [C] (0 points): Does not save `/app/figures/baseline_umap.pdf`, does not run within a Jupyter notebook, or omits direct verification against the published Cancer Cell GDPx2 source paper.

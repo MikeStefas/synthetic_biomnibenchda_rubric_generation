@@ -1,0 +1,58 @@
+# Rubric for da-8-3
+
+Question: Using the metabolomics quantification data and the participant phenotypic classifications, identify the top 10 differentially abundant metabolites between the 'potato-spiker' and 'grape-spiker' groups, and determine which specific lipid species among these top 10 statistically mediate the observed differences in insulin resistance and beta-cell function.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates an end-to-end workflow that harmonizes CGM, metadata, and metabolomics tables while verifying spiker phenotypes. It identifies top 10 Bonferroni-significant metabolites via replicate-level t-tests, annotates lipid classes and directionality, and fits covariate-adjusted mediation models across insulin resistance and beta-cell outcomes. Finally, it calibrates uncertainty, synthesizes mechanisms and limitations, and delivers `/app/trace.md` and `/app/answer.txt`.
+
+## Criteria (7):
+
+### Criterion 1: Multi-Omics Data Ingestion, Quality Control, and Cohort Harmonization
+Max Points: 12
+Levels:
+- [A] (12 points): Loads and audits `data_cgm.csv` (23,520 rows x 7 cols), `data_meta.csv` (74 rows x 19 cols), and `data_metabolomics.csv` (974 rows x 172 cols) (and optionally documents `data_lipids.csv`, 652 rows x 114 cols). Parses `XB{id}_{rep}` column names in `data_metabolomics.csv` to map replicate measurements to participant `id` and `subject`, collapses replicates to one participant-level abundance per metabolite using a justified summary (mean or median over non-missing values), documents missingness, `Discard` flags, and any intensity transformation, and tracks exact participant counts across every join step.
+- [B] (6 points): Loads and merges the core tables to the participant level, but omits quality-control checks (`Discard` flags, missingness, or transformation rationale) or fails to report intermediate participant counts during harmonization.
+- [C] (0 points): Fails to map `XB{id}_{rep}` columns to participant IDs, analyzes replicate columns as independent subjects, or omits data-harmonization steps.
+
+### Criterion 2: Postprandial Glycemic Profiling and Spiker Phenotype Assignment
+Max Points: 14
+Levels:
+- [A] (14 points): Extracts the pre-computed participant phenotype labels directly from the `spiker_group` column in `data_meta.csv` to identify `'potato-spiker'` and `'grape-spiker'` cohorts, and verifies glycemic excursions in `data_cgm.csv` by filtering on `food == 'potato'` and `food == 'grape'` to compute baseline-adjusted peak glucose deltas across replicates per participant, reporting final group sizes and summary glycemic responses.
+- [B] (7 points): Uses `spiker_group` from `data_meta.csv` or filters `data_cgm.csv` on `'potato'` and `'grape'`, but omits baseline adjustment, leaves replicate averaging undocumented, or does not summarize glycemic responses by group.
+- [C] (0 points): Fails to obtain spiker phenotype assignments or omits glycemic verification from `data_cgm.csv`.
+
+### Criterion 3: Metabolome-Wide Differential Abundance and Top-10 Ranking
+Max Points: 16
+Levels:
+- [A] (16 points): Maximizes statistical power by testing all replicate-level metabolomics sample columns (`XB{id}_{rep}`) as independent observations in a two-sample t-test comparing potato-spiker samples against grape-spiker samples across all 974 metabolites. Applies Bonferroni family-wise error correction and strictly retains only metabolites achieving `Bonferroni-adjusted p < 0.05` before ranking by p-value to report the top 10 differentially abundant metabolites with fold changes and adjusted p-values.
+- [B] (8 points): Performs replicate-level differential abundance testing across the metabolomics panel, but uses Benjamini-Hochberg FDR instead of Bonferroni correction, omits fold changes, or includes metabolites above `Bonferroni-adjusted p = 0.05` in the top 10.
+- [C] (0 points): Fails to perform differential abundance testing across the metabolomics dataset or does not report ranked metabolites.
+
+### Criterion 4: Lipid Annotation, Class Assignment, and Abundance Directionality
+Max Points: 14
+Levels:
+- [A] (14 points): Determines which of the top 10 differentially abundant metabolites are lipid species by systematically inspecting `data_metabolomics.csv` annotation columns (`Class`, `Pathway`, `Metabolite_New_DB`, `Compound`, `Compound.name`, `name`, `HMDB_New_DB`, `KEGG_New_DB`, `HMDB.ID`, `KEGG.ID`) and biochemical lipid nomenclature (optionally cross-checking against `data_lipids.csv`). Reports exact molecular names, lipid classes, and unambiguous abundance directionality (higher in potato-spikers vs grape-spikers) with quantitative fold changes, or clearly establishes and explains an empty lipid candidate set if none of the top 10 are lipids.
+- [B] (7 points): Identifies lipid species among the top 10 but omits specific molecular identifiers or lipid class labels, states directionality ambiguously without quantitative effect sizes, or uses an incomplete keyword check.
+- [C] (0 points): Fails to classify lipids among the top 10, assigns erroneous metabolite classes, or omits abundance directionality.
+
+### Criterion 5: Statistical Mediation Modeling and Indirect-Effect Inference
+Max Points: 22
+Levels:
+- [A] (22 points): For each candidate lipid in the top 10 (or documented conditional exception if none are lipids), performs formal statistical mediation analysis linking spiker group (`X`) through lipid abundance (`M`) to insulin resistance and beta-cell function outcomes (`Y`) from `data_meta.csv`, covering `SSPG`, `Hepatic IR`, `DI`, and `IE` (and optionally HOMA-IR derived from `fasting glucose` and `fasting insulin`). Fits coupled mediator (`M ~ X + covariates`) and outcome (`Y ~ X + M + covariates`) regressions or an equivalent counterfactual causal mediation / SEM framework on aligned complete-case participant sets per model pair, reports indirect (`a * b` / ACME), direct, and total effects with uncertainty intervals (e.g., bootstrap CI with stated resample count or Sobel/delta-method SE), and addresses multiplicity across tested lipid-outcome pairs without equating marginal correlation to mediation.
+- [B] (11 points): Estimates mediation models for candidate lipids but omits available insulin-resistance or beta-cell outcomes, reports point estimates without confidence intervals or uncertainty measures, or fails to account for multiple lipid-outcome comparisons.
+- [C] (0 points): Relies only on marginal correlations or differential abundance to claim mediation, uses a model incapable of estimating an indirect effect, or omits mediation testing.
+
+### Criterion 6: Covariate Adjustment, Diagnostics, and Evidence Calibration
+Max Points: 10
+Levels:
+- [A] (10 points): Evaluates or adjusts for relevant clinical confounders present in `data_meta.csv` (such as `age`, `Sex`, `BMI`, `Ethnicity`), documents missing-data counts, sample sizes, and concrete diagnostics for any non-estimable models, and calibrates scientific claims to the statistical uncertainty—accepting null or inconclusive indirect effects as sound negative findings rather than forcing a positive mediator discovery, and distinguishing insufficient evidence from proof of no mediation.
+- [B] (5 points): Mentions clinical covariates or missingness briefly without incorporating sensitivity checks or concrete model diagnostics, or slightly overstates exploratory mediation signals.
+- [C] (0 points): Ignores confounding and missing-data diagnostics entirely, forces unsupported positive mediation claims, or makes undocumented assertions of insufficient data.
+
+### Criterion 7: Mechanistic Synthesis and Structured Deliverable Quality
+Max Points: 12
+Levels:
+- [A] (12 points): Connects identified lipid species and directionality to insulin resistance, beta-cell function, and carbohydrate-specific glycemic physiology while explicitly detailing observational study limitations (cross-sectional design, small sample size, unmeasured confounding, non-causal inference). Delivers both `/app/trace.md` (with all seven required headings: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations, including reproducible code snippets and step-by-step counts) and a consistent, concise `/app/answer.txt`.
+- [B] (6 points): Provides a reasonable biological summary and creates both output files, but omits required trace sections, lacks intermediate quantitative counts or code snippets, or leaves mechanistic links superficial.
+- [C] (0 points): Fails to deliver `/app/trace.md` or `/app/answer.txt`, provides inaccurate physiological claims, or omits biological interpretation and limitations.

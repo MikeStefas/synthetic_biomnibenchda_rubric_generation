@@ -1,0 +1,383 @@
+{
+  "task_id": "da-17-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 3648,
+      "output_tokens": 1847,
+      "total_tokens": 5495
+    },
+    "science": {
+      "input_tokens": 3881,
+      "output_tokens": 514,
+      "total_tokens": 4395
+    },
+    "input_tokens": 7529,
+    "output_tokens": 2361,
+    "total_tokens": 9890
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "score_100": 100.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 100.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Ingestion, Metadata Inspection, and Cohort Verification",
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Donor-Level Aggregation and Cell-Type Proportion Computation",
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Handling Sparse Counts, Outliers, and Data Quality Edge Cases",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Differential Abundance Modeling and Multiple-Testing Control",
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Identification of Altered Immune Cell Populations and Effect Directions",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Clinical Biomarker Relevance",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducibility, Trace Completeness, and Methodological Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [],
+    "hard_fail_reasons": [],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Ingestion, Metadata Inspection, and Cohort Verification",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires loading the h5ad, confirming dimensions, identifying author_cell_type/donor/disease columns, and verifying 162 SLE + 99 control donors.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (dimensions, column names, donor counts) are verifiable from trace.md text output.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full verification, [B] partial extraction missing dimensions/checks, [C] failure to load or misidentification \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard metadata inspection of the provided h5ad; no off-topic or external data required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/cohort verification; distinct from aggregation (C2) and modeling (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete reported dimensions, column names, and donor counts from the actual file, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for foundational data loading and cohort verification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Donor-Level Aggregation and Cell-Type Proportion Computation",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires donor-level aggregation (n=261) and per-donor cell-type frequency computation with sum-to-100% verification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Intermediate donor-by-cell-type counts and proportion sums are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct donor-level proportions with verification and intermediate counts; [B] minor issues like missing zero-count types; [C] pooling cells or raw counts \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Donor-level aggregation is the scientifically standard approach for this design; equivalent transforms (CLR, offset) allowed.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C1 ingestion and C4 statistical testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed per-donor counts/proportions in trace.md, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the core aggregation step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Handling Sparse Counts, Outliers, and Data Quality Edge Cases",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires evaluating donor total-cell variability and low-count rare populations and applying a documented strategy with sample-size impacts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Thresholds, filtering decisions, and affected donor counts are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] principled documented strategy with exact sample-size impacts; [B] notes concerns without concrete handling; [C] ignores entirely \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard QC for sparse scRNA-seq proportions; multiple valid strategies explicitly allowed.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C2 aggregation and C4 modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented strategy and reported sample-size impacts, not generic statements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for QC edge-case handling is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Differential Abundance Modeling and Multiple-Testing Control",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires donor-level statistical comparison across all 11 cell types with multiple-testing correction and reported test statistics/p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test statistics, raw and adjusted p-values, and thresholds are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] sound test + FDR + statistics; [B] missing correction or unjustified parametric test or missing p-values; [C] no test or cell-level pseudoreplication \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows WLS, Wilcoxon, GLM, beta-binomial, scCODA \u2014 multiple valid paradigms accepted.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C2 aggregation and C5 result identification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual test statistics and adjusted p-values from executed analysis.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the central statistical modeling step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Identification of Altered Immune Cell Populations and Effect Directions",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires identifying \u22657 of 8 altered populations with correct directions, effect sizes, and adjusted p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Population names, directions, fold changes, and adjusted p-values are all in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] \u22657 correct with directions and effect sizes; [B] 4\u20136 correct or reversed direction or missing effect sizes; [C] <4 or systematic inversion \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Grades the core question's answer; specific expected populations derive from the dataset analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C4 modeling; C5 grades the substantive findings.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative effect sizes and adjusted p-values tied to computed output, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central findings is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Clinical Biomarker Relevance",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires connecting observed shifts to SLE immunopathology and evaluating biomarker potential.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological interpretation and biomarker evaluation are in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] connects specific findings to immunopathology and biomarker potential; [B] brief/subset commentary; [C] omits or misrepresents \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation of SLE immune findings; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C5 quantitative identification; C6 grades interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Interpretation must connect to specific observed findings; generic SLE prose would not satisfy [A]'s requirement to link specific populations.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducibility, Trace Completeness, and Methodological Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven sections, runnable code, consistent numbers, and explicit limitations discussion.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, sections, code snippets, and limitations are all verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all seven sections + code + limitations; [B] minor omissions; [C] missing files or fabricated stats \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and limitations reporting; no external resources required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C1\u2013C6; grades deliverable completeness and limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires runnable code snippets and internally consistent numbers, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility/limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (14) + C2 (16) + C3 (10) + C4 (18) + C5 (20) = 78 points. Pure-prose criteria: C6 (12) + C7 (10) = 22 points. 78 \u2265 60 and 22 \u2264 40.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering and fairness audit. Execution/quantitative points (78) dominate pure-prose points (22), satisfying process_heavy_balance. No cosmetic, uncheckable, duplicated, or hackable criteria found; weights are proportionate to the task's central analytical steps."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load h5ad and verify cohort composition (162 SLE, 99 HC, 261 donors) and cell-type metadata",
+        "evidence": "Criterion 1 [A] requires loading the h5ad, confirming dimensions, author_cell_type (11 populations), donor and disease columns, and 162/99 cohort composition.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Donor-level aggregation to avoid pseudoreplication",
+        "evidence": "Criterion 2 [A] explicitly requires donor-level aggregation with n=261 independent biological replicates and per-donor cell-type frequencies.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Handle sparse/low-count populations and donor total-cell heterogeneity",
+        "evidence": "Criterion 3 [A] requires evaluating donor total-cell variability and low-count rare populations with a documented strategy and sample-size impacts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Formal donor-level differential abundance testing across all 11 cell types",
+        "evidence": "Criterion 4 [A] requires a statistically sound donor-level comparison across all 11 cell types with test statistics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Multiple-testing correction with explicit significance threshold",
+        "evidence": "Criterion 4 [A] requires BH FDR or Bonferroni correction with an explicit threshold and both raw and adjusted p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report altered populations with correct directions and effect sizes",
+        "evidence": "Criterion 5 [A] requires identifying at least 7 of 8 altered populations with correct directions, effect sizes, and adjusted p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation and biomarker relevance",
+        "evidence": "Criterion 6 [A] requires connecting frequency shifts to SLE immunopathology and evaluating diagnostic biomarker potential.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducibility deliverables and limitations (compositional closure, confounding, cross-sectional design)",
+        "evidence": "Criterion 7 [A] requires trace.md with seven sections, answer.txt, internal consistency, and discussion of compositional closure, confounding, cross-sectional design, and replication.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "The candidate rubric is scientifically sound and complete. It correctly enforces donor-level aggregation to avoid pseudoreplication, requires multiple-testing correction, specifies appropriate donor-level statistical tests, and covers all essential deliverables and limitations. No fatal mathematical, statistical, data-grounding, or completeness defects were identified."
+  }
+}

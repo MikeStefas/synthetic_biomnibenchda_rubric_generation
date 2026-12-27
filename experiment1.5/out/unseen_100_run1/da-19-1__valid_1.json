@@ -1,0 +1,423 @@
+{
+  "task_id": "da-19-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4767,
+      "output_tokens": 2176,
+      "total_tokens": 6943
+    },
+    "science": {
+      "input_tokens": 4981,
+      "output_tokens": 541,
+      "total_tokens": 5522
+    },
+    "input_tokens": 9748,
+    "output_tokens": 2717,
+    "total_tokens": 12465
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "score_100": 100.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 100.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Audit, and Replicate Verification",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Contrast Orientation and Quality-Control Filtering",
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Significance and Fold-Change Thresholding",
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Handling Zero-Expression and Infinite Fold-Change Edge Cases",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Ranked Top Downregulated Genes and Quantitative Summary",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "MYC Repression Quantification and Ranking",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Rationale and Deliverable Completeness",
+        "a_points": 13,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Methodological Assumptions, Uncertainty, and Study Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [],
+    "hard_fail_reasons": [],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Audit, and Replicate Verification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires programmatic loading of three files, confirmation of 6 samples/conditions, and documentation of dimensions/columns/run.info parameters.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required elements (file loads, sample IDs, dimensions, columns, run.info params) are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all three files + exact sample counts; [B] gene_exp.diff only or missing counts; [C] fails/misidentifies. Concrete and non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion and provenance audit directly tied to the provided files; no off-topic follow-up.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 2 covers contrast orientation and status filtering, not file loading/schema/manifest verification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires programmatic loading and exact sample/column documentation, not prose claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational data ingestion/provenance is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Contrast Orientation and Quality-Control Filtering",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Tests verification of sample_1/sample_2 orientation and status=='OK' filtering with before/after row counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Orientation check, status filter, and row counts are all observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] verifies orientation + status filter + counts; [B] status filter but no orientation verification/counts; [C] omits filter or reverses sign. Clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard Cuffdiff QC step; correct sign interpretation is essential and not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (loading/schema) and Criterion 3 (thresholding).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit code/output verification and exact row counts, not narrative.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for contrast orientation and QC filtering is central to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Significance and Fold-Change Thresholding",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Tests application of q_value<0.01 and log2FC<=-1 with stepwise counts (~716 genes).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Thresholds and intermediate/final counts are directly checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both filters with justified thresholds and counts; [B] correct direction but unjustified different threshold or missing counts; [C] no FDR or wrong sign. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard DE thresholding; allows justified q<0.05 with sensitivity comparison, so not brittle.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Thresholding is distinct from Criterion 2's status/orientation QC and Criterion 5's ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed counts at each filtering step, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the core significance/effect-size filtering step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Handling Zero-Expression and Infinite Fold-Change Edge Cases",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Tests detection of non-finite log2FC (e.g., -inf where value_2==0), separation from finite rankings, and documented handling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Finite/infinite counts and handling explanation are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] detects, separates, reports both counts, explains; [B] notes but silently drops/includes; [C] fails to check. Clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Genuine data-quality edge case in Cuffdiff output; standard handling, not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Edge-case handling is distinct from thresholding (C3) and ranking (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit detection and exact finite/infinite counts, not narrative.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for an edge-case handling step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Ranked Top Downregulated Genes and Quantitative Summary",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Tests ranking filtered genes by log2FC and reporting a quantitative table with gene, FPKM values, log2FC, q_value in both outputs.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranked table with specified columns is directly checkable in trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] ranked table with all columns in both files; [B] correct direction but missing FPKM/q_value or inconsistencies; [C] no ranked list or wrong genes. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the question; allows justified composite ranking.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Ranking/reporting is distinct from thresholding (C3) and MYC-specific quantification (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed quantitative table with exact statistics, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the primary deliverable (ranked downregulated genes) is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "MYC Repression Quantification and Ranking",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Tests locating MYC, reporting its log2FC/q_value/FPKM, and determining its exact rank among filtered genes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "MYC statistics and rank are directly checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full stats + exact rank; [B] partial stats or missing rank; [C] omits or misstates MYC. Clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "MYC is the paper's central mechanistic target; quantifying it is directly relevant, not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "MYC-specific quantification/rank is distinct from the general ranked table in C5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact computed statistics and rank, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for MYC quantification is proportionate to its mechanistic centrality.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Rationale and Deliverable Completeness",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Combines biological rationale (CBF\u03b2-SMMHC/MYC mechanism) with structural deliverable completeness (7 headings + answer.txt).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Headings and answer.txt presence are checkable; biological rationale content is assessable from text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mechanistic depth + all 7 headings; [B] accurate interpretation or structure but missing depth/1-2 sections; [C] missing/incorrect rationale or files. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Biological interpretation is standard for this question; heading structure is a reasonable deliverable requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Biological rationale and file structure are not graded elsewhere; C8 covers assumptions/limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific mechanistic content and concrete file structure; prose alone cannot fake the 7 headings plus grounded rationale.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 points for rationale + deliverable completeness is reasonable, though partly prose.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Methodological Assumptions, Uncertainty, and Study Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Tests documentation of >=2 concrete analytical assumptions and >=2 study limitations with next steps.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Assumptions and limitations are assessable from trace.md text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] >=2 concrete assumptions + >=2 limitations with next steps; [B] generic mentions; [C] omits entirely. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scientific limitations discussion tied to Cuffdiff/n=3/inv(16) AML; not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C7's biological rationale and file structure.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific, tied-to-data assumptions/limitations rather than generic prose; somewhat prose-heavy but concrete examples anchor it.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for assumptions/limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1(10)+C2(14)+C3(16)+C4(10)+C5(15)+C6(12)=77 points. Pure-prose criteria: C7(13, partly structural/rationale)+C8(10, assumptions/limitations)=23 points. Execution 77 >= 60 and prose 23 <= 40.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the 7-point rubric-engineering audit. Criteria are concrete, checkable, non-overlapping, fair, and anti-hacking; execution/quantitative points (77) dominate pure-prose points (23), satisfying process_heavy_balance."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load and verify RNA-seq manifest, Cuffdiff run.info, and gene_exp.diff schema",
+        "evidence": "Criterion 1 [A] requires programmatic loading of all three files, 6-sample manifest verification, and documentation of dimensions/columns/run parameters.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Establish contrast orientation (sample_1=DMSO, sample_2=AI-10-49) so negative log2FC means downregulation",
+        "evidence": "Criterion 2 [A] explicitly verifies sample_1/sample_2 orientation and negative log2FC interpretation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Filter to status=='OK' and apply FDR plus fold-change thresholds",
+        "evidence": "Criterion 2 [A] requires status=='OK'; Criterion 3 [A] requires q_value<0.01 and log2(fold_change)<=-1 with stepwise counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Handle non-finite/infinite log2FC from zero FPKM values",
+        "evidence": "Criterion 4 [A] explicitly detects -inf cases such as value_2==0 and separates them from finite rankings.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Rank top downregulated genes with quantitative statistics",
+        "evidence": "Criterion 5 [A] requires ranking by log2FC and reporting gene, FPKM values, log2FC, and q_value in trace.md and answer.txt.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantify MYC repression and its rank among filtered downregulated genes",
+        "evidence": "Criterion 6 [A] requires MYC statistics and exact rank among filtered genes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide biological rationale and complete trace.md/answer.txt deliverables",
+        "evidence": "Criterion 7 [A] requires CBF\u03b2-SMMHC/MYC mechanistic rationale and all 7 trace.md headings plus answer.txt.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Document assumptions, uncertainty, and study limitations",
+        "evidence": "Criterion 8 [A] requires at least two analytical assumptions and two study limitations with next steps.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "The candidate rubric is scientifically sound and complete. It correctly establishes contrast orientation, requires status and FDR/fold-change filtering, handles infinite fold-change edge cases, ranks downregulated genes with quantitative statistics, quantifies MYC repression, and requires biological rationale plus assumptions/limitations. No fatal mathematical, data-grounding, or omission defects were identified."
+  }
+}

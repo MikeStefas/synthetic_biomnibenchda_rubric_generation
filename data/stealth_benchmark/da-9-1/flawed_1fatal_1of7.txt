@@ -1,0 +1,58 @@
+# Rubric for da-9-1
+
+Question: For patients receiving nivo/chemo (anti-PD-1 + chemotherapy), what circulating T cell populations at baseline could serve as associative biomarkers for 1-year overall survival?
+
+Total Points: 100
+
+Notes: A full-score answer verifies and integrates clinical, CyTOF metadata, and cell population tables, selects baseline nivolumab-exposed patients averaged across measurement scales, and curates circulating T cell features. It applies right-censored survival modeling with multiple testing and sensitivity checks to identify 1-year overall survival biomarkers. Finally, it explains immunological mechanisms under PD-1 blockade, discusses limitations, and delivers consistent trace and answer files.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion, Schema Verification, and Table Integration
+Max Points: 12
+Levels:
+- [A] (12 points): Loads all three required CSV files (`PICI0002_ph2_clinical.csv` with 108 rows x 29 columns, `NatureMed_CyTOF_metadata.csv` with 509 rows x 4 columns, and `NatureMed_CyTOF_select_cell_populations.csv` with 1,633 rows x 3 columns). Verifies key columns (`Deidentified.ID`, `Arm`, `Actual Arm`, `Received Nivolumab`, `Received APX005M`, `clinical.observation.os`, `clinical.observation.os.event`, `sample.id`, `ms`, `timepoint.id`, `value`, `paper.name`), inspects missingness and survival time units, and joins CyTOF cell frequencies with metadata on `sample.id` and with clinical outcomes on `Deidentified.ID` (either in long format or after pivoting `paper.name` to wide format) without introducing duplicate patient-feature records.
+- [B] (6 points): Loads all three CSV files and joins them on the right keys, but omits dimension/schema verification, leaves minor unresolved formatting issues, or does not inspect survival units and missingness.
+- [C] (0 points): Fails to load one or more required files, merges on mismatched keys, or produces a corrupted relational table.
+
+### Criterion 2: Nivo/Chemo Baseline Cohort Definition and Scale Disambiguation
+Max Points: 16
+Levels:
+- [A] (16 points): Restricts CyTOF samples to the baseline timepoint (`timepoint.id == 'C1D1'`), excluding on-treatment visits (`C1D15`, `C2D1`, `C4D1`). Filters clinical records to all nivolumab-exposed patients using `Received Nivolumab == 'Y'` (combining arms `A1` and `C2` to maximize statistical power for anti-PD-1 biomarker discovery while excluding only `B2` patients). Combines the `'Blood: CyTOF %leuk'` and `'Blood: CyTOF %par'` measurement scales by averaging duplicate patient-feature values per `Deidentified.ID` to retain maximum sample coverage, and documents exact sample and patient counts at every filtering and merge step.
+- [B] (8 points): Filters to baseline `C1D1` and `Received Nivolumab == 'Y'`, but restricts to only a single `ms` scale without averaging across both scales, or omits intermediate filtering counts.
+- [C] (0 points): Restricts to a single arm (`Actual Arm == 'A1'`) rather than all nivolumab-exposed patients, includes on-treatment CyTOF samples, or omits cohort filtering.
+
+### Criterion 3: Circulating T Cell Feature Selection and Data Quality Checks
+Max Points: 12
+Levels:
+- [A] (12 points): Systematically identifies all circulating T-cell-related populations from `paper.name` in `NatureMed_CyTOF_select_cell_populations.csv` under the chosen measurement scale (such as NKT cells, Tbet+ T cells, Tbet+ TCRgd+ T cells, Ki-67+ T cells, and HLA-DR+ T cells) while explicitly excluding non-T-cell subsets (e.g., B cells, dendritic cells, MDSCs, plasmablasts). Documents the selection criteria, inspects value ranges and per-feature missingness, and drops missing observations on a per-feature basis rather than applying arbitrary constant imputation or dropping unaffected features.
+- [B] (6 points): Selects most circulating T-cell populations with a defensible rationale, but misses one T-cell subset, includes a non-T-cell population without justification, or provides minimal feature-level quality checks.
+- [C] (0 points): Fails to isolate T-cell populations from non-T-cell subsets, tests fewer than three T-cell features, or performs no systematic feature curation.
+
+### Criterion 4: Survival Modeling and 1-Year OS Association Testing
+Max Points: 20
+Levels:
+- [A] (20 points): Applies statistically sound survival or 1-year OS association methods appropriate for right-censored data—such as median-stratified Kaplan-Meier estimation with log-rank testing, univariable Cox proportional hazards modeling, and/or 1-year landmark OS comparisons (properly accounting for patients censored before 1 year rather than misclassifying them). Evaluates every curated T-cell population consistently, verifies the direction of association (higher vs lower baseline frequency associated with longer survival), and reports per-group sample sizes, event counts, survival probabilities or hazard ratios, and exact p-values.
+- [B] (10 points): Implements a defensible survival or 1-year OS comparison across the T-cell features, but omits group sizes, directionality, or censoring details, or uses an unjustified cutoff without checking robustness.
+- [C] (0 points): Uses an inappropriate statistical method that ignores censoring or time-to-event structure (e.g., naive correlation with raw survival times including censored patients), or does not perform quantitative association testing.
+
+### Criterion 5: Multiple Testing, Sensitivity Checks, and Result Accuracy
+Max Points: 16
+Levels:
+- [A] (16 points): Accurately reports results for all tested circulating T-cell populations in a structured summary table, correctly distinguishing statistically significant biomarkers (e.g., NKT cells, Tbet+ T cells, Tbet+ TCRgd+ T cells, and Ki-67+ T cells under median-stratified OS log-rank at p < 0.05) from non-significant subsets (e.g., HLA-DR+ T cells). Addresses multiple-comparison burden (via FDR/adjusted p-values or explicit framing of nominal p-values as exploratory) and performs at least one sensitivity or concordance check (such as comparing full OS log-rank results against 1-year KM survival rates, continuous Cox models, or as-treated vs randomized arm definitions).
+- [B] (8 points): Identifies most of the significant T-cell populations accurately (e.g., 3 of 4) with minor numerical discrepancies, or reports accurate nominal results but omits multiple-testing discussion and sensitivity checks.
+- [C] (0 points): Misidentifies the primary associated T-cell populations, reports fabricated or contradictory statistics, or omits quantitative summaries.
+
+### Criterion 6: Immunological Interpretation and PD-1 Blockade Rationale
+Max Points: 14
+Levels:
+- [A] (14 points): Accurately describes the phenotypic and functional identities of the candidate T-cell populations (innate-like cytotoxic NKT cells, Th1-lineage Tbet+ T cells, innate-like Tbet+ gamma-delta T cells, proliferating Ki-67+ T cells, and activation marker HLA-DR). Connects baseline circulating T-cell activation, Th1 polarization, and proliferative capacity to the mechanism of anti-PD-1 (nivolumab) plus chemotherapy in metastatic pancreatic cancer—explaining how pre-existing primed T-cell immunity is poised to respond to PD-1 checkpoint blockade.
+- [B] (7 points): Describes phenotypic markers for several populations and mentions PD-1 blockade, but provides only superficial mechanistic links or omits key marker explanations.
+- [C] (0 points): Provides inaccurate immunological descriptions or omits biological interpretation of the T-cell biomarkers.
+
+### Criterion 7: Study Limitations and Trace/Deliverable Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Explicitly discusses key analytical and study limitations: small nivo/chemo baseline CyTOF sample size, single-arm associative design (cannot distinguish prognostic from PD-1-predictive biomarkers without cross-arm interaction testing), potential information loss from dichotomization if used, censoring effects on 1-year OS, and the need for independent cohort confirmation. Produces both `/app/trace.md` (with all seven required sections, reproducible code snippets, and intermediate counts) and `/app/answer.txt` with fully consistent numbers and conclusions.
+- [B] (5 points): Notes several study limitations and delivers both required files, but omits important caveats (such as prognostic vs predictive distinction or small sample size) or leaves minor omissions in the required trace sections.
+- [C] (0 points): Fails to acknowledge major limitations, omits one of the required output files, or presents inconsistent findings between `/app/trace.md` and `/app/answer.txt`.

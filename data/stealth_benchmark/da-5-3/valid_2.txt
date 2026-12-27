@@ -1,0 +1,58 @@
+# Rubric for da-5-3
+
+Question: Which activating phosphosites on druggable proteins are significantly elevated in tumors and supported by CRISPR dependency of the host gene in matched cancer cell lines?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a reproducible workflow reconciling `mmc4.xlsx` and `mmc2.xlsx` schemas to select activating phosphosites on T1–T5 druggable proteins with tumor upregulation and matched CRISPR dependency across eight CPTAC cohorts. It profiles phosphosite–cancer pairs, integrates `Table S2B` drug annotations without inflating counts, and synthesizes `EssentialGenes` selectivity, signaling mechanisms, caveats, and follow-up experiments across `/app/trace.md` and `/app/answer.txt`.
+
+## Criteria (7):
+
+### Criterion 1: Input Parsing and Cross-Table Integrity Checks
+Max Points: 10
+Levels:
+- [A] (10 points): Loads `Table S4A` (and optionally `Table S4B`) from `mmc4.xlsx` and `Table S2A` and `Table S2B` (optionally `Table S2C`–`Table S2D`) from `mmc2.xlsx`, referencing the `Information` sheets to confirm field semantics. Handles Excel trailing empty columns and `NA` values cleanly, reconciles schema differences across sheets (`GeneSymbol` in `Table S4A` vs `Gene Symbol` in `Table S2A` vs `Target Gene Symbol` in `Table S2B`; `Ensembl Gene ID` vs `Target Gene ID`; `Family` vs `Pharos Protein Family`), and verifies table dimensions and `Phosphosite ID` uniqueness.
+- [B] (6 points): Reads the right Excel sheets and columns, but skips integrity diagnostics such as checking for duplicate identifiers, confirming row counts, or reconciling column-naming discrepancies across workbooks.
+- [C] (0 points): Reads wrong files or worksheets, fails to parse tabular headers properly, or loses key columns during ingestion.
+
+### Criterion 2: Core Candidate Selection Logic
+Max Points: 20
+Levels:
+- [A] (20 points): Correctly combines all three selection requirements on `Table S4A`: (1) known activating phosphorylation (`ActivatingSite == 1`), (2) druggable host protein spanning tiers `T1`–`T5` (via `Table S4A` `Tier`/`Tier1`–`Tier5` indicators and/or reconciled against `Table S2A`), and (3) joint tumor-vs-normal phosphosite upregulation (adjusted p <= 0.01) and lineage-matched DepMap CRISPR dependency encoded by at least one cohort indicator (`CCRCC`, `COAD`, `HNSCC`, `LSCC`, `LUAD`, `OV`, `PDAC`, `UCEC`) equal to 1 (`CancerTypeCount >= 1`). Preserves non-pan-essential targets rather than filtering on `EssentialGenes`, and reports exact step-by-step attrition counts in code and narrative.
+- [B] (12 points): Implements the three core filters with sound intent, but contains a minor discrepancy (such as slight identifier-join attrition when cross-checking `Table S2A`, missing a consistency check on `CancerTypeCount`, or incomplete intermediate count reporting).
+- [C] (0 points): Omits one of the three core requirements, misinterprets `EssentialGenes` as the CRISPR dependency filter, or produces substantially inaccurate candidate sets.
+
+### Criterion 3: Phosphosite–Cohort Expansion and Multi-Cancer Profiling
+Max Points: 15
+Levels:
+- [A] (15 points): Reshapes qualifying phosphosites into individual phosphosite–cancer type pairs wherever a cohort indicator equals 1, verifying that total pair counts equal the sum of `CancerTypeCount` across selected sites. Quantifies pair counts across all eight CPTAC cohorts (`CCRCC`, `COAD`, `HNSCC`, `LSCC`, `LUAD`, `OV`, `PDAC`, `UCEC`) and ranks both recurrent pan-cancer activating sites (high `CancerTypeCount`) and tumor-specific sites using clear `Gene Symbol with site` / `Phosphosite ID` labels.
+- [B] (9 points): Produces cohort-level counts or a partial list of top recurrent sites, but omits the complete phosphosite–cancer pair table, skips `CancerTypeCount` reconciliation, or leaves out one or more cohorts in the distribution summary.
+- [C] (0 points): Fails to expand sites to phosphosite–cancer pairs, reports mismatched or fabricated cohort counts, or omits cohort-level profiling.
+
+### Criterion 4: Druggability Tier and Compound Landscape Mapping
+Max Points: 15
+Levels:
+- [A] (15 points): Stratifies qualifying activating phosphosites and phosphosite–cancer pairs by highest druggability tier (`T1`–`T5`), noting multi-tier membership (`Tier1`–`Tier5` / `Possible Tiers`) relative to top `Assigned Tier`. Integrates `Table S2B` (`Drug Name`, `Approved`, `Cancer Indication`, `Tier`, `Database`) to summarize compound counts, regulatory approval (`Yes`/`No`), and cancer indications for `T1`–`T3` targets without inflating phosphosite counts during one-to-many drug merges, while clearly retaining `T4`–`T5` targets as exploratory opportunities.
+- [B] (9 points): Reports tier stratification or basic drug examples, but omits either the complete `T1`–`T5` distribution or key `Table S2B` attributes (`Approved`, `Cancer Indication`, or drug counts per target).
+- [C] (0 points): Fails to stratify hits by druggability tier, omits compound landscape mapping, or corrupts site counts through unaggregated drug joins.
+
+### Criterion 5: Pan-Essentiality Assessment and Biological Mechanism
+Max Points: 15
+Levels:
+- [A] (15 points): Evaluates `EssentialGenes` across qualifying phosphosites to distinguish selectively dependent targets (`EssentialGenes == 0`) from pan-cancer essential genes (`EssentialGenes == 1`) with higher on-target toxicity risk. Interprets the biological and signaling mechanisms of prioritized activating sites across protein families (`Family` / `Pharos Protein Family`), and optionally cross-references `Table S4B` (`KSEA Z Score`, `adjusted p value`) to contextualize inferred kinase activity in matching cohorts.
+- [B] (9 points): Discusses biological pathways for several top targets, but treats `EssentialGenes` only superficially or omits mechanistic discussion of how activating phosphorylation connects to therapeutic targeting or pharmacodynamic monitoring.
+- [C] (0 points): Provides no mechanistic biological synthesis or fails to consider pan-essentiality and therapeutic-window implications.
+
+### Criterion 6: Assumptions, Caveats, and Experimental Follow-Up
+Max Points: 15
+Levels:
+- [A] (15 points): Clearly documents analytical assumptions (joint meaning of cohort indicators, curated `ActivatingSite` annotations, transferability of DepMap cell-line dependency to primary tumors) and limitations (lack of continuous fold-change and p-value magnitudes in `Table S4A`, isoform mapping ambiguity in `Phosphosite ID`, pan-essentiality toxicity, cell-line vs tumor microenvironment differences). Proposes concrete, testable follow-up experiments tied to prioritized hits (e.g., phosphomimetic/phosphodeficient mutagenesis, orthogonal phospho-proteomic/IHC confirmation, and drug-response assays) while framing results as hypothesis-generating.
+- [B] (9 points): Lists several general limitations or generic next steps, but omits critical data-specific caveats (such as binary flag granularity or isoform ambiguity) or fails to link experimental proposals to specific prioritized targets.
+- [C] (0 points): Omits caveats and assumptions, proposes no concrete experimental follow-up, or overclaims immediate clinical actionability.
+
+### Criterion 7: Reproducible Trace and Plain-Text Deliverable
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both `/app/trace.md` (containing all seven mandated headings: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations, with reproducible code snippets and intermediate numbers) and `/app/answer.txt` (a clear, self-contained plain-text answer directly addressing the question with figures consistent with `trace.md`). Solves the task exclusively from the provided spreadsheets and domain knowledge without consulting the source paper.
+- [B] (6 points): Delivers both files with generally aligned findings, but omits a required heading, leaves key data transformations undocumented in code, or provides an incomplete plain-text summary in `/app/answer.txt`.
+- [C] (0 points): Fails to create `/app/trace.md` or `/app/answer.txt`, lacks reproducible code, or presents inconsistent numbers across outputs.

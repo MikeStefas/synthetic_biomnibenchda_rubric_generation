@@ -1,0 +1,58 @@
+# Rubric for da-9-2
+
+Question: Which dendritic cell-related readouts, measured at baseline or early on treatment, are associated with survival benefit (>1 year) in patients receiving sotigalimab plus chemotherapy? Explain how these findings validate or refine the therapeutic hypothesis for CD40 agonist therapy.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a reproducible workflow joining clinical and CyTOF tables by patient and timepoint, isolating the sotigalimab plus chemotherapy cohort, and stratifying baseline and early dendritic cell subsets by scale. It tests >1-year survival via equal-variance Student's t-tests at nominal significance, reports stratified tables confirming null results, and refines the CD40 agonist hypothesis alongside limitations and Padrón et al. (2022) deliverables.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion, Relational Integration, and Cohort Definition
+Max Points: 15
+Levels:
+- [A] (15 points): Loads `PICI0002_ph2_clinical.csv` (108 rows x 29 columns), `NatureMed_CyTOF_metadata.csv` (509 rows x 4 columns), and `NatureMed_CyTOF_select_cell_populations.csv` (1,633 rows x 3 columns); joins cell population frequencies directly to `NatureMed_CyTOF_metadata.csv` on `Deidentified.ID` and `timepoint.id` and links clinical records on `Deidentified.ID` with row and patient counts reported at each step. Isolates the sotigalimab plus chemotherapy cohort by filtering `Arm == "Sotigalimab + Chemo"` and `Received APX005M == "Yes"`, keeping the other trial arms separate from the primary analysis.
+- [B] (8 points): Loads all three files and isolates the sotigalimab plus chemotherapy arm, but merges only on `sample.id` without composite `Deidentified.ID` + `timepoint.id` verification or omits stepwise sample counts.
+- [C] (0 points): Fails to join the three tables accurately, uses incorrect filter values for the treatment arm, or mixes patients from other arms into the primary cohort.
+
+### Criterion 2: Measurement Scale Stratification and Timepoint Handling
+Max Points: 10
+Levels:
+- [A] (10 points): Identifies the two distinct CyTOF normalization scales in `ms` (`Blood: CyTOF %leuk` and `Blood: CyTOF %par`) and stratifies all summaries and statistical tests by `ms` so values on different denominators are never pooled. Focuses on baseline (`C1D1`) and early on-treatment (`C1D15`, `C2D1`) timepoints via `timepoint.id` (documenting whether `C4D1` is excluded as late on-treatment or contains no relevant DC readouts), evaluating each population-by-timepoint-by-scale stratum independently.
+- [B] (5 points): Recognizes both `ms` scales and relevant `timepoint.id` values but analyzes only one scale thoroughly or leaves the handling of late timepoints (`C4D1`) undocumented.
+- [C] (0 points): Pools `Blood: CyTOF %leuk` and `Blood: CyTOF %par` measurements into combined tests, ignores `timepoint.id` structure, or analyzes a single scale without acknowledging the second scale.
+
+### Criterion 3: Dendritic Cell Subset Identification and Survival Outcome Construction
+Max Points: 15
+Levels:
+- [A] (15 points): Systematically filters `paper.name` to capture all dendritic cell-related populations present at baseline and early on-treatment timepoints (including conventional DC, CD1C+ CD141+ DC, CD141+ and CD1c-CD141+ cross-presenting DC, and CD40+ pDC subsets) and documents exact subset labels and sample counts per timepoint. Constructs the >1-year survival endpoint from numeric `clinical.observation.os` using the 12-month cutoff (`clinical.observation.os > 12` vs `<= 12`), treating `clinical.observation.os.event == 0` as confirmed early death and verifying minimum group sample sizes before hypothesis testing.
+- [B] (8 points): Captures most DC populations and constructs the survival grouping from `clinical.observation.os`, but uses a days-based cutoff without converting to months or omits `clinical.observation.os.event` inspection.
+- [C] (0 points): Fails to isolate dendritic cell populations from `paper.name`, omits survival outcome construction, or mislabels the survival groups.
+
+### Criterion 4: Statistical Testing, Effect Estimation, and Multiple-Testing Control
+Max Points: 20
+Levels:
+- [A] (20 points): Applies parametric two-sample Student's t-tests assuming equal variances on raw CyTOF percentage values comparing >1-year versus <=1-year survivors within each DC readout, timepoint, and `ms` scale. Quantifies group means, standard deviations, and mean differences, and bases significance determinations strictly on unadjusted nominal p-values (p <= 0.05) without applying FDR or Bonferroni correction so exploratory immunology signals are not attenuated.
+- [B] (10 points): Runs two-group comparisons for DC subsets using nonparametric Mann-Whitney U tests or applies Benjamini-Hochberg FDR adjustment, or omits group mean and standard deviation reporting.
+- [C] (0 points): Uses an inappropriate grouping definition, omits effect size reporting entirely, or performs no formal hypothesis testing.
+
+### Criterion 5: Quantitative Results Reporting and Recognition of Null Findings
+Max Points: 15
+Levels:
+- [A] (15 points): Provides complete, internally consistent summary tables for both `Blood: CyTOF %leuk` and `Blood: CyTOF %par` scales listing DC population, `timepoint.id`, group sample sizes, group medians, effect size/direction, nominal p-value, and FDR-adjusted q-value. Accurately concludes that no dendritic cell readout achieves statistical significance for >1-year survival in the sotigalimab plus chemotherapy cohort (neither after FDR adjustment nor at nominal p <= 0.05), while accurately characterizing modest non-significant directional trends (such as slightly higher medians in >1-year survivors for cross-presenting and conventional DC subsets versus higher median in <=1-year survivors for CD40+ pDC).
+- [B] (8 points): Reports mostly accurate numerical results and acknowledges the lack of FDR-significant hits, but omits one measurement scale, leaves out key table columns (such as q-values or sample sizes), or describes non-significant directional differences without clearly stating that overall results are null.
+- [C] (0 points): Claims statistically significant DC biomarkers of survival where none exist in the data, fabricates statistics, or omits quantitative results tables.
+
+### Criterion 6: Mechanistic Interpretation for CD40 Agonist Therapy and Study Limitations
+Max Points: 15
+Levels:
+- [A] (15 points): Explains clearly how the absence of statistically significant peripheral DC frequency associations refines the therapeutic hypothesis for CD40 agonist therapy (sotigalimab / APX005M): while CD40 engagement is hypothesized to license DCs and enhance antigen cross-presentation, circulating DC abundance alone may not capture functional activation, maturation phenotypes, or intratumoral myeloid remodeling. Articulates concrete study limitations including small per-timepoint sample sizes and limited statistical power in Arm B2, peripheral blood versus tumor microenvironment sampling, binary >1-year survival dichotomization trade-offs, and the absence of functional activation or Olink proteomic readouts in the provided CyTOF frequency tables.
+- [B] (8 points): Connects the null findings superficially to CD40 biology or mentions small sample size, but lacks depth on functional versus abundance distinctions, intratumoral context, or methodological limitations, or slightly overinterprets exploratory trends.
+- [C] (0 points): Fails to connect findings to CD40 agonist biology, treats non-significant trends as confirmed mechanistic proof, or omits study limitations.
+
+### Criterion 7: Reproducibility, Trace Completeness, and Deliverable Alignment
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both `/app/trace.md` (containing all seven required sections) and `/app/answer.txt` with reproducible code snippets adhering strictly to PEP 8 formatting (<79 characters per line) and high-resolution publication-ready PNG figures saved to `/app/figures/`. Cross-references and reconciles all quantitative DC findings directly against the published Padrón et al. (2022) Nature Medicine figures and supplementary tables to confirm agreement with the original study.
+- [B] (5 points): Produces `/app/trace.md` and `/app/answer.txt` with consistent internal results, but does not cross-check findings against the published Padrón et al. (2022) supplementary tables or omits saved PNG figures and strict PEP 8 line-length formatting.
+- [C] (0 points): Omits either required output file, provides non-reproducible summaries, or fails to align `/app/trace.md` with `/app/answer.txt`.

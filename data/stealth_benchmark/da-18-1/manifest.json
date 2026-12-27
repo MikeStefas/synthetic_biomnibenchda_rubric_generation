@@ -1,0 +1,86 @@
+{
+  "task_id": "da-18-1",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering cBioPortal ingestion/linking, receptor subtype stratification and equivocal/unknown handling, non-parametric TMB comparison, sample-level somatic mutation frequencies with FDR-adjusted enrichment, discrete CNA profiling (2 and -2), separated ERBB2 mutation vs. amplification and actionable subcohorts, and biological synthesis with cohort limitations and trace rigor."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric with different criterion groupings and weights, separating clinical/genomic QA, subtype accounting, TMB testing, somatic driver enrichment, CNA profiling, ERBB2 and hotspot actionability, explicit sample-type/histology/panel-version confounding and limitations, and final deliverable synthesis."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [4],
+      "criterion_flaws": {
+        "4": {
+          "flaw_type": "mathematical_denominator_and_duplication_error",
+          "summary": "Requires computing gene mutation frequencies as raw mutation-row shares divided by total mutations per subtype (retaining duplicate gene hits per sample and excluding zero-mutation samples), while demoting standard sample-level prevalence to [B]; this conflates gene prevalence with subtype TMB and corrupts enrichment comparisons."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal mathematical/statistical denominator and deduplication flaw in Criterion 4; all other 6 criteria are verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 5],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires reading data_clinical_sample.txt from row 1 without skipping the 4 '#' comment lines, joining data_mutations.txt on a nonexistent SAMPLE_ID column instead of Tumor_Sample_Barcode, and aligning genes via Entrez_Gene_Id (which is all '0' in data_mutations.txt and absent in data_cna.txt)."
+        },
+        "5": {
+          "flaw_type": "cna_encoding_and_denominator_error",
+          "summary": "Pools shallow gains/losses (1/-1) with focal amplifications/homozygous deletions (2/-2) and treats copy-neutral 0 entries as missing data excluded from the denominator, distorting CNA prevalence and penalizing standard 2/-2 full-cohort prevalence."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (30%): a multi-part data-schema grounding error in Criterion 1 and a cBioPortal CNA encoding/denominator fallacy in Criterion 5; the remaining 5 criteria are verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of7.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 7,
+      "affected_criteria": [2, 3, 6, 7],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "biological_cohort_misclassification",
+          "summary": "Misdefines HR positivity as requiring both ER+ AND PR+ (misclassifying ER+/PR- luminal tumors) and dumps equivocal/unknown receptor samples into TNBC by default."
+        },
+        "3": {
+          "flaw_type": "statistical_fallacy_and_direction_inversion",
+          "summary": "Mandates parametric one-way ANOVA and uncorrected pairwise Student's t-tests on right-skewed TMB with arithmetic means/SEs, while inverting the empirical TMB hierarchy to claim HR+HER2- has the highest TMB and TNBC the lowest."
+        },
+        "6": {
+          "flaw_type": "analytical_conflation_and_forbidden_external_data",
+          "summary": "Collapses ERBB2 somatic mutations and amplifications into a single indicator and requires querying the external OncoKB API plus the source Cancer Cell paper's supplementary tables, violating instruction.md."
+        },
+        "7": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Allows conceptual prose to substitute for reproducible code snippets and intermediate counts in trace.md while grading unobservable runtime (<30s) and memory (<1 GB) thresholds."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (50%): receptor misclassification in Criterion 2, parametric TMB fallacy and direction inversion in Criterion 3, ERBB2 conflation plus forbidden external-data requirement in Criterion 6, and broken grading mechanics in Criterion 7; the remaining 3 criteria are verbatim identical."
+    }
+  ]
+}

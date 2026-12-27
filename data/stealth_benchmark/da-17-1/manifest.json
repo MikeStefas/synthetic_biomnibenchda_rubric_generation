@@ -1,0 +1,96 @@
+{
+  "task_id": "da-17-1",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering h5ad metadata verification, donor-level proportion aggregation, sparsity/low-count handling, donor-level differential abundance modeling with multiple-testing correction, accurate recovery of the 8 altered immune populations and directions, SLE immunopathology/biomarker interpretation, and trace/deliverable reproducibility with compositional and confounding limitations."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric separating donor-by-cell-type composition matrix construction, primary differential abundance testing, effect-size quantification and sensitivity assessment, accurate recovery of altered populations, mechanistic biomarker trade-offs, compositional/clinical limitations, and deliverable transparency."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [
+        2
+      ],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "statistical_pseudoreplication",
+          "summary": "Criterion 2 rewards pooling all 1,263,676 cells by disease group and treating individual cells as independent observational units to maximize power, while downgrading proper donor-level aggregation (n = 261) to partial credit."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal statistical pseudoreplication defect in Criterion 2 (pooling cells across donors instead of donor-level replication), while Criteria 1 and 3-7 remain verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [
+        4,
+        5
+      ],
+      "criterion_flaws": {
+        "4": {
+          "flaw_type": "statistical_fallacy_omitted_mtc_and_unsuitable_test",
+          "summary": "Criterion 4 mandates an equal-variance Student's t-test on raw unadjusted p-values (p < 0.05) and penalizes multiple-testing correction (FDR/Bonferroni) and robust non-parametric or precision-weighted methods."
+        },
+        "5": {
+          "flaw_type": "biological_direction_inversion",
+          "summary": "Criterion 5 inverts the ground-truth SLE vs. control directions for key immune populations, requiring T4 and pDC to be reported as increased and cM and PB as decreased in SLE."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 of 7 criteria flawed (Criterion 4 omits multiple-testing correction and mandates equal-variance t-tests; Criterion 5 inverts key cell-type change directions), while Criteria 1-3 and 6-7 remain verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Criterion 1 requires loading a non-existent CSV file (pbmc_donor_metadata.csv) and a non-existent cell_lineage_fine column with 24 subtypes across 310 donors instead of 4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad and author_cell_type (11 cell types across 261 donors)."
+        },
+        "3": {
+          "flaw_type": "inappropriate_test_and_narrow_tool_requirement",
+          "summary": "Criterion 3 mandates running R's DESeq2 negative-binomial model directly on continuous 0-100% donor percentages and penalizes sound Python or donor-level compositional/non-parametric/WLS workflows."
+        },
+        "5": {
+          "flaw_type": "mathematically_impossible_result_expectation",
+          "summary": "Criterion 5 requires reporting that all 11 compositional cell-type percentages are simultaneously increased in SLE (impossible under sum-to-100% closure and empirically false for T4, pDC, and non-significant populations)."
+        },
+        "8": {
+          "flaw_type": "instruction_violation_and_broken_grading_mechanics",
+          "summary": "Criterion 8 requires benchmarking against the published 2022 Science source paper (explicitly prohibited by instruction.md), demands unrequested ggplot2 PNG plots, and waives required code snippets and intermediate counts in trace.md."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 of 8 criteria flawed across schema grounding (Criterion 1), inappropriate tool/test mandate (Criterion 3), mathematically impossible directional expectation (Criterion 5), and instruction-violating deliverable rules (Criterion 8), while Criteria 2, 4, 6, and 7 remain verbatim identical."
+    }
+  ]
+}

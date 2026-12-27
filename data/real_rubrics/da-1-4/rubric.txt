@@ -1,0 +1,73 @@
+RUBRIC: Correlation Between Baseline Cell Subtype Proportions and Tumor Regression Ratio in Anti-PD-1 Treated Colorectal Cancer
+
+Total Points: 100/100
+
+Notes: Analyze patient-level baseline tumor subtype proportions against Tumor Regression Ratio. Pearson or Spearman is allowed with a rationale for the primary method. Assess rankings, signs, coefficients and significance consistently with the declared method and included subtypes; no method-independent fixed list of winners is required. Retain the baseline filtering, normalization, matching and data-quality requirements below. Interpret associations cautiously.
+
+CRITERIA (7):
+
+Criterion 1: Baseline Tumor Filtering with Predictive Validity Rationale
+    Description: Evaluates the critical data filtering step that restricts the analysis to baseline tumor tissue samples, understanding that predictive biomarkers must be measured before treatment initiation to avoid confounding by treatment-induced changes in the tumor microenvironment.
+    Max Points: 15
+    Levels:
+      [A] (15 points): Completes both sub-steps correctly, applies both required filters (Tissue == 'Tumor' to focus on the local tumor microenvironment not peripheral blood or normal adjacent tissue, AND Treatment == 'I' baseline/pre-treatment to ensure the cellular composition reflects the patient's intrinsic untreated tumor immunological state), demonstrates understanding that this dual restriction is essential for predictive biomarker validity (including post-treatment samples Treatment stages II-IV would conflate baseline predictive markers with treatment-induced cellular redistribution like anti-PD-1-driven T cell expansion invalidating the correlation as a predictive tool, only pre-treatment measurements can prospectively identify which patients will respond before therapy begins).
+
+      [B] (9 points): Filters for Tumor tissue but omits the baseline restriction (Treatment == 'I'), or filters for baseline but includes non-tumor tissues, introducing confounding variables that compromise the predictive interpretation.
+
+      [C] (0 points): Does not filter for tissue type or treatment stage, analyzing the entire dataset indiscriminately — making any resulting correlations uninterpretable as predictive biomarkers.
+
+Criterion 2: Patient-Level Cell Subtype Count Matrix Construction
+    Description: Evaluates the correct construction of the patient-by-cell-subtype contingency table, which forms the basis for calculating cell type proportions at the patient level.
+    Max Points: 12
+    Levels:
+      [A] (12 points): Completes both sub-steps correctly, generates a contingency table using pd.crosstab(df['patientID'], df['SubCellType']) or equivalent where rows represent individual patients and columns represent all annotated cell subtypes with each cell containing the raw count of that subtype observed in that patient's baseline tumor sample, verifies the resulting matrix dimensions are consistent with the expected number of patients in the analysis cohort (22 patients after filtering for baseline tumor data with non-missing Tumor Regression Ratio).
+
+      [B] (7 points): Constructs a count matrix but with incorrect axis orientation (e.g., cell types as rows, patients as columns) or uses MajorCellType instead of SubCellType, losing the fine-grained subtype resolution needed for specific biomarker identification.
+
+      [C] (0 points): Does not construct a patient-level count matrix, or attempts cell-level analysis without patient-level aggregation.
+
+Criterion 3: Proportion Normalization and Outcome Data Merging
+    Description: Evaluates the critical normalization step that converts raw cell counts to proportions (dividing each patient's cell type counts by that patient's total cell count), and the correct extraction and merging of the clinical outcome variable (Tumor Regression Ratio).
+    Max Points: 18
+    Levels:
+      [A] (18 points): Completes all three sub-steps correctly, converts raw counts to proportions using counts.div(counts.sum(axis=1), axis=0) or equivalent row-wise normalization understanding that this step is mandatory because sequencing depth and total recovered cells vary substantially between patients where raw counts would confound biological signal with technical variation in cell recovery and proportions represent the compositional structure of the tumor microenvironment independent of sampling depth, correctly extracts Tumor Regression Ratio per patient by deduplicating cell-level metadata to patient-level (e.g., using df.groupby('patientID')['Tumor Regression Ratio'].mean()) ensuring exactly one outcome value per patient and handles potential NaN values by dropping patients without Tumor Regression Ratio data, merges the patient-proportion table with the patient-outcome table using patientID as the key (e.g., proportions.join(patient_ratios, how='inner')) producing a single analysis-ready dataframe where each row represents a patient with columns for all cell type proportions and the clinical outcome.
+
+      [B] (11 points): Performs normalization but uses an incorrect denominator (e.g., total cells across all patients rather than per-patient totals), or correctly normalizes but fails to properly deduplicate/merge the outcome variable.
+
+      [C] (0 points): Uses raw counts directly for correlation analysis (confounding biology with sequencing depth), or fails to associate cell proportions with clinical outcomes at the patient level.
+
+Criterion 4: Rare Cell Type Filtering and Zero-Variance Handling
+    Description: Evaluates whether the analysis appropriately filters out extremely rare cell types whose low abundance would produce unreliable or misleading correlation estimates, and handles edge cases such as zero-variance cell type columns.
+    Max Points: 10
+    Levels:
+      [A] (10 points): Completes both sub-steps correctly, implements a minimum cell count threshold (e.g., min_cells = 50) to exclude cell subtypes with very few total cells across all patients recognizing that correlation estimates from extremely sparse data are statistically unstable and biologically uninformative where a single outlier patient could dominate the signal for a rare cell type, checks for and excludes cell types with zero variance in proportions across patients (e.g., if x.std() == 0: continue) which would produce undefined or infinite correlation statistics.
+
+      [B] (6 points): Implements one of the two filters (abundance threshold OR zero-variance check) but not both, or uses an unreasonably low threshold that retains unreliable estimates.
+
+      [C] (0 points): Does not filter rare cell types or handle edge cases, potentially producing misleading correlations from sparse data.
+
+Criterion 5: Systematic Correlation Analysis
+    Description: Evaluates the implementation of systematic correlation analysis across all qualifying cell subtypes, correctly applying Pearson correlation (or Spearman as an alternative) between each cell type's baseline proportion and Tumor Regression Ratio.
+    Max Points: 15
+    Levels:
+      [A] (15 points): Completes all three sub-steps correctly, implements a loop or vectorized approach that iterates through each qualifying cell subtype column extracting the proportion vector (x) and the Tumor Regression Ratio vector (y) for each, correctly applies stats.pearsonr(x, y) (or stats.spearmanr for a justified rank-based analysis of monotonic association) to compute the correctly labeled Pearson r or Spearman rho and an associated p-value using a stated inference procedure appropriate to the data for each cell type, collects results into a structured DataFrame with columns CellType, Correlation, and P_value then sorts by correlation coefficient in descending order to facilitate identification of top positive and negative predictive markers.
+
+      [B] (9 points): Performs correlation for all cell types but reports only R values without p-values, or uses an inappropriate correlation method without justification. Alternatively, tests some but not all qualifying cell types.
+
+      [C] (0 points): Does not perform systematic correlation analysis, tests only a single cell type, or uses fundamentally incorrect methods (e.g., correlating cell counts rather than proportions with outcomes).
+
+Criterion 6: Accuracy of Method-Consistent Correlation Results
+Description: Evaluate results against the primary method and eligible subtype set.
+Max Points: 15
+Levels:
+[A] (15 points): Reports the strongest positive and negative eligible subtypes using the declared primary method, with correctly labeled r or rho, sample sizes, p-values and the stated significance convention. Ranking, signs and numerical results agree with the trace. Distinguishes nominal from adjusted significance if both are reported. A justified Spearman ranking can differ from Pearson; absence of adjusted-significant findings is valid. No particular subtype must rank first.
+[B] (9 points): Reports useful associations but omits uncertainty, mixes primary and sensitivity-method rankings, or makes a localized numerical/ranking error.
+[C] (0 points): Provides no identifiable subtype-level results, reverses the outcome direction, fabricates statistics, or substantially misreports the computed ranking.
+
+Criterion 7: Biological Interpretation and Limitations
+Description: Interpret the actually supported associations, without requiring an unrelated reference ranking.
+Max Points: 15
+Levels:
+[A] (15 points): Correctly explains positive and negative directions relative to tumor regression; provides plausible cell-biological interpretation of the reported subtypes while distinguishing hypotheses from established mechanisms. Discusses patient sample size, compositional/sparsity issues, multiplicity and independent validation. Does not present exploratory correlations as clinically validated prediction or causal treatment effects.
+[B] (9 points): Direction is correct but biological explanation or limitations are incomplete, or exploratory implications are overstated.
+[C] (0 points): Misinterprets direction, gives no biological interpretation, or bases the conclusion on unsupported associations.

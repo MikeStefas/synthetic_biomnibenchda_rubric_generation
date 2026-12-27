@@ -1,0 +1,74 @@
+# Rubric for DA-9-2: DC-Related Survival Biomarkers in Sotigalimab Plus Chemotherapy
+
+Question: Which dendritic cell-related readouts, measured at baseline or early on treatment, are associated with survival benefit (>1 year) in patients receiving sotigalimab plus chemotherapy? Explain how these findings validate or refine the therapeutic hypothesis for CD40 agonist therapy.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a complete survival association analysis using DC population frequencies from CyTOF data in Arm B2 (sotigalimab + chemotherapy). The workflow requires: (1) loading 3 CSV files — CyTOF populations (1633x3), metadata (509x4), clinical (108x29), (2) merging CyTOF with metadata on sample.id, then with clinical on Deidentified.ID, filtering to Arm B2, (3) separating two measurement scales (%leuk and %par), (4) filtering to 5 DC populations by keyword across 3 timepoints (C1D1: CD1C+CD141+ DC, CD40+ pDC; C1D15: CD141+ Cross Presenting DC, CD1c-CD141+ Cross Presenting DC; C2D1: Conventional DC), (5) stratifying patients by OS > 365 vs <= 365 days, (6) performing Mann-Whitney U tests with BH-FDR correction, (7) correctly finding ALL NULL results — no DC population reaches p<=0.05 in either scale (lowest p=0.232 for CD141+ Cross Presenting DC in %leuk).
+
+## Criteria (6):
+
+### Criterion 1: Data Loading and Integration
+Description: Evaluates correct loading and merging of all required datasets.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): (1) Loads NatureMed_CyTOF_select_cell_populations.csv (1633x3 long format with sample.id, value, paper.name), NatureMed_CyTOF_metadata.csv (509x4 with Deidentified.ID, sample.id, ms, timepoint.id), PICI0002_ph2_clinical.csv (108x29 with survival data). (2) Merges CyTOF with metadata on sample.id, then merges with clinical on Deidentified.ID. (3) Filters to sotigalimab + chemotherapy arm (Arm == "B2"). (4) Verifies merge success and cohort sizes.
+- [B] (8 points): Loads and merges datasets but with issues: uses wrong join key, includes wrong treatment arm initially, or minor identifier issues that are corrected.
+- [C] (0 points): Incorrect dataset usage, fails to merge datasets, or inclusion of wrong treatment arm without correction.
+
+
+### Criterion 2: Measurement Scale Separation
+Description: Evaluates correct separation and independent analysis of %leukocytes and %parent measurement scales.
+
+Max Points: 10
+
+Levels:
+- [A] (10 points): (1) Separates two measurement scales: "Blood: CyTOF %leuk" (% of leukocytes) and "Blood: CyTOF %par" (% of parent) into independent analysis datasets. (2) Analyzes both scales independently with separate statistical tests. (3) Reports results for each scale separately.
+- [B] (5 points): Acknowledges two scales exist but only analyzes one, or mixes scales in analysis without clear separation.
+- [C] (0 points): Does not recognize measurement scales, mixes %leuk and %par data inappropriately, or analyzes only one scale without acknowledging the other.
+
+
+### Criterion 3: DC Population Identification and Survival Stratification
+Description: Evaluates correct filtering to DC populations and binary survival group definition.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): (1) Filters to DC populations using keyword match ("DC" in paper.name), identifying 5 DC populations across 3 timepoints: CD1C+ CD141+ DC (% of leukocytes) at C1D1, CD40+ pDC (% of pDC) at C1D1, CD141+ Cross Presenting DC at C1D15, CD1c-CD141+ Cross Presenting DC at C1D15, Conventional DC at C2D1. (2) Creates binary survival variable: OS > 365 days (long survivors) vs OS <= 365 days (short survivors). (3) Converts clinical.observation.os to numeric, handles missing values. (4) Verifies sufficient observations per group (>= 2) before testing.
+- [B] (8 points): Identifies most DC populations but misses one, uses incorrect survival cutoff, or doesn't verify sample sizes per group.
+- [C] (0 points): Filters to non-DC populations, misdefines survival groups, or does not address survival stratification.
+
+
+### Criterion 4: Statistical Testing Methodology
+Description: Evaluates correct implementation of nonparametric testing with effect size calculation and multiple testing correction.
+
+Max Points: 20
+
+Levels:
+- [A] (20 points): (1) Uses Mann-Whitney U test (Wilcoxon rank-sum, two-sided) to compare DC frequency distributions between long and short survivors. (2) Calculates median frequency for each survival group. (3) Calculates log2 fold-change (median_long / median_short with pseudocount for zeros). (4) Determines direction (higher_in: ">365" or "<=365"). (5) Reports nominal p-values. (6) Applies BH-FDR correction across all tested DC populations to compute q-values. (7) Defines significance thresholds (p <= 0.05 nominal, q <= 0.10 FDR-adjusted). (8) Records sample sizes per group (n_long, n_short) for each test.
+- [B] (10 points): Performs nonparametric testing but with issues: uses t-test instead of Mann-Whitney U, no log2FC calculation, no BH-FDR correction, or incomplete reporting of statistics.
+- [C] (0 points): Inappropriate statistical approach, incorrect grouping, no hypothesis testing, or results unrelated to survival association.
+
+
+### Criterion 5: Results Accuracy and Null Findings Recognition
+Description: Evaluates correctness of reported results and explicit recognition of null findings.
+
+Max Points: 25
+
+Levels:
+- [A] (25 points): (1) Produces complete results tables for both %leuk and %par scales with: DC population name, timepoint, n_long, n_short, median_long, median_short, log2FC, direction, p-value, q-value. (2) Correctly reports that NO DC populations achieve statistical significance (0 of 5 at p<=0.05, 0 of 5 at q<=0.10) in either scale. (3) Reports specific p-values consistent with ground truth (%leuk scale): CD141+ Cross Presenting DC (p=0.232, lowest), Conventional DC (p=0.286), CD1C+CD141+ DC (p=0.304), CD1c-CD141+ Cross Presenting DC (p=0.776), CD40+ pDC (p=0.916). (4) Notes directional trends: most DC subsets show higher median in long survivors (>365) except CD40+ pDC which is higher in short survivors. (5) Reports summary counts (n tests performed, n passing each threshold).
+- [B] (13 points): Reports results but incomplete (missing p-values, q-values, or effect sizes), fails to explicitly state that NO populations are significant, or reports for only one measurement scale.
+- [C] (0 points): Claims significant associations where none exist, fabricates results, or missing results documentation.
+
+
+### Criterion 6: Interpretation and Limitations
+Description: Evaluates appropriate interpretation of null findings in the context of CD40 agonist therapy and study constraints.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): (1) States that DC subset frequency alone does not provide robust evidence for survival-associated biomarkers in this cohort. (2) Connects to CD40 mechanism: CD40 activation enhances DC maturation and antigen cross-presentation, but frequency may not capture functional activation state. (3) Provides plausible explanations for null findings: underpowered sample sizes (n per group typically 3-16), functional activation may be more informative than abundance, timing/assay constraints. (4) Acknowledges directional trends (cross-presenting DCs higher in long survivors) as exploratory without statistical support. (5) Avoids overclaiming or treating non-significant trends as validated.
+- [B] (8 points): States findings are not significant but interpretation is superficial, missing CD40 mechanism connection, or treats non-significant trends as meaningful without caveats.
+- [C] (0 points): Claims significant associations exist, ignores null findings, or no interpretation provided.

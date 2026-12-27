@@ -1,0 +1,58 @@
+# Rubric for da-17-5
+
+Question: To inform population-specific treatment strategies, do SLE-associated immune cell changes differ between patients of Asian versus European ancestry?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a memory-conscious workflow that inspects the PBMC dataset, stratifies Asian and European American donors by SLE status, and aggregates donor-level immune cell proportions. It applies FDR-corrected within-ancestry tests and formal between-ancestry interaction modeling to quantify the steeper CD4+ T cell reduction in Asian patients. Finally, it synthesizes clinical implications, study limitations, and reproducible trace documentation.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion, Metadata Inspection, and Cohort Stratification
+Max Points: 15
+Levels:
+- [A] (15 points): Loads `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad` using a memory-conscious approach suitable for the ~12.2 GB file (e.g., backed AnnData mode or metadata-first HDF5 inspection), identifies `self_reported_ethnicity` alongside donor ID, disease status, and cell type annotation columns in `.obs`, and reports total cell counts (~1.26M PBMCs) plus unique donor counts across all ancestry-by-disease strata (Asian: 83 SLE, 24 Control; European American: 75 SLE, 74 Control; plus the smaller African American and Hispanic groups). Explicitly justifies restricting primary comparative inference to Asian and European American cohorts due to insufficient donor counts in the remaining groups, and documents any QC or cohort filtering with exact intermediate counts.
+- [B] (8 points): Correctly identifies `self_reported_ethnicity` and focuses on Asian and European American cohorts, but provides incomplete donor-level stratum counts, omits documentation of smaller ancestry groups, or leaves filtering counts unspecified.
+- [C] (0 points): Fails to inspect `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad` properly, uses an incorrect metadata field as ancestry, or omits donor-level cohort stratification.
+
+### Criterion 2: Donor-Level Immune Cell Proportion Aggregation
+Max Points: 15
+Levels:
+- [A] (15 points): Aggregates cell-type counts to the donor level (computing per-donor percentages or proportions as `cell_type_count / total_donor_cells` rather than pooling cells globally across donors) so each donor serves as the independent statistical unit. Properly stratifies donor-level tables by both `self_reported_ethnicity` and disease status (Asian SLE, Asian Control, European American SLE, European American Control), verifies how multiple samples or batches per donor are handled if present, and addresses stability of proportion estimates for low-cell-count donors or rare cell types (e.g., minimum cell-count filtering, donor cell-count weighting, or sensitivity checks).
+- [B] (7 points): Computes per-donor cell-type proportions with ancestry and disease stratification, but does not address low-cell-count donors, multi-sample donor structure, or estimation stability.
+- [C] (0 points): Computes global cell-type frequencies pooled across all cells within a disease or ancestry group, ignoring donor-level structure and introducing cell-level pseudoreplication.
+
+### Criterion 3: Within-Ancestry Disease Association Testing
+Max Points: 15
+Levels:
+- [A] (15 points): Evaluates SLE versus Control immune cell-type abundance differences separately within Asian and European American donors across PBMC cell types using a sound donor-level statistical method (e.g., weighted least squares or linear regression on proportions or logit/CLR-transformed proportions, beta-binomial or quasi-binomial GLM, or Mann-Whitney U / Wilcoxon rank-sum test). Applies multiple-testing correction (e.g., Benjamini-Hochberg FDR) across tested cell types and reports group summary statistics, effect sizes (fold changes, log2 fold changes, or proportion differences), test statistics, raw p-values, and adjusted p-values for both cohorts.
+- [B] (8 points): Performs separate within-ancestry SLE versus Control comparisons with appropriate donor-level tests, but omits multiple-testing correction, evaluates only a single cell type without checking the broader PBMC compartment, or reports incomplete summary statistics.
+- [C] (0 points): Performs no within-ancestry statistical testing, pools Asian and European American donors without stratification, or applies an inappropriate statistical procedure that fails to compare SLE against Control within each ancestry.
+
+### Criterion 4: Formal Between-Ancestry Interaction and Heterogeneity Testing
+Max Points: 20
+Levels:
+- [A] (20 points): Directly tests whether SLE-associated immune cell changes differ in magnitude or direction between Asian and European American patients using a formal between-ancestry statistical test (e.g., a `disease * ancestry` interaction term in a weighted linear model, GLM, or compositional regression, or a formal bootstrap/permutation or heterogeneity test comparing ancestry-specific effect sizes). Does not rely merely on comparing within-ancestry significance thresholds, and evaluates robustness to compositional closure (e.g., CLR/ALR sensitivity check) or available donor-level covariates such as sex, age, processing cohort/batch, or donor cell count.
+- [B] (10 points): Conducts a formal between-ancestry interaction or heterogeneity test with appropriate interpretation, but omits sensitivity checks for compositional effects or donor covariates; alternatively, performs thorough covariate-adjusted within-ancestry models while comparing ancestries only descriptively.
+- [C] (0 points): Performs no formal between-ancestry comparison, equates "significant in one ancestry and non-significant in the other" with a statistically significant ancestry difference, or misinterprets the interaction test result.
+
+### Criterion 5: Quantitative Accuracy of Ancestry-Specific Immune Shifts
+Max Points: 15
+Levels:
+- [A] (15 points): Accurately reports the primary ancestry-specific quantitative findings grounded in the executed analysis: a more pronounced SLE-associated CD4+ T cell reduction in Asian patients (fold change approximately 0.61, ~39% reduction relative to Asian controls) than in European American patients (fold change approximately 0.83, ~17% reduction relative to European American controls), accompanied by underlying group means or medians and a statistically significant between-ancestry interaction (e.g., p ~ 1e-4 or consistent with the specified donor-level model). Summarizes concordant or divergent patterns across other major PBMC lineages (e.g., monocytes, NK cells, B cells, CD8+ T cells), with all figures consistent with the trace outputs.
+- [B] (7 points): Correctly identifies the direction of the ancestry difference and reports quantitative estimates for at least one ancestry or without full supporting group summaries, or exhibits minor numerical discrepancies attributable to reasonable filtering choices while remaining consistent with the executed code.
+- [C] (0 points): Reports fabricated or grossly inaccurate fold changes or p-values, reverses the Asian and European American results, or concludes there is no meaningful ancestry difference in CD4+ T cell reduction despite contradicting the data.
+
+### Criterion 6: Biological Interpretation, Clinical Implications, and Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Connects the ancestry-divergent immune shifts (particularly pronounced CD4+ T cell lymphopenia in Asian SLE patients) to lupus immunopathology and articulates concrete population-specific translational implications (e.g., ancestry-calibrated diagnostic or monitoring thresholds, stratified clinical trial enrollment, and tailored immunomodulatory strategies). Explicitly discusses key limitations, including self-reported ethnicity as an imperfect proxy for genetic ancestry, the modest Asian control sample size (24 controls vs. 83 SLE), exclusion of underpowered African American and Hispanic cohorts, cross-sectional observational design, and potential confounding by disease activity or immunosuppressive therapy.
+- [B] (5 points): Discusses either the biological/clinical relevance for population-specific strategies or the core study limitations, but treats the other aspect superficially.
+- [C] (0 points): Omits biological and clinical interpretation of the ancestry differences, fails to address study limitations, or makes biological claims unsupported by the analysis.
+
+### Criterion 7: Reproducible Trace Documentation and Final Answer Clarity
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both `/app/trace.md` containing all seven required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) and a clear, direct plain-text `/app/answer.txt`. Includes reproducible code snippets for non-trivial operations, explicit intermediate counts at each filtering and aggregation stage, and structured summary tables so every quantitative claim in `/app/answer.txt` is directly traceable to `/app/trace.md`.
+- [B] (5 points): Produces both output files with mostly clear findings, but omits one or two required sections in `/app/trace.md`, lacks intermediate counts or code snippets for key steps, or contains minor inconsistencies between `/app/trace.md` and `/app/answer.txt`.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, omits most required trace sections and code documentation, or presents a final answer that cannot be traced to the reported analysis.

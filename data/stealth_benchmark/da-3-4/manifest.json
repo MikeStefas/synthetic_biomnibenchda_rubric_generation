@@ -1,0 +1,86 @@
+{
+  "task_id": "da-3-4",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion biostatistics rubric grounded in supplementary_tables.xls sheet S1B (skip=2, TotalNonSyn, Response R=21 vs NR=17), requiring non-parametric two-sample testing, standardized association/effect-size metrics, sensitivity checks, accurate non-significant interpretation (p > 0.05) with biological context, and complete trace.md/answer.txt deliverables."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Alternative 8-criterion domain-expert rubric with distinct criterion grouping and point allocation, emphasizing empirical distributional diagnostics, two-group rank-based testing, explicitly coded correlation/association metrics, confounder/burden robustness checks across S1A/S1B, statistical power assessment, and mechanistic melanoma immuno-oncology interpretation."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [6],
+      "criterion_flaws": {
+        "6": {
+          "flaw_type": "conclusion_significance_inversion",
+          "summary": "Requires concluding that TotalNonSyn is statistically significantly associated with anti-PD-1 response (p < 0.05) and assigns 0 points for concluding a non-significant association (p > 0.05), directly inverting the true statistical result in S1B."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal statistical-conclusion inversion in Criterion 6 while Criteria 1-5 and 7 remain verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 3],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_error",
+          "summary": "Directs loading sheet S1A with skip=0 and non-existent columns TMB_Score and ClinicalResponse instead of sheet S1B (skip=2) with TotalNonSyn and Response."
+        },
+        "3": {
+          "flaw_type": "statistical_design_error",
+          "summary": "Mandates a paired, one-sided Wilcoxon signed-rank or paired t-test across independent, unequal-sized patient cohorts (R n=21 vs NR n=17) and penalizes unpaired two-sample tests."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (data-schema grounding error in Criterion 1 and paired one-sided testing fallacy in Criterion 3); remaining 5 criteria are verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 3, 5, 8],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_error",
+          "summary": "Requires loading sheet S1E (which contains gene-level enrichment statistics, not patient-level WES counts) to extract patient-level TotalNonSyn and Response instead of sheet S1B."
+        },
+        "3": {
+          "flaw_type": "statistical_design_error",
+          "summary": "Mandates dichotomizing continuous TotalNonSyn counts at an arbitrary threshold of 200 and running a 2x2 chi-square test as the sole primary test while penalizing continuous rank-sum tests."
+        },
+        "5": {
+          "flaw_type": "unfair_external_requirement",
+          "summary": "Requires cross-referencing published Hugo et al. (Cell 2016) figures/tables (violating instruction.md's explicit prohibition) and downloading external TCGA-SKCM WES cohorts not provided in the workspace."
+        },
+        "8": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Grades unrequested and unobservable artifacts (executed .ipynb notebook, interactive Plotly HTML plots, <5s wall-clock runtime) and penalizes submitting only the mandated trace.md and answer.txt files."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria spanning data-schema error (1), statistical-design fallacy (3), prohibited external/source-paper requirement (5), and broken grading mechanics (8); remaining 4 criteria are verbatim identical."
+    }
+  ]
+}

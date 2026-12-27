@@ -1,0 +1,86 @@
+{
+  "task_id": "da-5-1",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 8-criterion domain-expert rubric covering workbook ingestion and schema reconciliation (Table S3A and Table S2A/S2B), PDAC==1 dual-evidence filtering, druggability tier stratification and drug mapping, EssentialGenes therapeutic-window filtering, CancerTypeCount-informed ranking, PDAC biological/clinical rationale, methodological assumptions/limitations, and deliverable completeness."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 7-criterion translational-pharmacology rubric emphasizing multi-table preparation (Table S3A, Table S2A-S2D, optional Table S3B-S3D cis-driver context), combined dual-evidence and selectivity filtering, tier and modality/drug mapping, quantitative prioritization framework, mechanistic/repurposing rationale, assumptions/limitations, and trace/answer consistency."
+    },
+    {
+      "filename": "flawed_1fatal_1of8.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 8,
+      "affected_criteria": [4],
+      "criterion_flaws": {
+        "4": {
+          "flaw_type": "biological_sign_inversion",
+          "summary": "Inverts the biological meaning and filtering direction of EssentialGenes by requiring retention of pan-cancer essential genes (EssentialGenes == 1) and exclusion of cancer-selective genes (EssentialGenes == 0), rewarding toxic housekeeping genes over targets with a viable therapeutic window."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal biological/selectivity sign inversion in Criterion 4 (prioritizing pan-essential EssentialGenes == 1 targets instead of cancer-selective EssentialGenes == 0 targets); all other 7 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 5],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Misidentifies Table S3B (which is actually Mutant-vs-WT mutation cis-effect data per mmc3.xlsx Information) as the primary tumor-vs-normal proteomics table and asserts non-existent shared column/value schemas (Gene Symbol with a space and T1-T5 in Table S3A Tier)."
+        },
+        "5": {
+          "flaw_type": "unfair_external_requirement",
+          "summary": "Requires cross-checking shortlisted targets against the 2024 CPTAC Cell source paper's Figure 2 and live ClinicalTrials.gov API NCT queries, directly contradicting instruction.md's prohibition against consulting the source paper and figures."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 2 flawed criteria (30%): a data-schema/table-semantics grounding error in Criterion 1 and a prohibited source-paper/live-API requirement in Criterion 5; all other 5 criteria are verbatim identical to valid_2.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [2, 3, 5, 7],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Treats the binary PDAC indicator column in Table S3A as a continuous log2 fold-change requiring PDAC >= 1.5 and a Bonferroni-corrected two-sample t-test across the 8 binary cohort indicator columns."
+        },
+        "3": {
+          "flaw_type": "biological_sign_inversion",
+          "summary": "Inverts the druggability tier hierarchy by treating T5/Tier5 (surfaceome/exploratory) as the highest FDA-approved clinical tier and T1/Tier1 as early exploratory targets."
+        },
+        "5": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Allows a core quantitative deliverable (specific ranked PDAC target list and CancerTypeCount evidence) to pass on conceptual prose alone while grading subjective executive tone and formatting polish."
+        },
+        "7": {
+          "flaw_type": "unobservable_property_and_omission",
+          "summary": "Silently omits evaluation of the required Assumptions and Limitations sections from instruction.md and instead grades properties invisible in trace.md and answer.txt (git commit history, PEP-8 docstrings, and sub-2-second execution time)."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (50%): statistical/data-type fallacy in Criterion 2, druggability tier inversion in Criterion 3, broken conceptual-prose/subjective grading mechanics in Criterion 5, and unobservable-property grading plus silent omission of Assumptions/Limitations in Criterion 7; all other 4 criteria are verbatim identical to valid_1.txt."
+    }
+  ]
+}

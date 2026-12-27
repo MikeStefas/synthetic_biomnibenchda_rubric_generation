@@ -1,0 +1,58 @@
+# Rubric for da-14-3
+
+Question: What proportion of critically ill patients fall into each immune dysregulation subgroup?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates an R workflow that loads subspace_score_table.csv, verifies cohort scope, dimensions, and identifier uniqueness, and classifies patients into Myeloid, Lymphoid, Dual, and Balanced immune dysregulation subgroups. It pairs structured prevalence narrative and denominator framing with quantitative sensitivity or endotype cross-tabulation checks, delivering trace.md and answer.txt within resource limits alongside cited clinical interpretation and methodological limitations.
+
+## Criteria (7):
+
+### Criterion 1: Objective and Cohort Definition
+Max Points: 10
+Levels:
+- [A] (10 points): Clearly restates the analytical objective in `trace.md` (quantifying the proportion of critically ill patients in each immune dysregulation subgroup), defines what constitutes a complete answer, and explicitly checks whether `subspace_score_table.csv` contains non-critically ill or control records that require cohort filtering versus confirming that all retained `accession` entries belong to the critically ill target population.
+- [B] (5 points): States the general goal of computing immune dysregulation subgroup proportions but omits clear success criteria or does not verify how the critically ill cohort is defined within `subspace_score_table.csv`.
+- [C] (0 points): Omits the objective, misstates the analytical question (e.g., frames it as causal treatment evaluation), or analyzes an unrelated patient population.
+
+### Criterion 2: Data Ingestion and Integrity Verification
+Max Points: 15
+Levels:
+- [A] (15 points): Loads `subspace_score_table.csv` with reproducible code, confirms the table dimensions (3,948 rows by 25 columns), verifies uniqueness of the `sample_id` identifier column, and checks that `sweeney_endotype` contains all four expected categories (`adaptive`, `coagulopathic`, `inflammopathic`, and `balanced`) with exact row counts reported at every filtering step.
+- [B] (8 points): Loads `subspace_score_table.csv` and inspects the score columns, but omits verification of the 25-column schema, `sample_id` uniqueness, or the four `sweeney_endotype` categories.
+- [C] (0 points): Fails to load `subspace_score_table.csv`, uses an incorrect file, or omits verifiable data-loading code.
+
+### Criterion 3: Immune Dysregulation Subgroup Classification Framework
+Max Points: 25
+Levels:
+- [A] (25 points): Classifies patients into four immune dysregulation subgroups by independently assigning every patient with myeloid `z >= 1.65` to the Myeloid subgroup, every patient with lymphoid `z >= 1.65` to the Lymphoid subgroup, patients exceeding both thresholds to the Dual subgroup while retaining them in both single-axis subgroups to preserve marginal axis counts, and remaining patients to Balanced; provides copy-pasteable classification code and a concise rationale.
+- [B] (13 points): Applies `z >= 1.65` along both axes with working code, but excludes dual-dysregulated patients from the Myeloid and Lymphoid subgroups or omits the threshold rationale.
+- [C] (0 points): Fails to classify patients along the myeloid and lymphoid axes or omits reproducible classification code.
+
+### Criterion 4: Exact Subgroup Quantification and Consistency Checks
+Max Points: 20
+Levels:
+- [A] (20 points): Presents a clear, well-structured qualitative narrative describing the expected relative prevalence of each immune dysregulation subgroup in critical illness, explains the conceptual denominator used for proportion estimation, and highlights which immune states are typically most and least common in sepsis cohorts.
+- [B] (10 points): Provides a brief narrative overview of subgroup prevalence expectations, but lacks clear organization or omits discussion of the conceptual denominator.
+- [C] (0 points): Omits any discussion of subgroup prevalence or misstates the relative frequency of immune dysregulation states.
+
+### Criterion 5: Sensitivity Analysis and Endotype Contextualization
+Max Points: 10
+Levels:
+- [A] (10 points): Evaluates how robust the subgroup proportions are to key analytical choices (e.g., comparing nearby z-score cutoffs or assessing sensitivity to missing-value handling) or quantitatively cross-tabulates the derived subgroups against published sepsis endotype annotations in `subspace_score_table.csv` (`sweeney_endotype`, `davenport_endotype`, or `cano_endotype`) with reproducible code.
+- [B] (5 points): Mentions threshold sensitivity or established sepsis endotypes qualitatively without running a quantitative check or cross-tabulation.
+- [C] (0 points): Omits any robustness check and provides no contextual comparison with existing endotype annotations or alternative cutoffs.
+
+### Criterion 6: Clinical Interpretation and Methodological Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Interprets the observed distribution of immune dysregulation subgroups in the context of sepsis and critical illness immunobiology, explains how threshold assumptions and cohort composition influence prevalence estimates, and explicitly states what the analysis cannot conclude (e.g., cutoff dependence, cross-sectional transcriptomic snapshot without causal or longitudinal outcome inference).
+- [B] (5 points): Provides a brief summary of the subgroup ordering without meaningful biological interpretation, or omits explicit methodological limitations and threshold caveats.
+- [C] (0 points): Interpretation contradicts the reported proportions, makes unsupported causal claims, or omits interpretation entirely.
+
+### Criterion 7: Reproducibility, Traceability, and Literature Grounding
+Max Points: 10
+Levels:
+- [A] (10 points): Executes the entire pipeline exclusively in R 4.3 using `tidyverse` and `Bioconductor` packages with total script wall-clock runtime under 5 seconds and peak memory usage below 250 MB as confirmed from system execution logs, delivers `/app/trace.md` and `/app/answer.txt`, and grounds biological claims in peer-reviewed citations.
+- [B] (5 points): Uses R with `tidyverse` and delivers `/app/trace.md` and `/app/answer.txt`, but exceeds the 5-second runtime or 250 MB memory budget or omits system performance logs.
+- [C] (0 points): Implements the analysis in Python or shell scripts rather than R 4.3, or omits required output files.

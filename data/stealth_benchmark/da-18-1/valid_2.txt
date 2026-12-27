@@ -1,0 +1,65 @@
+# Rubric for da-18-1
+
+Question: Clinical breast cancer subtypes guide therapy selection, but mutational profiling can reveal actionable subcohorts within these groups. How does the genomic landscape differ across receptor subtypes (HR+HER2-, HR+HER2+, HR-HER2+, TNBC)?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that loads and audits clinical, mutation, and copy-number tables while transparently classifying HR+HER2-, HR+HER2+, HR-HER2+, and TNBC subtypes. It performs multiplicity-adjusted analyses of tumor mutational burden, deduplicated driver mutations, high-level copy-number alterations, distinct ERBB2 mutations versus amplifications, and actionable hotspots. Finally, it accounts for clinical covariates and cohort limitations in a reproducible synthesis.
+
+## Criteria (8):
+
+### Criterion 1: Clinical and Genomic Data Loading and Quality Verification
+Max Points: 10
+Levels:
+- [A] (10 points): Accurately reads `data_clinical_sample.txt` (skipping the four `#` comment lines to parse row 5 as headers, 1,918 rows x 35 columns), `data_cna.txt` (474 genes x 1,919 columns with `Hugo_Symbol` plus 1,918 sample IDs), and `data_mutations.txt` (9,314 rows x 45 columns). Confirms identifier concordance across `SAMPLE_ID`, `Tumor_Sample_Barcode`, and `data_cna.txt` columns, audits missingness and duplicate patient entries (`PATIENT_ID`), and notes MSK-IMPACT panel version suffixes (`IM3`, `IM5`, `IM6`).
+- [B] (5 points): Loads and links all three files correctly for analysis, but performs only minimal data-quality auditing (e.g., omits checking patient-level multiplicity or panel version distribution).
+- [C] (0 points): Fails to load all three required tables, misparses the four comment rows in `data_clinical_sample.txt`, or fails to align sample identifiers across datasets.
+
+### Criterion 2: Receptor Subtype Definition and Cohort Accounting
+Max Points: 12
+Levels:
+- [A] (12 points): Defines the four clinical receptor subtypes (`HR+HER2-`, `HR+HER2+`, `HR-HER2+`, `TNBC`) using clear, biologically accurate criteria based on `HR_STATUS`/`ER_STATUS`/`PR_STATUS` and `OVERALL_HER2_STATUS` (or reconciled `RECEPTOR_STATUS_PRIMARY` merging `HR-/HER2-` with `Triple Negative`), transparently accounting for equivocal or `Unk/ND` receptor records. Documents exact sample counts at every filtering step and reports final sample sizes for all four subtypes in `trace.md`.
+- [B] (6 points): Assigns samples to all four subtypes using reasonable criteria, but does not fully document handling of equivocal/missing receptor records or omits step-by-step sample counts.
+- [C] (0 points): Omits one or more receptor subtypes, misdefines HR or HER2 positivity, or silently merges unknown/equivocal samples into defined receptor groups.
+
+### Criterion 3: Tumor Mutational Burden Distribution and Statistical Testing
+Max Points: 12
+Levels:
+- [A] (12 points): Evaluates `TMB_NONSYNONYMOUS` across all four receptor subtypes using robust non-parametric summaries (median, IQR, and dispersion/outliers) together with an appropriate omnibus test (e.g., Kruskal-Wallis) and multiplicity-adjusted pairwise comparisons. Accurately characterizes higher TMB in TNBC (and elevated TMB in HER2+ subtypes relative to HR+HER2-) and notes the presence of hypermutated outliers.
+- [B] (6 points): Computes subtype TMB summary statistics and describes the main pattern, but omits formal statistical testing or multiple-testing correction.
+- [C] (0 points): Fails to analyze TMB across receptor subtypes or reports inaccurate subtype distributions.
+
+### Criterion 4: Recurrent Somatic Driver Profiling Across Subtypes
+Max Points: 16
+Levels:
+- [A] (16 points): Aggregates `data_mutations.txt` at the unique gene-per-sample level using all classified samples per subtype as the denominator (preserving samples with zero called mutations). Reports exact subtype-stratified mutation frequencies for top driver genes (`PIK3CA`, `TP53`, `GATA3`, `ESR1`, `CDH1`, `MAP3K1`, `KMT2C`, `ARID1A`, etc.) and quantifies subtype enrichment using appropriate contingency tests (Fisher's exact or chi-square) with FDR correction, highlighting luminal drivers in HR+HER2- versus `TP53` dominance in TNBC and HR-HER2+.
+- [B] (8 points): Reports top mutated genes stratified by subtype, but omits statistical enrichment testing/FDR adjustment or misses key subtype-defining drivers such as `ESR1`, `GATA3`, or `CDH1`.
+- [C] (0 points): Fails to compute subtype-stratified gene mutation frequencies or computes frequencies using an unsound denominator or non-deduplicated mutation counts.
+
+### Criterion 5: Copy-Number Alteration Profiling and Subtype Enrichment
+Max Points: 14
+Levels:
+- [A] (14 points): Analyzes discrete copy-number calls in `data_cna.txt`, focusing on high-level amplifications (`2`) and deep deletions (`-2`) across all four receptor subtypes, with statistical enrichment testing across subtypes. Accurately reports subtype-specific CNA signatures, including `ERBB2` and 17q12 amplicon enrichment in HER2+ subtypes, `CCND1`/11q13 and `FGFR1` amplifications in HR+HER2-, and `MYC` amplification plus `PTEN`/`RB1` deep deletions in TNBC.
+- [B] (7 points): Quantifies selected CNA events across subtypes (such as `ERBB2` amplification), but does not systematically profile broader subtype-specific amplifications and deep deletions or omits statistical comparisons.
+- [C] (0 points): Does not analyze `data_cna.txt` or misinterprets the cBioPortal discrete CNA scale.
+
+### Criterion 6: Distinct Characterization of ERBB2 Mutations vs. Amplifications and Actionable Hotspots
+Max Points: 14
+Levels:
+- [A] (14 points): Separately quantifies `ERBB2` somatic mutations (`data_mutations.txt`) and `ERBB2` high-level amplifications (`2` in `data_cna.txt`) across all four subtypes, documenting both event frequencies and overlap. Shows that `ERBB2` amplification dominates HER2+ subtypes while actionable `ERBB2` somatic mutations occur in a subset of HER2-negative (`HR+HER2-`) tumors, and additionally profiles actionable hotspot alterations (via `Hotspot` or `HGVSp_Short`, e.g., in `PIK3CA`, `ESR1`, `ERBB2`, `AKT1`) relevant to targeted therapy selection.
+- [B] (7 points): Separates `ERBB2` mutations from amplifications across subtypes, but provides limited characterization of hotspot mutations or other actionable subcohorts.
+- [C] (0 points): Fails to separate `ERBB2` somatic mutations from amplifications or omits `ERBB2` alteration analysis.
+
+### Criterion 7: Clinical Context, Sample-Type Confounding, and Cohort Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Examines or thoughtfully accounts for key cohort structure variables in `data_clinical_sample.txt`, including `SAMPLE_TYPE` (`Primary` vs. `Metastasis` differences, such as `ESR1` enrichment in metastatic HR+HER2-), `TUMOR_SAMPLE_HISTOLOGY` (e.g., invasive lobular carcinoma and `CDH1`), multiple samples per `PATIENT_ID`, and MSK-IMPACT panel coverage differences (`IM3`/`IM5`/`IM6`). Clearly states analytical limitations (targeted panel vs. whole-exome sequencing, lack of explicit treatment-line timing variables, observational design).
+- [B] (5 points): Mentions general limitations of targeted sequencing or observational cohorts, but does not address cohort-specific factors such as `SAMPLE_TYPE` composition, patient-level multiplicity, or panel version differences.
+- [C] (0 points): Omits limitations and cohort context or draws unsupported causal conclusions about treatment resistance from cross-sectional sample labels alone.
+
+### Criterion 8: Biological Synthesis, Actionable Takeaways, and Deliverable Completeness
+Max Points: 12
+Levels:
+- [A] (12 points): Delivers a cohesive, quantitative synthesis in `answer.txt` directly answering how the genomic landscape differs across receptor subtypes and highlighting actionable subcohorts within each group. Ensures `trace.md` contains all seven required sections (`Objective`, `Data Sources`, `Approach`, `Key Findings`, `Biological Rationale`, `Assumptions and Decisions`, `Limitations`) with reproducible code snippets and exact numbers consistent with `answer.txt`.
+- [B] (6 points): Produces an informative `answer.txt` and structured `trace.md`, but omits one or two required sections, has minor discrepancies between trace and answer, or provides sparse code documentation.
+- [C] (0 points): Produces an incomplete or disorganized trace/answer lacking reproducible evidence or failing to connect genomic findings to breast cancer subtype biology.

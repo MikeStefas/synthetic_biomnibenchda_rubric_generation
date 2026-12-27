@@ -1,0 +1,58 @@
+# Rubric for da-20-1
+
+Question: To validate our primary cell screening platform before compound profiling, do the four primary cell types show distinct or overlapping baseline transcriptional signatures, and which cell types are most similar to each other?
+
+Total Points: 100
+
+Notes: A full-score answer aligns all 17,712 samples across every sample type, evaluates sequencing quality and plate confounders, and normalizes counts with gene filtering. Using unsupervised dimensionality reduction, clustering, and pairwise metrics, it quantitatively establishes four distinct baseline cell signatures with aortic smooth muscle cells and skeletal muscle myoblasts most similar. Dataset marker genes, lineage biology, assumptions, and limitations complete the trace and answer files.
+
+## Criteria (7):
+
+### Criterion 1: Baseline Control Cohort Isolation and Matrix Alignment
+Max Points: 15
+Levels:
+- [A] (15 points): Loads `Metadata.csv` (17,712 rows, 28 columns) and `GDPx2-GeneCounts.h5`, retains the complete cohort across all `sample_type` categories (`library`, `Ginkgo Neg Control - DMSO`, `Ginkgo Pos Control - Brefeldin-A`, `Ginkgo Pos Control - Dexamethasone`, and `Ginkgo Pos Control - Trichostatin A`) to maximize statistical power and sample size when estimating each `cell_line` baseline transcriptional signature, checks for duplicate `sample_id` entries, aligns all 17,712 `sample_id` columns between `Metadata.csv` and `GDPx2-GeneCounts.h5`, and reports exact sample counts per `cell_line` (`human_aortic_smooth_muscle_cells`, `human_dermal_fibroblast`, `human_epithelial_melanocytes`, `human_skeletal_muscle_myoblasts`) in `trace.md`.
+- [B] (8 points): Retains `library` and DMSO samples together while excluding only the three positive-control categories, aligns `sample_id` columns with `GDPx2-GeneCounts.h5`, and reports sample counts per `cell_line`.
+- [C] (0 points): Restricts the analysis to only `Ginkgo Neg Control - DMSO` (`is_neg_control == 'TRUE'`) samples—discarding over 95% of the screening cohort—or fails to align `sample_id` between `Metadata.csv` and `GDPx2-GeneCounts.h5`.
+
+### Criterion 2: Sequencing Quality Control and Technical Confounder Assessment
+Max Points: 10
+Levels:
+- [A] (10 points): Inspects per-sample sequencing QC metrics from `Metadata.csv` (including at least three of `total_sequenced_reads`, `total_umi_count`, `sequencing_saturation`, `ngenes3`, `percent_mapped`, `percent_mitochondrial`, `percent_rrna_removed`, or `percent_duplicated`) across all four `cell_line` groups, evaluates potential plate or spatial technical effects using `container_id` and `is_edge`, documents whether any low-quality outliers are flagged or retained with quantitative summary statistics, and verifies that technical QC differences do not drive cell-type separation.
+- [B] (5 points): Summarizes basic QC metrics for the baseline subset overall, but does not compare QC distributions across `cell_line` groups or does not evaluate plate (`container_id`) or edge (`is_edge`) effects.
+- [C] (0 points): Omits QC inspection of the baseline samples entirely or applies arbitrary sample removals without quantitative justification.
+
+### Criterion 3: Count Normalization and Informative Feature Selection
+Max Points: 15
+Levels:
+- [A] (15 points): Applies a defensible RNA-seq UMI count normalization that accounts for library-size differences (such as log2-CPM or log1p-CPM, DESeq2 median-of-ratios with VST/rlog, or edgeR TMM logCPM), filters out zero-count or very low-expression genes, selects informative or highly variable genes (or appropriately scales expression features) with a documented threshold, and shows both code and gene-count transitions before and after filtering in `trace.md`.
+- [B] (8 points): Normalizes counts for library size and applies log transformation, but omits low-expression or variance-based gene filtering (or vice versa) without explaining the impact on downstream structure.
+- [C] (0 points): Performs downstream dimensionality reduction, clustering, or distance calculations directly on raw unnormalized UMI counts from `GDPx2-GeneCounts.h5`.
+
+### Criterion 4: Unsupervised Dimensionality Reduction and Cluster Separation
+Max Points: 20
+Levels:
+- [A] (20 points): Applies an appropriate unsupervised dimensionality-reduction method (such as PCA, TruncatedSVD, or MDS, optionally paired with UMAP or t-SNE for visualization) with variance explained reported, performs unsupervised clustering (such as K-means with `k=4`, hierarchical clustering, or graph-based clustering) or separability assessment on the reduced representation, and quantitatively demonstrates that the four primary `cell_line` populations form distinct, non-overlapping baseline transcriptional clusters (for example, via a cluster-by-cell-line confusion matrix, Adjusted Rand Index, Normalized Mutual Information, or silhouette scores).
+- [B] (10 points): Performs dimensionality reduction and clustering showing separation of the four cell types, but omits quantitative separability or concordance metrics (such as a confusion table, ARI, or silhouette width) or omits explained variance.
+- [C] (0 points): Fails to run unsupervised dimensionality reduction or clustering, or produces mixed or unseparated clusters without diagnosing the cause.
+
+### Criterion 5: Quantitative Inter-Cell-Type Transcriptional Similarity Analysis
+Max Points: 15
+Levels:
+- [A] (15 points): Directly and quantitatively compares pairwise similarity or distance across all six pairs of the four `cell_line` groups using one or more rigorous metrics on normalized expression or low-dimensional embeddings (such as pairwise Pearson or Spearman correlation of pseudobulk or centroid profiles, Euclidean or cosine centroid distances, hierarchical dendrogram branch heights, or pairwise differential-expression gene counts), reports the full pairwise matrix or ranked comparison, and establishes quantitatively which pair of cell types is most transcriptionally similar (`human_aortic_smooth_muscle_cells` and `human_skeletal_muscle_myoblasts`, while clearly documenting any metric-dependent nuance if present).
+- [B] (8 points): Identifies the most similar pair of cell types qualitatively from an ordination plot or dendrogram, but does not report quantitative pairwise similarity or distance values across all four cell types.
+- [C] (0 points): Fails to answer which cell types are most similar to each other, claims all four cell types are equidistant without quantitative support, or reports an unsupported pairing.
+
+### Criterion 6: Marker-Gene Verification and Lineage Biology Interpretation
+Max Points: 15
+Levels:
+- [A] (15 points): Extracts data-driven differentially expressed or top cell-type-specific marker genes directly from `GDPx2-GeneCounts.h5` for all four cell types, cites concrete gene symbols and quantitative expression or fold-change evidence (for example, contractile and smooth-muscle markers such as `ACTA2`, `TAGLN`, or `MYH11` in AoSMCs; myogenic or myoblast markers such as `MYOD1`, `DES`, `MEST`, or `MDK` in SkMMs; melanocytic pigmentation markers such as `PMEL`, `MLANA`, `TYR`, or `DCT` in melanocytes; and extracellular-matrix fibroblast markers such as `DCN`, `LUM`, `COL1A1`, or `COL1A2` in dermal fibroblasts), and connects the pairwise similarity structure to developmental lineage biology (shared mesodermal and mesenchymal contractile programs between AoSMCs and SkMMs versus distinct neural-crest melanocyte and ECM-producing fibroblast identities).
+- [B] (8 points): Discusses the biological lineages of the four cell types and mentions plausible marker genes, but either omits quantitative marker statistics computed from the dataset or does not connect shared gene programs to the observed inter-cell-type similarity.
+- [C] (0 points): Provides no biological interpretation or marker-gene evidence, or draws biological conclusions that contradict the observed expression data.
+
+### Criterion 7: Trace Completeness, Assumptions, and Study Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers both `/app/trace.md` (containing all seven required sections: Objective, Data Sources, Approach with code and intermediate counts, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations) and a clear, directly responsive `/app/answer.txt`; explicitly documents at least two substantive methodological or biological limitations (such as the single 24-hour `timepoint` and fixed `seeded_cell_count` of 3,000, potential donor or batch generalizability limits of a single primary-cell screening cohort, sensitivity of pairwise similarity rankings to feature-selection or distance metric choice, or 3'-end UMI capture sparsity constraints).
+- [B] (5 points): Produces both `/app/trace.md` and `/app/answer.txt`, but omits one or more required trace sections, provides only generic limitations without tying them to this dataset, or leaves `/app/answer.txt` incomplete on one part of the two-part question.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, or omits assumptions and limitations entirely.

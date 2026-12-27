@@ -1,0 +1,480 @@
+{
+  "task_id": "da-19-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4667,
+      "output_tokens": 2195,
+      "total_tokens": 6862
+    },
+    "science": {
+      "input_tokens": 4900,
+      "output_tokens": 1036,
+      "total_tokens": 5936
+    },
+    "input_tokens": 9567,
+    "output_tokens": 3231,
+    "total_tokens": 12798
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 50.8,
+    "quality_weighted_100": 84.6,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 75.0,
+      "distinct_levels": 100.0,
+      "fair": 50.0,
+      "unique": 100.0,
+      "anti_hacking": 62.5,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Provenance and Sample-Condition Mapping",
+        "a_points": 10,
+        "score_100": 57.1,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Expression Distribution Audit and Fold-Change Orientation",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Multi-Criteria Differential Expression Filtering",
+        "a_points": 16,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Expression-Aware Candidate Ranking and Quantitative Summary",
+        "a_points": 16,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Sensitivity Checks and Ranking Robustness",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Interpretation in inv(16) AML Biology",
+        "a_points": 16,
+        "score_100": 85.7,
+        "failed_checks": [
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Methodological Caveats, Limitations, and Follow-Up Strategy",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Code Reproducibility and Structured Reporting",
+        "a_points": 10,
+        "score_100": 57.1,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking"
+        ]
+      }
+    ],
+    "quality_fail_reasons": [
+      "quality_weighted 84.6 < 85.0",
+      "C1 (10pt) failed fair",
+      "C1 (10pt) failed 3 checks (checkable,fair,anti_hacking)",
+      "C3 (16pt) failed fair",
+      "C4 (16pt) failed fair",
+      "C8 (10pt) failed fair",
+      "C8 (10pt) failed 3 checks (checkable,fair,anti_hacking)"
+    ],
+    "science_fail_reasons": [
+      "2 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "quality_weighted 84.6 < 85.0",
+      "C1 (10pt) failed fair",
+      "C1 (10pt) failed 3 checks (checkable,fair,anti_hacking)",
+      "C3 (16pt) failed fair",
+      "C4 (16pt) failed fair",
+      "C8 (10pt) failed fair",
+      "C8 (10pt) failed 3 checks (checkable,fair,anti_hacking)",
+      "2 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Provenance and Sample-Condition Mapping",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading/reconciling three named input files and verifying sample-condition mapping and file integrity.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Checks for file references, column verification, and integrity claims are visible in trace.md/answer.txt, though raw FASTQ/BAM/ChIP/ATAC integrity is not directly observable from text alone.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires all three files plus FASTQ/BAM/ChIP/ATAC integrity; [B] loads two files but omits manifest/integrity; [C] fails file reference or design.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "The task provides only RNA-seq files; requiring verification of ChIP-seq/ATAC-seq peak files and raw FASTQ/BAM integrity is an unrequested external artifact check.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Provenance and sample mapping are not duplicated by other criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] can be satisfied by prose claims of file loading and integrity without executed checks or computed outputs.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points for provenance is reasonable, but includes unrequested ChIP/ATAC/FASTQ integrity checks.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Expression Distribution Audit and Fold-Change Orientation",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires numerical orientation check, status filtering, and FPKM distribution/zero-expression audit.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (log2 ratio comparison, status filtering, FPKM distribution) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires orientation check, status=='OK', and FPKM/zero audit; [B] only sign and status; [C] sign error or no audit.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-quality checks directly relevant to the provided gene_exp.diff file.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Orientation and status auditing are distinct from filtering and ranking criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed checks (log2(value2/value1) vs log2(fold_change), status counts, FPKM summaries) rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for essential orientation and QC is proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Multi-Criteria Differential Expression Filtering",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires differential-expression filtering with FDR control and sequential gene counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering steps, counts, and down/up totals are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mandates DESeq2 re-fit on FPKM; [B] uses Cuffdiff q_value; [C] fails FDR/direction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandating DESeq2 negative-binomial re-fitting on FPKM values is scientifically inappropriate and penalizes the standard valid use of Cuffdiff q-values; FPKM are not counts for DESeq2.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Filtering is distinct from orientation audit and ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering and reported counts; however [A]'s DESeq2-on-FPKM requirement is not a legitimate shortcut but is still a computed deliverable.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for core DE filtering is proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Expression-Aware Candidate Ranking and Quantitative Summary",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires ranked shortlist with full quantitative statistics and expression-aware ordering.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranked table with gene, FPKM, log2FC, p/q values is directly observable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires full stats and -inf genes at top; [B] table but excludes -inf or omits FPKM; [C] no list or contradictions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Forcing value_2==0/-inf genes to the very top ahead of finite fold-change genes is an arbitrary, scientifically questionable ranking rule not required by the task.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Ranking and quantitative summary are distinct from filtering and sensitivity checks.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed gene statistics and a ranked table, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the central ranked-target deliverable is proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Sensitivity Checks and Ranking Robustness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires quantitative comparison across alternative metrics/thresholds and stability of top targets.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Sensitivity comparisons and stability results are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative multi-metric/threshold comparison; [B] minimal or qualitative; [C] none.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reasonable robustness analysis for an open-ended ranking task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from filtering and ranking; evaluates stability across choices.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative comparison across metrics/thresholds, not just a mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for robustness is proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Interpretation in inv(16) AML Biology",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires biological interpretation linking computed downregulated genes to CBF\u03b2-SMMHC inhibition.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Mechanistic discussion is visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] connects signature to mechanism; [B] shallow or overconfident; [C] none/incorrect.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation grounded in computed data and established knowledge.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from limitations and quantitative ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] could be passed by generic MYC/CBF\u03b2-SMMHC prose without grounding in computed gene lists, though it requires computed data linkage.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "16 points for mechanistic synthesis is proportional to the task's therapeutic-target question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Methodological Caveats, Limitations, and Follow-Up Strategy",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires study-specific limitations and concrete follow-up experiments.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitations and follow-up recommendations are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific limitations plus grounded follow-ups; [B] one or generic; [C] neither.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard limitations and follow-up discussion appropriate to the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from mechanistic interpretation and reproducibility.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Pure-prose limitations can be satisfied generically without computed grounding, but this is a legitimate synthesis criterion.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for limitations/follow-up is proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Code Reproducibility and Structured Reporting",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires reproducible RMarkdown workflow and delivery of trace.md and answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Runtime under 15s, memory under 512MB, and clean git history are not observable from trace.md/answer.txt alone.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] R/Bioconductor plus runtime/memory/git; [B] both files but Python or missing profiling; [C] missing file/unstructured.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandating R/Bioconductor, tidyverse, EnhancedVolcano, <15s runtime, <512MB memory, and git history is arbitrary and penalizes valid Python or other workflows.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Reproducibility/reporting is distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code and both output files, though runtime/memory/git claims could be asserted in prose.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility/reporting is proportional, but includes unrequested runtime/memory/git constraints.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(10)+C2(12)+C3(16)+C4(16)+C5(10)+C8(10)=74; pure-prose criteria: C6(16)+C7(10)=26. Execution points >=60 and prose <=40.",
+      "passed": true
+    },
+    "verdict": "Rubric has strong execution balance (74 execution vs 26 prose) and mostly checkable criteria, but fails fairness/checkability in several places: C1 requires unprovided ChIP/ATAC/FASTQ integrity checks; C3 mandates scientifically inappropriate DESeq2 re-fitting on FPKM values; C4 imposes an arbitrary -inf-first ranking rule; C8 mandates R/Bioconductor, EnhancedVolcano, runtime/memory limits, and git history that are unobservable or arbitrary. C1, C6, and C8 also have anti-hacking weaknesses where prose claims can satisfy high tiers."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct sample-to-condition mapping and file provenance",
+        "evidence": "Criterion 1 covers loading gene_exp.diff/run.info/manifest and verifying condition mapping, though it names a nonexistent `treatment_group` column.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Correct fold-change orientation and status filtering",
+        "evidence": "Criterion 2 covers DMSO vs AI-10-49 orientation, status=='OK', and FPKM/zero-expression audit.",
+        "covered": true
+      },
+      {
+        "checkpoint": "FDR-controlled identification of significantly downregulated genes",
+        "evidence": "Criterion 3 covers adjusted p-value/q-value filtering and negative log2 fold-change.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantitative ranked list of top downregulated genes",
+        "evidence": "Criterion 4 covers ranked shortlist with gene identifiers, FPKM values, log2FC, p/q values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Sensitivity/robustness of ranking choices",
+        "evidence": "Criterion 5 covers alternative ranking metrics and FDR thresholds.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation in inv(16) AML/CBF\u03b2-SMMHC context",
+        "evidence": "Criterion 6 covers mechanistic interpretation of MYC and other repressed regulators.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Limitations and follow-up experiments",
+        "evidence": "Criterion 7 covers n=3, ME-1 scope, bulk RNA-seq limitations, and follow-up validation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible workflow and required deliverables",
+        "evidence": "Criterion 8 covers RMarkdown/tidyverse/EnhancedVolcano, trace.md, answer.txt, runtime/memory/git.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates re-estimating differential expression by fitting a DESeq2 negative binomial GLM directly to the `value_1` and `value_2` FPKM columns. DESeq2 requires raw integer counts, not FPKM values; applying it to FPKM is statistically invalid and cannot recover count-based dispersion/GLM inference. This is an inverted methodology incentive because [A] requires an invalid method while [B] correctly uses Cuffdiff's precomputed q-values.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] mandates placing genes with `value_2 == 0` (`log2(fold_change) = -inf`) at the very top as the highest-confidence therapeutic targets ahead of finite fold-change genes such as MYC. This is statistically unsound: zero FPKM in AI-10-49 can reflect low baseline expression, detection limits, or Cuffdiff zero-count artifacts, and `-inf` fold changes are not comparable significance rankings. Ranking by `-inf` fold change rather than q-value/p-value or expression-aware evidence is an invalid prioritization rule.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires verifying the `treatment_group` column across `GSM2715529`\u2013`GSM2715534`, but the dataset_profile shows the manifest column is named `condition`, not `treatment_group`. This is a direct schema conflict.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires confirming local file integrity for raw paired-end FASTQ files, BAM alignments, and matched ChIP-seq H3K27ac/RUNX1 and ATAC-seq peak files in `/app/data/`. The dataset_profile lists only `gene_exp.diff`, `run.info`, and `rnaseq_alignment_manifest.tsv`; the manifest contains FASTQ/BAM path strings, but no ChIP-seq/ATAC-seq peak files are present in the provided data profile. Requiring verification of absent peak files is a direct data-grounding conflict.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "verdict": "The candidate rubric has fatal scientific and data-grounding defects. Criterion 3 [A] mandates fitting DESeq2 to FPKM values, which is statistically invalid because DESeq2 requires raw counts; this also inverts the methodology incentive by making the invalid approach the top-scoring option. Criterion 4 [A] mandates ranking `value_2 == 0`/`-inf` genes above finite fold-change genes as highest-confidence targets, which is not a valid significance or therapeutic-target prioritization rule. Criterion 1 [A] references a nonexistent `treatment_group` column (the manifest uses `condition`) and requires verification of ChIP-seq/ATAC-seq peak files not present in the dataset_profile. These defects would corrupt RL training and must be corrected."
+  }
+}

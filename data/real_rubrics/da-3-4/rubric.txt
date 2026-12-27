@@ -1,0 +1,74 @@
+# Rubric for DA-3-4: Tumor Mutational Load Association with Patient Response
+
+Question: Analyze whether tumor mutational load is associated with patient response. Perform statistical testing (specify which test was used) and report correlation or association metrics.
+
+Total Points: 100
+
+Notes: A full-score answer requires correctly identifying Table S1B as the data source, applying Mann-Whitney U test (Wilcoxon rank-sum test) to compare non-synonymous SNV counts between responders and non-responders, reporting descriptive statistics and test results, and interpreting the finding in the context of the broader TMB-immunotherapy literature.
+
+## Criteria (6):
+
+### Criterion 1: Data Identification and Loading
+Description: Evaluates correct identification of the appropriate data table and relevant columns for mutational burden analysis.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Correctly identifies Table S1B from supplementary_tables.xls as the data source. Loads data using read_excel() with appropriate parameters (sheet = "S1B", skip parameter to handle header rows). Identifies TotalNonSyn column as the mutational load variable (total non-synonymous SNVs) and Response column as the grouping variable (R = Responder, NR = Non-responder). Verifies sample sizes (21 responders, 17 non-responders with mutation data).
+- [B] (8 points): Loads correct table (S1B) but does not verify column names or sample sizes, or does not handle header rows correctly with skip parameter, or uses a less direct approach such as calculating mutation counts from raw data when summary already exists.
+- [C] (0 points): Uses wrong data table (e.g., S1A, S1C), identifies incorrect columns for mutation burden or response, or cannot load the data successfully.
+
+
+### Criterion 2: Statistical Test Selection and Justification
+Description: Evaluates appropriate choice of statistical test and understanding of why it is suitable for this comparison.
+
+Max Points: 25
+
+Levels:
+- [A] (25 points): Selects Mann-Whitney U test (Wilcoxon rank-sum test) as the primary analysis. Provides clear justification: non-parametric, rank-based test appropriate for comparing two independent groups with skewed distributions and small sample sizes (n=21, n=17). The test compares ranks rather than raw values, making it robust to outliers (e.g., hypermutated tumors). For these sample sizes, the exact permutation distribution of the U statistic is used for p-value calculation. Correctly identifies this as a two-sample, unpaired, two-sided test. Optionally checks normality assumptions (e.g., Shapiro-Wilk test on each group).
+- [B] (12 points): Selects Mann-Whitney U test but provides weak or no justification, or selects an alternative appropriate test (e.g., two-sample t-test after checking normality) with justification, or correct test selection but missing discussion of assumptions and why non-parametric approach is preferred.
+- [C] (0 points): Uses inappropriate test for the question (e.g., correlation test without grouping, paired test for independent samples, chi-square for continuous outcome), does not perform any statistical testing, or major misunderstanding of the statistical approach needed.
+
+
+### Criterion 3: Test Implementation and Results
+Description: Evaluates correct implementation of the statistical test and accurate reporting of results.
+
+Max Points: 25
+
+Levels:
+- [A] (25 points): Correctly implements the Mann-Whitney U test using wilcox.test() in R (or scipy.stats.mannwhitneyu in Python). Separates TotalNonSyn values by Response groups (R vs NR) correctly. Reports both the test statistic (W in R, which equals the sum of ranks in the first group minus n1*(n1+1)/2) and the p-value. The R function wilcox.test() defaults to two-sided, unpaired, and uses the exact null distribution when sample sizes are small and there are no ties (exact = NULL auto-selects). Results are consistent with the paper's reported values. Specifies test parameters (two-sided, unpaired).
+- [B] (12 points): Implements test correctly but does not report both test statistic and p-value, or minor implementation issues that do not substantially affect interpretation, or uses an alternative correct statistical method (e.g., permutation test) with similar results.
+- [C] (0 points): Incorrect test implementation resulting in wrong results, test does not run or produces errors, groups not separated correctly, or results substantially different from expected without explanation.
+
+
+### Criterion 4: Descriptive Statistics and Group Comparison
+Description: Evaluates reporting of summary statistics for both response groups to characterize the distributions.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Reports median non-synonymous SNV counts for both responders and non-responders. Reports additional descriptive statistics (e.g., mean, IQR, range) for both groups. Acknowledges the trend (higher mutational load in responders) even though the difference is not statistically significant.
+- [B] (8 points): Reports medians for both groups but missing additional descriptive statistics, or reports summary statistics but does not clearly compare between the two groups.
+- [C] (0 points): Does not report group-level summary statistics, reports only global statistics without separating by response group, or incorrect summary statistics reported.
+
+
+### Criterion 5: Interpretation and Biological Context
+Description: Evaluates correct interpretation of statistical results and discussion within the broader TMB-immunotherapy literature.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Correctly concludes no statistically significant association between mutational load and response (p > 0.05). Discusses potential reasons: (1) small cohort size (n=38) likely underpowered to detect moderate effect sizes, (2) this study uses total non-synonymous SNV counts rather than the traditional TMB metric (mutations per megabase), (3) biological heterogeneity within both response groups. References broader literature showing TMB is generally associated with immunotherapy response across larger cohorts. Notes that this specific cohort does not reach significance despite the broader literature support. Discusses clinical implications that TMB may not be universally predictive across all cohorts or measurement approaches.
+- [B] (8 points): Correctly concludes no significant association with proper p-value interpretation, mentions the trend toward higher mutations in responders, but limited discussion of why results may differ from the broader TMB-immunotherapy literature, or missing discussion of statistical power and sample size limitations.
+- [C] (0 points): Incorrect interpretation of p-value (e.g., claims significant association), wrong conclusion about association direction, no biological or methodological context provided, or misunderstands the negative result.
+
+
+### Criterion 6: Scientific Accuracy
+Description: Evaluates whether all claims and statistical results are supported by the actual analysis performed.
+
+Max Points: 5
+
+Levels:
+- [A] (5 points): All conclusions directly supported by presented analysis. Correctly reports the methods used (Mann-Whitney U / Wilcoxon rank-sum). Acknowledges limitations such as small sample size and potential differences from traditional TMB definitions. No fabricated statistics.
+- [B] (3 points): Minor unsupported claims or slight misinterpretations of results, or missing limitations discussion.
+- [C] (0 points): Major fabricated claims, statistics not from the analysis, or conclusions contradicting the data.

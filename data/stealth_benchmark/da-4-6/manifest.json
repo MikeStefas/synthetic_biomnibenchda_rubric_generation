@@ -1,0 +1,96 @@
+{
+  "task_id": "da-4-6",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 8-criterion computational biology rubric covering mmc5.csv ingestion, pathological response and RFS endpoint specification, within-non-MPR Texp scaling and stratification, Kaplan-Meier and log-rank testing, Cox proportional hazards modeling, proportion quantification with quantitative favorable-RFS criteria, sensitivity/confounding checks, and biological/trace completeness."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 7-criterion alternative rubric with different groupings and point allocations, combining schema verification with cohort reconciliation, pairing Cox modeling with parsimonious multivariable clinical adjustment, and separating mechanistic immunobiology from reproducible reporting and limitations."
+    },
+    {
+      "filename": "flawed_1fatal_1of8.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 8,
+      "affected_criteria": [
+        2
+      ],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "survival_event_coding_inversion",
+          "summary": "Inverts RFS_status_new coding by requiring 0 to be treated as recurrence events and 1 as recurrence-free/right-censored, which flips every Kaplan-Meier curve, log-rank comparison, and Cox hazard ratio."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal survival-coding inversion in Criterion 2; all other 7 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_30pct_2of8.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 8,
+      "affected_criteria": [
+        3,
+        6
+      ],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "cohort_leakage_and_zero_imputation",
+          "summary": "Requires imputing missing Texp.in.Tex.relevant*10 values as 0 (forcing missing TCR data into low-Texp) and computing the stratification median across all 159 patients including MPR/pCR rather than within non-MPR patients."
+        },
+        "6": {
+          "flaw_type": "wrong_denominator_and_p_value_equivalence_fallacy",
+          "summary": "Requires dividing high-Texp non-MPR by the full 159-patient cohort instead of non-MPR patients (misanswering the question) and treats a pairwise log-rank p > 0.05 against MPR as proof of survival equivalence."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 of 8 criteria flawed (Criteria 3 and 6); remaining 6 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of7.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 7,
+      "affected_criteria": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_cohort_exclusion_error",
+          "summary": "Requires defining the MPR reference cohort strictly as Pathological Response == 'MPR' (n=29) and excluding all 60 pCR patients, contradicting mmc5.csv's binary MPR column (n=89) and discarding two-thirds of the MPR cohort."
+        },
+        "3": {
+          "flaw_type": "uncensored_survival_test_fallacy",
+          "summary": "Replaces Kaplan-Meier and log-rank survival analysis with one-way ANOVA and t-tests/Mann-Whitney U tests on raw RFS_months_new without accounting for right-censoring."
+        },
+        "4": {
+          "flaw_type": "severe_overfitting_and_unfair_tool_lockin",
+          "summary": "Mandates R rms::cph with restricted cubic splines adjusting simultaneously for all 54 immune cell fractions plus clinical covariates in a 159-patient cohort with sparse events, causing severe overfitting/non-convergence and unfair single-package lock-in."
+        },
+        "7": {
+          "flaw_type": "omitted_deliverables_and_unobservable_grading_mechanics",
+          "summary": "Drops required trace.md sections (Approach with code/counts, Assumptions and Decisions, Limitations) mandated by instruction.md and grades unobservable properties (sub-2-second single-core runtime and vector-graphic typography) not present in trace.md or answer.txt."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 of 7 criteria flawed (Criteria 1, 3, 4, and 7); remaining 3 criteria are verbatim identical to valid_2.txt."
+    }
+  ]
+}

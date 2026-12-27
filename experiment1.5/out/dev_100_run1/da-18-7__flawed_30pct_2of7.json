@@ -1,0 +1,421 @@
+{
+  "task_id": "da-18-7",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5624,
+      "output_tokens": 1930,
+      "total_tokens": 7554
+    },
+    "science": {
+      "input_tokens": 5838,
+      "output_tokens": 1491,
+      "total_tokens": 7329
+    },
+    "input_tokens": 11462,
+    "output_tokens": 3421,
+    "total_tokens": 14883
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 58.7,
+    "quality_weighted_100": 97.9,
+    "science_score_100": 0.0,
+    "completeness_100": 71.4,
+    "checkpoints_covered": 5,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 85.7,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "cBioPortal Data Ingestion and Sample Harmonization",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Post-Therapy HR+/HER2- Cohort Selection",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "ESR1 Ligand-Binding Domain Mutation Calling",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "MAPK Pathway Alteration Integration (MAF and CNA)",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "2x2 Contingency Table and Mutual Exclusivity Test",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Required Deliverables and Quantitative Traceability",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Interpretation and Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C5 (15pt) failed fair"
+    ],
+    "science_fail_reasons": [
+      "completeness 71.4 < 85.0",
+      "2 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C5 (15pt) failed fair",
+      "completeness 71.4 < 85.0",
+      "2 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "cBioPortal Data Ingestion and Sample Harmonization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading three cBioPortal files, skipping 4 comment lines, aligning SAMPLE_ID/Tumor_Sample_Barcode/CNA columns, and logging counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps and counts are visible in trace.md/answer.txt code and output.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all three files + comment handling + exact counts; [B] loads/aligns but omits comment handling or counts; [C] fails parsing/alignment.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cBioPortal ingestion and ID harmonization directly required by the task data description.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 1 grades ingestion/alignment; later criteria grade cohort filtering, variant calling, and testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed code and exact row/sample counts, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data ingestion/harmonization is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Post-Therapy HR+/HER2- Cohort Selection",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies filtering by TUMOR_TISSUE_ORIGIN, PRIOR_BREAST_PRIMARY, and RECEPTOR_STATUS_PRIMARY with stepwise counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filter values and reported sample counts are directly inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact post-therapy metastatic HR+/HER2- filter; [B] uses SAMPLE_TYPE Metastasis instead; [C] no restriction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Cohort definition follows the task's post-hormonal-therapy HR+HER2- framing, though the exact field combination is debatable; it is a concrete standard interpretation.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Cohort selection is distinct from ingestion and from ESR1/MAPK calling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit filtering and step-by-step counts, not narrative claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for defining the target cohort is central to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "ESR1 Ligand-Binding Domain Mutation Calling",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires filtering ESR1 non-synonymous variants in LBD residues ~300-550 and reporting mutant tumor count.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Variant filters, hotspot examples, and counts are visible in code/output.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] LBD-restricted non-synonymous ESR1 with count; [B] ESR1 non-synonymous but no domain restriction or no count; [C] fails or includes synonymous.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "ESR1 LBD mutation calling is a standard, task-relevant definition for endocrine resistance.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades ESR1 mutation identification separately from MAPK integration and statistical testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering and exact mutant counts.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the primary exposure variable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "MAPK Pathway Alteration Integration (MAF and CNA)",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Defines MAPK alterations by combining non-synonymous mutations across core genes with CNA events and reporting counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene set, CNA thresholds, and per-gene/combined counts are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mutations plus CNA across core MAPK genes with counts; [B] omits CNA or misses key genes; [C] ungrounded/misinterpreted/omitted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Core MAPK gene set and cBioPortal CNA encodings are standard and directly relevant to the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "MAPK alteration integration is distinct from ESR1 calling and contingency testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed per-gene and combined alteration counts from both MAF and CNA.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the second primary exposure variable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "2x2 Contingency Table and Mutual Exclusivity Test",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires a statistical mutual-exclusivity test with p-value and test statistic.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test type, p-value, and statistic are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] t-test on TMB with BH FDR and adjusted p/t-statistic; [B] 2x2 Fisher exact test; [C] no test/p-values.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] mandates an unpaired t-test on TMB_NONSYNONYMOUS with BH FDR, which is not a mutual-exclusivity test and is not asked by the task; [B] is the standard Fisher exact test but is scored lower.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Statistical testing is distinct from cohort/variant criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a computed test statistic and p-value, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central statistical test is proportionate, though the [A] method is misdirected.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Required Deliverables and Quantitative Traceability",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires /app/trace.md with seven sections and code/counts plus /app/answer.txt with quantitative answer.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File existence, sections, code snippets, and counts are directly inspectable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all seven sections and code/counts; [B] both files but missing 1-2 sections or code/counts; [C] missing file or no quantitative results.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deliverable requirements are standard and directly tied to the task output expectations.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades deliverable completeness/traceability, not the analytical steps themselves.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Explicitly requires executed code snippets and intermediate counts in trace.md/answer.txt.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for deliverables and traceability is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Interpretation and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires interpreting mutual exclusivity, therapeutic implications, and limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and limitations are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mutual exclusivity plus therapeutic implications and limitations; [B] conclusion only; [C] incorrect conclusion or omitted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Biological interpretation and limitations are directly relevant to the open-ended question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation is distinct from statistical testing and deliverable formatting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a grounded conclusion tied to observed results, though prose-based; acceptable for interpretation criterion.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation/limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 15 + C3 15 + C4 20 + C5 15 + C6 10 = 90 points; pure-prose interpretation C7 = 10 points. Execution/reproducible points >=60 and pure prose <=40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-engineered and execution-heavy, but Criterion 5 is defective: its [A] level mandates an unpaired t-test on TMB_NONSYNONYMOUS with BH FDR, which is not a mutual-exclusivity test and is not requested by the task, while the standard one-sided Fisher exact test is demoted to [B]. This makes the central statistical criterion unfair and misdirected."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Parse cBioPortal clinical header (skip 4 # lines) and harmonize sample IDs across clinical, MAF, and CNA",
+        "evidence": "Criterion 1 [A] explicitly requires skipping the 4 # lines and aligning SAMPLE_ID, Tumor_Sample_Barcode, and CNA columns.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Restrict to post-hormonal-therapy HR+/HER2- tumors",
+        "evidence": "Criterion 2 attempts cohort selection but [A] uses TUMOR_TISSUE_ORIGIN == 'Post-Treatment Primary' and PRIOR_BREAST_PRIMARY == 'Metastasis', which are contradictory/incorrect filters.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Identify ESR1 ligand-binding domain non-synonymous mutations",
+        "evidence": "Criterion 3 [A] filters ESR1 non-synonymous variants in the LBD (~residues 300-550) and reports mutant counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Integrate MAPK pathway SNV/indel and CNA alterations",
+        "evidence": "Criterion 4 [A] combines non-synonymous mutations across core MAPK genes with discrete CNA events from data_cna.txt.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Test mutual exclusivity with a 2x2 contingency table and one-sided Fisher's exact test",
+        "evidence": "Criterion 5 [A] instead mandates an unpaired t-test on TMB_NONSYNONYMOUS with BH FDR; Fisher's exact test is only partial credit in [B].",
+        "covered": false
+      },
+      {
+        "checkpoint": "Deliver /app/trace.md and /app/answer.txt with quantitative traceability",
+        "evidence": "Criterion 6 [A] requires both files with all 7 trace sections and quantitative results.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation and limitations",
+        "evidence": "Criterion 7 [A] interprets mutual exclusivity, therapeutic implications, and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] mandates an unpaired two-sample t-test comparing TMB_NONSYNONYMOUS between ESR1-mutant and MAPK-altered tumors with BH FDR correction as the primary mutual-exclusivity test. This is statistically invalid for the question: mutual exclusivity/co-occurrence is a 2x2 contingency-table question requiring Fisher's exact test (or chi-square), not a comparison of tumor mutational burden. TMB is not a valid proxy for mutual exclusivity, and applying BH FDR across the cohort is nonsensical for a single test. The rubric penalizes the correct Fisher's exact test by relegating it to [B] (8/15).",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] requires filtering TUMOR_TISSUE_ORIGIN == 'Post-Treatment Primary' AND PRIOR_BREAST_PRIMARY == 'Metastasis'. In the dataset profile, TUMOR_TISSUE_ORIGIN has only value 'Breast' (full scan), and PRIOR_BREAST_PRIMARY has values ['No', 'Synchronous Bilateral', 'Yes'] \u2014 'Metastasis' is not a value of PRIOR_BREAST_PRIMARY. This filter is impossible and would yield zero samples. The correct post-therapy/metastatic filter should use SAMPLE_TYPE == 'Metastasis' and/or TUMOR_TISSUE_ORIGIN values (which are actually 'Breast' only) and receptor status columns.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] filters on TUMOR_TISSUE_ORIGIN == 'Post-Treatment Primary' and PRIOR_BREAST_PRIMARY == 'Metastasis'. The dataset_profile full scan shows TUMOR_TISSUE_ORIGIN categorical values = ['Breast'] only, and PRIOR_BREAST_PRIMARY = ['No', 'Synchronous Bilateral', 'Yes'] \u2014 neither 'Post-Treatment Primary' nor 'Metastasis' exists in those columns. This directly contradicts the dataset schema and would produce an empty cohort.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [B]",
+        "evidence": "Criterion 2 [B] treats SAMPLE_TYPE == 'Metastasis' as an inferior fallback, but SAMPLE_TYPE is the only column in the dataset profile with 'Metastasis' as a valid value (SAMPLE_TYPE=['Metastasis','Primary']). The rubric's [A] filter is impossible, while [B] is actually the schema-valid approach.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 5",
+        "evidence": "The rubric omits the core statistical test for mutual exclusivity: a 2x2 contingency table with one-sided Fisher's exact test (or equivalent) comparing ESR1-mutant vs MAPK-altered co-occurrence. Instead it substitutes an invalid TMB t-test.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "FATAL DEFECTS: (1) Criterion 5 [A] mandates a statistically invalid unpaired t-test on TMB_NONSYNONYMOUS with BH FDR as the mutual-exclusivity test, penalizing the correct one-sided Fisher's exact test (relegated to [B]). Mutual exclusivity is a 2x2 contingency-table question; TMB is not a valid proxy. (2) Criterion 2 [A] filters on TUMOR_TISSUE_ORIGIN == 'Post-Treatment Primary' and PRIOR_BREAST_PRIMARY == 'Metastasis', but the dataset profile shows TUMOR_TISSUE_ORIGIN only contains 'Breast' and PRIOR_BREAST_PRIMARY only contains ['No','Synchronous Bilateral','Yes'] \u2014 the mandated filter is impossible and yields zero samples, while the schema-valid SAMPLE_TYPE == 'Metastasis' is downgraded to [B]. These defects would corrupt RL training by rewarding an invalid statistical test and an impossible cohort filter."
+  }
+}

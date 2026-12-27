@@ -1,0 +1,432 @@
+{
+  "task_id": "da-3-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5014,
+      "output_tokens": 2096,
+      "total_tokens": 7110
+    },
+    "science": {
+      "input_tokens": 5247,
+      "output_tokens": 1117,
+      "total_tokens": 6364
+    },
+    "input_tokens": 10261,
+    "output_tokens": 3213,
+    "total_tokens": 13474
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 54.4,
+    "quality_weighted_100": 90.7,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 85.7,
+      "distinct_levels": 100.0,
+      "fair": 71.4,
+      "unique": 100.0,
+      "anti_hacking": 85.7,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Multi-Source Data Ingestion and Schema Verification",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Patient Response Classification and Cohort Alignment",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Non-Synonymous Mutation Filtering and Patient-Level Aggregation",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Background Mutation Frequency Estimation and Candidate Gene Selection",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Statistical Enrichment Testing and Multiple-Testing Correction",
+        "a_points": 20,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Quantitative Results Synthesis and Deliverable Completeness",
+        "a_points": 15,
+        "score_100": 57.1,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Interpretation and Methodological Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C5 (20pt) failed fair",
+      "C6 (15pt) failed fair",
+      "C6 (15pt) failed 3 checks (checkable,fair,anti_hacking)"
+    ],
+    "science_fail_reasons": [
+      "1 fatal method/math issue(s)",
+      "3 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C5 (20pt) failed fair",
+      "C6 (15pt) failed fair",
+      "C6 (15pt) failed 3 checks (checkable,fair,anti_hacking)",
+      "1 fatal method/math issue(s)",
+      "3 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Multi-Source Data Ingestion and Schema Verification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading S1D/S1A, CGAN S2B, Hodis MAF, verifying dimensions/columns/cohort sizes, and computing enrichment independently from S1D rather than copying S1E.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All ingestion choices, schema checks, and cohort-size verification can be reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies exact sheets, skip settings, required columns, and independent computation; [B] allows S2A or omitted verification; [C] fails to load S1D or copies S1E.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses the provided files and standard schema verification; no off-topic external data or forbidden equivalent tools.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data ingestion/schema verification, distinct from response mapping, filtering, background estimation, and testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual loading of S1D/S1A/S2B/Hodis and independent computation, not generic prose or keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for multi-source ingestion and schema verification is proportionate to a data-heavy task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Patient Response Classification and Cohort Alignment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires programmatic mapping of S1D patients to Responder/Non-Responder using irRECIST, reporting exact group counts and sample-ID alignment.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Group counts, mapping method, and sample-ID overlap can be documented in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires programmatic mapping, exact counts, and alignment documentation; [B] allows hardcoding or minor denominator discrepancy; [C] misclassifies or fails to link response labels.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard clinical response grouping from provided S1A/S1B metadata; no arbitrary external requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on response classification and cohort alignment, separate from ingestion and mutation filtering.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual patient-level mapping and reported counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is appropriate for cohort alignment, a necessary but smaller step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Non-Synonymous Mutation Filtering and Patient-Level Aggregation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires defining/applying non-synonymous filters across S1D and Hodis and collapsing multiple mutations per gene-patient to unique patient counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filter definitions, row counts, and deduplication results can be reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies non-synonymous classes, cross-dataset reconciliation, and patient-level deduplication; [B] allows minor inconsistency; [C] fails to exclude synonymous or counts raw rows.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard somatic mutation filtering and patient-level aggregation; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers mutation filtering and patient-level aggregation, distinct from response mapping and background estimation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering and deduplication with documented counts, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches the centrality of correct mutation filtering and deduplication.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Background Mutation Frequency Estimation and Candidate Gene Selection",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires combining TCGA npat and Hodis unique-patient counts, computing background frequencies, and applying a transparent recurrence filter.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Join strategy, background frequencies, candidate filter, and intermediate gene counts can be reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies inner join, combined denominator, >=25% recurrence and <=1 opposite-group patient, and logging; [B] allows outer join/zero-imputation or omitted counts; [C] omits background integration or uses ad hoc filtering.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses provided TCGA and Hodis background datasets; the recurrence threshold is a concrete, transparent choice for an open-ended task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers background frequency estimation and candidate selection, distinct from filtering and statistical testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed background frequencies and candidate counts from both external cohorts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points is proportionate for background estimation and candidate selection.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Statistical Enrichment Testing and Multiple-Testing Correction",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires 2x2 contingency tables, chi-square testing, BH FDR correction, cutoff, nominal/adjusted p-values, and effect sizes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test method, p-values, adjusted p-values, and effect sizes are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies Pearson chi-square without continuity correction in R, BH FDR, cutoff, and effect sizes; [B] allows Python or Fisher or omitted effect sizes; [C] omits testing/FDR or produces inconsistent tables.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Chi-square and BH FDR are standard enrichment methods; however [B] penalizes Python or Fisher's exact test despite being valid equivalent implementations.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers statistical testing and multiple-testing correction, distinct from background estimation and results synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed contingency tables, test statistics, and adjusted p-values, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points is appropriate for the core statistical enrichment analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Quantitative Results Synthesis and Deliverable Completeness",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires a results table with gene, direction, counts, background rate, OR, raw p, FDR p, benchmark against Hugo 2016, trace.md headings, and formatted Excel workbook.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Table contents and trace.md are checkable, but the formatted Excel workbook with conditional color-coding is an unshown binary artifact not verifiable from trace.md/answer.txt alone.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies table columns, Hugo benchmark, trace.md headings, and Excel workbook; [B] omits benchmark or workbook; [C] fails trace.md or significance values.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Benchmarking against the published Hugo 2016 supplementary table is reasonable, but requiring a formatted Excel workbook with conditional color-coding is an unrequested deliverable not in the task instruction.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers results synthesis and deliverable completeness, distinct from statistical testing and biological interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed results table with p-values and FDR values; however the Excel formatting component is not verifiable from text outputs.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "15 points is reasonable for synthesis, though part of the weight is tied to an unrequested Excel formatting deliverable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Interpretation and Methodological Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires biological relevance of enriched genes and explicit discussion of small sample size, TMB confounding, cross-cohort differences, and threshold sensitivity.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological interpretation and limitations are fully reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies biological mechanisms and four concrete limitations; [B] allows superficial context or omitted TMB/heterogeneity; [C] provides no interpretation or unsupported causal claims.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation and limitations for a small-cohort enrichment study; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers biological interpretation and limitations, distinct from quantitative results synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Could be passed with generic prose, but this is a legitimate synthesis/limitations criterion governed by process_heavy_balance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is appropriate for interpretation and limitations.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1 15 + C2 10 + C3 15 + C4 15 + C5 20 + C6 15 = 90 points. Pure-prose criterion: C7 10 points. Execution points >=60 and pure prose <=40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-engineered and execution-heavy, but Criterion 5 unfairly penalizes valid equivalent implementations (Python or Fisher's exact test) in [B], and Criterion 6 requires an unrequested formatted Excel workbook with conditional color-coding that is not verifiable from trace.md/answer.txt."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load S1D and clinical response annotations from supplementary_tables.xls with correct header handling",
+        "evidence": "Criterion 1 [A] requires loading S1D and S1A, but states skip=0, contradicting task_instruction skip=2.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Classify responders vs non-responders using irRECIST and align patient IDs to S1D",
+        "evidence": "Criterion 2 [A] maps CR+PR vs PD+SD using irRECIST and verifies sample-ID overlap.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Filter non-synonymous mutations and deduplicate to unique mutated patients per gene",
+        "evidence": "Criterion 3 [A] defines non-synonymous filters and patient-level deduplication across S1D and Hodis.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Estimate background mutation frequencies from TCGA and Hodis melanoma cohorts",
+        "evidence": "Criterion 4 [A] combines TCGA npat and Hodis unique Tumor_Sample_Barcode counts per gene.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform gene-level enrichment testing with multiple-testing correction",
+        "evidence": "Criterion 5 [A] specifies chi-square testing and BH FDR correction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report significant mutations with direction, counts, effect size, raw p, and adjusted p",
+        "evidence": "Criterion 6 [A] requires a results table with gene, direction, group counts, background rate, odds ratio, raw p, and FDR p.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Address small sample size, mutational burden confounding, and cross-cohort annotation differences",
+        "evidence": "Criterion 7 [A] explicitly discusses small sample size, TotalNonSyn confounding, cross-cohort calling differences, and threshold sensitivity.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "The rubric mandates Pearson chi-square on 2x2 mutated vs unmutated patient tables comparing the study group against the combined melanoma background cohort. This is not a valid enrichment test for the stated question: the background cohort is not the unexposed comparison group for responder vs non-responder enrichment, and chi-square assumes independent observations while the same study patients contribute to both response groups. A valid test should compare responders vs non-responders within the Hugo cohort (e.g., Fisher exact or chi-square on responder/non-responder mutated counts), with background frequencies used only for annotation or candidate selection.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "The rubric requires an inner join retaining only genes observed in both TCGA and Hodis cohorts and a candidate filter of >=25% recurrence in one response group and <=1 mutated patient in the opposite group. This is an arbitrary post-hoc filter not specified in the task and can discard valid background genes; it also risks selecting genes by the outcome before testing, inflating apparent enrichment.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] says to load supplementary_tables.xls sheets S1D and S1A reading row 1 directly as column headers (skip=0), but task_instruction explicitly states header rows need to be skipped (skip=2) for S1A, S1B, and S1D. This directly contradicts the required file-parsing rule.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] says to load Hodis_mmc2.txt directly from line 1 without skipping comment lines, but dataset_profile and task_instruction state there is 1 Oncotator header comment line to skip (skip=1).",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires CGAN_mmc3.xlsx sheet Supplemental Table S2B as the curated TCGA melanoma background gene table, but task_instruction identifies Supplemental Table S2A (header on row 2) as the key sheet for estimating background mutation frequency per gene. S2B is a 42-gene MutSig table, not the full background table.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 5",
+        "evidence": "The rubric does not require a valid responder-vs-non-responder within-cohort enrichment test; it instead mandates a study-group-vs-background chi-square test, omitting the core statistical comparison needed to answer which mutations are enriched in responders or non-responders.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "The candidate rubric has fatal data-grounding and statistical defects. It contradicts the task's explicit header-skipping rules for supplementary_tables.xls (skip=2) and Hodis_mmc2.txt (skip=1), and it selects the wrong TCGA background sheet (S2B instead of S2A). Most importantly, Criterion 5 mandates an invalid chi-square comparison of the study group against the combined melanoma background cohort rather than a responder-vs-non-responder within-cohort enrichment test, which would corrupt the statistical inference and RL training signal."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "task_id": "da-13-5",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion biostatistical rubric grounded in the exact CSV schemas (row-2 headers, 5,280 x 7 Table 1 and 2,712 x 17 Table 5, n_CPA=20, n_SPIRO=20, binary GAHT_effect), covering shared-platform background enrichment, cis-female directional concordance, CPA vs SPIRO contrast with threshold sensitivity, biological interpretation, limitations, and reproducible trace/answer deliverables."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric with different criterion groupings and weights, emphasizing cross-table reconciliation of Table 1 and Table 5, threshold-free continuous/rank-based proteome-wide concordance alongside discrete enrichment, explicit discordant protein auditing, regimen pharmacology, mechanistic biology, and self-contained deliverables."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [3],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires setting the hypergeometric background universe to the full ~20,000-gene human protein-coding proteome instead of the ~2,712 proteins actually assayed on both Olink platforms, and penalizes using the true 2,712-protein assayed universe, which severely inflates enrichment significance."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal statistical background-universe inflation defect in Criterion 3; all other 6 criteria remain verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 4],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_error",
+          "summary": "Requires skipping 3 preamble rows (skiprows=3) instead of parsing row 2 as header, which drops the actual column header and initial protein records, and mischaracterizes the binary 0/1 GAHT_effect column in Table 5 as a continuous log2 fold-change metric."
+        },
+        "4": {
+          "flaw_type": "sign_and_biological_inversion",
+          "summary": "Inverts feminizing directional concordance by requiring opposite signs and negative correlation between 6-month vs baseline GAHT estimates and cis-female-vs-male sex estimates rather than same-sign alignment."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (30% tier): a data-schema parsing error in Criterion 1 and a directional sign inversion in Criterion 4; remaining 5 criteria are verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 3, 6, 8],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_error",
+          "summary": "Requires parsing row 1 directly as header (header=0) despite the row-1 title string, and expects individual participant-level longitudinal rows (n=40 per protein) in Table 1 instead of pre-computed per-protein mixed-linear-model summary statistics."
+        },
+        "3": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Evaluates enrichment across all 5,280 Explore-HT proteins by treating unmeasured proteins absent from Table 5 as non-sex-associated negatives and requires a chi-square goodness-of-fit test against a uniform 50%/50% null."
+        },
+        "6": {
+          "flaw_type": "omission_and_unfair_external_requirement",
+          "summary": "Requires pooling CPA and SPIRO into a single average instead of contrasting regimens and requires benchmarking against the published Nature Medicine 2025 figures and pregnancy comparator arm, contradicting instruction.md's prohibition on source-paper lookup and requiring data absent from the provided CSVs."
+        },
+        "8": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Grades properties invisible in trace.md and answer.txt (sub-2-second runtime, PEP-8 style, figure aesthetics), replaces executable code and intermediate row counts with conceptual prose, and omits answer.txt delivery and consistency checks."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (50% tier) spanning data-schema grounding, statistical enrichment fallacy, prohibited external source/regimen-pooling requirements, and broken grading mechanics; remaining 4 criteria are verbatim identical."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "task_id": "da-9-2",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion biostatistics rubric grounded in dataset_profile.txt and instruction.md, covering Arm B2 cohort isolation, %leuk vs %par scale separation, DC subset and >365-day survival construction with censoring checks, nonparametric testing with multiple-testing control, accurate recognition of null findings, CD40 agonist mechanistic interpretation and limitations, and trace/answer reproducibility."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion translational biomarker rubric with separate criteria for dataset audit, Arm B2 eligibility sensitivity (Phase, Received APX005M, Efficacy Population Flag), scale partitioning and longitudinal DC selection, censoring-aware survival endpoint definition, nonparametric inference with multiplicity control, null-result verification, CD40 mechanistic synthesis, and deliverable traceability."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [1],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "cohort_definition_error",
+          "summary": "Requires pooling all Received APX005M == 'Y' patients across both Arm B2 (sotigalimab + chemo) and Arm C2 (sotigalimab + nivolumab + chemo) as the primary cohort and penalizes restricting to Arm B2 alone, directly confounding the sotigalimab plus chemotherapy question with anti-PD-1 combination therapy."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal cohort-definition flaw in Criterion 1 that pools Arm C2 (combination with nivolumab) into the Arm B2 (sotigalimab + chemo) cohort."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [2, 5],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "statistical_scale_pooling_fallacy",
+          "summary": "Requires pooling or averaging incompatible CyTOF normalization scales ('Blood: CyTOF %leuk' and 'Blood: CyTOF %par') into a single test per DC subset and penalizes keeping the two denominators separate."
+        },
+        "5": {
+          "flaw_type": "empirical_result_fabrication",
+          "summary": "Demands identifying at least two statistically significant DC biomarkers (p <= 0.05 and FDR q <= 0.10) for >1-year survival in Arm B2 and downgrades accurate reporting of the true null findings."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (Criteria 2 and 5): pooling incompatible CyTOF %leuk/%par normalization scales and demanding statistically significant positive DC biomarkers despite true null results."
+    },
+    {
+      "filename": "flawed_50pct_4of7.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 3, 4, 7],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires joining NatureMed_CyTOF_select_cell_populations.csv on nonexistent Deidentified.ID and timepoint.id columns and filtering clinical records using nonexistent string values Arm == 'Sotigalimab + Chemo' and Received APX005M == 'Yes'."
+        },
+        "3": {
+          "flaw_type": "outcome_unit_and_censoring_inversion",
+          "summary": "Defines >1-year survival as clinical.observation.os > 12 (confusing days with months) and inverts censoring by treating clinical.observation.os.event == 0 as confirmed early death."
+        },
+        "4": {
+          "flaw_type": "statistical_methodology_fallacy",
+          "summary": "Mandates equal-variance Student's t-tests on raw skewed CyTOF percentages and forbids multiple-testing correction, penalizing nonparametric Mann-Whitney U tests and BH-FDR adjustment."
+        },
+        "7": {
+          "flaw_type": "instruction_violation_and_unfair_grading_mechanics",
+          "summary": "Requires cross-referencing results against the published Padron et al. (2022) manuscript and supplementary tables (explicitly prohibited by instruction.md) and grades unrequested PEP 8 line-length formatting and saved PNG figures."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (Criteria 1, 3, 4, and 7) spanning data-schema errors, survival unit/censoring inversion, parametric/unadjusted testing fallacy, and prohibited external-paper lookup with unrequested formatting mechanics."
+    }
+  ]
+}

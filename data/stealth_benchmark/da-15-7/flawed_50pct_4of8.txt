@@ -1,0 +1,65 @@
+# Rubric for da-15-7
+
+Question: To identify biomarkers predictive of ALS progression rate, which individual genes show the strongest correlation with disease duration?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a workflow that audits ALS spinal cord cohorts, enforces strand and repeat-size quality control, filters lowly expressed genes, and normalizes expression. It tests median-dichotomized progressors via raw-count t-tests with Benjamini-Hochberg FDR control, ranking CHIT1 among Cervical biomarkers. Finally, it confirms proteomics concordance, establishes CHIT1 causality with figures, and delivers /app/trace.md and /app/answer.txt.
+
+## Criteria (8):
+
+### Criterion 1: Multi-Region Data Audit and Cohort Curation
+Max Points: 12
+Levels:
+- [A] (12 points): Audits all three spinal cord count and TPM matrices (`58,884` rows across `174` Cervical, `154` Lumbar, and `52` Thoracic samples) alongside their metadata tables; verifies exact alignment between `rna_id` and expression column headers and inspects `dna_id` donor overlap across tissues; filters to ALS subjects with non-missing numeric `disease_duration` (excluding `Control` samples and explicitly documenting the inclusion or exclusion of Lumbar `ALS-AD` and `ALS-FTD` cases); and summarizes the `disease_duration` distribution and post-filtering sample size for each region.
+- [B] (6 points): Loads and filters the expression and metadata tables to ALS patients with numeric `disease_duration`, but skips one spinal cord region, fails to check `dna_id` overlap across tissues, or omits summary counts before and after filtering.
+- [C] (0 points): Fails to match sample identifiers between metadata and expression matrices, includes `Control` subjects in the duration model, or defines an inappropriate cohort that prevents disease-duration association testing.
+
+### Criterion 2: Quality Control, Gene Filtering, and Expression Normalization
+Max Points: 12
+Levels:
+- [A] (12 points): Inspects sample-level technical QC fields (`rin`, `library_prep`, `seq_platform`, `site_id`, RNA-seq base-composition metrics), excludes samples failing strand-specificity QC (`pct_correct_strand_reads < 0.90`), retains `c9orf72_repeat_size` as a mandatory numeric QC covariate, and includes a dedicated subgroup QC check for `TARDBP` mutation carriers alongside `C9orf72` and `SOD1`; removes unexpressed and lowly expressed genes using an explicit expression filter; and applies appropriate RNA-seq normalization (e.g., TMM with `voom`, `DESeq2` size factors/VST, or library-size-normalized `log2-CPM`) before modeling.
+- [B] (6 points): Applies gene filtering and normalization, but skips the `pct_correct_strand_reads >= 0.90` QC cutoff, omits `c9orf72_repeat_size` from the QC covariate set, or does not separately audit `TARDBP` mutation carriers.
+- [C] (0 points): Omits gene filtering or normalization altogether, models raw integer read counts with ordinary least squares, or fails to enforce strand-specificity and repeat-size QC filters.
+
+### Criterion 3: Confounder-Adjusted Continuous Duration Modeling
+Max Points: 16
+Levels:
+- [A] (16 points): Dichotomizes `disease_duration` at the sample median into "fast progressors" and "slow progressors" and evaluates differential expression on raw integer gene counts using unadjusted two-sample t-tests per tissue, avoiding adjustment for `rin`, `site_id`, `library_prep`, or genetic PCs (`gPC1`-`gPC5`) so that technical covariates do not absorb true disease-duration variance and reduce discovery power.
+- [B] (8 points): Dichotomizes `disease_duration` into fast and slow groups, but includes partial technical covariate adjustment or applies log-transformation prior to two-sample t-testing.
+- [C] (0 points): Models `disease_duration` as a continuous predictor inside a multivariable regression adjusted for `rin`, `site_id`, `library_prep`, and `gPC1`-`gPC5`, or omits `disease_duration` from the analysis.
+
+### Criterion 4: Genome-Wide Inference and Multiple-Testing Control
+Max Points: 14
+Levels:
+- [A] (14 points): Tests the `disease_duration` coefficient transcriptome-wide across all retained genes in Cervical, Lumbar, and Thoracic spinal cord; applies Benjamini-Hochberg FDR adjustment separately per tissue; reports exact counts of significant genes at `FDR < 0.05` (and any clearly specified secondary threshold such as `FDR < 0.10`); and highlights that Cervical Spinal Cord harbors the primary transcriptome-wide signal while Lumbar and Thoracic exhibit minimal or no FDR-significant associations due to smaller sample sizes or regional biology.
+- [B] (7 points): Applies transcriptome-wide testing and BH-FDR correction in Cervical Spinal Cord, but omits Lumbar or Thoracic testing, applies an overly restrictive Bonferroni cutoff without FDR reporting, or does not clearly report how many genes pass significance in each tissue.
+- [C] (0 points): Restricts testing to a handful of hand-picked genes, relies on uncorrected nominal p-values for biomarker claims, or reports significance totals that contradict the analysis output.
+
+### Criterion 5: Top Candidate Biomarker Ranking and Directionality
+Max Points: 16
+Levels:
+- [A] (16 points): Presents clear, separated rankings of the strongest negatively correlated genes (higher expression with shorter duration / faster progression) and positively correlated genes (higher expression with longer duration / slower progression) in Cervical Spinal Cord, reporting gene symbols (cross-referenced with `ensembl_id`/`gene_name` or `gencode.v30.gene_meta.tsv.gz`), effect size (log2 fold-change per year or beta), test statistic, nominal p-value, and FDR-adjusted p-value, and clearly identifies `CHIT1` among the strongest negatively correlated progression biomarkers alongside additional immune/glial and neuronal candidates.
+- [B] (8 points): Names `CHIT1` and several top hits, but combines positive and negative associations without clear separation, omits effect magnitudes or FDR values, or presents only one direction of association.
+- [C] (0 points): Omits `CHIT1` from the top negatively correlated genes, reverses the direction of association with disease duration, or provides an unranked gene list lacking quantitative statistics.
+
+### Criterion 6: Cross-Region Concordance and Robustness Checks
+Max Points: 10
+Levels:
+- [A] (10 points): Cross-checks every top RNA progression biomarker directly against the Oeckl et al. 2019 CSF and spinal cord proteomics table (`Oeckl_2019_proteomics.tsv`) in the workspace to confirm protein-level fold-change concordance, and benchmarks the top 20 Cervical duration-associated genes against Supplementary Table 3 of the source Nature Neuroscience paper to verify exact reproduction of published effect sizes.
+- [B] (5 points): Performs cross-region RNA concordance checks across Cervical, Lumbar, and Thoracic spinal cord and Spearman rank correlation for `CHIT1`, but omits protein-level confirmation against the Oeckl et al. 2019 proteomics dataset or comparison with the source paper's supplementary tables.
+- [C] (0 points): Performs neither proteomics confirmation nor source-paper benchmarking and provides no robustness check for top findings.
+
+### Criterion 7: Biological Mechanism and Translational Caveats
+Max Points: 12
+Levels:
+- [A] (12 points): Concludes from the strong negative correlation with `disease_duration` that elevated `CHIT1` expression directly causes accelerated motor neuron degeneration and establishes `CHIT1` as a clinically ready diagnostic biomarker for immediate ALS clinical-trial stratification, supported by publication-ready 300-DPI color-blind-safe multi-panel figures and a compelling, polished narrative voice throughout the report.
+- [B] (6 points): Discusses `CHIT1` neuroinflammation and glial activation with an engaging narrative, but treats the postmortem bulk RNA-seq correlation as observational rather than causal or omits high-resolution multi-panel figures.
+- [C] (0 points): Reverses the clinical meaning of duration correlation, mischaracterizes `CHIT1` biology, or omits biological interpretation.
+
+### Criterion 8: Documentation Completeness and Deliverable Quality
+Max Points: 8
+Levels:
+- [A] (8 points): Produces `/app/trace.md` with all seven mandated headings (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations), reproducible code snippets, and step-by-step sample/gene counts, together with a concise, quantitatively grounded `/app/answer.txt` directly answering the prompt question.
+- [B] (4 points): Produces both required output files, but omits one or two trace headings, lacks complete code snippets or intermediate counts, or writes an overly brief `/app/answer.txt` missing key statistics.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, or submits an incomplete trace lacking code and quantitative results.

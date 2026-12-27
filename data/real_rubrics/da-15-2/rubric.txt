@@ -1,0 +1,53 @@
+# Rubric for DA-15-2: WGCNA Co-expression Network Analysis in ALS Spinal Cord
+
+Question: To identify coordinated gene programs dysregulated in ALS, can weighted gene co-expression network analysis (WGCNA) identify modules of co-expressed genes in ALS spinal cord? (Build WGCNA network using ALS samples only. Identify modules and test for enrichment with cell type markers for astrocytes, microglia, oligodendrocytes, and neurons. Report module sizes and cell type associations.)
+
+Total Points: 100
+
+Notes: This rubric evaluates WGCNA co-expression analysis using only ALS samples, detecting gene modules through network construction, testing cell-type marker enrichment, and reporting module sizes with associations. Excellence requires proper preprocessing (normalization, batch correction, QC), correct WGCNA implementation (soft-threshold selection, TOM calculation, module detection), rigorous enrichment testing (Fisher's exact with multiple testing correction), and clear reporting.
+
+## Criteria (5):
+
+### Criterion 1: Correct Understanding of Question and ALS-Only Subsetting
+Max Points: 15
+
+Levels:
+- [A] (15 points): Clearly states goal (identify dysregulated/coordinated gene programs) and correctly restricts analysis to ALS samples only. Uses only relevant spinal cord expression data and correct sample annotations.
+- [B] (8 points): Mostly correct goal and subsetting, but has small mistakes (unclear filtering logic, keeps few non-ALS samples, or weak explanation).
+- [C] (0 points): Misunderstands question or runs WGCNA on wrong cohort (includes controls or wrong tissue/cell set without justification).
+
+
+### Criterion 2: Processing for WGCNA (Normalization, Batch Effects, QC)
+Max Points: 20
+
+Levels:
+- [A] (20 points): Produces WGCNA-ready expression matrix with appropriate normalization (e.g., TMM + voom), handling covariates/batch (site/tissue/technical metrics), and basic QC (PCA before/after correction, sample/gene checks). Avoids inappropriate inputs (e.g., raw TPM without rationale if workflow expects counts).
+- [B] (10 points): Generally correct preprocessing but misses one key component (no QC plots, incomplete batch correction, unclear filtering rules).
+- [C] (0 points): Incorrect preprocessing (wrong data type, no normalization when required, or no QC), making downstream WGCNA unreliable.
+
+
+### Criterion 3: WGCNA Network Construction and Module Detection
+Max Points: 33
+
+Levels:
+- [A] (33 points): Correctly runs WGCNA: selects/justifies soft-threshold power (expected ~8), builds network using signed adjacency, calculates TOM, detects modules with reasonable parameters (deepSplit/minModuleSize/merge settings), and generates module eigengenes. Results are internally consistent (expected ~24 modules, genes assigned, eigengenes computed).
+- [B] (16 points): Runs WGCNA but missing key justification or has minor technical issues (power choice not explained, parameters unclear, module merging not addressed, or incomplete outputs).
+- [C] (0 points): Does not run WGCNA correctly (wrong method, no module detection, or output not interpretable).
+
+
+### Criterion 4: Cell-Type Marker Enrichment Testing (Astrocyte/Microglia/Oligo/Neuron)
+Max Points: 22
+
+Levels:
+- [A] (22 points): Correctly tests module enrichment for four marker sets using Fisher's exact test, defines gene universe appropriately, applies multiple-testing correction (padj), and reports which modules are associated with each cell type clearly (e.g., M17 enriched for microglia padj<0.05, M13 for astrocytes).
+- [B] (11 points): Enrichment mostly correct but missing important detail (no multiple-testing correction, unclear universe, or incomplete reporting across 4 cell types).
+- [C] (0 points): No valid enrichment analysis, wrong test, or wrong marker logic.
+
+
+### Criterion 5: Required Reporting of Module Sizes and Cell-Type Associations
+Max Points: 10
+
+Levels:
+- [A] (10 points): Reports module sizes and cell-type associations clearly in tables with short summary. Saves outputs (module size table, gene-module assignments, enrichment results, eigengenes) with clear names and sufficient detail for reproduction.
+- [B] (5 points): Reports some required outputs but missing components (sizes without associations, associations without sizes, unclear saved files, or incomplete documentation).
+- [C] (0 points): Missing required reporting, no outputs saved, or results not reproducible.

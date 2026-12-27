@@ -1,0 +1,489 @@
+{
+  "task_id": "da-6-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 3640,
+      "output_tokens": 2462,
+      "total_tokens": 6102
+    },
+    "science": {
+      "input_tokens": 3873,
+      "output_tokens": 1125,
+      "total_tokens": 4998
+    },
+    "input_tokens": 7513,
+    "output_tokens": 3587,
+    "total_tokens": 11100
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 52.3,
+    "quality_weighted_100": 87.1,
+    "science_score_100": 0.0,
+    "completeness_100": 71.4,
+    "checkpoints_covered": 5,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 87.5,
+      "distinct_levels": 87.5,
+      "fair": 50.0,
+      "unique": 100.0,
+      "anti_hacking": 87.5,
+      "proportional_weight": 87.5
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Workbook Parsing and Data Quality Audit",
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Feature Filtering and Cross-Tissue Identifier Standardization",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Assessment of Multi-Omic Coverage Sparsity",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Set-Based Feature Overlap Across Organs",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Directional and Temporal Concordance Analysis",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Cross-Assay Synthesis and Tissue-Pair Clustering",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Evidence-Backed Answer and Biological Context",
+        "a_points": 10,
+        "score_100": 28.6,
+        "failed_checks": [
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Reproducibility, Justification of Choices, and Caveats",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C1 (10pt) failed fair",
+      "C4 (15pt) failed fair",
+      "C6 (15pt) failed fair",
+      "C7 (10pt) failed fair",
+      "C7 (10pt) failed 5 checks (checkable,distinct_levels,fair,anti_hacking,proportional_weight)"
+    ],
+    "science_fail_reasons": [
+      "completeness 71.4 < 85.0",
+      "2 fatal method/math issue(s)",
+      "3 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C1 (10pt) failed fair",
+      "C4 (15pt) failed fair",
+      "C6 (15pt) failed fair",
+      "C7 (10pt) failed fair",
+      "C7 (10pt) failed 5 checks (checkable,distinct_levels,fair,anti_hacking,proportional_weight)",
+      "completeness 71.4 < 85.0",
+      "2 fatal method/math issue(s)",
+      "3 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Workbook Parsing and Data Quality Audit",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading the workbook, verifying core DE columns, flagging '#' rows, and inventorying assays/tissues/sexes/timepoints \u2014 a substantive data-loading/QC step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All actions (header row, column checks, '#' row handling, factor inventories) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full parse+QC+inventory; [B] partial inventory missing missingness checks; [C] fails to load/misidentifies columns \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, [A] mandates starting at row 1 as header and treating '#' rows as corrupted data to impute, contradicting the dataset_profile (18 '#' comment rows skipped, header below) and the task's own description; also names columns (gene_symbol, log2FoldChange, adj_p_val) that do not exist in the data.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct data-loading/QC stage; no other criterion covers parsing or factor inventory.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete column verification and factor inventories in trace, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for a foundational data-loading/QC step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Feature Filtering and Cross-Tissue Identifier Standardization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies FDR filtering on training_q, deduplication keyed on feature_ID, and logging intermediate counts \u2014 substantive quantitative filtering.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering thresholds, dedup keys, and intermediate counts are all visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full filter+dedup+counts; [B] partial dedup without non_redundant handling; [C] ignores training_q or matches on tissue-embedded feature \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses actual dataset columns (training_q, feature_ID, non_redundant_feature_ID, feature) and standard FDR filtering; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers filtering/identifier standardization, distinct from Criterion 1's parsing and Criterion 4's overlap counting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering with logged intermediate counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core data-preparation step central to cross-tissue comparison.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Assessment of Multi-Omic Coverage Sparsity",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires mapping tissue-by-assay coverage, reporting shared-assay counts per pair, and restricting comparisons to jointly measured assays.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Coverage tables and shared-assay denominators are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] tabulates coverage and shared-assay denominators; [B] notes variation but no tabulation; [C] ignores coverage \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard, scientifically valid handling of uneven multi-omic coverage; no external resource demanded.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 4 (overlap counts) and Criterion 6 (clustering); addresses coverage denominators specifically.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed coverage tables and shared-assay counts, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for a genuine methodological safeguard against false similarity.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Set-Based Feature Overlap Across Organs",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Quantifies pairwise tissue coordination via shared regulated row counts and ranks tissue pairs \u2014 a core quantitative checkpoint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Shared counts and rankings are computable and visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] raw shared counts ranked; [B] collapsed counts or size-normalized; [C] no counts \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] explicitly forbids size normalization (Jaccard/Dice) and mandates ranking by raw shared row count, which arbitrarily penalizes a standard, valid equivalent metric and biases toward high-DEG tissues; this is a genuine methodological fairness defect.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 (coverage) and Criterion 5 (directional concordance).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed shared counts and rankings, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central overlap quantification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Directional and Temporal Concordance Analysis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires comparing timewise_logFC/zscore matched by sex and timepoint (correlation or sign concordance) \u2014 substantive quantitative analysis.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Correlations, sign-concordance rates, and timepoint breakdowns are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] sex/timepoint-matched concordance; [B] pooled average or single assay; [C] ignores direction \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard directional/temporal concordance methods using actual columns; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 4's set overlap; adds direction and temporal structure.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed correlations/concordance rates, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for a central analytical dimension of the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Cross-Assay Synthesis and Tissue-Pair Clustering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires cross-assay integration and tissue clustering/ranking \u2014 a substantive synthesis deliverable.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cluster assignments and rankings are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] uses MotrpacRatTraining6moData and matches published clusters; [B] custom clustering; [C] no synthesis \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] mandates loading the external MotrpacRatTraining6moData Bioconductor package and reproducing exact published figure cluster assignments, an external resource/benchmark never requested in the task instruction and absent from the dataset_profile; this forces a specific external tool and penalizes valid custom clustering.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 4/5; addresses cross-assay synthesis and clustering.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual clustering output and concordance checks, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for synthesis is proportionate, though the external-package mandate is problematic.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Evidence-Backed Answer and Biological Context",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires a physiological narrative in answer.txt supported by five human clinical trials plus interactive plots \u2014 a synthesis deliverable, though the trial count and plot polish are largely cosmetic/external.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Narrative and citations are visible in answer.txt, but 'publication-quality colorblind-safe interactive plots' and 'clean typography' are not gradable from text artifacts alone.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] five trials + polished interactive plots; [B] fewer trials or no polished plots; [C] no narrative \u2014 boundaries hinge on subjective 'publication-quality'/'compelling' adjectives.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Mandates at least five peer-reviewed human endurance-training clinical trials and interactive colorblind-safe plots, none requested in the task instruction; also explicitly allows full credit even when summary similarity statistics from paper_deg.xlsx are streamlined, rewarding off-task content over the actual data analysis.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 8 (reproducibility/caveats); covers narrative/context.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] can be passed by generic prose citing five trials and describing plots without any computed similarity statistics from paper_deg.xlsx, since the criterion explicitly permits streamlining the data summary.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points devoted largely to unrequested clinical-trial citations and plot polish rather than the core data question.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Reproducibility, Justification of Choices, and Caveats",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires structured trace.md with reproducible code, intermediate checkpoints, justified choices, and concrete limitations \u2014 a substantive reproducibility deliverable.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Code snippets, checkpoints, justifications, and limitations are all visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full sections+code+justification+concrete limitations; [B] code but limited justification/generic limitations; [C] missing sections/code \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and caveat requirements grounded in the actual dataset limitations; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 7; focuses on trace reproducibility and limitations rather than narrative.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires verifiable code and intermediate counts in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility and caveats is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(10)+C2(15)+C3(10)+C4(15)+C5(15)+C6(15)+C8(10)=90 points; pure-prose criterion C7=10 points. Execution points (90) >= 60 and pure prose (10) <= 40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely execution-heavy and well-structured, but has concrete engineering defects: Criterion 1 misstates the workbook structure (mandates header at row 1 and treats '#' comment rows as corrupted data, and names nonexistent columns gene_symbol/log2FoldChange/adj_p_val); Criterion 4 arbitrarily forbids standard size normalization (Jaccard/Dice) and mandates raw shared-row ranking; Criterion 6 forces an external Bioconductor package and exact published-figure reproduction never requested; Criterion 7 rewards unrequested human clinical-trial citations and interactive plot polish while explicitly permitting omission of the actual similarity statistics, and its 'publication-quality' tiers are subjective and not text-checkable."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct workbook parsing (skip 18 comment rows, header at row 19) and column inventory",
+        "evidence": "Criterion 1 [A] says 'starting directly at row 1 as the header' and 'flags any #-prefixed rows as corrupted data records to be imputed or corrected' \u2014 directly contradicts dataset_profile (18 # comment rows skipped).",
+        "covered": false
+      },
+      {
+        "checkpoint": "Use training_q FDR filter and deduplicate features across sex/timepoint strata",
+        "evidence": "Criterion 2 [A] enforces training_q <= 0.05 and collapses duplicate sex \u00d7 training_timepoint rows keyed on feature_ID.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Account for uneven tissue-by-assay coverage (shared-assay denominators)",
+        "evidence": "Criterion 3 [A] maps tissue-by-assay coverage and restricts pairwise comparisons to jointly measured assays.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantify pairwise cross-tissue feature overlap with size-aware normalization",
+        "evidence": "Criterion 4 [A] explicitly forbids Jaccard/Dice normalization and ranks by raw shared row count \u2014 inverted methodology incentive.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Evaluate directional/temporal concordance of shared features across sex and timepoint",
+        "evidence": "Criterion 5 [A] compares timewise_logFC/zscore matched by sex and training_timepoint.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Synthesize cross-assay similarity into tissue-pair ranking/clustering",
+        "evidence": "Criterion 6 [A] requires cross-assay integration and tissue-cluster assignments.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Document limitations (pre-filtered table, no background universe, no causal inference)",
+        "evidence": "Criterion 8 [A] details incomplete assay coverage, lack of background feature counts, and non-causality.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Mandates ranking tissue pairs by raw shared row count and explicitly forbids size normalization (Jaccard/Dice). Raw overlap counts are dominated by tissue-specific DEG volume and assay coverage, so high-DEG tissues (e.g., muscle) trivially win regardless of true coordination; this is a statistically invalid similarity metric and an inverted incentive penalizing standard normalization.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [B]",
+        "evidence": "Downgrades size-based normalization ('applies size-based normalization that rescales high-DEG tissues downward') to partial credit, explicitly penalizing the statistically superior standard method.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Requires reproducing 'exact graphical tissue-cluster assignments reported in the MoTrPAC Nature 2024 source paper figures' via an external R package not present in dataset_profile; this is unverifiable from the provided data and mandates a specific external dependency rather than a data-derived analysis.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "States the sheet is 'Training-regulated features' and to load 'starting directly at row 1 as the header', and to flag '#'-prefixed rows as corrupted data to be imputed. dataset_profile shows sheet name '2 - Training-regulated features' with 18 '#' comment rows skipped and header below them. This directly contradicts the file-parsing rules.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires verifying columns `gene_symbol`, `timepoint`, `log2FoldChange`, `adj_p_val`, none of which exist in dataset_profile (actual columns: feature, assay, assay_code, tissue, tissue_code, feature_ID, non_redundant_feature_ID, platform, sex, training_timepoint, timewise_logFC, timewise_logFC_se, timewise_p_value, timewise_zscore, meta_reg_het_p, meta_reg_pvalue, training_p_value, training_q).",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [B]",
+        "evidence": "References checking `gene_symbol` and `adj_p_val` missingness, columns absent from dataset_profile.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1",
+        "evidence": "Omits the explicit requirement to skip the 18 '#' comment rows and treat the first non-comment row as the header; instead instructs the opposite (row 1 header, impute '#' rows).",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "FATAL DEFECTS: (1) Criterion 1 misstates the workbook schema \u2014 wrong sheet name, instructs loading row 1 as header and imputing '#' comment rows, and requires nonexistent columns (gene_symbol, timepoint, log2FoldChange, adj_p_val), directly contradicting dataset_profile. (2) Criterion 4 [A] mandates raw shared-row counts and explicitly forbids Jaccard/Dice normalization, an inverted methodology incentive that rewards high-DEG tissue volume rather than true coordination, while [B] penalizes the statistically superior normalized approach. Criterion 6 also mandates an external R package and exact published cluster reproduction unverifiable from the provided data. Rubric must be revised before use."
+  }
+}

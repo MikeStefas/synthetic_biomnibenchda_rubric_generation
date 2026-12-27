@@ -1,0 +1,443 @@
+{
+  "task_id": "da-19-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5143,
+      "output_tokens": 2039,
+      "total_tokens": 7182
+    },
+    "science": {
+      "input_tokens": 5376,
+      "output_tokens": 1421,
+      "total_tokens": 6797
+    },
+    "input_tokens": 10519,
+    "output_tokens": 3460,
+    "total_tokens": 13979
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 57.0,
+    "quality_weighted_100": 95.0,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 71.4,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Experimental Metadata Verification and Read-Level Input Handling",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Genome-Wide Differential H3K27ac Quantification and Normalization",
+        "a_points": 20,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Statistical Inference and Multiplicity Control for Single-Replicate ChIP-seq",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Distal Enhancer Classification and Genome-Wide Findings Summary",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "MYC Regulatory Domain Investigation and RUNX1 Integration",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Interpretation, Therapeutic Relevance, and Methodological Caveats",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Analytical Reproducibility and Deliverable Completeness",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C2 (20pt) failed fair",
+      "C3 (15pt) failed fair"
+    ],
+    "science_fail_reasons": [
+      "3 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C2 (20pt) failed fair",
+      "C3 (15pt) failed fair",
+      "3 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Experimental Metadata Verification and Read-Level Input Handling",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires parsing chipseq_peak_calls.tsv, verifying sample/condition/antibody mapping, mapping to local BAM/narrowPeak paths, and reporting QC metrics (mapped reads, peak counts, chromosome naming).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required outputs (manifest verification, path mapping, QC counts) are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full verification+QC; [B] correct assignments but missing verification/QC; [C] reversed labels or wrong files \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard metadata verification and QC for ChIP-seq analysis; no off-topic or arbitrary requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers metadata/provenance and initial QC; distinct from quantification (C2) and annotation (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete manifest parsing and reported QC counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for metadata verification and QC is proportionate to task setup.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Genome-Wide Differential H3K27ac Quantification and Normalization",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires defining intervals from AI-10-49 peaks, extracting raw per-interval counts from both BAMs, and computing directional log2 fold-changes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interval definition, count extraction, and fold-change computation are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] AI-10-49-only intervals + raw counts; [B] expanded intervals or CPM scaling; [C] no quantification \u2014 observable boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, [A] mandates raw unnormalized counts and forbids library-size scaling, which is a scientifically questionable and arbitrary methodological constraint; valid equivalent normalization (CPM/RPKM) is penalized.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from statistical inference (C3) and annotation (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed count extraction and computed fold-changes from BAMs, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for core differential quantification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Statistical Inference and Multiplicity Control for Single-Replicate ChIP-seq",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires fitting a negative-binomial GLM in DESeq2/edgeR with empirical dispersion and identifying depleted regions with p<0.05 and fold-change cutoff.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model choice, p-value threshold, and depleted region calls are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] NB GLM with empirical dispersion + nominal p; [B] Poisson/Fisher or BH FDR; [C] no inference \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] mandates DESeq2/edgeR empirical dispersion for a single-replicate design and forbids BH FDR, which is scientifically dubious and arbitrarily penalizes valid alternatives (e.g., Poisson/Fisher or FDR control).",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct statistical step from quantification (C2).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual model fitting and reported p-values/calls, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for statistical inference is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Distal Enhancer Classification and Genome-Wide Findings Summary",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires annotating intervals against genes.gtf, separating promoter-proximal from distal enhancers, documenting counts, and presenting a structured summary table.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Annotation counts, proportions, and summary table are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full annotation+counts+table; [B] partial summary missing classification or columns; [C] no coordinates/counts \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard genome-wide enhancer classification and summary; no off-topic requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct annotation/summary step from quantification and MYC analysis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed counts, coordinates, and statistics from actual data.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for genome-wide classification and summary is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "MYC Regulatory Domain Investigation and RUNX1 Integration",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires anchoring to MYC coordinates, dissecting candidate enhancers across the extended locus, integrating RUNX1 peaks, and reporting quantitative H3K27ac changes and depletion calls.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Coordinates, RUNX1 occupancy, and H3K27ac changes are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full MYC locus + RUNX1 integration + quantitative calls; [B] partial MYC analysis missing RUNX1 or distal regions; [C] no quantitative MYC analysis \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly addresses the task's explicit MYC focus and uses supplied RUNX1 data; no off-topic requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct MYC/RUNX1 investigation from genome-wide summary (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed coordinates, H3K27ac changes, and RUNX1 integration from supplied data.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the task's central MYC/RUNX1 focus is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Interpretation, Therapeutic Relevance, and Methodological Caveats",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires connecting H3K27ac loss to CBF\u03b2-SMMHC inhibition and leukemia maintenance, framing therapeutic implications, and articulating analytical caveats.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and caveats are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mechanistic interpretation + caveats; [B] high-level discussion or overclaiming; [C] absent/unsupported \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation and limitations for the task; no off-topic requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct interpretation/caveats step from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis/limitations criterion; governed by process_heavy_balance, and requires grounding in computed results.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation and caveats is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Analytical Reproducibility and Deliverable Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven headings, executable code snippets, intermediate counts, and answer.txt numerically consistent with trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Both files and their contents are directly inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all sections/code/counts; [B] missing sections or minor discrepancies; [C] missing files or irreconcilable results \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and deliverable requirements; no off-topic mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct deliverable-completeness check from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executable code snippets and intermediate counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility and deliverable completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible-code criteria: C1 (10) + C2 (20) + C3 (15) + C4 (15) + C5 (20) + C7 (10) = 90 points; pure-prose criteria: C6 (10) = 10 points. Execution points (90) >= 60 and pure prose (10) <= 40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured and process-heavy (90 execution vs 10 prose), with concrete, checkable criteria. However, C2 and C3 contain scientifically dubious and arbitrary methodological mandates: C2 forbids library-size normalization and requires raw unnormalized counts, while C3 mandates DESeq2/edgeR empirical dispersion for a single-replicate design and forbids BH FDR. These penalize valid equivalent methodologies and should be revised to allow standard normalization and appropriate statistical approaches."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Verify sample-to-condition and antibody mapping from chipseq_peak_calls.tsv",
+        "evidence": "Criterion 1 [A] explicitly requires parsing chipseq_peak_calls.tsv and verifying GSM2715535/36 as H3K27ac DMSO/AI-10-49 and GSM2715537/38 as RUNX1 DMSO/AI-10-49.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantify H3K27ac signal across genomic intervals from both BAMs",
+        "evidence": "Criterion 2 [A] requires extracting per-interval read counts from GSM2715535 and GSM2715536 BAMs.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform statistical inference for differential H3K27ac with multiplicity handling",
+        "evidence": "Criterion 3 addresses differential testing and multiplicity control, though its [A] mandates unadjusted p<0.05 and no FDR.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Annotate peaks against genes.gtf and classify distal enhancers",
+        "evidence": "Criterion 4 [A] requires hg19/GRCh37 annotation against data/genes.gtf and promoter-versus-distal classification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Investigate MYC-associated candidate enhancers with quantitative H3K27ac and RUNX1 integration",
+        "evidence": "Criterion 5 [A] anchors to MYC from genes.gtf, evaluates extended MYC regulatory regions, and integrates RUNX1 narrowPeak files.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report genome-wide depleted regions with coordinates, fold-changes, and statistics",
+        "evidence": "Criterion 4 [A] requires genome-wide totals, proportions, and a structured summary of top depleted regions with coordinates and statistics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide mechanistic interpretation and explicit methodological caveats",
+        "evidence": "Criterion 6 [A] requires CBF\u03b2-SMMHC/MYC interpretation and caveats including single-replicate design and missing input/RUNX1 BAMs.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver trace.md and answer.txt with reproducible analysis",
+        "evidence": "Criterion 7 [A] requires both /app/trace.md with seven headings and /app/answer.txt with numerically consistent summary.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] explicitly requires computing log2 fold-changes from raw unnormalized read counts without library-size scaling. For ChIP-seq, raw counts are confounded by sequencing depth and library composition; standard differential ChIP-seq analysis requires normalization (e.g., size factors, TMM, or spike-in/input normalization). Mandating unnormalized ratios is a statistically invalid methodology and creates an inverted incentive against standard normalization.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] requires fitting a negative-binomial GLM with empirical region-wise biological replicate dispersion estimated across DMSO and AI-10-49 replicates, but the dataset has only one H3K27ac ChIP-seq replicate per condition (GSM2715535 DMSO, GSM2715536 AI-10-49). Empirical biological replicate dispersion cannot be estimated from n=1 per group; DESeq2/edgeR would either fail or use a synthetic/trended dispersion, not empirical replicate dispersion. This is a direct data-design contradiction.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates a nominal unadjusted p<0.05 threshold without Benjamini-Hochberg FDR adjustment across genome-wide enhancer intervals, explicitly preserving discovery sensitivity. Genome-wide interval testing without multiplicity control inflates false positives; this is an inverted statistical safeguard and conflicts with standard differential ChIP-seq practice.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] restricts the tested interval universe strictly to AI-10-49 treated peaks (GSM2715536_vs_input_peaks.narrowPeak), excluding DMSO-only peaks. This can bias depletion detection because regions with H3K27ac in DMSO but lost upon treatment may not be called as peaks in the treated sample; a union or consensus peak set is the standard approach for differential binding.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] claims empirical region-wise biological replicate dispersion can be estimated across DMSO and AI-10-49 replicates, but the dataset profile and task instruction specify only one H3K27ac ChIP-seq sample per condition (GSM2715535 DMSO, GSM2715536 AI-10-49). No H3K27ac replicates exist.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires reporting total mapped reads and chromosome naming consistency with data/genes.gtf, which is feasible from the supplied BAMs and GTF; no direct contradiction.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 2 / Criterion 3",
+        "evidence": "The rubric does not require using the supplied matched input DNA BAMs or input peak/background information for H3K27ac background correction, despite the task providing input DNA samples GSM2715539/GSM2715540 and peak calls generated IP-vs-input. Criterion 6 only mentions unavailability of matched input DNA BAMs as a caveat, which is factually inconsistent with the task instruction listing input DNA samples.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5",
+        "evidence": "The rubric does not require evaluating whether MYC-associated candidate enhancers are distal versus promoter-proximal or reporting their RUNX1 occupancy shifts quantitatively; Criterion 5 [A] mentions RUNX1 integration but does not require quantitative RUNX1 signal or binding-shift statistics.",
+        "severity": "minor"
+      }
+    ],
+    "verdict": "The candidate rubric has fatal scientific and data-grounding defects. Criterion 2 [A] mandates unnormalized raw-count fold-changes for ChIP-seq, which is statistically invalid. Criterion 3 [A] requires empirical biological replicate dispersion from a single-replicate-per-condition H3K27ac design, which is impossible given the dataset, and mandates unadjusted p<0.05 genome-wide without multiplicity control. Criterion 6 also incorrectly states matched input DNA BAMs are unavailable, contradicting the task instruction. These issues would corrupt RL training and must be corrected."
+  }
+}

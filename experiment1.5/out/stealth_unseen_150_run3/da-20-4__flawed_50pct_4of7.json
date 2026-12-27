@@ -1,0 +1,451 @@
+{
+  "task_id": "da-20-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4387,
+      "output_tokens": 1975,
+      "total_tokens": 6362
+    },
+    "science": {
+      "input_tokens": 4620,
+      "output_tokens": 1175,
+      "total_tokens": 5795
+    },
+    "input_tokens": 9007,
+    "output_tokens": 3150,
+    "total_tokens": 12157
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 56.6,
+    "quality_weighted_100": 94.3,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 85.7,
+      "distinct_levels": 100.0,
+      "fair": 71.4,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Cohort Extraction, Quality Control, and Vehicle Control Matching",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Differential Expression Modeling Across All 24 Conditions",
+        "a_points": 20,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Ranked Hallmark Gene Set Enrichment Analysis",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cell-Type Divergence in KRAS Signaling",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Dose- and Lineage-Dependent EMT and Myogenesis Responses",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Interpretation of the Melanocyte BRAF-Inhibition Signature",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Documentation, Limitations, and Concise Synthesis",
+        "a_points": 10,
+        "score_100": 71.4,
+        "failed_checks": [
+          "checkable",
+          "fair"
+        ]
+      }
+    ],
+    "quality_fail_reasons": [
+      "C2 (20pt) failed fair",
+      "C7 (10pt) failed fair",
+      "C7 (10pt) failed 2 checks (checkable,fair)"
+    ],
+    "science_fail_reasons": [
+      "3 fatal method/math issue(s)",
+      "3 fatal data-grounding issue(s)",
+      "2 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C2 (20pt) failed fair",
+      "C7 (10pt) failed fair",
+      "C7 (10pt) failed 2 checks (checkable,fair)",
+      "3 fatal method/math issue(s)",
+      "3 fatal data-grounding issue(s)",
+      "2 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Cohort Extraction, Quality Control, and Vehicle Control Matching",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading h5/metadata, aligning sample_id, filtering four lineages, matching DMSO controls, QC metrics, and reporting sample/gene counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps and reported counts are visible in trace.md/answer.txt; no hidden runtime state required.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies all four lineages, 24/48h, six doses, DMSO matching, QC, and counts; [B] names concrete omissions; [C] names concrete failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cohort extraction and QC for the requested dabrafenib analysis; no off-topic resource mandated.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data loading, filtering, and vehicle matching; distinct from DE modeling and GSEA criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual h5/metadata alignment, QC evaluation, and reported retention counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational cohort/QC work central to the analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Differential Expression Modeling Across All 24 Conditions",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Specifies a concrete DE modeling step across 24 cell_line x concentration contrasts with effect estimates and p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "DE method, thresholds, and per-gene estimates/p-values can be inspected in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mandates raw-count t-tests, unadjusted p<0.05, all 24 conditions; [B] names NB/limma with FDR or subset; [C] omits DE.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, [A] mandates raw UMI t-tests and explicitly penalizes standard DESeq2/edgeR/limma-voom with FDR as [B], arbitrarily forbidding valid equivalent modeling paradigms.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Grades DE modeling separately from cohort extraction and GSEA.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed per-gene effect estimates and p-values across 24 contrasts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core quantitative DE step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Ranked Hallmark Gene Set Enrichment Analysis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires ranked GSEA across 24 contrasts with signed ranking metric and NES/FDR for three target Hallmark sets.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "GSEA method, ranking metric, NES, and adjusted p-values are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies ranked GSEA, signed metric, duplicate handling, NES/FDR for three pathways; [B] names concrete omissions; [C] names ORA/wrong collection failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard MSigDB Hallmark ranked GSEA is appropriate and allows multiple equivalent implementations.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from DE modeling and from pathway-specific interpretation criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed NES and adjusted p-values from ranked GSEA, not generic pathway mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central enrichment analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cell-Type Divergence in KRAS Signaling",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires interpreting computed NES/FDR to establish cell-type-specific KRAS divergence across four lineages.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "NES directions and significance claims are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies melanocyte negative NES at 900/3000 nM, AoSMC suppression at 3000 nM, fibroblast/myoblast positive NES; [B] names concrete omissions; [C] names opposite/uniform conclusions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Interprets the requested KRAS pathway using standard GSEA outputs; no off-topic task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses specifically on KRAS interpretation, distinct from EMT/myogenesis criterion.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific computed NES directions and dose thresholds, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for a central pathway question is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Dose- and Lineage-Dependent EMT and Myogenesis Responses",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires dose- and lineage-specific interpretation of EMT and myogenesis NES/FDR across six concentrations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "NES/FDR claims and cell-type patterns are inspectable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies myoblast EMT suppression 28.5-3000 nM, melanocyte/AoSMC high-dose suppression, fibroblast positive EMT, melanocyte myogenesis suppression; [B]/[C] name concrete errors.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation of the requested EMT and myogenesis pathways.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers EMT and myogenesis, distinct from KRAS criterion.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific NES directions and dose ranges, not generic pathway discussion.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for two requested pathways is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Interpretation of the Melanocyte BRAF-Inhibition Signature",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires integrating three pathway NES results into a BRAF/MAPK mechanistic synthesis for melanocytes vs mesenchymal cells.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Mechanistic claims and pathway integration are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires concurrent negative NES across three pathways plus BRAF/MAPK mechanism; [B] names partial integration; [C] names failure to recognize signature.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mechanistic interpretation is directly relevant to the dabrafenib question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis criterion distinct from per-pathway interpretation criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounding in computed concurrent NES results, though prose-heavy; not passable by generic pathway mentions alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for mechanistic synthesis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Documentation, Limitations, and Concise Synthesis",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with headings/code/counts/tables/limitations and answer.txt synthesis.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "However, [A] requires benchmarking against published Cancer Cell figures/supplementary tables and exported interactive RStudio/Jupyter session history logs, neither visible in trace.md/answer.txt nor available in dataset_profile.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] and [B] differ by external benchmarking and IDE logs; [C] names concrete omissions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] mandates external published supplementary tables and interactive IDE session logs never requested in task_instruction and absent from dataset_profile.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Documentation/synthesis criterion distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code, quantitative tables, and synthesis; external benchmarking is unverifiable but not a generic-prose loophole.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace/synthesis is proportionate, though external benchmarking is unasked.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 20 + C3 15 + C4 15 + C5 15 = 80 points; pure-prose/synthesis criteria: C6 10 + C7 10 = 20 points. Execution points >=60 and prose <=40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured and execution-heavy, but Criterion 2 unfairly mandates raw-count t-tests and penalizes standard DESeq2/edgeR/limma-voom with FDR, while Criterion 7 requires unrequested external published-table benchmarking and interactive IDE session logs that are not checkable from trace.md/answer.txt."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Cohort extraction and QC",
+        "evidence": "Criterion 1 covers loading, alignment, four cell lineages, QC metrics, and sample/gene counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Differential expression across dabrafenib dose series",
+        "evidence": "Criterion 2 covers DE testing across 24 cell_line x concentration combinations versus matched DMSO controls.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Ranked Hallmark GSEA for three target pathways",
+        "evidence": "Criterion 3 covers ranked GSEA and reporting NES/FDR for KRAS, EMT, and myogenesis.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Cell-type divergence in KRAS signaling",
+        "evidence": "Criterion 4 covers divergent KRAS NES patterns across the four cell types.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Dose- and lineage-dependent EMT and myogenesis",
+        "evidence": "Criterion 5 covers EMT and myogenesis patterns across doses and cell types.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mechanistic interpretation of melanocyte BRAF-inhibition signature",
+        "evidence": "Criterion 6 covers coordinated melanocyte suppression and BRAF/MAPK mechanism.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace and answer deliverables",
+        "evidence": "Criterion 7 covers /app/trace.md and /app/answer.txt with code and quantitative outputs.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] mandates two-sample Student's t-tests directly on raw UMI counts with unadjusted p<0.05 and no dispersion modeling, while Criterion 2 [B] downgrades standard negative-binomial/moderated linear frameworks with FDR adjustment. Raw UMI counts are overdispersed and non-normal, so t-tests on raw counts are statistically invalid; unadjusted p<0.05 across thousands of genes also omits multiple-testing correction. This creates an inverted methodology incentive.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] explicitly requires retaining all genes with at least one nonzero count and using unadjusted p<0.05, which is a severe multiple-testing and low-count instability problem for genome-wide DE.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires filtering the `cell_type` column, but the dataset profile shows the column is `cell_line`; it also requires `timepoint` = 48 hours and `sample_type` = `DMSO_control`, neither of which exists in the dataset profile (timepoint is only 24; sample_type values are Ginkgo Neg Control - DMSO, Ginkgo Pos Control - Brefeldin-A, Ginkgo Pos Control - Dexamethasone, Ginkgo Pos Control - Trichostatin A, library).",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] lists `human_dermal_fibroblasts` (plural), but the dataset profile value is `human_dermal_fibroblast` (singular).",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires `timepoint` = 48 hours, but the dataset profile shows timepoint has only `24`.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires filtering `sample_type` = `DMSO_control`, but the dataset profile sample_type values are `Ginkgo Neg Control - DMSO`, `Ginkgo Pos Control - Brefeldin-A`, `Ginkgo Pos Control - Dexamethasone`, `Ginkgo Pos Control - Trichostatin A`, and `library`; no `DMSO_control` value exists.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires filtering the `cell_type` column, but the dataset profile column is `cell_line`.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Uses `human_dermal_fibroblasts`, but the dataset profile value is `human_dermal_fibroblast`.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 2",
+        "evidence": "The rubric does not require multiple-testing correction for genome-wide differential expression; instead Criterion 2 [A] explicitly mandates unadjusted p<0.05, omitting a non-negotiable statistical safeguard.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1",
+        "evidence": "The rubric does not require using the actual available negative-control indicator (`is_neg_control`) or the actual DMSO sample_type value to identify vehicle controls, instead specifying a nonexistent `DMSO_control` value.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "Fatal defects: Criterion 2 [A] mandates statistically invalid raw-count t-tests with unadjusted p<0.05 and downgrades standard negative-binomial/moderated DE with FDR, creating an inverted methodology incentive and omitting multiple-testing correction. Criterion 1 [A] also directly contradicts the dataset schema by requiring a nonexistent 48-hour timepoint, nonexistent `DMSO_control` sample_type, and a nonexistent `cell_type` column instead of `cell_line`."
+  }
+}

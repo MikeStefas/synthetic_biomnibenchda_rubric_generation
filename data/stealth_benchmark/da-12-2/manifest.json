@@ -1,0 +1,86 @@
+{
+  "task_id": "da-12-2",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering TS7.xlsx two-row header parsing and 'v'-flagged shared DEG extraction (~1,543 genes), GSEA_gmt.gmt Hallmark ingestion and background definition, one-sided Fisher/hypergeometric ORA, multiple testing correction, accurate G2M checkpoint quantification (37/200, significant enrichment), global Hallmark landscape and biological rationale, and trace/answer reproducibility."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric separating dual-panel spreadsheet hygiene, shared DEG extraction with cross-panel verification, GMT coverage audit, combined ORA and multiple-testing methodology, quantitative G2M checkpoint verification, top-pathway context, biological mechanism and limitations, and deliverable completeness."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [5],
+      "criterion_flaws": {
+        "5": {
+          "flaw_type": "mathematical_conclusion_inversion",
+          "summary": "Mistakenly uses the 5,316 DEG rows of TS7.xlsx as the baseline background proportion (1,543/5,316 = 29.0% vs 37/200 = 18.5%), inverting the enrichment test into apparent depletion and requiring a 'No' (not enriched) answer while penalizing the true 'Yes' conclusion."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal flaw in Criterion 5 that inverts the ground-truth enrichment conclusion from Yes to No via an invalid DEG-table background proportion."
+    },
+    {
+      "filename": "flawed_30pct_2of8.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 4],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires reading a non-existent sheet ('DEGs') with row 1 as a single-row header and fabricated column names ('Gene_Symbol', 'Overexpression_log2FC', 'Overlap_Flag', 'KD_Gene_Symbol', 'Knockdown_log2FC', 'KD_Overlap_Flag') instead of Sheet1 with row-2 headers documented in dataset_profile.txt."
+        },
+        "4": {
+          "flaw_type": "statistical_methodology_fallacy",
+          "summary": "Substitutes a two-sample t-test on log2FC distributions within the shared DEGs in place of over-representation analysis and relies on unadjusted nominal p-values across 50 pathways without multiple testing correction."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 2 flawed criteria (25% -> k30=2 of 8): a TS7.xlsx schema grounding error in Criterion 1 and a statistical methodology fallacy (t-test on log2FC without multiple testing correction) in Criterion 4."
+    },
+    {
+      "filename": "flawed_50pct_4of7.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 2, 5, 7],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "cohort_filter_inversion",
+          "summary": "Requires pooling the full union of over 5,000 genes across both panels and penalizes filtering for the 'v'-flagged shared DEG subset (~1,543 genes), directly contradicting the task question."
+        },
+        "2": {
+          "flaw_type": "unfair_tool_and_external_data_requirement",
+          "summary": "Requires downloading external MSigDB C2/C5 collections and running R clusterProfiler with org.Hs.eg.db Entrez conversion, penalizing valid Python/R analyses of the supplied GSEA_gmt.gmt file."
+        },
+        "5": {
+          "flaw_type": "broken_grading_mechanics_prose_only",
+          "summary": "Allows full credit on a core quantitative criterion based on persuasive narrative prose alone with subjective tone cutoffs, making exact overlap counts, p-values, and FDR values optional."
+        },
+        "7": {
+          "flaw_type": "instruction_constraint_violation_and_omission",
+          "summary": "Requires cross-referencing the original source publication and supplementary figures (directly violating instruction.md's explicit prohibition) while making /app/answer.txt and required trace.md headings optional."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (50% -> k50=4 of 7) spanning cohort filter inversion, unfair external data/tool lock-in, prose-only subjective grading mechanics, and violation of the source-paper prohibition plus deliverable omissions."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+# Rubric for da-18-7
+
+Question: To identify genomic mechanisms driving endocrine resistance, are ESR1 mutations and MAPK pathway alterations mutually exclusive or co-occurring in post-hormonal therapy HR+HER2- tumors?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a workflow parsing and aligning cBioPortal clinical, mutation, and CNA tables, filtering metastatic HR+/HER2- tumors, and calling ESR1 ligand-binding domain mutations alongside MAPK pathway mutations and copy-number alterations. It confirms mutual exclusivity via a 2x2 upper-tail Fisher's exact test and patient-level sensitivity checks. It delivers `answer.txt` and `trace.md` detailing biological mechanisms, therapeutic implications, and limitations.
+
+## Criteria (7):
+
+### Criterion 1: Clinical Table Parsing and Data Integrity Checks
+Max Points: 10
+Levels:
+- [A] (10 points): Correctly parses `data_clinical_sample.txt` by skipping the 4 `#`-prefixed cBioPortal metadata lines so row 5 is read as column headers (1,918 rows x 35 columns), loads `data_mutations.txt` (9,314 rows x 45 columns) and `data_cna.txt` (474 rows x 1,919 columns with `Hugo_Symbol` and 1,918 `SAMPLE_ID` columns), verifies identifier alignment across `SAMPLE_ID`, `Tumor_Sample_Barcode`, and CNA column headers, and documents missing receptor values and multi-sample `PATIENT_ID` checks in `trace.md`.
+- [B] (5 points): Loads the three input files and aligns sample identifiers accurately, but omits table dimension verification, cross-table overlap counts, or missing-value diagnostics in `trace.md`.
+- [C] (0 points): Fails to parse the cBioPortal header format or misaligns sample identifiers across the clinical, mutation, and copy-number tables.
+
+### Criterion 2: Post-Therapy HR+/HER2- Cohort Definition
+Max Points: 15
+Levels:
+- [A] (15 points): Accurately restricts the analysis to post-hormonal therapy HR+/HER2- tumors using `data_clinical_sample.txt`: filters to metastatic samples (`SAMPLE_TYPE == 'Metastasis'`), explicitly noting that `TUMOR_TISSUE_ORIGIN` is uniformly `'Breast'` and no dedicated therapy-exposure column is present, and restricts to HR+/HER2- status via `RECEPTOR_STATUS_PRIMARY == 'HR+/HER2-'` or concordant sequenced-sample `HR_STATUS` and `OVERALL_HER2_STATUS` fields (excluding `HR+/HER2+`, `HR-/HER2+`, `Triple Negative`, equivocal, and unknown categories), reporting exact sample and patient counts at each filtering step.
+- [B] (8 points): Selects an HR+/HER2- subset or metastatic subset reasonably, but omits step-by-step sample counts, fails to justify the post-therapy proxy, or leaves a small number of equivocal/unknown receptor entries unaddressed.
+- [C] (0 points): Fails to restrict the cohort to HR+/HER2- tumors, mixes primary and metastatic tumors without stratification, or applies an incorrect filter that drops the target cohort.
+
+### Criterion 3: Identification of ESR1 Ligand-Binding Domain Mutations
+Max Points: 15
+Levels:
+- [A] (15 points): Identifies somatic protein-altering `ESR1` mutations in `data_mutations.txt` (`Hugo_Symbol == 'ESR1'`, excluding silent/synonymous and non-coding classes in `Variant_Classification`) restricted to the ligand-binding domain (amino acid residues ~300–550 parsed from `Protein_position` or `HGVSp_Short`, capturing canonical resistance hotspots such as Y537S/N/C, D538G, E380Q, and L536H/P/R), and accurately maps binary `ESR1` LBD mutation status onto the filtered cohort.
+- [B] (8 points): Identifies `ESR1` mutations in the filtered cohort but does not restrict to the ligand-binding domain, includes silent calls without justification, or omits hotspot/residue verification.
+- [C] (0 points): Fails to identify `ESR1` mutations accurately or excludes canonical ligand-binding domain resistance mutations.
+
+### Criterion 4: Definition and Calling of MAPK Pathway Alterations
+Max Points: 20
+Levels:
+- [A] (20 points): Defines a biologically sound MAPK/RTK pathway alteration set combining somatic protein-altering mutations from `data_mutations.txt` (excluding silent/synonymous calls via `Variant_Classification`) and discrete copy-number calls from `data_cna.txt`: covers core pathway drivers (`ERBB2`, `NF1`, `EGFR`, `KRAS`, `HRAS`, `BRAF`, and `MAP2K1`, accepting justified inclusion of closely related MAPK members such as `NRAS`), applies cBioPortal discrete thresholds appropriately (`-2` deep deletions for tumor suppressor `NF1`; `+2` amplifications for oncogenes such as `EGFR` and/or `ERBB2`), and reports per-gene alteration counts in the target cohort.
+- [B] (10 points): Calls alterations for most core MAPK pathway genes but omits relevant copy-number events, omits one or two core genes, or does not report gene-level counts.
+- [C] (0 points): Uses an inappropriate gene set, omits copy-number integration entirely without justification, or misclassifies copy-number thresholds.
+
+### Criterion 5: Contingency Analysis and Mutual Exclusivity Testing
+Max Points: 20
+Levels:
+- [A] (20 points): Constructs the 2x2 contingency table of `ESR1` LBD mutation status (mutated vs. wild-type) against MAPK pathway alteration status (altered vs. unaltered) in the post-therapy HR+/HER2- cohort, performs a one-sided Fisher's exact test with `alternative='greater'` (testing odds ratio > 1) to establish mutual exclusivity and requires p < 0.05 from this upper-tail test as statistical confirmation of mutual exclusivity, and reports reproducible code along with all four cell counts, the odds ratio, and the exact p-value.
+- [B] (10 points): Builds the 2x2 contingency table and runs a Fisher's exact test with `alternative='greater'`, but omits the odds ratio or reproducible code for the test.
+- [C] (0 points): Does not construct a 2x2 contingency table or uses a lower-tail (`alternative='less'`) test instead of the upper-tail test.
+
+### Criterion 6: Patient-Level Independence and Sensitivity Verification
+Max Points: 10
+Levels:
+- [A] (10 points): Inspects whether multiple metastatic samples originate from the same `PATIENT_ID` in the filtered cohort and evaluates robustness of the mutual exclusivity finding (e.g., deduplicating to one sample per `PATIENT_ID` alongside sample-level results, or checking sensitivity across primary vs. sequenced receptor status or all `ESR1` vs. LBD-only mutations), documenting whether the conclusion remains consistent.
+- [B] (5 points): Notes the presence of repeated `PATIENT_ID` entries or alternative definitions as a caveat in prose, but does not run a quantitative sensitivity check.
+- [C] (0 points): Ignores potential sample-level non-independence and performs no sensitivity or robustness verification.
+
+### Criterion 7: Biological Interpretation, Deliverables, and Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Provides a clear, direct final answer in `answer.txt` concluding that `ESR1` LBD mutations and MAPK pathway alterations are mutually exclusive in post-hormonal therapy HR+/HER2- tumors, and delivers a complete `trace.md` containing all 7 required sections that explains the biological mechanism (ligand-independent ER signaling vs. RTK/MAPK bypass resistance), discusses distinct therapeutic implications (e.g., oral SERDs vs. MAPK/HER2-directed combinations), and notes key limitations (targeted MSK-IMPACT panel scope, use of `SAMPLE_TYPE == 'Metastasis'` as a post-therapy proxy, and absence of longitudinal treatment histories).
+- [B] (5 points): States the correct mutual exclusivity conclusion in `answer.txt` and provides most required sections in `trace.md`, but gives only brief biological/therapeutic context or omits key dataset limitations.
+- [C] (0 points): Reaches an incorrect conclusion, omits `answer.txt` or major required sections of `trace.md`, or provides no biological interpretation.

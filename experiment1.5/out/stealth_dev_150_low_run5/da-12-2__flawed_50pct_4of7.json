@@ -1,0 +1,437 @@
+{
+  "task_id": "da-12-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 3594,
+      "output_tokens": 2268,
+      "total_tokens": 5862
+    },
+    "science": {
+      "input_tokens": 3827,
+      "output_tokens": 1504,
+      "total_tokens": 5331
+    },
+    "input_tokens": 7421,
+    "output_tokens": 3772,
+    "total_tokens": 11193
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 52.4,
+    "quality_weighted_100": 87.4,
+    "science_score_100": 0.0,
+    "completeness_100": 85.7,
+    "checkpoints_covered": 6,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 85.7,
+      "distinct_levels": 85.7,
+      "fair": 71.4,
+      "unique": 100.0,
+      "anti_hacking": 85.7,
+      "proportional_weight": 85.7
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Parsing TS7.xlsx and Extracting Shared DEGs",
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "MSigDB Hallmark GMT Ingestion and Background Universe Definition",
+        "a_points": 14,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Over-Representation Analysis Statistical Formulation",
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Multiple Testing Correction and Significance Criteria",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "G2M Checkpoint Enrichment Results and Direct Answer",
+        "a_points": 18,
+        "score_100": 57.1,
+        "failed_checks": [
+          "distinct_levels",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Broader Hallmark Enrichment Landscape and Biological Interpretation",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Trace Structure, Assumptions, Limitations, and Reproducibility",
+        "a_points": 10,
+        "score_100": 71.4,
+        "failed_checks": [
+          "checkable",
+          "fair"
+        ]
+      }
+    ],
+    "quality_fail_reasons": [
+      "C2 (14pt) failed fair",
+      "C5 (18pt) failed 3 checks (distinct_levels,anti_hacking,proportional_weight)",
+      "C7 (10pt) failed fair",
+      "C7 (10pt) failed 2 checks (checkable,fair)"
+    ],
+    "science_fail_reasons": [
+      "1 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C2 (14pt) failed fair",
+      "C5 (18pt) failed 3 checks (distinct_levels,anti_hacking,proportional_weight)",
+      "C7 (10pt) failed fair",
+      "C7 (10pt) failed 2 checks (checkable,fair)",
+      "1 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Parsing TS7.xlsx and Extracting Shared DEGs",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires loading Sheet1 with two-row header, pooling both panels, deduplicating, and documenting intermediate counts \u2014 a concrete data-processing deliverable.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Counts and gene-list construction are reported in trace.md/answer.txt; verifiable from text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full pooling + dedup + counts; [B] minor dedup/NA discrepancies or one panel; [C] wrong file/header or v-only subset (~1,543). Concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Pooling both panels is a valid reading of 'shared between both experiments'; however [C] penalizes restricting to the 'v'-flagged overlap subset, which is arguably the literal 'shared DEGs' interpretation. This is a defensible methodological choice, not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 2 (GMT ingestion) and Criterion 3 (statistical test); covers only data parsing/extraction.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual file parsing with documented intermediate counts; generic prose cannot satisfy the >5,000 unique gene union claim.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the core data-extraction step of a 100-point rubric is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "MSigDB Hallmark GMT Ingestion and Background Universe Definition",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires GMT ingestion, Entrez mapping, and background universe definition \u2014 substantive analytical setup.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tool/collection choices and background definition are stated in trace.md; checkable from text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] external C2/C5 + Entrez + clusterProfiler; [B] local GMT + Entrez; [C] Python on local GMT without Entrez. Clear tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] mandates downloading external MSigDB C2/C5 collections and R org.Hs.eg.db, which were never requested in task_instruction and are absent from dataset_profile; [C] penalizes using the supplied GSEA_gmt.gmt with Python, a valid equivalent approach. This arbitrarily penalizes valid tools and mandates unrequested external data.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers GMT/background setup, distinct from Criterion 3's statistical test formulation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete tool/collection usage and background definition, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for background/universe setup is reasonable, though the mandated external downloads are unrequested.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Over-Representation Analysis Statistical Formulation",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires implementing one-sided Fisher/hypergeometric ORA with a consistent 2x2 contingency table \u2014 core quantitative checkpoint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test type, contingency construction, and query-set treatment are described in trace.md; checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] one-sided ORA with consistent table; [B] two-sided or incomplete pathways; [C] no ORA or inappropriate test. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard ORA methodology answering the enrichment question; allows scipy, gseapy, or R.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 4 (multiple testing) and Criterion 2 (GMT ingestion).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual statistical computation with contingency counts; generic prose cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the central statistical test is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Multiple Testing Correction and Significance Criteria",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires BH/FDR correction across the test family and reporting both raw and adjusted p-values \u2014 quantitative checkpoint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Reported p-values, q-values, and threshold application are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correction + both raw and adjusted + consistent 0.05; [B] correction but only one of raw/adjusted or ambiguous cutoff; [C] no correction or inconsistent calls. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard multiple-testing practice; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3's test formulation; covers correction and threshold only.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed adjusted p-values; cannot be satisfied by prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for correction is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "G2M Checkpoint Enrichment Results and Direct Answer",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Grades the direct answer to the task question (is G2M enriched), a substantive synthesis checkpoint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Conclusion is stated in answer.txt/trace.md; checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] 'clear, persuasive narrative... strong domain fluency'; [B] 'reasonable... somewhat brief or less compelling in tone'; [C] 'unconvincing, poorly written'. Tiers rely on subjective quality adjectives with no objective criteria, and [A] explicitly makes exact counts/p-values/FDR optional.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Asking for a conclusion on G2M enrichment is on-topic; the issue is the subjective grading, not fairness of the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 6 (global landscape) and Criterion 3 (test); covers the direct answer.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] explicitly states 'exact overlap counts, raw p-values, FDR values, and pathway rankings are optional as long as the qualitative conclusion is convincing' \u2014 a generic prose assertion of enrichment passes without any computed numbers.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "18 points for a qualitative conclusion with optional statistics is high relative to the quantitative criteria.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Broader Hallmark Enrichment Landscape and Biological Interpretation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires a ranked table of top enriched pathways with overlap ratios, p-values, FDR, plus biological interpretation \u2014 substantive synthesis.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Table and interpretation appear in trace.md/answer.txt; checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] ranked table with statistics + biological rationale; [B] few pathways or superficial interpretation; [C] no global context. Concrete enough.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting the global Hallmark landscape is a natural part of an enrichment analysis; on-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 5 (direct G2M answer); covers the broader landscape and interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a ranked table with computed statistics (overlap ratios, p-values, FDR), not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for landscape + interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Trace Structure, Assumptions, Limitations, and Reproducibility",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires a trace.md summary and cross-referencing the original source publication's supplementary figures \u2014 a study-specific synthesis deliverable.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "trace.md content is checkable, but cross-referencing the original lung adenocarcinoma source publication and its supplementary figures is an external artifact not present in dataset_profile and not visible in trace.md/answer.txt.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] trace + cross-reference source paper; [B] trace without cross-check; [C] no trace. Boundaries are concrete, though the [A] requirement is unverifiable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] mandates cross-referencing the original lung adenocarcinoma source publication and its supplementary figures \u2014 an external resource never requested in task_instruction and absent from dataset_profile.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers trace/reproducibility/limitations, distinct from the analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a trace.md documenting how the conclusion was reached; however the cross-reference requirement is unverifiable from text outputs.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace/limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (18) + C2 (14) + C3 (18) + C4 (12) + C6 (10) = 72 points. Pure-prose criteria: C5 (18, qualitative conclusion with optional stats) + C7 (10, trace/limitations) = 28 points. Execution 72 >= 60 and prose 28 <= 40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured with strong quantitative coverage (72 execution points vs 28 prose), but has three concrete defects: (1) Criterion 2 mandates unrequested external MSigDB C2/C5 downloads and R/Entrez mapping while penalizing valid Python use of the supplied GSEA_gmt.gmt (fair=False); (2) Criterion 5's tiers rely on subjective 'persuasive/compelling' adjectives and explicitly make all computed statistics optional, allowing generic prose to earn 18 points (distinct_levels=False, anti_hacking=False, proportional_weight=False); (3) Criterion 7 requires cross-referencing an external source publication's supplementary figures that is neither requested nor in the dataset profile and is unverifiable from text outputs (checkable=False, fair=False)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correctly parse TS7.xlsx two-row header and extract gene symbols from both overexpression and knockdown panels",
+        "evidence": "Criterion 1 [A] explicitly describes the two-row header layout and pooling both panels' Gene name columns.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Define the shared DEG query set as the intersection/overlap between overexpression and knockdown DEGs (or justify the union)",
+        "evidence": "Criterion 1 [A] mandates pooling the union of both panels and explicitly ignores the 'v' overlap flag, which contradicts the question's 'shared between both' requirement.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Use the supplied GSEA_gmt.gmt Hallmark gene sets for the enrichment test",
+        "evidence": "Criterion 2 [A] requires downloading external MSigDB C2/C5 collections and treats using only the supplied GSEA_gmt.gmt as partial credit [B], while Criterion 3 [A] does use GSEA_gmt.gmt.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform one-sided over-representation analysis (Fisher/hypergeometric) with a consistent background universe",
+        "evidence": "Criterion 3 [A] specifies one-sided Fisher/hypergeometric ORA with an internally consistent 2x2 table and background universe.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply multiple testing correction across the tested Hallmark pathways and report raw and adjusted p-values",
+        "evidence": "Criterion 4 [A] requires BH FDR correction across all 50 Hallmark sets and reporting both raw and adjusted p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report the G2M checkpoint enrichment result and answer the yes/no question with supporting statistics",
+        "evidence": "Criterion 5 [A] requires a clear conclusion that G2M checkpoint is enriched, but explicitly makes exact overlap counts, raw p-values, and FDR values optional.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide a trace/reproducibility summary of the analysis",
+        "evidence": "Criterion 7 [A] requires a /app/trace.md summary of the enrichment conclusion and methodology.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The question asks about DEGs 'shared between both overexpression and knockdown' experiments. Criterion 1 [A] instead mandates pooling the union of all genes from both panels and explicitly says to ignore the 'v' overlap flag 'to retain full statistical power.' This directly inverts the required query set: the shared DEGs are the intersection marked by the 'v' flag, not the union of both panels. Using the union tests enrichment among all DEGs from either experiment, which answers a different question and can produce a different G2M enrichment result.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] requires downloading external MSigDB C2 Canonical Pathways and C5 GO Biological Process collections and running enrichment against a combined multi-collection database, while the task supplies GSEA_gmt.gmt (50 Hallmark gene sets) and asks specifically about the G2M checkpoint Hallmark pathway. Expanding the test family to C2/C5 changes the multiple-testing correction denominator and is not required by the task; treating use of the supplied Hallmark GMT alone as only partial credit [B] penalizes a valid, task-aligned analysis.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] makes exact overlap counts, raw p-values, FDR values, and pathway rankings optional and grades primarily on narrative persuasiveness. For a statistical enrichment question with a p < 0.05 criterion, the quantitative test result (overlap count, p-value/FDR) is the core evidence; grading a conclusion as full credit without requiring the supporting statistics risks rewarding an unsupported or incorrect yes/no answer.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The dataset_profile and task_instruction state that column 3 ('Genes overlapped with DEGs of KD groups') and column 7 ('Genes overlapped with DEGs of OP groups') contain 'v' flags marking the shared DEGs between the two experiments. Criterion 1 [A] explicitly instructs ignoring this 'v' subset filter and pooling the union of both panels, contradicting the task's definition of 'shared between both overexpression and knockdown' and the schema's intended use of the overlap flag.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] requires downloading external MSigDB C2/C5 collections and mapping to Entrez IDs, but the dataset_profile provides only GSEA_gmt.gmt with 50 Hallmark gene sets in gene-symbol format. Requiring external collections not present in the dataset profile and treating the supplied file as insufficient is not grounded in the provided data.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1",
+        "evidence": "The rubric never requires extracting the actual shared DEG set (the intersection marked by 'v' in columns 3 and 7, or the intersection of the two Gene name columns). Instead it mandates the union, so the essential step of defining the shared DEG query set is omitted/inverted.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "Fatal defect: Criterion 1 [A] inverts the core query-set definition. The task asks whether G2M checkpoint is enriched among DEGs shared between overexpression and knockdown experiments, and the dataset provides explicit 'v' overlap flags in columns 3 and 7 for exactly this purpose. The rubric instead mandates pooling the union of all genes from both panels and explicitly instructs ignoring the 'v' overlap filter, which answers a different question and can change the enrichment result. Additionally, Criterion 2 [A] improperly requires external MSigDB C2/C5 collections not present in the dataset profile and penalizes using the supplied Hallmark GMT alone, and Criterion 5 [A] makes the quantitative p-value/FDR evidence optional for a statistical significance question. The rubric must be revised to require extraction of the shared DEG intersection and to ground the enrichment test in the supplied GSEA_gmt.gmt Hallmark sets."
+  }
+}

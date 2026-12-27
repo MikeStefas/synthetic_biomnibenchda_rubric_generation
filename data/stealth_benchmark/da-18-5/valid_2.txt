@@ -1,0 +1,65 @@
+# Rubric for da-18-5
+
+Question: To evaluate MAPK pathway activation as an endocrine resistance mechanism, what is the cumulative frequency of MAPK pathway alterations in post-hormonal therapy HR+HER2- tumors?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a reproducible workflow that parses cBioPortal clinical, CNA, and mutation tables with quality checks, isolates HR+/HER2- primary and metastatic cohorts, and aggregates filtered MAPK mutations and CNAs over the full denominator. It tests post-therapy enrichment and ESR1 exclusivity, provides gene breakdowns and sensitivity checks, and synthesizes endocrine resistance mechanisms and limitations across aligned trace and answer files.
+
+## Criteria (8):
+
+### Criterion 1: cBioPortal Schema Parsing and Cohort Data Quality Checks
+Max Points: 10
+Levels:
+- [A] (10 points): Correctly skips the 4 `#`-prefixed metadata rows in `data_clinical_sample.txt` to read the row-5 header (1,918 rows x 35 columns) and loads `data_cna.txt` (474 rows x 1,919 columns) and `data_mutations.txt` (9,314 rows x 45 columns). Documents concrete data quality checks including missingness and `Unk/ND` counts in receptor columns, `SAMPLE_ID` overlap across clinical, CNA, and MAF (`Tumor_Sample_Barcode`) tables, multi-sample patients (`PATIENT_ID`), and MSK-IMPACT panel version suffixes (`IM3`, `IM5`, `IM6`).
+- [B] (5 points): Loads all three input tables with the correct headers and dimensions, but performs only minimal data quality inspection (e.g., omitting cross-table ID checks or multi-sample patient checks).
+- [C] (0 points): Misreads the cBioPortal file headers, drops columns/rows silently, or omits basic data inspection.
+
+### Criterion 2: HR+/HER2- Receptor Filtering and Therapy-Exposure Definition
+Max Points: 15
+Levels:
+- [A] (15 points): Restricts the analytic cohort to HR+/HER2- breast tumors using documented receptor rules (either sequenced-sample `HR_STATUS` and `OVERALL_HER2_STATUS` or `RECEPTOR_STATUS_PRIMARY == 'HR+/HER2-'`, noting concordance or discordance between primary and sequenced-sample calls). Defines post-hormonal-therapy versus treatment-naive cohorts using `SAMPLE_TYPE` (`'Metastasis'` vs `'Primary'`), explicitly noting that `TUMOR_TISSUE_ORIGIN` contains only `'Breast'` and no explicit hormonal-therapy column exists in `data_clinical_sample.txt`, while logging exact sample counts at every filtering step.
+- [B] (8 points): Correctly filters to HR+/HER2- tumors and distinguishes primary from metastatic samples, but fails to document the receptor-column choice or the `SAMPLE_TYPE` proxy assumption, or omits intermediate sample counts.
+- [C] (0 points): Fails to restrict to HR+/HER2- tumors or misclassifies primary and metastatic therapy strata.
+
+### Criterion 3: MAPK Pathway Gene Selection and Functional Event Filtering
+Max Points: 15
+Levels:
+- [A] (15 points): Specifies a well-justified MAPK pathway gene set appropriate for endocrine-resistant HR+/HER2- breast cancer (including canonical RTK/RAS/RAF/MEK drivers such as `ERBB2`, `ERBB3`, `KRAS`, `HRAS`, `BRAF`, `MAP2K1`, `NF1`, and `EGFR`, with explicit justification for any additional canonical MAPK components). Filters `data_mutations.txt` to protein-altering somatic mutations via `Variant_Classification` (applying loss-of-function criteria to tumor suppressor `NF1`) and filters `data_cna.txt` strictly to high-confidence discrete events (`2` for amplifications such as `EGFR`, `-2` for deep deletions such as `NF1`).
+- [B] (8 points): Defines a mostly appropriate MAPK gene set and alteration filter, but omits a core driver gene, leaves synonymous mutations unfiltered, or includes shallow `-1` deletions or low-level `1` gains.
+- [C] (0 points): Uses an arbitrary or biologically incoherent gene set or fails to filter mutations and copy-number calls appropriately.
+
+### Criterion 4: Sample-Level Pathway Aggregation and Denominator Integrity
+Max Points: 15
+Levels:
+- [A] (15 points): Combines filtered mutation and copy-number calls into a binary per-sample MAPK alteration status so each tumor carrying one or more MAPK alterations is counted exactly once in the cumulative numerator. Computes the cumulative alteration frequency in post-hormonal-therapy HR+/HER2- tumors using the full profiled clinical/CNA cohort as the denominator (preserving unmutated tumors absent from `data_mutations.txt`), reporting exact numerator, denominator, and percentage.
+- [B] (8 points): Aggregates mutation and CNA calls into a cumulative frequency, but either double-counts tumors with multiple MAPK alterations or drops one modality from the union.
+- [C] (0 points): Computes the frequency over an incorrect denominator (such as only samples appearing in `data_mutations.txt`) or fails to aggregate alterations across the pathway.
+
+### Criterion 5: Primary-vs-Metastatic Enrichment and Co-Occurrence Analysis with ESR1
+Max Points: 15
+Levels:
+- [A] (15 points): Computes cumulative MAPK alteration frequencies for both treatment-naive (primary) and post-therapy (metastatic) HR+/HER2- tumors and evaluates post-therapy enrichment with an appropriate categorical test (e.g., Fisher's exact test or chi-squared test), reporting effect size and p-value. Stratifies post-therapy HR+/HER2- tumors by `ESR1` mutation status, reports MAPK frequencies in `ESR1`-wild-type and `ESR1`-mutant subgroups, and formally tests mutual exclusivity via Fisher's exact test on the 2x2 contingency table.
+- [B] (8 points): Completes only one of the two statistical comparisons (post-therapy enrichment or `ESR1` mutual exclusivity) or summarizes `ESR1` exclusivity without a formal hypothesis test.
+- [C] (0 points): Omits statistical comparison between therapy groups and fails to assess the relationship with `ESR1` mutations.
+
+### Criterion 6: Component-Level Breakdown and Analytical Robustness
+Max Points: 10
+Levels:
+- [A] (10 points): Presents a gene-by-gene and alteration-type (mutation vs copy-number) summary table detailing each MAPK driver's frequency in post-therapy HR+/HER2- tumors. Conducts at least one concrete sensitivity or robustness check (such as patient-level vs sample-level deduplication across multi-sample `PATIENT_ID`s, primary vs sequenced-sample receptor status, or hotspot/oncogenic-restricted vs all non-synonymous calls) and quantifies its impact on the cumulative estimate.
+- [B] (5 points): Provides a per-gene breakdown without a sensitivity check, or mentions a sensitivity consideration qualitatively without quantifying its effect.
+- [C] (0 points): Provides only a single aggregate number with no per-gene breakdown and no robustness assessment.
+
+### Criterion 7: Mechanistic Interpretation and Study Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Synthesizes the quantitative results into a coherent endocrine-resistance narrative: MAPK pathway activation represents an alternative resistance route largely exclusive of `ESR1` ligand-binding-domain mutations in HR+/HER2- breast cancer, with clear therapeutic implications for targeted pathway inhibition. Clearly states key study limitations, including proxy therapy classification via `SAMPLE_TYPE`, targeted panel coverage differences across `IM3`/`IM5`/`IM6`, absence of longitudinal paired treatment timelines, and lack of transcriptomic or phosphoproteomic pathway readout.
+- [B] (5 points): Explains the general link between MAPK activation and endocrine resistance, but provides limited mechanistic depth or omits major dataset limitations.
+- [C] (0 points): Omits biological interpretation or draws conclusions contradicted by the observed data.
+
+### Criterion 8: Trace Structure, Code Reproducibility, and Answer Alignment
+Max Points: 10
+Levels:
+- [A] (10 points): Produces `/app/trace.md` with all 7 required headings (`Objective`, `Data Sources`, `Approach`, `Key Findings`, `Biological Rationale`, `Assumptions and Decisions`, `Limitations`), executable code snippets, and intermediate row counts, alongside `/app/answer.txt` containing a direct plain-text final answer. Ensures complete numerical agreement across code outputs, tables in `trace.md`, and the headline cumulative frequency in `answer.txt`.
+- [B] (5 points): Delivers both `/app/trace.md` and `/app/answer.txt`, but omits required trace sections, provides incomplete code documentation, or exhibits minor numerical inconsistencies between files.
+- [C] (0 points): Omits `/app/trace.md` or `/app/answer.txt`, or fails to document a reproducible computational workflow.

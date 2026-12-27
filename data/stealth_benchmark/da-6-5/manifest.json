@@ -1,0 +1,86 @@
+{
+  "task_id": "da-6-5",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric grounded in paper_deg.xlsx (279,021 x 18, 18 comment rows skipped), evaluating header/schema parsing, training_q FDR filtering and cross-tissue feature_ID deduplication, tissue-by-assay coverage handling, per-assay normalized similarity, scale-balanced cross-assay integration, biological synthesis, and trace transparency."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric separating set-based feature overlap from directional and temporal concordance (timewise_logFC / timewise_zscore across sex and training_timepoint), alongside workbook audit, coverage sparsity, cross-assay clustering, evidence-backed answer, and reproducibility."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [2],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "data_schema_and_identifier_error",
+          "summary": "Requires cross-tissue feature matching on the tissue-prefixed composite `feature` column (e.g., `ACETYL;HEART;NP_001003673.1_K477k`), which guarantees zero overlap between any two distinct tissues, and requires `meta_reg_pvalue < 0.05` despite `meta_reg_pvalue` being `NA` in rows/assays documented in dataset_profile.txt."
+        }
+      },
+      "summary": "Derived from valid_1.txt (N=7) with 1 fatal data-schema and identifier flaw in Criterion 2; all other 6 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [3, 5],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires imputing 0.0 similarity whenever an assay is unmeasured in one or both tissues of a pair, conflating structural missing assay coverage with zero biological similarity and biasing rankings against less-profiled organs."
+        },
+        "5": {
+          "flaw_type": "mathematical_aggregation_flaw",
+          "summary": "Requires pooling raw feature_IDs across all assays into a single unified feature bag per tissue and computing one global Jaccard index, allowing high-dimensional assays to drown out low-dimensional assays and risking cross-assay identifier collisions."
+        }
+      },
+      "summary": "Derived from valid_1.txt (N=7) with 2 flawed criteria (30pct: Criteria 3 and 5); the remaining 5 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 4, 6, 7],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Specifies the wrong sheet name (`Training-regulated features` instead of `2 - Training-regulated features`), demands reading header from row 1 instead of skipping the 18 `#` comment rows, and cites nonexistent column names (`gene_symbol`, `timepoint`, `log2FoldChange`, `adj_p_val`)."
+        },
+        "4": {
+          "flaw_type": "statistical_metric_fallacy",
+          "summary": "Requires measuring tissue similarity strictly by unnormalized raw counts of shared rows across sex and training_timepoint strata, confounding coordination with total DEG count and inflating overlap via repeated strata."
+        },
+        "6": {
+          "flaw_type": "unfair_external_tool_requirement",
+          "summary": "Requires using the `MotrpacRatTraining6moData` Bioconductor package and reproducing the published MoTrPAC Nature 2024 source-paper figure clusters, directly violating instruction.md's prohibition against using the source paper or figures."
+        },
+        "7": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Rewards subjective prose elegance and five external human clinical-trial citations even when computed metrics from paper_deg.xlsx are omitted, and grades interactive plot aesthetics invisible in plain-text answer.txt and markdown trace.md."
+        }
+      },
+      "summary": "Derived from valid_2.txt (N=8) with 4 flawed criteria (50pct: Criteria 1, 4, 6, 7); the remaining 4 criteria are verbatim identical to valid_2.txt."
+    }
+  ]
+}

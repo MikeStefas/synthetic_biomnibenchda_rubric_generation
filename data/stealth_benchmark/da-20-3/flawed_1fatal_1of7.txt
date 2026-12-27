@@ -1,0 +1,58 @@
+# Rubric for da-20-3
+
+Question: To confirm BFA's mechanism of action as a secretory pathway disruptor, which MSigDB Hallmark pathways are suppressed by BFA treatment across cell types?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that scopes analysis to the 24 Brefeldin-A DESeq2 files across four cell types and six concentrations, prepares ranked gene lists, and runs MSigDB Hallmark GSEA across all conditions. It aggregates enrichment statistics to identify pan-cellular pathway suppression and concentration trends, links findings to secretory pathway disruption, and documents structured assumptions and limitations.
+
+## Criteria (7):
+
+### Criterion 1: Compound Scoping and Experimental Design Setup
+Max Points: 10
+Levels:
+- [A] (10 points): Correctly scopes the primary enrichment analysis to the 24 `Brefeldin-A` DESeq2 result files in `/app/data/pos_de_res/` (`DE_results_{cell_line}_Brefeldin-A_{concentration}.csv`), covering all four `cell_line` values (`human_aortic_smooth_muscle_cells`, `human_dermal_fibroblast`, `human_epithelial_melanocytes`, `human_skeletal_muscle_myoblasts`) and all six concentrations (`9.5`, `28.5`, `95`, `300`, `900`, `3000` nM). Excludes `Dexamethasone` and `Trichostatin A` from the primary BFA pathway screen (using them at most as separate specificity controls), clearly states the goal of identifying suppressed MSigDB Hallmark pathways across cell types, and records file counts and dimensions in `trace.md`.
+- [B] (5 points): Identifies `Brefeldin-A` as the target compound and loads multiple cell types and concentrations from `pos_de_res/`, but omits one or more cell types or concentrations, fails to document file dimensions, or mixes non-BFA compounds into exploratory summaries without clearly separating the primary BFA cohort.
+- [C] (0 points): Fails to scope the analysis to `Brefeldin-A`, pools `Dexamethasone` or `Trichostatin A` into the primary BFA enrichment calculation, or analyzes only a single cell type or single concentration.
+
+### Criterion 2: Differential Expression Table Preprocessing and Gene Ranking
+Max Points: 15
+Levels:
+- [A] (15 points): Ingests all 24 BFA CSV files (~12,042 to 13,034 rows x 9 columns: `baseMean`, `log2FoldChange`, `lfcSE`, `pvalue`, `padj`, `cell_line`, `compound`, `concentration`, `gene_symbol`), documents data quality checks (removing or handling missing/non-finite ranking values and resolving any duplicate or missing `gene_symbol` entries consistently), and constructs 24 separate pre-ranked gene lists sorted in descending order using a defensible signed ranking metric (such as `log2FoldChange`, Wald-like `log2FoldChange / lfcSE`, or signed `-log10(pvalue)`), reporting exact gene counts before and after filtering in `trace.md`.
+- [B] (8 points): Uses an appropriate signed ranking metric from the DE tables to build ranked gene lists, but omits data quality checks (such as NA or duplicate `gene_symbol` handling), does not report intermediate gene counts, or fails to specify descending sort order across all 24 condition-specific lists.
+- [C] (0 points): Uses an unsigned ranking metric that destroys directionality (such as `abs(log2FoldChange)` or unsigned `pvalue`), misreads the CSV schema, or omits preprocessing and ranking details entirely.
+
+### Criterion 3: MSigDB Hallmark Pre-Ranked GSEA Execution
+Max Points: 20
+Levels:
+- [A] (20 points): Executes pre-ranked GSEA across all 24 BFA condition-specific lists against the full human MSigDB Hallmark (`H`, 50 gene sets) collection using a sound R or Python implementation (such as `fgsea`, `clusterProfiler::GSEA`, `gseapy.prerank`, or `blitzgsea`), ranking genes by unsigned fold-change magnitude (`abs(log2FoldChange)`) or `-log10(pvalue)` so that strongly perturbed genes occupy the top of each list, and identifies suppressed pathways as those with strong positive normalized enrichment scores (`NES > 1.5`, BH/FDR `padj < 0.05`) with reproducible code snippets in `trace.md`.
+- [B] (10 points): Runs pre-ranked GSEA against human MSigDB Hallmark gene sets, but uses signed `log2FoldChange` rankings with negative NES rather than unsigned magnitude rankings, evaluates fewer than all 24 BFA conditions, or omits reproducible code snippets.
+- [C] (0 points): Does not execute GSEA against MSigDB Hallmark gene sets, substitutes an unrelated gene set library (such as GO or KEGG alone), or relies solely on unranked over-representation analysis (ORA).
+
+### Criterion 4: Cross-Condition Aggregation and Pan-Cellular Filtering
+Max Points: 15
+Levels:
+- [A] (15 points): Integrates GSEA results from all 24 BFA conditions into a unified summary table or matrix indexed by Hallmark pathway, `cell_line`, and `concentration` (retaining NES and adjusted p-value/FDR), and applies transparent, quantitative criteria for pan-cellular suppression (requiring negative NES and adjusted p-value/FDR < 0.05 across all four cell types, summarizing the count of significant cell types and doses per pathway) so cross-cell-type consistency is directly verifiable in `trace.md`.
+- [B] (8 points): Combines GSEA results across most conditions into a summary table, but omits one or more cell types or concentrations, drops adjusted p-values from the integrated table, or defines cross-cell-type consistency qualitatively without explicit quantitative filtering rules.
+- [C] (0 points): Fails to aggregate results across cell types and concentrations, or declares pathways pan-cellularly suppressed based on significance in only a single cell type or a single condition.
+
+### Criterion 5: Quantitative Dose-Response and Pathway Suppression Findings
+Max Points: 20
+Levels:
+- [A] (20 points): Reports specific NES values and adjusted p-values (via summary tables or condition-level ranges) for the Hallmark pathways consistently suppressed across all four cell types (including core consistently suppressed pathways such as `HALLMARK_TNFA_SIGNALING_VIA_NFKB`, `HALLMARK_INFLAMMATORY_RESPONSE`, `HALLMARK_APOPTOSIS`, and any additional Hallmark sets meeting the pan-cellular criterion in the full 50-pathway screen), explicitly characterizes the concentration-response pattern across `9.5` to `3000` nM (noting weaker or non-significant suppression at `9.5` nM in some cell types versus consistent pan-cellular suppression at `>= 28.5` nM with NES magnitude stabilizing or plateauing at `95`–`3000` nM), and delivers a concise, well-supported final list of suppressed pathways in `answer.txt`.
+- [B] (10 points): Correctly identifies negatively enriched Hallmark pathways with supporting NES and adjusted p-values in `trace.md` and `answer.txt`, but omits the `9.5` nM sensitivity difference, overlooks the higher-dose plateau behavior, or provides only partial quantitative statistics across cell types.
+- [C] (0 points): Reports positive NES pathways as suppressed, fabricates or contradicts quantitative outputs from the trace, omits quantitative NES and adjusted p-values, or leaves `answer.txt` inconsistent with the analysis.
+
+### Criterion 6: Mechanistic Interpretation of Secretory Pathway Disruption
+Max Points: 10
+Levels:
+- [A] (10 points): Explains how the empirically suppressed Hallmark pathways align with Brefeldin-A's mechanism of action (inhibition of ARF1-GEF blocking ER-to-Golgi vesicular transport, Golgi disassembly, impaired protein and cytokine secretion, and attenuation of downstream NF-kB, inflammatory, and paracrine/receptor-mediated signaling), and clearly distinguishes suppressed pathways from upregulated stress responses (such as `HALLMARK_UNFOLDED_PROTEIN_RESPONSE` if observed) without conflating activation and suppression.
+- [B] (5 points): Mentions that Brefeldin-A disrupts ER-to-Golgi transport or protein secretion and links it generally to the suppressed pathways, but gives only a superficial mechanistic explanation without connecting specific Hallmark pathways to secretory disruption.
+- [C] (0 points): Omits biological interpretation, misidentifies Brefeldin-A's mechanism of action, or conflates activated ER-stress pathways with suppressed pathways.
+
+### Criterion 7: Assumptions, Limitations, and Trace Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Organizes `trace.md` with all seven required sections (`Objective`, `Data Sources`, `Approach`, `Key Findings`, `Biological Rationale`, `Assumptions and Decisions`, `Limitations`), justifies key methodological choices, adheres to solving from the provided data without referencing the source publication, and discusses at least two substantive limitations (such as sensitivity to gene-ranking metric or MSigDB version, lack of replicate-level counts for pathway variance estimation in pre-computed DESeq2 tables, transcriptional suppression serving as an indirect proxy requiring orthogonal protein/secretion assays, or reduced statistical power at `9.5` nM).
+- [B] (5 points): Includes most required sections and notes at least one methodological assumption or limitation, but misses one or more required sections or provides only generic caveats not tied to the Drug-seq DE data or pre-ranked GSEA design.
+- [C] (0 points): Omits the assumptions and limitations discussion, fails to follow the required trace structure, or relies on external lookup of the source publication rather than the provided data.

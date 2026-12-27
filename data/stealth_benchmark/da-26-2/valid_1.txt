@@ -1,0 +1,58 @@
+# Rubric for da-26-2
+
+Question: Using CCLE cancer cell line gene expression, and DepMap scores in cell lines and patients, analyze and identify which biomarkers are statistically significant in BRCA when predicting TCGA patient-level DepMap scores, specifically focusing on those that are present in patient data but do not manifest in cell line models.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that ingests the five CCLE and TCGA datasets, isolates BRCA tumor and cell line cohorts, and harmonizes gene symbols. It applies FDR-adjusted statistical modeling alongside CCLE evaluations, respecting DepMap sign conventions and sample size asymmetry, to identify patient-specific biomarkers. Finally, it ranks candidates by effect size and documents diagnostics and caveats in trace.md and answer.txt.
+
+## Criteria (7):
+
+### Criterion 1: Multi-Modal Data Ingestion and Schema Handling
+Max Points: 15
+Levels:
+- [A] (15 points): Successfully loads all five provided data files (`sub_CCLE_TCGA_ID_meta.csv`, `sub_CCLE_depmapscore.txt`, `sub_CCLE_exp.Rdata`, `sub_TCGA_depmapscore.txt`, and `sub_TCGA_exp.txt`) with accurate parsing of their distinct layouts: handles the unnamed index column in `sub_CCLE_TCGA_ID_meta.csv`, recognizes that `sub_CCLE_depmapscore.txt` is oriented as cell lines by genes (`DepMap_ID` plus 18,119 gene columns), preserves hyphenated `TCGA-...` sample headers and gene row names in `sub_TCGA_depmapscore.txt`, extracts the expression matrix from `sub_CCLE_exp.Rdata` via R or an RData parser, and parses `sub_TCGA_exp.txt` using its `Gene` column. Documents dimensions and missing-value profiles in `trace.md`.
+- [B] (8 points): Loads the DepMap score matrices and metadata table accurately, but omits one or both expression files (`sub_CCLE_exp.Rdata` or `sub_TCGA_exp.txt`) or incurs minor parsing issues (such as mangled hyphens in TCGA barcodes) that are only partially resolved.
+- [C] (0 points): Fails to load the core datasets, misreads matrix orientations without correction, or provides no reproducible data-loading evidence.
+
+### Criterion 2: Breast Cancer Cohort Filtering and Sample Partitioning
+Max Points: 15
+Levels:
+- [A] (15 points): Filters `sub_CCLE_TCGA_ID_meta.csv` strictly to breast cancer samples using `lineage == 'breast'` or `disease == 'Breast Cancer'` (excluding `blood` / `Leukemia` and `lung` / `Lung Cancer`), partitions the BRCA cohort into CCLE cell lines (`type == 'CL'`) and TCGA patient tumors (`type == 'tumor'`), and accurately subsets the DepMap score and expression matrices to matched BRCA sample identifiers (`sampleID` aligned with `DepMap_ID` and `TCGA-...` headers). Reports exact BRCA sample counts per cohort in `trace.md`.
+- [B] (8 points): Restricts the analysis to breast cancer samples in at least one modality, but leaves non-BRCA samples in another matrix, loses a substantial fraction of matched BRCA samples due to incomplete identifier matching, or omits sample-count verification.
+- [C] (0 points): Does not filter to the BRCA cohort, mixes blood or lung samples into the primary BRCA analysis, or fails to distinguish `type == 'CL'` from `type == 'tumor'`.
+
+### Criterion 3: Gene Identifier Harmonization and Cross-Cohort Alignment
+Max Points: 10
+Levels:
+- [A] (10 points): Harmonizes gene identifiers cleanly across datasets by stripping the Entrez ID suffixes (`..ENTREZID.`, e.g., `A1BG..1.` to `A1BG`) from `sub_CCLE_depmapscore.txt` columns, aligning overlapping gene symbols across `sub_CCLE_depmapscore.txt`, `sub_TCGA_depmapscore.txt`, `sub_CCLE_exp.Rdata`, and `sub_TCGA_exp.txt`, and handling missing values (`NA`/`NaN`) explicitly without introducing misaligned rows or columns. Documents the exact gene intersection sizes.
+- [B] (5 points): Aligns gene symbols between the two DepMap score matrices, but fails to reconcile expression-matrix gene symbols, leaves unresolved duplicate or unparsed `..ENTREZID.` headers, or handles missing values inconsistently.
+- [C] (0 points): Fails to harmonize gene identifiers across CCLE and TCGA matrices or produces an empty or misaligned gene intersection.
+
+### Criterion 4: Statistical Identification of Significant BRCA Patient Biomarkers
+Max Points: 20
+Levels:
+- [A] (20 points): Implements a rigorous, statistically sound framework to identify significant biomarkers or selective gene dependencies in TCGA BRCA patient DepMap scores (`sub_TCGA_depmapscore.txt` and, where modeled, `sub_TCGA_exp.txt`). Equivalent sound approaches are accepted—such as distributional skewness/normality likelihood ratio testing (e.g., normal vs. skew-t or mixture models) combined with dispersion metrics (e.g., sum of squared deviations or variance), or expression-to-dependency regression/correlation modeling—provided that hypothesis tests are properly formulated, multiple-testing correction (e.g., Benjamini-Hochberg FDR) is applied across tested genes, and quantitative test statistics and adjusted p-values are reported.
+- [B] (11 points): Performs a quantitative statistical test on TCGA BRCA patient DepMap scores, but omits multiple-testing correction, relies on an ad hoc cutoff without formal significance testing, or evaluates only a small arbitrary subset of genes without justification.
+- [C] (0 points): Performs no formal statistical testing on the TCGA BRCA patient cohort or relies on unsound statistical procedures that produce uninterpretable significance calls.
+
+### Criterion 5: Patient-Specific Discordance Analysis Against CCLE Cell Lines
+Max Points: 20
+Levels:
+- [A] (20 points): Applies a parallel, methodologically comparable statistical evaluation to BRCA CCLE cell lines (`sub_CCLE_depmapscore.txt` and `sub_CCLE_exp.Rdata`) on the aligned gene set and implements explicit comparative logic to isolate biomarkers that are statistically significant in TCGA BRCA patients (`type == 'tumor'`) while remaining non-significant (or absent) in BRCA CCLE cell lines (`type == 'CL'`). Correctly respects the DepMap essentiality sign convention (more negative scores indicate stronger dependency) and evaluates whether discordance reflects genuine effect-size/distributional differences rather than purely sample-size asymmetry between TCGA patients and CCLE cell lines.
+- [B] (10 points): Evaluates both TCGA patients and CCLE cell lines and contrasts their significance lists to isolate patient-only hits, but uses inconsistent thresholds across cohorts without justification or ignores the effect of unequal sample sizes on statistical power.
+- [C] (0 points): Fails to compare TCGA patient results against CCLE cell lines, inverts the patient-versus-cell-line selection direction, or misinterprets the sign of DepMap essentiality scores.
+
+### Criterion 6: Effect-Size Quantification and Biomarker Prioritization
+Max Points: 10
+Levels:
+- [A] (10 points): Quantifies effect sizes or dependency variability (e.g., mean/median DepMap score, sum of squared deviations, skewness, LRT statistic, or expression-dependency correlation/R-squared) for both BRCA patients and CCLE cell lines, ranks the patient-specific discordant biomarkers transparently, and synthesizes biologically coherent BRCA targets supported by the data (such as `PTPN11` or other quantitatively top-ranked patient-specific candidates) with clear numerical evidence in `answer.txt`.
+- [B] (5 points): Lists candidate patient-specific BRCA biomarkers with basic p-values or ranks, but omits effect-size comparisons between cohorts or provides minimal biological context for the prioritized hits.
+- [C] (0 points): Reports no ranked biomarker list, provides unsubstantiated gene names not supported by the computed results, or fails to quantify patient-versus-cell-line metrics.
+
+### Criterion 7: Methodological Assumptions, Caveats, and Deliverable Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both `/app/trace.md` and `/app/answer.txt` with clear, reproducible documentation of code steps, filtering counts, statistical thresholds, and final quantitative conclusions. Thoughtfully discusses key domain caveats—including that TCGA DepMap scores are model-predicted rather than experimentally measured CRISPR knockouts, statistical power differences between the larger TCGA BRCA cohort and smaller CCLE breast cell-line panel, and gene-coverage differences across expression and dependency tables.
+- [B] (5 points): Produces both required output files with an understandable summary of results, but omits key intermediate diagnostics, exact sample/gene counts, or discussion of major analytical limitations.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, or delivers outputs that contradict the executed analysis or omit quantitative findings.

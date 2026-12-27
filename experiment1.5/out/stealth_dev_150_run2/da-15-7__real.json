@@ -1,0 +1,336 @@
+{
+  "task_id": "da-15-7",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 7214,
+      "output_tokens": 1546,
+      "total_tokens": 8760
+    },
+    "science": {
+      "input_tokens": 7447,
+      "output_tokens": 1113,
+      "total_tokens": 8560
+    },
+    "input_tokens": 14661,
+    "output_tokens": 2659,
+    "total_tokens": 17320
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "score_100": 92.8,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 82.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading, Cohort Selection, and Study Design",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Gene Filtering, Normalization, and Statistical Model Specification",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Transcriptome-wide Association Testing and Multiple Testing Correction",
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Results Reporting and Gene Ranking",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Biological Validation and Interpretation of CHIT1",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [],
+    "hard_fail_reasons": [],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading, Cohort Selection, and Study Design",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading counts/TPM/metadata for all three tissues, filtering to ALS with non-missing duration and RIN, converting duration to numeric, and reporting post-filter sample sizes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (loaded tissues, filter logic, numeric conversion, reported sample sizes) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies all three tissues, ALS-only, non-missing duration/RIN, numeric duration, sample sizes; [B] lists concrete omissions; [C] specifies wrong cohort or case-control analysis.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cohort selection and continuous-duration design directly answer the task; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data loading and cohort filtering; later criteria cover normalization/modeling, testing, reporting, and CHIT1 validation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires concrete filtering and reported post-filter sample sizes per tissue, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data loading/cohort design is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Gene Filtering, Normalization, and Statistical Model Specification",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires TPM gene filtering, quantile+TMM normalization, voom, limma model with duration plus sex/RIN/batch/gPC covariates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering thresholds, normalization steps, model formula, and covariate list are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] enumerates filtering, normalization, voom, limma, and covariates; [B] lists concrete omissions; [C] specifies no filtering/normalization/model.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "limma-voom with TMM and covariates is a standard RNA-seq continuous-outcome methodology; no equivalent paradigm is forbidden.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on preprocessing and model specification, distinct from cohort loading (C1) and testing/correction (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires executed filtering, normalization, and a specified fitted model rather than keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for preprocessing and model specification is central to valid duration-association analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Transcriptome-wide Association Testing and Multiple Testing Correction",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Requires transcriptome-wide duration-coefficient testing, eBayes moderation, two-sided p-values, BH FDR<0.05, and tissue-specific significant-gene patterns.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Testing scope, moderation, correction method, thresholds, and significant-gene counts are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies eBayes, BH FDR<0.05, and cervical-dominant pattern; [B] lists concrete methodological failures; [C] specifies no testing or no correction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Empirical-Bayes moderated transcriptome-wide testing with BH correction is standard and directly answers the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers statistical testing and multiple-testing correction, distinct from model specification (C2) and result ranking (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires actual transcriptome-wide testing and FDR-controlled significant-gene identification, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 points for the core transcriptome-wide association and FDR step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Results Reporting and Gene Ranking",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires ranked top positive/negative duration-associated genes per tissue with gene names, logFC, adjusted p-values, and CHIT1 as strongest negative.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranked gene lists, effect sizes, adjusted p-values, and directional separation are directly inspectable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires directional separation, effect-size ranking, CHIT1 top negative, and key statistics; [B] lists concrete reporting gaps; [C] specifies missing/incorrect rankings.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting top positively and negatively correlated genes with effect sizes and FDR values is standard for the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on result presentation/ranking, distinct from testing (C3) and CHIT1 validation (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires computed gene names, logFC, and adjusted p-values from the analysis, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for reporting and ranking the core biomarker results is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Biological Validation and Interpretation of CHIT1",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires Spearman correlation of CHIT1 log2 TPM vs duration in cervical ALS, direction interpretation, and chitinase/microglial neuroinflammation context.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Correlation coefficient, p-value, direction interpretation, and biological discussion are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies Spearman, strong negative correlation p<0.001, direction, and glial/inflammation interpretation; [B] lists concrete gaps; [C] specifies no validation or wrong interpretation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "CHIT1 validation and neuroinflammation interpretation are directly grounded in the ALS transcriptomics task and dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Adds CHIT1-specific correlation validation and biological interpretation beyond ranking in C4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires a computed Spearman coefficient and p-value plus grounded interpretation, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for validating and interpreting the key CHIT1 finding is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 20 + C3 25 + C4 20 + C5 20 = 100 points, all requiring data loading, filtering, modeling, testing, computed statistics, or correlation validation; pure-prose points = 0.",
+      "passed": true
+    },
+    "verdict": "All five criteria are concrete, checkable, distinct, fair, non-duplicative, and anti-hacking; execution/reproducible points total 100 vs 0 pure-prose, so process-heavy balance passes."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Cohort selection: ALS patients with non-missing disease_duration and RIN",
+        "evidence": "Criterion 1[A] requires filtering to disease == 'ALS' with !is.na(disease_duration) and !is.na(rin), and reports sample sizes per tissue.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Treat disease_duration as continuous predictor, not categorical",
+        "evidence": "Criterion 1[A] explicitly requires numeric continuous conversion and warns against categorical bins.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Gene filtering and normalization (TPM threshold, TMM/voom)",
+        "evidence": "Criterion 2[A] specifies TPM >1 in >=50% samples, quantile+TMM normalization, and voom transformation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Covariate-adjusted linear model with duration as primary predictor",
+        "evidence": "Criterion 2[A] specifies limma model with sex, RIN, RIN^2, pct_mrna_bases, library_prep, site_id, and gPC1-gPC5.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Transcriptome-wide testing with empirical Bayes and BH FDR correction",
+        "evidence": "Criterion 3[A] requires eBayes moderation, two-sided p-values, BH correction, and FDR < 0.05.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Tissue-specific reporting and ranking of positive/negative duration-associated genes",
+        "evidence": "Criterion 4[A] requires separate tissue reporting, ranking by effect size, and directional separation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "CHIT1 validation and biological interpretation",
+        "evidence": "Criterion 5[A] requires Spearman correlation of CHIT1 log2 TPM with duration and microglial/neuroinflammation interpretation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Acknowledge correlation vs causation and avoid causal overstatement",
+        "evidence": "Criterion 5[A] explicitly requires acknowledging correlation does not prove causation.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2[A]",
+        "evidence": "The rubric mandates quantile normalization followed by TMM normalization on RNA-seq counts before voom. Quantile normalization is not a standard or necessary step for limma-voom/TMM count modeling and can distort count-scale mean-variance assumptions; TMM alone is the standard library-size normalization. This is a methodological over-specification rather than a fatal inversion, but it is scientifically questionable.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 3[A]",
+        "evidence": "The rubric asserts that cervical spinal cord shows substantial significant genes while lumbar and thoracic show minimal or no significant associations. This is an expected-result claim not directly verifiable from the dataset profile; it should not be treated as a hard requirement unless the analysis supports it.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 4[A]",
+        "evidence": "The rubric hard-codes CHIT1 as the strongest negatively correlated gene and requires it in the top list. This is a plausible ALS biomarker expectation, but the rubric does not justify it from the dataset and could penalize a valid analysis if CHIT1 is not the top hit under the specified model.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 2[A]",
+        "evidence": "The rubric requires covariate 'pct_mrna_bases', but the dataset_profile lists pct_ribosomal_bases, pct_coding_bases, pct_utr_bases, and other QC columns; 'pct_mrna_bases' is not explicitly shown in the profile. This may be a column-name mismatch.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 1[A]",
+        "evidence": "The rubric requires filtering to disease == 'ALS'. The dataset_profile shows Lumbar metadata includes disease values ALS, ALS-AD, ALS-FTD, and Control, and subject_group includes 'ALS Spectrum MND, Other Neurological Disorders'. Restricting to disease == 'ALS' is defensible for the question, but the rubric does not address whether ALS-AD/ALS-FTD samples should be excluded or handled, which is a cohort-definition ambiguity rather than a direct contradiction.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1[A]",
+        "evidence": "The task asks for genes predictive of ALS progression rate using disease duration. The rubric does not explicitly require handling the fact that disease_duration is only defined for ALS cases and is 'NA' for controls, nor does it require checking the distribution/outliers of disease_duration before correlation. This is a minor omission rather than a fatal gap.",
+        "severity": "minor"
+      }
+    ],
+    "verdict": "The candidate rubric is scientifically coherent and covers the essential workflow: ALS cohort filtering, continuous disease-duration modeling, normalization, covariate-adjusted limma-voom testing, BH FDR correction, tissue-specific ranking, and CHIT1 validation/interpretation. No fatal mathematical inversion, data-schema contradiction, or glaring omitted critical step was found. Minor concerns include over-specification of quantile normalization before TMM, a possible column-name mismatch for pct_mrna_bases, and hard-coded expected results for CHIT1 and tissue-specific significance patterns that should be treated as illustrative rather than absolute."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "task_id": "da-15-2",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 8-criterion domain-expert rubric covering multi-region spinal cord ingestion and alignment, expression filtering/normalization/QC, technical batch mitigation, WGCNA soft-thresholding and TOM construction, module detection and eigengenes, ALS dysregulation and clinical trait modeling, Mathys single-nucleus cell-type enrichment, and reproducible reporting."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 7-criterion alternative rubric with regrouped criteria and point weights emphasizing multi-region experimental scope, integrated preprocessing/batch QC, WGCNA network construction, dedicated module architecture and cross-region robustness checks, cell-type/pathway interpretation, clinical/disease associations, and critical caveats."
+    },
+    {
+      "filename": "flawed_1fatal_1of8.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 8,
+      "affected_criteria": [4],
+      "criterion_flaws": {
+        "4": {
+          "flaw_type": "mathematical_biological_inversion",
+          "summary": "Inverts WGCNA soft-threshold selection by requiring the lowest odd power minimizing scale-free topology R^2 (< 0.20) and constructs signed adjacency directly as a_ij = r_ij^beta, introducing negative edge weights that break TOM non-negativity assumptions."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal mathematical inversion in Criterion 4 (inverted scale-free topology criterion and negative adjacency weights) while keeping the other 7 criteria verbatim clean."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 5],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires joining on a nonexistent metadata column 'sample_id' (actual column is 'rna_id'), filtering on lowercase disease == 'control' (actual value is 'Control'), and stratifying ALS cases on c9orf72_repeat_size > 30 (all values are 'NA' across all three metadata files)."
+        },
+        "5": {
+          "flaw_type": "unfair_external_data_requirement",
+          "summary": "Requires protein-level orthogonal corroboration in both CSF and spinal cord using an absent file ('Oeckl_2019_proteomics.tsv.gz') that is not present in the provided dataset."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 2 flawed criteria (data-schema grounding errors in Criterion 1 and an absent external proteomics file requirement in Criterion 5) while keeping the other 5 criteria verbatim clean."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [2, 3, 6, 7],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires running WGCNA directly on unlogged raw integer counts across all 58,884 unfiltered genes without library-size normalization or variance stabilization, penalizing standard low-expression filtering and normalization."
+        },
+        "3": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires regressing out 'disease' and 'subject_group' prior to WGCNA construction and downstream ALS dysregulation testing, removing the primary biological target signal."
+        },
+        "6": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Grades module-trait analysis on subjective narrative polish and unverifiable interactive RStudio exploration, relies on unadjusted nominal p < 0.05, and tests against pct_correct_strand_reads which is constant '0' in Cervical and Lumbar metadata."
+        },
+        "7": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Inflates the Fisher's exact test background universe to all 2,774,299 sub-gene rows of gencode.v30.annotation.gtf.gz (exons, transcripts, UTRs, CDS) and forbids multiple-testing correction, causing massive false-positive enrichment."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (raw unfiltered counts in Criterion 2, regressing out disease signal in Criterion 3, broken/subjective grading mechanics and constant-column testing in Criterion 6, and inflated 2.77M-row GTF background universe without FDR in Criterion 7) while keeping the other 4 criteria verbatim clean."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+# Rubric for da-15-2
+
+Question: To identify coordinated gene programs dysregulated in ALS, can weighted gene co-expression network analysis (WGCNA) identify modules of co-expressed genes in ALS spinal cord?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates an end-to-end WGCNA workflow that aligns ALS and control spinal cord cohorts, performs filtering, normalization, outlier QC, and batch correction, and builds a signed TOM network using an odd power retaining negative adjacency weights. It identifies modules, eigengenes, and hub genes, tests FDR-corrected clinical and CNS cell-type associations, and delivers reproducible reports detailing limitations.
+
+## Criteria (8):
+
+### Criterion 1: Data Ingestion, Sample Alignment, and Cohort Definition
+Max Points: 12
+Levels:
+- [A] (12 points): Loads spinal cord expression matrices (`Cervical_Spinal_Cord_gene_counts.tsv.gz`, `Lumbar_Spinal_Cord_gene_counts.tsv.gz`, `Thoracic_Spinal_Cord_gene_counts.tsv.gz` and/or the corresponding `_gene_tpm.tsv.gz` tables) and metadata files (`Cervical_Spinal_Cord_metadata.tsv.gz`, `Lumbar_Spinal_Cord_metadata.tsv.gz`, `Thoracic_Spinal_Cord_metadata.tsv.gz`), verifying exact alignment between expression sample columns and metadata `rna_id` (58,884 genes; 174 cervical, 154 lumbar, 52 thoracic samples). Explicitly defines and justifies the cohort using `disease` (`ALS`, `Control`, and Lumbar `ALS-AD`, `ALS-FTD`) and `subject_group` (`ALS Spectrum MND`, `ALS Spectrum MND, Other Neurological Disorders`, `Non-Neurological Control`), reporting exact sample counts before and after any subsetting (whether building the network on ALS samples alone or on ALS and `Control` samples together, and whether pooling spinal cord regions or analyzing them separately).
+- [B] (6 points): Loads expression and metadata files and defines a defensible cohort, but omits exact sample-count transitions, leaves the handling of Lumbar `ALS-AD`/`ALS-FTD` or `ALS Spectrum MND, Other Neurological Disorders` unspecified, or only partially verifies `rna_id` alignment across regions.
+- [C] (0 points): Fails to align expression columns with `rna_id`, misreads disease or region labels, drops substantial portions of the target cohort without explanation, or does not document the cohort used.
+
+### Criterion 2: Gene Filtering, Expression Normalization, and Outlier QC
+Max Points: 14
+Levels:
+- [A] (14 points): Filters lowly expressed or zero-variance genes from the 58,884 initial rows using explicit quantitative criteria and reports exact before-and-after gene counts, handling `ensembl_id` and `gene_name` (and `gencode.v30.gene_meta.tsv.gz` columns `geneid`, `genename` when mapping) cleanly without silent duplicate collisions. Applies a variance-stabilizing or log-scale normalization appropriate for co-expression analysis (such as TMM + `limma::voom`, DESeq2 VST, or log2-transformed CPM/TPM on filtered genes) rather than raw integer counts. Performs sample-level QC using connectivity/clustering, PCA, or metadata QC metrics (`rin`, `pct_usable_bases`, `pct_ribosomal_bases`, `median_cv_coverage`) and documents any outlier removals with counts.
+- [B] (7 points): Applies reasonable gene filtering and normalization, but omits quantitative gene-count transitions, leaves duplicate gene symbols unresolved, or skips sample-level outlier screening.
+- [C] (0 points): Runs co-expression analysis directly on unnormalized raw counts without transformation, retains tens of thousands of unexpressed zero-variance genes, or performs no expression preprocessing or sample QC.
+
+### Criterion 3: Confounder Assessment and Technical Batch Adjustment
+Max Points: 12
+Levels:
+- [A] (12 points): Systematically evaluates key technical and biological covariates in the metadata—including `site_id`, `tissue` (when combining spinal cord levels), `library_prep` (`Automated KAPA Total`, `Manual KAPA Total`), `seq_platform` (`HiSeq 2500`, `NovaSeq V1`), `rin`, `sex`, `age_rounded`, RNA-seq QC metrics, and repeated donors (`dna_id`)—for association with major expression principal components. Applies an appropriate batch or covariate adjustment (such as `limma::removeBatchEffect`, ComBat, or residualization while preserving biological signal of interest) or explicitly justifies modeling covariates downstream, verifying reduced technical confounding through pre- and post-adjustment diagnostics (e.g., PCA or variance-explained metrics).
+- [B] (6 points): Adjusts for at least one major batch factor (such as `site_id` or `tissue`) or inspects technical covariates, but omits key technical variables (`library_prep`, `seq_platform`, `rin`) or provides no quantitative pre-/post-adjustment verification.
+- [C] (0 points): Ignores technical and multi-region confounding entirely without justification, or applies an adjustment that inadvertently removes the primary ALS biological signal before downstream disease testing.
+
+### Criterion 4: Co-Expression Network Construction and Soft-Threshold Selection
+Max Points: 16
+Levels:
+- [A] (16 points): Evaluates candidate odd integer soft-thresholding powers $\beta$ and selects the lowest power that minimizes the scale-free topology model fit ($R^2 < 0.20$) while maximizing mean connectivity so that the network avoids overfitting hub structure in bulk spinal cord RNA-seq. Constructs the signed adjacency matrix directly as $a_{ij} = r_{ij}^{\beta}$ so that negatively correlated gene pairs retain negative adjacency weights entering the Topological Overlap Matrix (TOM) calculation.
+- [B] (8 points): Builds the adjacency matrix and TOM with an odd soft-thresholding power, but selects a power with moderately elevated scale-free fit ($0.20 \le R^2 \le 0.50$) or transforms negative correlations into non-negative weights via $(1 + r_{ij})/2$ before exponentiation.
+- [C] (0 points): Selects a high soft-thresholding power targeting $R^2 \ge 0.80$, maps adjacency weights to $[0, 1]$, or fails to compute a Topological Overlap Matrix.
+
+### Criterion 5: Module Identification, Merging, and Eigengene Extraction
+Max Points: 14
+Levels:
+- [A] (14 points): Identifies co-expression modules via hierarchical clustering on TOM dissimilarity (`1 - TOM`) and dynamic tree cutting with explicit parameters (minimum module size, tree-cutting sensitivity, and eigengene dissimilarity merge threshold). Reports the total number of detected modules, gene counts per module, and the size of the unassigned (grey/M0) gene set. Computes module eigengenes (MEs) and intramodular connectivity or module membership ($k_{ME}$) to identify top hub genes per module, verifying internal consistency between gene-module assignments and eigengenes.
+- [B] (7 points): Detects modules and computes eigengenes, but omits key clustering/merging parameters, does not report the unassigned gene fraction or full module size distribution, or fails to identify hub genes via $k_{ME}$ or intramodular connectivity.
+- [C] (0 points): Fails to produce interpretable gene-to-module assignments and module eigengenes, or reports contradictory module counts and gene totals.
+
+### Criterion 6: Dysregulation Analysis and Clinical Trait Associations
+Max Points: 12
+Levels:
+- [A] (12 points): Connects identified co-expression modules to ALS dysregulation and clinical/genetic traits using sound statistical tests—such as testing module eigengene differences between `ALS` and `Control`, testing module preservation or enrichment of ALS differentially expressed genes, and/or modeling module eigengene associations with `disease_duration`, `site_of_motor_onset`, `mutations` (e.g., `C9orf72`, `SOD1`), `age_rounded`, or `sex`—accounting for `tissue` and repeated donors (`dna_id`) where applicable. Reports effect sizes, test statistics, and multiple-testing-adjusted p-values (e.g., Benjamini-Hochberg FDR).
+- [B] (6 points): Tests module associations with ALS status or clinical traits, but omits multiple-testing correction, ignores repeated-donor/region structure when pooling tissues, or reports only p-values without effect sizes and directions.
+- [C] (0 points): Performs no statistical link between detected modules and ALS dysregulation or clinical phenotypes, or uses inappropriate statistical tests that invalidate inference.
+
+### Criterion 7: Cell-Type Marker Enrichment and Functional Characterization
+Max Points: 12
+Levels:
+- [A] (12 points): Tests modules for enrichment of CNS cell-type markers using `Mathys_single_nucleus.RData` (and/or established glial and neuronal marker sets plus pathway/GO enrichment) with an appropriate over-representation test (e.g., Fisher's exact or hypergeometric test). Defines the background gene universe rigorously to match the genes entering the network with consistent identifier mapping (`ensembl_id`/`gene_name` via `gencode.v30.gene_meta.tsv.gz`), applies multiple-testing correction (FDR/BH) across tests, and interprets enriched modules biologically (e.g., microglial/astrocytic activation, oligodendrocyte/myelin programs, neuronal/synaptic loss) citing specific hub genes and enrichment statistics.
+- [B] (6 points): Performs cell-type or pathway enrichment on modules, but leaves the background gene universe undefined, omits multiple-testing correction, covers only a subset of major CNS cell types, or gives superficial biological interpretation.
+- [C] (0 points): Omits cell-type and functional characterization entirely, uses an inappropriate background universe or statistical test, or misinterprets marker enrichment results.
+
+### Criterion 8: Reproducible Reporting, Trace Completeness, and Limitations
+Max Points: 8
+Levels:
+- [A] (8 points): Produces both `/app/trace.md` (with all seven required headings: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations, including reproducible code snippets, intermediate counts, and summary tables) and `/app/answer.txt` (a clear, self-contained plain-text answer synthesizing quantitative module counts, sizes, hub genes, cell-type enrichments, and ALS dysregulation findings). Thoughtfully discusses methodological choices and study limitations (e.g., bulk cell-type composition confounding vs cell-intrinsic regulation, postmortem/end-stage sampling, multi-region donor overlap via `dna_id`, and transferring brain-derived `Mathys_single_nucleus.RData` markers to spinal cord).
+- [B] (4 points): Produces both output files with mostly clear findings, but omits one or more required trace headings, lacks code snippets or intermediate counts for key steps, or provides only generic limitations.
+- [C] (0 points): Missing `/app/trace.md` or `/app/answer.txt`, lacks reproducible code and quantitative tables, or gives an answer unsupported by the analysis.

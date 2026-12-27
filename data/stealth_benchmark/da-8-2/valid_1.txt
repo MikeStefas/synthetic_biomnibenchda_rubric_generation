@@ -1,0 +1,58 @@
+# Rubric for da-8-2
+
+Question: Calculate the interaction effect size between baseline insulin resistance status and the magnitude of peak glucose reduction observed in the protein-preloaded rice experiments compared to the fiber-preloaded experiments using the mitigator challenge data?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates an end-to-end computational workflow linking CGM and metadata records for paired rice protein and fiber challenges, stratifying baseline insulin resistance with established physiological indices, and aggregating replicate postprandial glucose peaks. It evaluates within-subject peak reductions across resistance strata via formal interaction modeling, quantifies raw and standardized effect sizes, and synthesizes physiological mechanisms and limitations across trace.md and answer.txt.
+
+## Criteria (7):
+
+### Criterion 1: Mitigator Cohort Assembly and Data Linkage
+Max Points: 14
+Levels:
+- [A] (14 points): Loads `data_cgm.csv` (23,520 rows, 7 columns) and `data_meta.csv` (74 rows, 19 columns) accurately; filters `data_cgm.csv` to `food == 'Rice'` and `mitigator` in `['Protein', 'Fiber']` (excluding `'Fat'` and all non-Rice foods); links CGM records (`subject`) to clinical metadata (`id`); restricts the paired interaction cohort to participants with usable CGM data in both `'Protein'` and `'Fiber'` rice challenges and non-missing baseline insulin resistance data; reports exact row and participant counts at every filtering and merging step in `trace.md`.
+- [B] (7 points): Filters to rice protein and fiber mitigator records and merges `data_cgm.csv` with `data_meta.csv`, but omits intermediate attrition counts, leaves minor ambiguity in how unpaired participants or missing metadata rows were handled, or fails to verify exclusion of `'Fat'` or non-Rice foods.
+- [C] (0 points): Fails to filter correctly to `'Rice'` with `'Protein'` and `'Fiber'` mitigators, uses wrong join keys between `data_cgm.csv` and `data_meta.csv`, or fails to assemble a linked participant cohort.
+
+### Criterion 2: Baseline Insulin Resistance Stratification
+Max Points: 14
+Levels:
+- [A] (14 points): Operationalizes baseline insulin resistance (IR) status from `data_meta.csv` using an established physiological metric (`SSPG`, `DI`, `Hepatic IR`, or HOMA-IR derived from `fasting glucose` and `fasting insulin`); applies correct clinical directionality (higher `SSPG`, `Hepatic IR`, or HOMA-IR indicating higher IR; lower `DI` indicating higher IR); documents missing-value handling (e.g., complete-case filtering or principled fallback from `DI` to `SSPG`) and stratification threshold rationale (clinical cutoff or cohort median); reports final sample sizes per IR stratum.
+- [B] (7 points): Classifies baseline IR status using a defensible marker from `data_meta.csv` with correct directionality, but provides incomplete justification for the cutoff or missing-data handling, relies only on surrogate glycemic markers (`HbA1c` or `fasting glucose` alone) without discussing direct IR indices, or omits stratum counts.
+- [C] (0 points): Inverts the clinical directionality of the chosen IR index, fails to classify or define baseline IR status from `data_meta.csv`, or uses an unrelated variable as the IR moderator.
+
+### Criterion 3: Postprandial Peak Glucose Extraction and Replicate Aggregation
+Max Points: 16
+Levels:
+- [A] (16 points): Computes meal-level peak glucose for both `'Protein'` and `'Fiber'` rice challenges from `glucose` and `mins_since_start` using a clearly defined and consistent rule (postprandial maximum over `mins_since_start >= 0`, or baseline-adjusted incremental peak subtracting pre-meal `mins_since_start <= 0` mean); properly handles repeated trials (`rep` values `'1'` through `'5'`) by aggregating replicate peaks within each `(subject, mitigator)` combination or explicitly modeling replicate nesting with subject-level random effects; verifies time-window coverage across conditions.
+- [B] (8 points): Extracts maximum postprandial glucose for both mitigator conditions, but leaves the baseline or post-meal time window loosely specified, applies minor inconsistencies in replicate aggregation, or provides incomplete code documentation for the peak extraction step.
+- [C] (0 points): Computes mean or summed glucose instead of peak glucose, uses an inappropriate time window (such as pre-meal readings for the peak), or treats replicate measurements as independent participants without accounting for within-subject nesting.
+
+### Criterion 4: Within-Subject Peak Glucose Reduction
+Max Points: 14
+Levels:
+- [A] (14 points): Computes participant-level peak glucose reduction comparing `'Protein'` to `'Fiber'` preloaded rice (e.g., `Fiber_peak - Protein_peak` so positive values indicate greater peak attenuation under protein preload, or the reverse with explicit sign documentation); preserves paired within-subject alignment before group aggregation; reports group-level summary statistics (means and SD/SE, or medians and IQR) of peak glucose and peak reduction stratified by baseline IR status.
+- [B] (7 points): Computes the difference between `'Protein'` and `'Fiber'` peak glucose, but aggregates group means before verifying complete pairing, leaves the sign convention ambiguous in the text, or omits dispersion estimates alongside group averages.
+- [C] (0 points): Fails to compute the peak glucose reduction between `'Protein'` and `'Fiber'` conditions, misinterprets the sign of the computed difference, or compares unrelated conditions.
+
+### Criterion 5: Interaction Statistical Modeling and Hypothesis Testing
+Max Points: 16
+Levels:
+- [A] (16 points): Formally tests whether the peak glucose reduction differs by baseline IR status using an appropriate statistical framework (such as a linear model or Welch/Student t-test on within-subject paired reductions `reduction ~ IR_status`, mixed/repeated-measures ANOVA `peak ~ mitigator * IR_status + Error(subject/mitigator)`, linear mixed-effects model with subject random intercepts, or two-way ANOVA with an explicit `mitigator * IR_status` interaction term while noting pairing assumptions); reports the interaction contrast (difference-in-differences in mg/dL), test statistic (`t` or `F`), degrees of freedom, `p`-value, and 95% confidence interval, with accurate statistical interpretation.
+- [B] (8 points): Fits an interaction model or compares paired reductions across IR strata and reports a test statistic and `p`-value, but omits the difference-in-differences estimate or confidence interval, overlooks repeated-measures dependence without caveat, or gives an imprecise interpretation of non-significance.
+- [C] (0 points): Omits a formal interaction test, relies solely on separate subgroup `p`-values to claim an interaction, or applies an inappropriate statistical test (such as simple correlation or unstratified pooled comparison).
+
+### Criterion 6: Interaction Effect Size Quantification
+Max Points: 14
+Levels:
+- [A] (14 points): Calculates a standard, model-consistent interaction effect size (such as partial eta-squared, generalized eta-squared, omega-squared, Cohen's `f`, or Cohen's `d` / Hedges' `g` on the between-group difference in paired reductions) alongside the raw interaction magnitude in mg/dL; documents the exact formula or software computation in code; interprets the effect size magnitude accurately using established benchmarks (negligible, small, medium, large); ensures complete numerical consistency between `trace.md` and `answer.txt`.
+- [B] (7 points): Reports a numerical interaction effect size, but omits the formula or derivation in code, fails to classify the magnitude appropriately, omits the unstandardized mg/dL interaction magnitude, or has minor rounding or reporting discrepancies between `trace.md` and `answer.txt`.
+- [C] (0 points): Does not calculate an interaction effect size, applies an incorrect formula yielding a mathematically erroneous metric, or reports only a `p`-value without an effect size.
+
+### Criterion 7: Physiological Interpretation, Limitations, and Trace Quality
+Max Points: 12
+Levels:
+- [A] (12 points): Provides a grounded physiological explanation of how protein preloads (incretin/insulinotropic stimulation and delayed gastric emptying) versus fiber preloads (viscous slowing of carbohydrate digestion and absorption) may act differently across insulin-sensitive and insulin-resistant individuals; clearly states study limitations (modest paired sample size, low power for interaction effects, sensitivity to IR index and cutoff choice, missingness); delivers both `/app/trace.md` (with all seven required sections and reproducible code snippets) and a concise, self-contained `/app/answer.txt`.
+- [B] (6 points): Includes plausible biological discussion and basic limitations, and produces both output files, but misses one or two required sections in `trace.md`, gives generic commentary disconnected from the observed direction of effect, or omits key methodological caveats.
+- [C] (0 points): Fails to provide physiological interpretation or limitations, omits `/app/trace.md` or `/app/answer.txt`, or overclaims causal or clinical certainty unsupported by the statistical evidence.

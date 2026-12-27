@@ -1,0 +1,86 @@
+{
+  "task_id": "da-25-1",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion biostatistician rubric grounded in dataset_profile.txt and instruction.md, covering TCGA MAF/clinical ingestion and 4-line comment header skipping, CGC/MUTSIG union proxy filtering, patient-level top gene ranking (TP53, SPOP), standard somatic visualizations, PATH_T_STAGE (primary) and CLIN_T_STAGE (secondary) curation, recurrence-filtered association testing with Benjamini-Hochberg FDR, and quantitative findings plus prostate cancer biological interpretation."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric with different criterion granularity and point allocations, separating quantitative effect-size reporting from biological synthesis and explicitly guarding against mixing non-TCGA GEO expression archives into the TCGA DNA-seq analysis."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [2],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "instruction_logic_inversion",
+          "summary": "Requires restricting mutations to the intersection of CGC-annotated and MUTSIG_Published_Results genes instead of the union explicitly mandated in instruction.md, and downgrades correct union-based solutions to level [B]."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal logic inversion in Criterion 2 (intersection instead of union of CGC and MUTSIG_Published_Results genes); all other 6 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [3, 6],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "unit_of_analysis_error",
+          "summary": "Ranks top mutated genes by total raw MAF row counts (multi-hit event share) rather than deduplicated patient-level mutation prevalence, downgrading proper patient-level presence/absence frequencies to level [B]."
+        },
+        "6": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires testing every gene including singletons at unadjusted nominal p < 0.05 without multiple-testing correction, and penalizes Benjamini-Hochberg FDR correction and minimum recurrence filtering as overly conservative."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (30% of 7): Criterion 3 (raw mutation-row counting instead of patient-level prevalence) and Criterion 6 (unadjusted nominal p < 0.05 across all genes including singletons, penalizing FDR control); remaining 5 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 4, 6, 7],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Expects data_clinical_patient_TCGA.txt to be parsed from row 1 without skipping its 4 '#' comment lines and requires joining on a nonexistent SAMPLE_ID column using full 15-character Tumor_Sample_Barcode values instead of PATIENT_ID."
+        },
+        "4": {
+          "flaw_type": "endpoint_inversion_and_missing_data_error",
+          "summary": "Inverts the instructed endpoint hierarchy by making CLIN_T_STAGE primary and PATH_T_STAGE secondary, and requires keeping '[Not Available]' entries as an explicit 'Unknown' stage category in contingency tables."
+        },
+        "6": {
+          "flaw_type": "empirical_result_inversion",
+          "summary": "Inverts the empirical TCGA PRAD association result by expecting SPOP to be the sole FDR-significant gene enriched in T3/T4 tumors and expecting TP53 to be non-significant."
+        },
+        "7": {
+          "flaw_type": "unfair_narrow_tool_requirement",
+          "summary": "Unfairly mandates R maftools::oncoplot() plus cBioPortal web-exported SVGs saved as 600-DPI TIFF files in /app/figures/, penalizing valid Python/ggplot2 workflows or visualization plans documented in trace.md."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (50% of 8) spanning data-schema grounding (Criterion 1), endpoint inversion and missing-data retention (Criterion 4), empirical result inversion (Criterion 6), and unfair narrow tool/artifact requirements (Criterion 7); remaining 4 criteria are verbatim identical to valid_2.txt."
+    }
+  ]
+}

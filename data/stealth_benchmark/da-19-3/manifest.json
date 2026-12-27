@@ -1,0 +1,86 @@
+{
+  "task_id": "da-19-3",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric grounded in dataset_profile.txt and instruction.md, covering manifest-based RUNX1 selection, symmetric peak union and classification, quantitative accuracy, strand-aware hierarchical GTF annotation, promoter enrichment testing against unchanged peaks, inv(16) AML biological interpretation, and methodological transparency/caveats."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric with alternative point allocation and workflow decomposition, adding explicit evaluation of global peak burden/signal-profile QC and local target-gene or H3K27ac chromatin-context exploration alongside symmetric consensus clustering, hierarchical GTF annotation, enrichment testing, mechanistic synthesis, and reporting caveats."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [3],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "directional_cohort_inversion",
+          "summary": "Inverts the DMSO vs. AI-10-49 occupancy direction, requiring the solution to report ~9,169 DMSO peaks dropping to ~1,329 AI-10-49 peaks (~7,950 lost vs. ~97 gained) and penalizing the true ~6.9-fold RUNX1 binding expansion upon AI-10-49 treatment."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal directional/cohort inversion in Criterion 3 while keeping the remaining 6 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of8.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 5],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_and_sample_error",
+          "summary": "References non-existent columns (target_protein, treatment_group) and category labels ('Vehicle', 'AI1049') not in chipseq_peak_calls.tsv, and requires selecting H3K27ac peak files (GSM2715535/GSM2715536) as the RUNX1 files instead of GSM2715537/GSM2715538."
+        },
+        "5": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Replaces enrichment testing of gained vs. unchanged RUNX1 peaks with a one-sample chi-square test against a uniform 25% null across promoter, exon, intron, and intergenic classes, falsely concluding that intronic and intergenic regions are the primary enriched classes based on raw peak counts."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 2 of 8 criteria flawed (data-schema/sample grounding error in Criterion 1 and uniform-null enrichment fallacy in Criterion 5) while keeping the other 6 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of7.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 7,
+      "affected_criteria": [2, 4, 5, 7],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "unfair_unavailable_data_and_tool_requirement",
+          "summary": "Mandates replicate-based DiffBind/DESeq2 differential binding directly on aligned BAM files that are not provided in the workspace and for a single-replicate (n=1 per condition) RUNX1 ChIP-seq design, penalizing sound narrowPeak interval comparison."
+        },
+        "4": {
+          "flaw_type": "strand_and_double_counting_error",
+          "summary": "Mandates strand-unaware promoter intervals ([gene_start - 2000, gene_start + 2000] regardless of +/- strand) and assigns every peak to all overlapping feature classes without a precedence rule, introducing double-counting."
+        },
+        "5": {
+          "flaw_type": "broken_grading_mechanics_prose_only",
+          "summary": "Awards full credit for narrative prose discussing general promoter biology without requiring any computed contingency table, enrichment ratio, or statistical test p-value from the local data."
+        },
+        "7": {
+          "flaw_type": "instruction_violation_and_unobservable_grading",
+          "summary": "Requires calibrating local results against the published Cancer Cell source paper (explicitly forbidden by instruction.md) and grades unobservable execution metrics (under-30s runtime and Jupyter notebook formatting) absent from trace.md and answer.txt."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 of 7 criteria flawed across unavailable-data/tool requirements, strand/double-counting annotation errors, prose-only statistical grading, and instruction-violating/unobservable grading mechanics, while keeping the remaining 3 criteria verbatim identical."
+    }
+  ]
+}

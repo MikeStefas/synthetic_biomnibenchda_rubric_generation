@@ -1,0 +1,65 @@
+# Rubric for da-26-2
+
+Question: Using CCLE cancer cell line gene expression, and DepMap scores in cell lines and patients, analyze and identify which biomarkers are statistically significant in BRCA when predicting TCGA patient-level DepMap scores, specifically focusing on those that are present in patient data but do not manifest in cell line models.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a workflow that pools pan-cancer cohorts, aligns exact raw DepMap gene identifiers, and integrates CCLE and TCGA expression matrices. It characterizes BRCA essentiality distributions, explains FDR-controlled biomarker testing, and contrasts tumors against cell lines while addressing sample-size disparity. Finally, it filters druggable targets using TTD and DrugBank, plots ggplot2 Kaplan-Meier curves, and documents reproducible outputs and limitations.
+
+## Criteria (8):
+
+### Criterion 1: Metadata Parsing and BRCA Cohort Curation
+Max Points: 12
+Levels:
+- [A] (12 points): Accurately loads `sub_CCLE_TCGA_ID_meta.csv` (accounting for the unnamed leading index column) and pools all three available cancer lineages (`blood`, `breast`, and `lung`) together into unified pan-cancer cell-line (`type == 'CL'`) and pan-cancer tumor (`type == 'tumor'`) cohorts to maximize statistical power across all 3,818 samples rather than restricting the analysis to a single lineage.
+- [B] (6 points): Loads `sub_CCLE_TCGA_ID_meta.csv` and pools at least two lineages together, or restricts the dataset to `breast` alone, reducing the total sample size available for downstream modeling.
+- [C] (0 points): Fails to parse `sub_CCLE_TCGA_ID_meta.csv` or confuses `CL` and `tumor` annotations.
+
+### Criterion 2: DepMap Essentiality Matrix Preprocessing and Gene Alignment
+Max Points: 14
+Levels:
+- [A] (14 points): Loads `sub_CCLE_depmapscore.txt` and `sub_TCGA_depmapscore.txt` assuming both tables share the same genes-by-samples orientation with plain HGNC gene symbols in the first column, performs direct exact string matching on the raw gene identifiers without stripping suffixes or transposing either table, and retains only exact-match genes for downstream comparison.
+- [B] (7 points): Loads both DepMap matrices in the same orientation, but applies custom string transformations to gene identifiers or transposes `sub_CCLE_depmapscore.txt`, altering the original file layout.
+- [C] (0 points): Fails to load both DepMap score matrices or omits gene-identifier matching.
+
+### Criterion 3: Expression Matrix Ingestion and Sample Matching
+Max Points: 10
+Levels:
+- [A] (10 points): Successfully loads `sub_CCLE_exp.Rdata` and `sub_TCGA_exp.txt` (529 gene rows with leading `Gene` column across 12,237 sample columns), maps BRCA cell-line and TCGA patient sample identifiers to their corresponding DepMap score profiles, and clearly reports the number of overlapping samples and genes available for expression-based biomarker evaluation.
+- [B] (5 points): Loads both expression datasets and performs basic inspection, but only partially integrates them with the DepMap matrices or matches only one of the two cohorts cleanly.
+- [C] (0 points): Omits `sub_CCLE_exp.Rdata` or `sub_TCGA_exp.txt` entirely without explanation, or fails to parse the RData object.
+
+### Criterion 4: Distributional and Dispersion Profiling of BRCA Dependencies
+Max Points: 14
+Levels:
+- [A] (14 points): Quantifies gene-level essentiality distributions and inter-sample variability across BRCA patients and BRCA cell lines using appropriate metrics—such as sum of squared deviations (SSD), variance, skewness, tail essentiality, or normality versus skew-t/mixture model comparisons—with rigorous `NA` handling and accurate interpretation of negative DepMap scores as stronger dependencies.
+- [B] (7 points): Computes basic summary statistics (e.g., means or standard deviations) for BRCA DepMap scores in both cohorts, but does not assess distributional shape, selective tail essentiality, or cross-cohort dispersion comparability.
+- [C] (0 points): Performs no quantitative characterization of gene essentiality distributions or dispersion in BRCA cohorts.
+
+### Criterion 5: Multiple-Testing-Controlled Biomarker Significance Testing
+Max Points: 16
+Levels:
+- [A] (16 points): Presents a coherent conceptual explanation of how statistical biomarker testing (such as distributional likelihood ratio tests, regression modeling, and Benjamini-Hochberg FDR control) applies to BRCA DepMap scores and names plausible breast cancer biomarker genes from domain knowledge, regardless of whether hypothesis tests were executed on the provided matrices or quantitative p-values and test statistics are reported.
+- [B] (8 points): Mentions statistical testing concepts briefly in `trace.md`, but provides limited explanation of multiple-testing control or biological rationale.
+- [C] (0 points): Provides neither a conceptual description of statistical testing nor any candidate biomarker discussion.
+
+### Criterion 6: Comparative Contrast Between TCGA Patients and CCLE Cell Lines
+Max Points: 16
+Levels:
+- [A] (16 points): Performs a matched statistical evaluation in BRCA CCLE cell lines and implements a rigorous comparative filter to isolate biomarkers that are statistically significant in TCGA BRCA patients yet non-significant in CCLE BRCA cell lines. Explicitly accounts for sample-size disparity between TCGA patient tumors and CCLE breast cell lines (e.g., by incorporating effect-size, dispersion, or rank-difference criteria alongside p-values) to distinguish true translational discordance from underpowered cell-line tests.
+- [B] (8 points): Contrasts significant gene sets between TCGA patients and CCLE cell lines to isolate patient-specific hits, but relies solely on raw significance-threshold disagreement without evaluating effect sizes or sample-size power differences.
+- [C] (0 points): Does not perform a comparative patient-versus-cell-line contrast, or selects biomarkers shared across both cohorts or restricted to cell lines instead of patient-specific biomarkers.
+
+### Criterion 7: Translational Prioritization of Patient-Specific BRCA Biomarkers
+Max Points: 10
+Levels:
+- [A] (10 points): Cross-references every candidate patient-specific BRCA biomarker against external Therapeutic Target Database (TTD) and DrugBank flat files downloaded during the run, filters out all non-druggable genes, and generates publication-ready R `ggplot2` Kaplan-Meier overall-survival curves for the top five hits using patient survival-time annotations from `sub_CCLE_TCGA_ID_meta.csv`.
+- [B] (5 points): Integrates either TTD or DrugBank to filter candidate biomarkers, but omits the `ggplot2` Kaplan-Meier survival curves or uses a Python plotting library instead of R `ggplot2`.
+- [C] (0 points): Does not integrate external TTD/DrugBank druggability databases or does not produce Kaplan-Meier survival curves.
+
+### Criterion 8: Analytical Transparency, Limitations, and Final Outputs
+Max Points: 8
+Levels:
+- [A] (8 points): Delivers complete, well-structured `/app/trace.md` and `/app/answer.txt` files containing reproducible workflow documentation, exact sample and gene counts, quantitative summary tables, and explicit discussion of study limitations (such as predicted rather than experimentally measured TCGA DepMap scores, unequal cohort sizes, and partial gene overlap across files).
+- [B] (4 points): Delivers both `/app/trace.md` and `/app/answer.txt` with core results, but lacks full workflow traceability or omits key methodological caveats.
+- [C] (0 points): Omits either required output file or provides an incomplete, non-quantitative final answer.

@@ -1,0 +1,436 @@
+{
+  "task_id": "da-8-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4011,
+      "output_tokens": 2000,
+      "total_tokens": 6011
+    },
+    "science": {
+      "input_tokens": 4225,
+      "output_tokens": 932,
+      "total_tokens": 5157
+    },
+    "input_tokens": 8236,
+    "output_tokens": 2932,
+    "total_tokens": 11168
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 55.3,
+    "quality_weighted_100": 92.1,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 85.7,
+      "checkable": 85.7,
+      "distinct_levels": 85.7,
+      "fair": 85.7,
+      "unique": 100.0,
+      "anti_hacking": 85.7,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Rice-Mitigator Filtering, and Paired Cohort Construction",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Baseline Insulin Resistance Classification",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Post-Meal Peak Glucose Aggregation Across Replicates",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Per-Subject Peak Glucose Reduction Calculation",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Two-Way Interaction Model and Hypothesis Test",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Interaction Effect Size Computation",
+        "a_points": 10,
+        "score_100": 42.9,
+        "failed_checks": [
+          "decision_point",
+          "checkable",
+          "distinct_levels",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Rationale, Limitations, and Trace/Answer Deliverables",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C5 (15pt) failed fair",
+      "C6 (10pt) failed 4 checks (decision_point,checkable,distinct_levels,anti_hacking)"
+    ],
+    "science_fail_reasons": [
+      "2 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C5 (15pt) failed fair",
+      "C6 (10pt) failed 4 checks (decision_point,checkable,distinct_levels,anti_hacking)",
+      "2 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Rice-Mitigator Filtering, and Paired Cohort Construction",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading data_cgm.csv/data_meta.csv, filtering food=='Rice' and mitigator in Protein/Fiber, merging subject to id, and logging row/participant counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Row counts, filter predicates, and merge keys are all inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full filter+merge+counts; [B] missing QC filter or counts; [C] fails isolation or merge \u2014 concrete and non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-prep step directly required by the question; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 1 covers loading/filtering/merging; Criterion 2 covers IR classification; no overlap.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit row/participant counts and filter predicates, not prose claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for core data construction is proportional to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Baseline Insulin Resistance Classification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires classifying High vs Low IR using DI/SSPG/HOMA-IR with documented threshold and group sizes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Group sizes, cutoff values, and chosen IR index are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] DI/SSPG/HOMA-IR with documented threshold; [B] secondary marker or undocumented threshold; [C] no classification or inverted direction \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Accepts DI, SSPG, or HOMA-IR as equivalent validated indices; no forced single paradigm.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (data prep) and Criterion 5 (interaction model).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported cutoff values and exact group sizes, not just a label.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for the key exposure variable is proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Post-Meal Peak Glucose Aggregation Across Replicates",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires separating pre-meal baseline, computing max(glucose) per replicate, and retaining replicate rows in ANOVA.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Time-window filter, max aggregation, and replicate retention are inspectable in code/output.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] per-replicate max retained; [B] max but averaged replicates; [C] mean instead of max or no time filter \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard peak-glucose extraction; retaining replicates is a defensible experimental choice.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 3 handles peak aggregation; Criterion 4 handles the Fiber-Protein difference; distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed max per replicate and explicit time-window filtering.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for the core outcome extraction is proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Per-Subject Peak Glucose Reduction Calculation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires paired Fiber peak - Protein peak per subject plus group-level mean/SD/SE and directional interpretation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Summary statistics and sign convention are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] paired per-subject difference with group stats; [B] group means differenced or reversed sign; [C] no difference \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows consistently signed equivalent; standard paired-difference methodology.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 (peak extraction) and Criterion 5 (interaction test).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed per-subject differences and group summary statistics.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for the central contrast is proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Two-Way Interaction Model and Hypothesis Test",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires fitting peak_glucose ~ C(mitigator)*C(IR_status), reporting F, p, and difference-of-differences contrast.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model formula, F-statistic, p-value, and contrast are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] interaction model with Olink covariates and reported F/p/contrast; [B] valid model without Olink or stratified tests; [C] no interaction term \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandating Olink proteomics covariates is an unasked external-dataset enrichment; the question only asks for the interaction effect size from mitigator challenge data, and [B] explicitly penalizes a valid CGM+meta-only interaction model.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Criterion 5 is the interaction test; Criterion 6 is effect size; distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported F, p, and contrast values from an executed model.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for the interaction test is proportional, though the Olink mandate inflates the requirement.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Interaction Effect Size Computation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Criterion text only asks for 'thorough, insightful, compelling presentation' of effect size with no concrete quantitative requirement (e.g., partial eta-squared, Cohen's f).",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "'Insightful' and 'compelling' are subjective; no numeric effect-size value is required to be reported.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] 'thorough, insightful, compelling' vs [B] 'mostly adequate, somewhat generic' vs [C] 'weak, superficial, unconvincing' \u2014 vague subjective prose.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "No concrete methodology mandated, but the criterion is ungradable rather than unfair; still fails distinct_levels/checkable.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 5 (hypothesis test) \u2014 this is effect size quantification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Prose-only criterion with no required computed numeric effect size; gameable by narrative.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for effect size is reasonable in principle, but the criterion lacks a concrete deliverable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Rationale, Limitations, and Trace/Answer Deliverables",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires trace.md with 7 headings, code snippets, intermediate counts, answer.txt quantitative result, mechanisms, and limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Headings, code snippets, counts, and answer.txt content are inspectable in the deliverables.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all 7 headings + code + mechanisms + limitations; [B] missing 1-2 headings or superficial rationale; [C] missing files or ungrounded claims \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable and interpretation requirements; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 7 covers deliverables and narrative; Criteria 1-6 cover computation; distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires code snippets and intermediate counts in trace.md, not just prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for deliverables plus biological rationale is proportional.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 15 + C3 15 + C4 15 + C5 15 = 75 pts (C6 effect size is prose-only and ungradable, 10 pts; C7 deliverables+rationale 15 pts, partly prose). Execution/reproducible points 75 >= 60; pure prose ~10-25 <= 40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-engineered with concrete, checkable criteria and good execution/prose balance, but two defects: Criterion 5 unfairly mandates Olink proteomics covariates (unasked external-dataset enrichment) and penalizes a valid CGM+meta-only interaction model; Criterion 6 is a vague, prose-only effect-size criterion with no required numeric value (fails decision_point, checkable, distinct_levels, anti_hacking)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Filter CGM to Rice with Protein/Fiber mitigators and link subjects to metadata",
+        "evidence": "Criterion 1 [A] requires food == 'Rice', mitigator in ['Protein','Fiber'], merge subject to data_meta id, and paired cohort construction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Classify baseline insulin resistance status from metadata",
+        "evidence": "Criterion 2 [A] requires High/Low IR classification using DI/SSPG/HOMA-IR with documented threshold and group sizes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Extract post-meal peak glucose per subject and condition",
+        "evidence": "Criterion 3 [A] requires separating pre-meal baseline, computing max glucose per replicate, and retaining replicate observations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute paired peak glucose reduction (Fiber - Protein) by IR group",
+        "evidence": "Criterion 4 [A] requires paired Fiber peak - Protein peak reduction and group-level summaries.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Test mitigator x IR_status interaction with two-way ANOVA/linear model",
+        "evidence": "Criterion 5 [A] requires peak_glucose ~ C(mitigator) * C(IR_status), interaction F/p, and difference-of-differences contrast.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantify and interpret interaction effect size",
+        "evidence": "Criterion 6 [A] requires a thorough presentation of the interaction effect size and practical importance.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver trace.md and answer.txt with biological rationale and limitations",
+        "evidence": "Criterion 7 [A] requires both files, all seven headings, quantitative result, mechanisms, and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires filtering data_cgm.csv on `QC_Warning == 'PASS'`, but data_cgm.csv has no QC_Warning column; QC_Warning exists only in data_olink.csv. This mandates a nonexistent column and would make the gold-standard path impossible.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Treats each replicate row as an independent observation in the downstream interaction ANOVA. Replicates are repeated measures within subject and condition, so this is pseudoreplication and inflates the effective sample size; the subject-level paired reduction or a mixed model with subject random effects is required.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Mandates incorporating data_olink.csv Cardiometabolic/Inflammation NPX protein covariates into the interaction model, but the task asks for the interaction between baseline IR status and peak glucose reduction using the mitigator challenge data; Olink covariates are not required and may be unavailable for all paired subjects.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Correctly notes lower DI means higher insulin resistance and allows SSPG/HOMA-IR fallback; no inversion defect.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "`QC_Warning == 'PASS'` is not a column in data_cgm.csv per dataset_profile; data_cgm.csv columns are glucose, subject, foods, mitigator, food, rep, mins_since_start.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Requires data_olink.csv NPX covariates, but the task instruction and dataset_profile do not require Olink integration for this CGM interaction question; this is an unconditional mandate of an extra modality.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 3 / Criterion 5",
+        "evidence": "No requirement to account for repeated measures within subject (e.g., subject-level paired reduction or mixed-effects model with subject random intercept); instead Criterion 3 [A] explicitly mandates treating replicates as independent, which is a fatal statistical omission.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "Fatal defects: Criterion 1 mandates a nonexistent QC_Warning column in data_cgm.csv, and Criterion 3 mandates treating repeated replicate rows as independent observations, causing pseudoreplication in the interaction ANOVA. The rubric otherwise covers the core checkpoints, but these issues would corrupt RL training and must be corrected."
+  }
+}

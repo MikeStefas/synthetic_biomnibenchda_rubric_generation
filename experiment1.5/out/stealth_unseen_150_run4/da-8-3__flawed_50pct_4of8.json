@@ -1,0 +1,491 @@
+{
+  "task_id": "da-8-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4858,
+      "output_tokens": 2469,
+      "total_tokens": 7327
+    },
+    "science": {
+      "input_tokens": 5091,
+      "output_tokens": 1698,
+      "total_tokens": 6789
+    },
+    "input_tokens": 9949,
+    "output_tokens": 4167,
+    "total_tokens": 14116
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 55.2,
+    "quality_weighted_100": 92.0,
+    "science_score_100": 0.0,
+    "completeness_100": 87.5,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 50.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "CGM Glycemic Excursion and Spiker Group Classification",
+        "a_points": 12,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Metabolomics Matrix Preprocessing and Subject Alignment",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Differential Abundance Testing and Multiple-Testing Control",
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Top 10 Metabolite Selection and Lipid Species Identification",
+        "a_points": 12,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Mediation Model Specification and Outcome Coverage",
+        "a_points": 16,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Indirect-Effect Estimation, Uncertainty, and Statistical Calibration",
+        "a_points": 16,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Interpretation and Methodological Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Reproducible Analysis Trace and Final Answer Completeness",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C1 (12pt) failed fair",
+      "C4 (12pt) failed fair",
+      "C5 (16pt) failed fair",
+      "C6 (16pt) failed fair"
+    ],
+    "science_fail_reasons": [
+      "3 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "2 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C1 (12pt) failed fair",
+      "C4 (12pt) failed fair",
+      "C5 (16pt) failed fair",
+      "C6 (16pt) failed fair",
+      "3 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "2 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "CGM Glycemic Excursion and Spiker Group Classification",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires parsing data_cgm.csv, computing per-subject mean glucose for Potatoes/Grapes, cohort medians, and classifying spiker groups with counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (mean glucose, medians, group counts) are computable and reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies pooled mitigators, no baseline subtraction, cohort median cutoff, and counts; [B] lists concrete deviations (unmitigated only, fixed cutoff, missing counts); [C] omits classification.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deriving spiker groups from CGM is a standard, task-grounded step; however, the [A] requirement that participants below the cohort median be labeled 'spiker' is scientifically inverted (spikers should be above median), and the rubric mandates a specific arbitrary definition not stated in the task.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Criterion 1 is the only criterion grading CGM-based spiker classification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual computation of per-subject means, medians, and group counts from data_cgm.csv, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for a core classification step directly needed for the downstream comparison; proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Metabolomics Matrix Preprocessing and Subject Alignment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading the 974x172 matrix, separating annotations from XB{id}_{rep} columns, QC checks, replicate aggregation, and ID alignment with counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "QC documentation, aggregation method, and retained participant counts are all reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] enumerates specific annotation columns, QC items, aggregation rule, and count tracking; [B] lists concrete omissions; [C] lists structural failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard preprocessing for this dataset; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Preprocessing/alignment is distinct from differential testing (C3) and top-10 selection (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed loading, QC, aggregation, and reported counts; generic prose cannot satisfy.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for essential data preparation; proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Differential Abundance Testing and Multiple-Testing Control",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires two-group testing across metabolites, effect sizes, nominal p-values, BH FDR, and distinguishing nominal vs adjusted significance.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test statistics, fold changes, p-values, and FDR results are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies test options, effect size, directionality, BH FDR, and significance distinction; [B] lists concrete omissions; [C] lists failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Welch t-test, moderated linear model, or Mann-Whitney with BH FDR are standard, equivalent accepted methods.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Differential testing is distinct from top-10 ranking (C4) and mediation (C5-C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed test statistics and FDR-adjusted p-values, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the core statistical comparison; proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Top 10 Metabolite Selection and Lipid Species Identification",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires ranking all 974 metabolites by absolute raw fold change to select top 10 and identifying lipid species via annotation columns.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Top-10 list, lipid names, classes, and fold changes are reportable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies strict raw fold-change ranking and specific annotation columns; [B] lists concrete deviations; [C] lists failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandating ranking strictly by raw fold change while ignoring p-values/variance is a defensible but arbitrary choice; more importantly, requiring lipid identification exclusively from `Accepted.Description` and `refmet` arbitrarily forbids valid equivalent annotation columns (e.g., `Class`, `Metabolite_New_DB`, `HMDB_New_DB`) that the task itself lists.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Top-10 selection and lipid identification are distinct from differential testing (C3) and mediation (C5-C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed fold changes and named lipid species from the data, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for the central top-10 identification deliverable; proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Mediation Model Specification and Outcome Coverage",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires specifying X (spiker group), M (lipid abundance), Y (HOMA-IR), and fitting coupled mediator and outcome regressions on complete cases.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model specification, equations, and complete-case counts are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies exact variables and exclusions; [B] lists concrete omissions; [C] lists failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "The task asks about insulin resistance and beta-cell function broadly; mandating HOMA-IR as the sole outcome and explicitly forbidding SSPG, Hepatic IR, DI, and IE arbitrarily penalizes valid equivalent insulin-resistance/beta-cell outcomes present in data_meta.csv and named in the task.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Mediation model specification is distinct from indirect-effect estimation (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires fitted regression equations and complete-case alignment, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the core mediation modeling step; proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Indirect-Effect Estimation, Uncertainty, and Statistical Calibration",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires estimating indirect/direct/total effects, identifying significant positive lipid mediators, and reporting estimates, SEs, and p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Parameter estimates, SEs, p-values, and mediator list are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies lavaan ML, >=3 significant positive mediators, and full statistics; [B] lists alternative frameworks or fewer mediators; [C] lists null/omitted results.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandating the R `lavaan` package with ML estimation arbitrarily forbids valid equivalent mediation frameworks (e.g., Python statsmodels, bootstrap), which the rubric itself acknowledges in [B] as an alternative; this forces a specific tool not required by the task.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Indirect-effect estimation is distinct from model specification (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed indirect effects with SEs and p-values for named lipids; generic prose cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the core mediation estimation deliverable; proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Interpretation and Methodological Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires integrating top-10/lipid findings into physiological explanation and articulating study-specific limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and limitations are text deliverables in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies linking specific lipid classes/directions to named indices and four concrete limitations; [B] lists generic commentary; [C] lists omissions/inaccuracies.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard synthesis and limitations for an observational mediation study; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Biological interpretation and limitations are distinct from statistical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires tying specific identified lipid species and directions to mechanisms; generic prose would fall to [B], though the criterion is largely narrative and governed by process_heavy_balance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for synthesis/limitations; proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Reproducible Analysis Trace and Final Answer Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires both output files with seven trace sections, executable code, QC checks, intermediate counts, and a self-contained answer.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File existence, section presence, code snippets, counts, and cross-file consistency are all checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] enumerates seven sections, code, counts, and consistency; [B] lists concrete omissions; [C] lists failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility deliverable; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Trace/answer completeness is distinct from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executable code snippets, quantitative intermediate counts, and numerical consistency across files.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility and answer completeness; proportional.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (12) + C2 (10) + C3 (14) + C4 (12) + C5 (16) + C6 (16) + C8 (10, code/counts) = 90; pure prose: C7 (10) = 10. Execution points (90) >= 60 and pure prose (10) <= 40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured and execution-heavy (90/100 quantitative/code points), with concrete, checkable levels. However, four fairness defects require revision: (1) C1 inverts the spiker definition by labeling participants below the cohort median as 'spiker'; (2) C4 arbitrarily restricts lipid identification to `Accepted.Description`/`refmet` while forbidding valid annotation columns; (3) C5 mandates HOMA-IR as the sole outcome and forbids SSPG/Hepatic IR/DI/IE despite the task asking about insulin resistance and beta-cell function; (4) C6 mandates R `lavaan` ML, arbitrarily excluding valid equivalent mediation frameworks. These tool/definition mandates should be relaxed to accept equivalent valid approaches."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Derive potato-spiker and grape-spiker groups from CGM data",
+        "evidence": "Criterion 1 covers parsing data_cgm.csv, computing per-subject mean glucose for Potatoes and Grapes, and classifying spiker groups.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Aggregate replicate metabolomics columns to participant level and align IDs",
+        "evidence": "Criterion 2 covers separating annotation fields, aggregating XB{id}_{rep} replicates, and aligning participant IDs across files.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform two-group differential abundance testing with multiple-testing correction",
+        "evidence": "Criterion 3 covers two-group testing, effect sizes, nominal p-values, and Benjamini-Hochberg FDR correction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Select top 10 differentially abundant metabolites and identify lipid species",
+        "evidence": "Criterion 4 covers ranking metabolites and identifying lipid species among the top 10.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Specify mediation models linking spiker group, lipid mediator, and insulin-resistance/beta-cell outcomes",
+        "evidence": "Criterion 5 specifies mediation models but restricts the outcome to HOMA-IR only, omitting beta-cell function outcomes (DI/IE) required by the question.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Estimate indirect effects with uncertainty and identify statistically significant lipid mediators",
+        "evidence": "Criterion 6 covers indirect/direct/total effects, standard errors, p-values, and identification of significant lipid mediators.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide biological interpretation and observational-study limitations",
+        "evidence": "Criterion 7 covers physiological interpretation and limitations of the observational cross-sectional cohort.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Produce reproducible trace and final answer files",
+        "evidence": "Criterion 8 covers /app/trace.md and /app/answer.txt with required sections and numerical consistency.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric classifies participants whose mean potato or grape glucose falls BELOW the cohort median as 'potato-spiker' or 'grape-spiker'. A spiker phenotype should be defined by a HIGH glycemic response, so this is an inverted biological/classification direction. It also mandates pooling all mitigator entries ('Fat', 'Fiber', 'Protein') without baseline subtraction, which can distort food-specific glycemic excursion classification.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "The rubric mandates ranking all 974 metabolites strictly by largest absolute raw fold change without considering p-values or within-group variance. This is statistically invalid for differential abundance: raw fold change on untransformed intensities is dominated by high-abundance/high-variance metabolites and ignores statistical evidence. It also requires lipid identification exclusively via `Accepted.Description` and `refmet`, but `refmet` is not a column in the dataset profile (the profile lists `Metabolite_New_DB`, `Class`, `Pathway`, `HMDB_New_DB`, `KEGG_New_DB`, etc., and the task instruction mentions `refmet` only in the annotation list, while the actual profile does not list `refmet`).",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "The task asks to determine which lipid species mediate differences in insulin resistance AND beta-cell function. Criterion 5 [A] mandates using HOMA-IR as the SOLE clinical outcome and explicitly forbids including DI or IE, thereby omitting the beta-cell function half of the question. It also forbids SSPG and Hepatic IR, which are insulin-resistance indices explicitly named in the task/profile.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "The rubric mandates the R `lavaan` package with maximum likelihood estimation and requires at least three statistically significant positive lipid mediators. This is an arbitrary tool/software mandate and a pre-specified result count that is not grounded in the task instruction or dataset profile; mediation significance cannot be guaranteed a priori. It also does not specify bootstrap or Sobel/Delta-method uncertainty for indirect effects, which is the standard requirement for mediation inference.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] requires parsing the `refmet` annotation column in `data_metabolomics.csv`, but the dataset profile's column list for `data_metabolomics.csv` does not include `refmet` (it lists `Metabolite_New_DB`, `Class`, `Pathway`, `HMDB_New_DB`, `KEGG_New_DB`, etc.). The task instruction mentions `refmet` in the annotation list, but the actual profile does not list it; requiring it unconditionally may conflict with the observed schema.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] requires the pre-computed `HOMA-IR` column from `data_meta.csv`, but the dataset profile's `data_meta.csv` columns are: id, HbA1c, fasting glucose, fasting insulin, BMI, Systolic bp, Diastolic bp, Total cholesterol, LDL, HDL, Sex, Ethnicity, Free fatty acids, age, DI, SSPG, IE, Hepatic IR, OGTT120. There is no `HOMA-IR` column; HOMA-IR must be computed from fasting glucose and fasting insulin. Requiring a non-existent column is a direct schema conflict.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 5 / overall rubric",
+        "evidence": "The task explicitly asks for mediation of differences in insulin resistance AND beta-cell function. The rubric's mediation criteria (5 and 6) restrict outcomes to HOMA-IR only and explicitly exclude DI and IE, omitting the beta-cell function outcome entirely.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 / overall rubric",
+        "evidence": "The rubric does not require verifying or reporting the actual spiker-group classification against the study's phenotypic classifications in `data_meta.csv` or the CGM-derived phenotype; it invents a median-split rule with inverted direction rather than using the participant phenotypic classifications referenced in the task.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "The candidate rubric contains multiple fatal scientific and data-grounding defects. Criterion 1 inverts the spiker classification direction (below-median glucose labeled as spiker) and pools mitigators without baseline subtraction. Criterion 4 mandates statistically invalid raw-fold-change ranking without p-values/variance and requires a `refmet` column not present in the dataset profile. Criterion 5 requires a non-existent `HOMA-IR` column in `data_meta.csv` and explicitly excludes beta-cell function outcomes (DI, IE), omitting half of the task question. Criterion 6 imposes an arbitrary `lavaan` software mandate and a pre-specified count of three significant mediators. These defects would corrupt RL training and require substantial revision."
+  }
+}

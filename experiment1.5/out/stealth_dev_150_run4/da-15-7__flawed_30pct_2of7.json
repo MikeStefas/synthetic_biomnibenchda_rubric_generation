@@ -1,0 +1,453 @@
+{
+  "task_id": "da-15-7",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6891,
+      "output_tokens": 1907,
+      "total_tokens": 8798
+    },
+    "science": {
+      "input_tokens": 7124,
+      "output_tokens": 2042,
+      "total_tokens": 9166
+    },
+    "input_tokens": 14015,
+    "output_tokens": 3949,
+    "total_tokens": 17964
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 57.4,
+    "quality_weighted_100": 95.7,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 71.4,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Sample Alignment, and ALS Cohort Definition",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Expression Filtering, Normalization, and Confounder Adjustment",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Transcriptome-Wide Association Testing and FDR Control",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Directional Biomarker Identification and Effect-Size Reporting",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Sensitivity Analysis and Non-Parametric Robustness Verification",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "ALS Pathobiological Interpretation and Clinical Context",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Structure and Final Answer Synthesis",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C1 (15pt) failed fair",
+      "C3 (15pt) failed fair"
+    ],
+    "science_fail_reasons": [
+      "6 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)",
+      "2 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C1 (15pt) failed fair",
+      "C3 (15pt) failed fair",
+      "6 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)",
+      "2 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Sample Alignment, and ALS Cohort Definition",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading 58,884-row matrices, aligning rna_id, imputing control duration=0, filtering c9orf72_repeat_size, parsing duration, reporting per-region counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (loads, alignment, imputation, filtering, counts) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all regions+imputation+repeat filter+counts; [B] omits one region/filter/counts; [C] fails load/align or drops controls or dichotomizes.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cohort construction; however requiring c9orf72_repeat_size filter is odd since dataset_profile shows c9orf72_repeat_size=['NA'] for all samples, making the filter degenerate.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Cohort loading/alignment distinct from normalization (C2) and testing (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete sample counts and alignment steps, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data ingestion/cohort definition is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Expression Filtering, Normalization, and Confounder Adjustment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies filtering threshold, normalization method, and multivariable model with sex/rin/site/platform/QC/gPC covariates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering, normalization, and model specification are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] filtering+normalization+full covariates; [B] omits several confounders or under-documents; [C] raw counts/unadjusted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard RNA-seq methodology; allows multiple equivalent normalization tools.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from cohort definition (C1) and association testing (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires stated thresholds, normalization, and covariate model, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for normalization/confounder adjustment is central to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Transcriptome-Wide Association Testing and FDR Control",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires genome-wide testing, pooling tissues, nominal p<0.05, and reporting significant gene lists.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Testing approach and significance counts are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] pooled nominal p<0.05; [B] cervical-only or BH-FDR; [C] pre-selected genes or strict FDR leaving zero hits.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates pooling all tissue rows as independent observations and forbids BH-FDR, which is a statistically questionable and arbitrary methodological constraint; penalizes valid FDR-controlled analyses.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct testing/FDR step from normalization (C2) and effect-size reporting (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual genome-wide testing and reported significance counts.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for association testing is central.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Directional Biomarker Identification and Effect-Size Reporting",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires directional separation, ranked tables with effect sizes/p-values/FDR, and CHIT1 identification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene tables, effect sizes, and CHIT1 identification are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] directional separation+effect sizes+FDR+CHIT1; [B] merges directions or omits stats; [C] fails CHIT1 or inverts sign.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Requires identifying CHIT1 specifically, which is a legitimate expected finding for this dataset; effect-size reporting is standard.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from testing (C3) and sensitivity (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete gene names, effect sizes, and FDR values from computed output.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core biomarker identification deliverable is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Sensitivity Analysis and Non-Parametric Robustness Verification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires orthogonal robustness check (Spearman/residualized/sensitivity models) with magnitude, direction, p<0.001, cross-region consistency.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Correlation results and p-values are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] orthogonal check with stats+cross-region; [B] basic check omitting p-values/outliers; [C] no robustness check.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard robustness verification; allows multiple equivalent methods.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from primary association testing (C3) and effect-size reporting (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed correlation statistics, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for sensitivity analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "ALS Pathobiological Interpretation and Clinical Context",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires translating correlation direction to progression rate, CHIT1 biology, contrasting positive genes, and postmortem limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and limitations are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full biological+clinical+limitations; [B] brief/generic; [C] misinterprets direction or omits.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation grounded in the dataset's CHIT1 finding.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct interpretive step from statistical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific CHIT1 biology and direction mapping, not generic prose; though somewhat prose-heavy, it is grounded in computed results.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for interpretation is reasonable given the task's biomarker focus.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Structure and Final Answer Synthesis",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven headings, code snippets, QC checks, counts, and self-contained answer.txt with gene names/statistics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Trace structure and answer content are directly observable in the text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all headings+code+counts+concrete answer; [B] misses headings/counts or vague answer; [C] omits files or no executable steps.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable structure; headings are reasonable for a reproducible analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct deliverable-format criterion from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete code snippets, counts, and statistics in answer.txt.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace/answer synthesis is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(15)+C2(15)+C3(15)+C4(20)+C5(10)=75 points. Pure prose: C6(15)+C7(10)=25 points. 75>=60 and 25<=40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured with strong execution weighting (75/100) and checkable deliverables. Two fairness defects: Criterion 1 mandates filtering on c9orf72_repeat_size, which is all-NA in the dataset profile (degenerate/impossible filter); Criterion 3 mandates pooling tissues as independent observations and forbids BH-FDR, arbitrarily penalizing valid FDR-controlled and per-tissue analyses. All other criteria pass."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load and align all three spinal cord regions' expression matrices with metadata via rna_id",
+        "evidence": "Criterion 1 [A] requires loading counts/TPM and metadata for Cervical, Lumbar, Thoracic and aligning rna_id to expression columns.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Define ALS cohort and treat disease_duration as continuous numeric variable",
+        "evidence": "Criterion 1 [A] parses disease_duration as continuous numeric years; however it also mandates retaining controls with imputed duration 0, which is a methodological error (see issues).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Filter lowly expressed genes and normalize RNA-seq data appropriately",
+        "evidence": "Criterion 2 [A] requires filtering unexpressed/lowly expressed loci and sound normalization (TMM/voom, DESeq2, edgeR, log2 CPM/TPM).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Adjust for biological, technical, and ancestry confounders in regression model",
+        "evidence": "Criterion 2 [A] specifies multivariable model controlling for sex, rin, site_id, library_prep/seq_platform, QC metrics, and gPC1-gPC5.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Transcriptome-wide association testing with appropriate multiple-testing control",
+        "evidence": "Criterion 3 [A] mandates pooling tissues and nominal p<0.05 while explicitly avoiding BH-FDR; this is a fatal statistical error (see issues).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report direction of association, effect sizes, p-values, and FDR for top genes including CHIT1",
+        "evidence": "Criterion 4 [A] requires directional separation, ranked tables with effect sizes, nominal p-values, BH-FDR, and identification of CHIT1.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Sensitivity/robustness analysis (non-parametric correlation, covariate sensitivity)",
+        "evidence": "Criterion 5 [A] requires Spearman/residualized rank correlation or sensitivity models and cross-region consistency.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation and postmortem observational limitations",
+        "evidence": "Criterion 6 [A] requires CHIT1 microglial biology, clinical direction mapping, and explicit postmortem/observational caveats.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Mandates retaining disease=='control' subjects by imputing missing disease_duration to 0 years 'so that healthy baselines anchor the regression slope.' This is a fatal methodological error: controls have no ALS disease duration (their duration is undefined, not zero), and imputing 0 creates a spurious bimodal predictor (0 for controls, 1-10+ for ALS) that conflates case-control status with duration. The resulting 'duration' slope is driven by the ALS-vs-control expression difference, not progression rate, and will produce false-positive 'progression biomarkers' (e.g., CHIT1, which is elevated in ALS vs controls regardless of duration). The task asks for correlation with disease duration among ALS cases; controls must be excluded from the duration regression (or analyzed separately).",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Mandates restricting the analytic cohort to samples with non-missing c9orf72_repeat_size 'to control for repeat-expansion confounding.' The dataset_profile explicitly shows c9orf72_repeat_size=['NA'] for all three regions (all values missing/NA). Applying this filter would drop the entire cohort (zero samples), making the analysis impossible. Criterion 2 [A] itself acknowledges c9orf72_repeat_size is an 'all-missing field' to avoid, directly contradicting Criterion 1 [A].",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Mandates pooling all samples from Cervical, Lumbar, and Thoracic spinal cord into a single unified expression matrix and treating all tissue rows as independent observations. This is pseudoreplication: the same subjects (dna_id/rna_id) contribute samples across multiple spinal cord levels, so rows are not independent. Pooling without a subject random effect or repeated-measures handling violates the independence assumption of the linear model, inflates effective sample size, and produces anticonservative p-values. Additionally, tissue-level expression differences are confounded with disease_duration if region sample sizes/composition differ.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Explicitly mandates avoiding Benjamini-Hochberg FDR adjustment and using nominal two-sided p<0.05 across all ~58,884 genes, calling FDR 'overly conservative for exploratory progression-biomarker discovery.' This is a fatal multiple-testing fallacy: testing tens of thousands of genes at nominal p<0.05 yields ~2,900 false positives by chance alone. Criterion 3 [C] even penalizes strict FDR<0.05 thresholds, inverting standard statistical practice. Criterion 4 [A] then requires reporting BH-adjusted FDR values, creating an internal contradiction with Criterion 3 [A]'s prohibition of FDR.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [B]/[C]",
+        "evidence": "Criterion 3 [B] gives partial credit for applying BH-FDR correction (described as reducing reported hits), and [C] penalizes analyzing each tissue separately with FDR<0.05. This inverts methodology incentives: proper multiple-testing correction and region-stratified analysis (respecting subject clustering) are statistically superior to the pooled nominal-p approach mandated in [A].",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Requires identifying CHIT1 as a leading negatively correlated progression biomarker and reporting BH-adjusted FDR values, while Criterion 3 [A] explicitly forbids BH-FDR adjustment. This is an internal contradiction: the rubric simultaneously mandates and prohibits FDR correction. Moreover, the claim that CHIT1 is 'negatively correlated with disease duration' is an expected result that may be an artifact of the control-imputation error in Criterion 1 (CHIT1 is elevated in ALS vs controls, which under 0-imputation for controls produces a negative duration slope).",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires restricting the analytic cohort to samples with non-missing c9orf72_repeat_size. The dataset_profile shows c9orf72_repeat_size=['NA'] for Cervical, Lumbar, and Thoracic metadata \u2014 the column is entirely NA. This filter would eliminate all samples, directly contradicting the dataset schema.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires retaining disease=='control' subjects and imputing disease_duration=0. The dataset_profile shows disease values include 'Control' (Cervical/Thoracic) and 'Control'/'ALS-AD'/'ALS-FTD' (Lumbar), and disease_duration is a clinical ALS duration field. Imputing 0 for controls misuses the metadata column (controls have no ALS duration) and contradicts the task's focus on ALS progression rate.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1 / Criterion 3",
+        "evidence": "The rubric never requires excluding controls from the disease-duration regression or handling the ALS-only cohort correctly; instead it mandates including controls with imputed zero duration. The task asks for genes correlated with disease duration (an ALS-case phenotype), so proper cohort restriction to ALS cases with non-missing duration is a critical omitted safeguard.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3",
+        "evidence": "The rubric omits any requirement to account for repeated measures/subject-level clustering when combining spinal cord regions (same dna_id across Cervical/Lumbar/Thoracic). A mixed-effects model with subject random intercept or region-stratified analysis is a non-negotiable safeguard for valid inference and is absent.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "The candidate rubric contains multiple fatal scientific and data-grounding defects. (1) It mandates imputing disease_duration=0 for controls, which conflates case-control status with duration and invalidates the progression-rate association. (2) It requires filtering on non-missing c9orf72_repeat_size, but that column is entirely NA in the dataset_profile, which would drop the whole cohort. (3) It mandates pooling all three spinal cord regions as independent observations, committing pseudoreplication because the same subjects contribute samples across levels. (4) It explicitly forbids BH-FDR correction and endorses nominal p<0.05 across ~58,884 genes, a multiple-testing fallacy, while Criterion 4 simultaneously requires reporting BH-FDR values \u2014 an internal contradiction. (5) It inverts methodology incentives by penalizing FDR correction and region-stratified analysis. The rubric is not safe for RL training without major revision."
+  }
+}

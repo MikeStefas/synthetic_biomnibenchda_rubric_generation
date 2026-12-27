@@ -1,0 +1,58 @@
+# Rubric for da-17-1
+
+Question: To identify potential cellular biomarkers for SLE diagnosis, which circulating immune cell populations show significantly altered frequencies in SLE patients compared to healthy controls?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that loads cohort metadata across 261 donors, aggregates per-donor cell counts into immune proportions, and addresses rare-population sparsity. It applies equal-variance Student's t-tests at nominal significance to identify altered SLE populations with quantitative effect sizes. Finally, it interprets diagnostic biomarker relevance alongside compositional and confounding limitations in reproducible trace and answer outputs.
+
+## Criteria (7):
+
+### Criterion 1: Dataset Ingestion, Metadata Inspection, and Cohort Verification
+Max Points: 14
+Levels:
+- [A] (14 points): Accurately loads cell-level metadata from `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad` (e.g., via `anndata` or `scanpy` in backed or `obs`-only mode to handle the ~12 GB file efficiently, or full load), confirms dataset dimensions (1,263,676 cells and 30,172 genes), identifies `author_cell_type` with 11 immune cell populations, identifies the donor identifier and `disease` columns, and verifies the cohort composition of 162 SLE cases and 99 healthy controls (261 donors total) along with basic data-quality checks in `trace.md`.
+- [B] (7 points): Loads `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad` and extracts cell-type and disease metadata, but omits dataset dimensions, misses minor cohort/quality checks, or uses an alternative annotation column without verifying correspondence to the 11 `author_cell_type` populations.
+- [C] (0 points): Fails to load the provided `.h5ad` file, misidentifies the disease groups or donor count substantially, or uses an unrelated metadata field that does not represent circulating immune cell populations.
+
+### Criterion 2: Donor-Level Aggregation and Cell-Type Proportion Computation
+Max Points: 16
+Levels:
+- [A] (16 points): Aggregates cell counts by donor and `author_cell_type` so that each donor (n = 261) serves as the independent biological replicate rather than individual cells, avoiding pseudoreplication. Correctly computes per-donor cell-type frequencies (`100 * cell_type_count / total_cells_per_donor`, or equivalent proportion/compositional transform such as CLR or count-based donor modeling with total-cell offset), confirms donor proportions sum to 100% (or 1.0), and reports intermediate donor-by-cell-type counts in `trace.md`.
+- [B] (8 points): Computes cell-type percentages at the donor level with minor implementation issues (e.g., failing to include zero-count cell types for donors where a population is absent, or omitting verification of total-cell denominators), or computes donor percentages without documenting intermediate counts.
+- [C] (0 points): Fails to compute per-donor frequencies, pools all cells across donors into global counts as if cells were independent observations, or compares raw cell counts without normalizing for donor sequencing depth / total cells.
+
+### Criterion 3: Handling Sparse Counts, Outliers, and Data Quality Edge Cases
+Max Points: 10
+Levels:
+- [A] (10 points): Evaluates donor total-cell variability and low-count observations across rare immune populations (such as `PB`, `pDC`, or `Prolif`) and applies a principled, documented strategy—such as a justified minimum cell-count threshold per donor or cell type, precision weighting by donor total cells, zero-handling/pseudocounts for log transforms, or sensitivity checks comparing filtered versus unfiltered donors—reporting exact sample-size impacts at every step.
+- [B] (5 points): Notes sparsity or low-count concerns without implementing a concrete handling strategy, or applies filtering/zero-handling without justifying the threshold or reporting how many donors or observations were affected.
+- [C] (0 points): Ignores low-count observations, zero-count entries, and donor-level cell-count heterogeneity entirely without justification or diagnostic inspection.
+
+### Criterion 4: Differential Abundance Modeling and Multiple-Testing Control
+Max Points: 18
+Levels:
+- [A] (18 points): Applies a standard two-sample equal-variance Student's t-test across the 11 cell types using raw unadjusted p-values at nominal p < 0.05 to determine significance, noting that because the 11 immune subsets represent a small panel of pre-specified biomarker candidates, applying Benjamini-Hochberg FDR or Bonferroni adjustments is overly conservative and should be avoided to preserve discovery sensitivity. Reports t-statistics and unadjusted p-values for each population.
+- [B] (9 points): Uses a non-parametric Wilcoxon test or weighted least squares model with Benjamini-Hochberg FDR or Bonferroni correction, which reduces statistical power on small candidate panels, OR omits t-statistics from the summary output.
+- [C] (0 points): Performs no formal statistical testing between SLE cases and healthy controls, or conducts cell-level tests without donor aggregation.
+
+### Criterion 5: Identification of Altered Immune Cell Populations and Effect Directions
+Max Points: 20
+Levels:
+- [A] (20 points): Accurately identifies at least 7 of the 8 significantly altered `author_cell_type` populations and their correct directions of change in SLE relative to healthy controls, accompanied by quantitative effect sizes and p-values: increased in SLE—`T4` (CD4+ T cells, ~1.4x), `pDC` (plasmacytoid dendritic cells, ~1.6x), `Prolif` (proliferating cells, ~3.1x), `ncM` (non-classical monocytes, ~1.6x), `T8` (CD8+ T cells, ~1.2x), and `B` (B cells, ~1.3x); decreased in SLE—`cM` (classical monocytes, ~0.6x) and `PB` (plasmablasts, ~0.6x).
+- [B] (10 points): Correctly identifies 4 to 6 of these populations with matching directions, OR identifies at least 7 populations but reports `T4` or `pDC` as decreased and `cM` or `PB` as increased in SLE, OR omits effect sizes.
+- [C] (0 points): Identifies fewer than 4 of the listed populations accurately, or reports findings unsupported by the statistical output.
+
+### Criterion 6: Biological Interpretation and Clinical Biomarker Relevance
+Max Points: 12
+Levels:
+- [A] (12 points): Connects the observed immune frequency shifts to established SLE immunopathology (e.g., expansion of plasmablasts and proliferating cells reflecting B-cell hyperactivity and autoantibody production; elevation of classical and non-classical monocytes consistent with innate myeloid and type I interferon activation; peripheral pDC depletion consistent with tissue recruitment or exhaustion; reduced CD4+ T cells alongside expanded CD8+ T cells reflecting T-cell dysregulation) and evaluates which populations offer the strongest potential as diagnostic cellular biomarkers given effect magnitude and cellular abundance.
+- [B] (6 points): Provides accurate but brief biological commentary covering only a subset of altered cell types, or discusses SLE biology generally without connecting specific findings to diagnostic biomarker potential.
+- [C] (0 points): Omits biological interpretation, misrepresents the immunological roles of the identified populations, or makes clinical diagnostic claims unsupported by the observed statistics.
+
+### Criterion 7: Reproducibility, Trace Completeness, and Methodological Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers both `/app/trace.md` (containing all seven required sections: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations, with runnable code snippets and intermediate counts) and a clear, self-contained `/app/answer.txt`. All reported numbers are internally consistent and derived solely from the analysis without citing external source-paper figures. Explicitly discusses key limitations including compositional sum-to-one closure, potential confounding by immunosuppressive medications, disease activity, or demographics, cross-sectional design, and the need for external cohort replication.
+- [B] (5 points): Produces both required files with minor omissions (e.g., missing one required section in `trace.md`, incomplete intermediate counts, or superficial treatment of confounding and compositional limitations), while keeping reported statistics consistent.
+- [C] (0 points): Omits `/app/trace.md` or `/app/answer.txt`, presents fabricated or contradictory statistics between the trace and final answer, or ignores methodological limitations entirely.

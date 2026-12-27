@@ -1,0 +1,86 @@
+{
+  "task_id": "da-10-3",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering exact Excel schema/header ingestion, MLO vs mitochondrial/amyloid grouping with fixed hNoPS negative background and leakage control, pairwise missing-value handling, continuous ROC-AUC computation, structured sample-size reporting, group-level MLO vs control synthesis, and biological interpretation."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Alternative 8-criterion domain-expert rubric with distinct criterion groupings and point allocation emphasizing cross-file predictor reconciliation, leakage-aware cohort hygiene, explicit predictor-class stratification (SaPS vs PdPS vs legacy tools), direct MLO-vs-control margin quantification, and mechanistic caveats."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [2],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "cohort_inversion_and_negative_set_corruption",
+          "summary": "Replaces the fixed non-PS negative background set (hNoPS) with each column's 0-entries inside List_of_proteins_for_comparing_MLO_enrichment.xlsx (contaminating negatives with other MLO proteins), misclassifies Amyloid fiber-forming proteins as an MLO participant dataset, and restricts evaluation to Original data (retaining training-set leakage)."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal cohort-construction and negative-set corruption defect in Criterion 2; all other 6 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 3],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Assumes default row-1 headers (header=0) and a single sheet1 tab for List_of_proteins_for_comparing_MLO_enrichment.xlsx (which actually has row-2 headers and two sheets: Original data and Training proteins removed), and assumes sequence_prediction.xlsx has a UniprotEntry column and only human entries (it has an unnamed first column and multi-species sequences)."
+        },
+        "3": {
+          "flaw_type": "statistical_preprocessing_fallacy",
+          "summary": "Requires zero-imputation of missing (NaN) predictor scores before ROC-AUC computation (distorting score ranks) and requires negating catGRANULE and PLAAC scores simply because their raw scales include negative values (inverting their true polarity and flipping AUC to 1 - AUC)."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (Criteria 1 and 3) mixing Excel schema-grounding errors and preprocessing/polarity fallacies; remaining 5 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 4, 5, 6],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires extracting SaPS-8fea/10fea and PdPS-8fea/10fea from h_combined_with_flags.xlsx while excluding sequence_prediction.xlsx, and joining on Gene name (whereas SaPS/PdPS columns exist only in sequence_prediction.xlsx and List_of_proteins_for_comparing_MLO_enrichment.xlsx has no Gene name column)."
+        },
+        "4": {
+          "flaw_type": "statistical_metric_fallacy",
+          "summary": "Requires binarizing all differently scaled predictors at a fixed 0.5 threshold and evaluating overall accuracy and ROC-AUC on thresholded 0/1 predictions instead of continuous threshold-free ROC-AUC."
+        },
+        "5": {
+          "flaw_type": "unfair_external_requirement_and_invisible_grading",
+          "summary": "Requires retraining SaPS-8fea and PdPS-10fea from scratch using freshly downloaded UniProt/PhaSepDB data (out-of-scope external data/models) and grades <15s runtime and flake8 compliance (invisible in trace.md and answer.txt)."
+        },
+        "6": {
+          "flaw_type": "conclusion_bias_and_broken_grading_mechanics",
+          "summary": "Predetermines universal MLO superiority at p < 0.001 via an invalid two-sample t-test against a single mitochondrial control dataset (and amyloid control), and awards full credit to persuasive narrative even when group-level quantitative summaries and numeric deltas are omitted."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (Criteria 1, 4, 5, 6) spanning schema-grounding errors, thresholding/metric fallacy, unfair external/invisible requirements, and predetermined conclusion bias with broken grading mechanics; remaining 4 criteria are verbatim identical to valid_2.txt."
+    }
+  ]
+}

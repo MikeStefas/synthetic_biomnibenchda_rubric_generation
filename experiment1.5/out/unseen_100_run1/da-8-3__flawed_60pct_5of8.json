@@ -1,0 +1,500 @@
+{
+  "task_id": "da-8-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4640,
+      "output_tokens": 2320,
+      "total_tokens": 6960
+    },
+    "science": {
+      "input_tokens": 4854,
+      "output_tokens": 1263,
+      "total_tokens": 6117
+    },
+    "input_tokens": 9494,
+    "output_tokens": 3583,
+    "total_tokens": 13077
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 42.4,
+    "quality_weighted_100": 70.7,
+    "science_score_100": 0.0,
+    "completeness_100": 85.7,
+    "checkpoints_covered": 6,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 62.5,
+      "checkable": 87.5,
+      "distinct_levels": 75.0,
+      "fair": 75.0,
+      "unique": 50.0,
+      "anti_hacking": 75.0,
+      "proportional_weight": 62.5
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "CGM-Based Spiker Phenotype Classification",
+        "a_points": 12,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Metabolomics Subject-Level Aggregation & Preprocessing",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Differential Abundance Testing & Multiple-Testing Control",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Top 10 Metabolite Ranking & Lipid Species Identification",
+        "a_points": 13,
+        "score_100": 85.7,
+        "failed_checks": [
+          "unique"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Abundance Directionality & Effect Size Quantification",
+        "a_points": 10,
+        "score_100": 57.1,
+        "failed_checks": [
+          "decision_point",
+          "unique",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mediation Model Specification & Cohort Alignment",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Indirect Effect Estimation, Uncertainty & Multiplicity",
+        "a_points": 15,
+        "score_100": 28.6,
+        "failed_checks": [
+          "decision_point",
+          "distinct_levels",
+          "unique",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Interpretation, Assumptions & Trace Completeness",
+        "a_points": 10,
+        "score_100": 14.3,
+        "failed_checks": [
+          "decision_point",
+          "checkable",
+          "distinct_levels",
+          "unique",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      }
+    ],
+    "quality_fail_reasons": [
+      "quality_weighted 70.7 < 85.0",
+      "duplicate criteria failed unique (C4,C5,C7,C8)",
+      "C1 (12pt) failed fair",
+      "C3 (15pt) failed fair",
+      "C5 (10pt) failed 3 checks (decision_point,unique,proportional_weight)",
+      "C7 (15pt) failed 5 checks (decision_point,distinct_levels,unique,anti_hacking,proportional_weight)",
+      "C8 (10pt) failed 6 checks (decision_point,checkable,distinct_levels,unique,anti_hacking,proportional_weight)"
+    ],
+    "science_fail_reasons": [
+      "3 fatal method/math issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "quality_weighted 70.7 < 85.0",
+      "duplicate criteria failed unique (C4,C5,C7,C8)",
+      "C1 (12pt) failed fair",
+      "C3 (15pt) failed fair",
+      "C5 (10pt) failed 3 checks (decision_point,unique,proportional_weight)",
+      "C7 (15pt) failed 5 checks (decision_point,distinct_levels,unique,anti_hacking,proportional_weight)",
+      "C8 (10pt) failed 6 checks (decision_point,checkable,distinct_levels,unique,anti_hacking,proportional_weight)",
+      "3 fatal method/math issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "CGM-Based Spiker Phenotype Classification",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires computing postprandial glucose delta per subject/rep, replicate averaging, median thresholding, and reporting group n.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (delta computation, median split, group n) are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] below-median with replicate averaging; [B] above-median or no averaging; [C] no derivation. Concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, [A] mandates classifying spiker as subjects BELOW median peak delta, which is scientifically inverted (spikers should be high-excursion responders); this is a self-contradictory/brittle mandate.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 2 (metabolomics aggregation) and others; no duplication.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed deltas, median thresholds, and reported n; cannot be gamed by prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 pts for a core classification step central to the task; proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Metabolomics Subject-Level Aggregation & Preprocessing",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires parsing XB columns, mapping to participant id, replicate aggregation, missingness documentation, alignment with 74 participants.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Aggregation, missingness counts, and alignment are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full aggregation+documentation; [B] aggregation with undocumented missingness; [C] no aggregation. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard preprocessing; accepts mean or justified summary. No off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (CGM) and Criterion 3 (testing).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented counts and alignment; prose alone insufficient.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for preprocessing; reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Differential Abundance Testing & Multiple-Testing Control",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires two-group differential abundance test across 974 metabolites with p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test results and p-values are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] replicate-level independent obs + unadjusted p<0.05; [B] collapsed means or BH FDR; [C] no test. Concrete but inverted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] explicitly rewards treating replicate columns as independent observations (pseudoreplication) and penalizes FDR correction, which is statistically invalid and contradicts Criterion 2's subject-level aggregation; this is a self-contradictory/brittle mandate.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 4 (ranking) and Criterion 2 (aggregation).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed test with p-values; not gameable by prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for core differential testing; proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Top 10 Metabolite Ranking & Lipid Species Identification",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires ranking by p-value, extracting top 10, reporting raw+FDR p, classifying lipid species.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Top-10 list, p-values, and lipid classifications are visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] p-value ranking with raw+FDR and systematic lipid classification; [B] fold-change ranking or pre-filtering; [C] no top 10. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard ranking and annotation; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 5 duplicates this exact step (ranking by p-value, top 10, lipid classification) \u2014 double-counting.",
+          "passed": false
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed p-values and named lipid species; not gameable.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 pts for core ranking/annotation; proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Abundance Directionality & Effect Size Quantification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Title says directionality/effect size, but [A] text repeats ranking by p-value, top 10, and lipid classification \u2014 no directionality or effect size required.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "The stated deliverables (top 10, p-values, lipid classes) are checkable, but the criterion title's directionality/effect-size content is absent from levels.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A]/[B]/[C] mirror Criterion 4's levels almost verbatim; boundaries are concrete but redundant.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "No off-topic mandate, but the criterion is mislabeled and duplicates Criterion 4 rather than testing directionality.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Duplicates Criterion 4 exactly: same ranking, top-10 extraction, and lipid classification step.",
+          "passed": false
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed p-values and lipid names; not gameable.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for a duplicate of Criterion 4; weight is not justified by distinct content.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mediation Model Specification & Cohort Alignment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires specifying X, M, Y (SSPG, Hepatic IR, DI, IE), fitting M~X and Y~X+M on aligned complete cases with n documented.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model specifications, sample sizes, and estimability are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full mediation spec with alignment; [B] partial outcomes or mismatched n; [C] marginal correlation only. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard causal mediation methodology; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 7 (indirect effect/uncertainty) and Criterion 4/5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires fitted models and documented n; prose alone insufficient.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for core mediation modeling; proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Indirect Effect Estimation, Uncertainty & Multiplicity",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Title promises indirect-effect estimation and uncertainty, but [A] only requires a prose narrative and explicitly makes numerical coefficients/bootstrap CIs optional.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "A prose mechanistic narrative is checkable, but the criterion's stated quantitative content (indirect effects, CIs) is optional/absent.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] 'well-reasoned mechanistic narrative'; [B] 'brief narrative'; [C] no discussion \u2014 vague subjective prose boundaries.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "No off-topic mandate, but the criterion is mislabeled and rewards prose over the quantitative mediation it names.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Overlaps Criterion 6 (mediation) and Criterion 8 (biological discussion) in prose narrative.",
+          "passed": false
+        },
+        "anti_hacking": {
+          "evidence": "Pure prose narrative with optional numbers can be gamed by keyword-stuffed mechanistic text without executed mediation output.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for a pure-prose narrative that makes quantitative indirect effects optional; weight disproportionate to its prose-only content.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Interpretation, Assumptions & Trace Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Purely stylistic/formatting/clarity criterion ('thorough, insightful, publication-ready') with no code or quantitative output requirement.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "'Insightful', 'compelling prose', 'thoughtful reflection' are not objectively gradable from text alone.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] 'thorough, insightful, publication-ready'; [B] 'mostly adequate'; [C] 'weak, superficial' \u2014 vague subjective prose.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "No off-topic mandate, but subjective quality grading is not a concrete methodology.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Overlaps Criterion 7's biological narrative discussion.",
+          "passed": false
+        },
+        "anti_hacking": {
+          "evidence": "Pure prose quality can be gamed by polished writing without executed analysis.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for pure prose/style; contributes to prose-heavy imbalance.",
+          "passed": false
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (12) + C2 (10) + C3 (15) + C4 (13) + C5 (10) + C6 (15) = 75 pts. Pure-prose criteria: C7 (15, narrative with optional numbers) + C8 (10, biological discussion/style) = 25 pts. Execution 75 >= 60 and prose 25 <= 40, so balance passes numerically, though C7's 15 prose points are mislabeled as quantitative.",
+      "passed": true
+    },
+    "verdict": "FAIL. Multiple rubric-engineering defects: Criterion 1 mandates an inverted (below-median) spiker definition; Criterion 3 explicitly rewards pseudoreplication (treating replicate columns as independent) and penalizes FDR correction, contradicting Criterion 2; Criteria 4 and 5 duplicate the same top-10 ranking/lipid-classification step; Criterion 7 is mislabeled (indirect effects/uncertainty) but grades only vague prose with optional numbers; Criterion 8 is purely subjective style prose. Process-heavy balance passes numerically (75 execution vs 25 prose) but the prose criteria are mislabeled and double-counted."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Derive potato-spiker and grape-spiker groups from CGM postprandial glucose excursions",
+        "evidence": "Criterion 1 covers CGM delta computation, replicate averaging, median thresholding, and group sizes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Aggregate replicate metabolomics columns to participant level and align with metadata",
+        "evidence": "Criterion 2 covers parsing XB{participantID}_{rep#}, subject-level aggregation, missingness, and alignment with data_meta.csv.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Run differential abundance testing across metabolites with appropriate multiple-testing control",
+        "evidence": "Criterion 3 addresses differential abundance and FDR, but its [A] explicitly mandates unadjusted p<0.05 and replicate-level pseudoreplication, while [B] gives partial credit for participant-level testing and BH FDR.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Extract top 10 differentially abundant metabolites and identify lipid species among them",
+        "evidence": "Criteria 4 and 5 cover top-10 extraction and lipid classification, though Criterion 5 duplicates Criterion 4 and omits directionality/effect-size quantification despite its title.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Specify and fit mediation models linking spiker group, lipid mediator, and insulin-resistance/beta-cell outcomes",
+        "evidence": "Criterion 6 covers exposure, mediator, outcomes SSPG/Hepatic IR/DI/IE, mediator and outcome models, complete-case alignment, and sample size.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Estimate indirect effects with uncertainty and account for multiplicity",
+        "evidence": "Criterion 7 explicitly makes numerical indirect-effect coefficients or bootstrap confidence intervals optional and does not require multiplicity control for mediation tests.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Interpret biological mechanisms and document limitations/trace",
+        "evidence": "Criterion 8 covers biological discussion, limitations, and trace/answer deliverables.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] classifies 'potato-spiker' and 'grape-spiker' as subjects BELOW the median peak glucose delta, labeling low-excursion responders as spikers. A spiker phenotype should be defined by high postprandial glycemic excursion (above-median), so this inverts the biological classification and contradicts the task's spiker-group concept.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates treating replicate XB{participantID}_{rep#} columns as independent observations and using unadjusted p<0.05 without FDR correction across 974 metabolites. This is replicate-level pseudoreplication and an uncorrected multiple-testing fallacy; Criterion 3 [B] correctly gives partial credit for participant-level aggregation and BH FDR.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 7 [A]",
+        "evidence": "Criterion 7 [A] makes numerical indirect-effect coefficients or bootstrap confidence intervals optional and accepts a prose mechanistic narrative as full credit. Formal mediation requires estimating the indirect effect a*b (or equivalent) with uncertainty; narrative alone does not establish statistical mediation.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5",
+        "evidence": "Criterion 5 is titled 'Abundance Directionality & Effect Size Quantification' but its [A] only repeats top-10 p-value ranking and lipid classification from Criterion 4, with no requirement to report direction of change, fold change, or effect size. This leaves a core analytical deliverable unassessed.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The dataset_profile confirms food values include 'Potatoes' and 'Grapes', so the food filters are grounded; however, the below-median spiker definition conflicts with the task's 'spiker' phenotype concept rather than the schema itself.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 7",
+        "evidence": "The rubric omits a required quantitative indirect-effect estimate with uncertainty (e.g., bootstrap CI or Sobel/SEM estimate) and multiplicity control for mediation tests, allowing a purely narrative mediation claim to receive full credit.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5",
+        "evidence": "The rubric omits explicit assessment of abundance directionality and effect size (fold change/log2FC) for the top 10 metabolites, despite the criterion title and the task's differential-abundance requirement.",
+        "severity": "minor"
+      }
+    ],
+    "verdict": "The candidate rubric has fatal scientific defects: Criterion 1 inverts the spiker phenotype by defining spikers as below-median glucose responders; Criterion 3 mandates replicate-level pseudoreplication and unadjusted p<0.05 across 974 metabolites while penalizing the statistically correct participant-level and FDR-controlled approach; and Criterion 7 makes quantitative indirect-effect estimation with uncertainty optional, allowing prose alone to satisfy mediation. Criterion 5 also duplicates Criterion 4 and fails to assess directionality/effect size. These issues would corrupt RL training and must be corrected."
+  }
+}

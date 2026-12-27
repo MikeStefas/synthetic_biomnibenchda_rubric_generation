@@ -1,0 +1,86 @@
+{
+  "task_id": "da-3-3",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric grounded in GSE78220_PatientFPKM.xlsx and supplementary_tables.xls, allowing equivalent Python/R pathway-activity or DGE+GSEA workflows, requiring explicit handling of Pt16.OnTx and duplicate Pt27 baseline biopsies, multiple-testing control, identification of EMT and angiogenesis innate resistance programs, and complete trace/answer deliverables."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric separating gene-level differential expression, pathway enrichment modeling, and clinical/technical confounder robustness checks (Previous MAPKi, Purity, TotalNonSyn, Anatomical Location, Pt16.OnTx, Pt27 duplicates) with reallocated weights summing to 100."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [5],
+      "criterion_flaws": {
+        "5": {
+          "flaw_type": "biological_direction_inversion",
+          "summary": "Inverts the biological direction of the core transcriptomic findings by requiring EMT and angiogenesis to be reported as enriched in responders (downregulated in non-responders) and penalizing answers that correctly identify EMT and angiogenesis as upregulated resistance mechanisms in non-responders."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal direction-inversion defect in Criterion 5 while keeping all other 6 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [2, 4],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "cohort_definition_and_pseudoreplication_error",
+          "summary": "Misclassifies Stable Disease (SD) into Responders (CR+PR+SD vs PD) and mandates keeping Pt16.OnTx and both Pt27A.baseline/Pt27B.baseline as independent observations in univariate testing, introducing timepoint contamination and patient-level pseudoreplication."
+        },
+        "4": {
+          "flaw_type": "statistical_methodology_fallacy",
+          "summary": "Requires rounding FPKM values to integers and running DESeq2/edgeR negative-binomial count models on them (violating count-variance assumptions), and mandates strict Bonferroni-only significance across all tests, guaranteeing severe Type II error in an N~27 cohort."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (Criteria 2 and 4) combining cohort/pseudoreplication errors and count-model/Bonferroni statistical fallacies."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 3, 5, 7],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires loading raw counts from a nonexistent RawCounts sheet in GSE78220_PatientFPKM.xlsx (only sheet FPKM exists) and reading S1A from row 1 (skip=0) for a nonexistent RECIST_Response column instead of skipping 2 header rows to read irRECIST."
+        },
+        "3": {
+          "flaw_type": "data_leakage_and_improper_normalization",
+          "summary": "Mandates supervised pre-selection of the top 500 unadjusted t-test genes on linear untransformed FPKM values prior to quantile normalization and pathway permutation testing within that pre-selected set, causing severe selection bias and circular inference."
+        },
+        "5": {
+          "flaw_type": "unfair_external_data_and_tool_requirement",
+          "summary": "Requires reading and cross-checking the published Hugo et al. (Cell 2016) figures and online supplementary materials (directly violating instruction.md's prohibition) and mandates authenticated CIBERSORTx LM22 deconvolution."
+        },
+        "7": {
+          "flaw_type": "broken_grading_mechanics_and_prose_overweighting",
+          "summary": "Grades mechanistic synthesis on subjective prose quality and citing five external NCT clinical trials while deprioritizing connection to actual pathways, statistics, or marker genes discovered in the dataset."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (Criteria 1, 3, 5, and 7) spanning data-schema grounding, circular feature-selection leakage, prohibited external-paper/tool requirements, and broken subjective grading mechanics."
+    }
+  ]
+}

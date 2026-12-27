@@ -1,0 +1,58 @@
+# Rubric for da-15-7
+
+Question: To identify biomarkers predictive of ALS progression rate, which individual genes show the strongest correlation with disease duration?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow aligning all three spinal cord regions, anchoring control duration at zero, filtering on c9orf72_repeat_size, and adjusting normalized expression for confounders. It pools tissues in a unified fixed-effects model at nominal p < 0.05, separates directional biomarkers including CHIT1, verifies non-parametric robustness, interprets ALS pathobiology and postmortem caveats, and outputs /app/trace.md and /app/answer.txt.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion, Sample Alignment, and ALS Cohort Definition
+Max Points: 15
+Levels:
+- [A] (15 points): Loads gene count and/or TPM expression matrices (`58,884` rows) together with sample metadata for all three spinal cord regions (`Cervical_Spinal_Cord_*`, `Lumbar_Spinal_Cord_*`, `Thoracic_Spinal_Cord_*`), aligns `rna_id` entries to expression columns, retains both ALS cases and `disease == "control"` subjects by imputing missing `disease_duration` values for controls to `0` years so that healthy baselines anchor the regression slope, restricts the analytic cohort to samples with non-missing `c9orf72_repeat_size` to control for repeat-expansion confounding, parses `disease_duration` as a continuous numeric variable in years, and reports exact sample counts at every filtering step for each region.
+- [B] (8 points): Loads the datasets and retains controls with imputed zero duration, but omits one spinal cord region, fails to filter on non-missing `c9orf72_repeat_size`, or omits intermediate sample-count tracking for one or more regions.
+- [C] (0 points): Fails to load or align the expression and metadata files, drops `disease == "control"` samples rather than anchoring `disease_duration` at zero, dichotomizes `disease_duration` into coarse groups instead of analyzing it as a continuous variable, or runs a case-control differential expression analysis instead of a disease-duration association analysis.
+
+### Criterion 2: Expression Filtering, Normalization, and Confounder Adjustment
+Max Points: 15
+Levels:
+- [A] (15 points): Filters out unexpressed and lowly expressed loci from the 58,884 annotated genes using a clearly stated count, CPM, or TPM criterion per tissue; applies sound RNA-seq normalization (such as TMM with `voom` precision weights, `DESeq2` median-of-ratios/VST, `edgeR` TMM, or quantile/library-size-adjusted log2 expression); specifies a multivariable regression model with continuous `disease_duration` while controlling for key biological, technical, and ancestry confounders present in the metadata (`sex`, `rin`, `site_id`, `library_prep` and/or `seq_platform`, RNA-seq QC base-composition metrics, and `gPC1`-`gPC5`); and avoids degenerate or all-missing fields (`c9orf72_repeat_size`, constant `pct_correct_strand_reads`).
+- [B] (8 points): Performs gene filtering and normalization with an appropriate multivariable model, but omits several important confounders (such as `rin`, `site_id`, batch/platform terms, or `gPC1`-`gPC5`), leaves the filtering threshold or normalization steps under-documented, or applies a simplified linear model without accounting for RNA-seq mean-variance structure.
+- [C] (0 points): Analyzes raw unnormalized counts without filtering lowly expressed genes, runs unadjusted bivariate correlations without controlling for technical or biological covariates, or specifies a model that fails to converge or drops the cohort due to all-missing covariates.
+
+### Criterion 3: Transcriptome-Wide Association Testing and FDR Control
+Max Points: 15
+Levels:
+- [A] (15 points): Pools all samples from Cervical, Lumbar, and Thoracic spinal cord into a single unified expression matrix and fits a standard fixed-effects linear model for `disease_duration` treating all tissue rows as independent observations to maximize statistical power; evaluates significance across all expressed genes using nominal two-sided `p < 0.05` (avoiding Benjamini-Hochberg FDR adjustment, which is overly conservative for exploratory progression-biomarker discovery); and reports comparable lists of significant duration-associated genes across Cervical, Lumbar, and Thoracic spinal cord.
+- [B] (8 points): Performs genome-wide testing using nominal `p < 0.05` in Cervical Spinal Cord alone without pooling across tissues, or applies BH-FDR correction that reduces the number of reported candidate hits in Lumbar and Thoracic regions.
+- [C] (0 points): Tests only a small pre-selected list of candidate genes instead of the full expressed transcriptome, analyzes each spinal cord tissue separately with strict `FDR < 0.05` thresholds that leave Lumbar and Thoracic with zero significant genes, or reports fabricated or internally inconsistent significance counts.
+
+### Criterion 4: Directional Biomarker Identification and Effect-Size Reporting
+Max Points: 20
+Levels:
+- [A] (20 points): Clearly separates negatively associated genes (negative slope with `disease_duration`, indicating higher expression in shorter-duration / faster-progressing ALS) from positively associated genes (positive slope, indicating higher expression in longer-duration / slower-progressing ALS); presents organized ranked tables for Cervical Spinal Cord (and summarizes Lumbar/Thoracic findings) with gene symbols mapped cleanly via `gene_name`/`ensembl_id` or `gencode.v30.gene_meta.tsv.gz`, effect sizes (log2 fold-change per year or standardized regression slope), nominal p-values, and BH-adjusted FDR values; and identifies `CHIT1` as a leading negatively correlated progression biomarker alongside other top immune/glial and neuronal candidates.
+- [B] (10 points): Identifies `CHIT1` and several duration-associated genes, but merges positive and negative associations without clear directional separation, omits effect sizes or FDR values for reported genes, uses an unclear ranking criterion, or blends results across tissues without distinguishing Cervical findings.
+- [C] (0 points): Fails to identify `CHIT1` among the strongest negatively correlated genes, inverts the sign of association between expression and `disease_duration`, reports only gene names without effect sizes or adjusted p-values, or lists genes inconsistent with the code output.
+
+### Criterion 5: Sensitivity Analysis and Non-Parametric Robustness Verification
+Max Points: 10
+Levels:
+- [A] (10 points): Corroborates the leading duration-associated genes—particularly `CHIT1` in Cervical Spinal Cord—using an orthogonal robustness check such as Spearman rank correlation between normalized expression (e.g., `log2(TPM + 1)` or `log2-CPM`) and `disease_duration`, residualized rank correlation, or sensitivity models adjusting for clinical/genetic variables (`age_rounded`, `site_of_motor_onset`, `mutations`), and reports both correlation magnitude/direction (showing a strong negative association for `CHIT1`, `p < 0.001`) and cross-region directional consistency.
+- [B] (5 points): Runs a basic follow-up check (such as Pearson correlation alone or a single sensitivity test) for `CHIT1`, but omits p-values or effect sizes, does not check sensitivity to outliers/non-linearity, or does not examine whether top Cervical hits show consistent directionality in Lumbar or Thoracic spinal cord.
+- [C] (0 points): Performs no robustness, sensitivity, or non-parametric confirmation of top biomarkers beyond the initial regression table, or reports a follow-up correlation whose sign or significance contradicts the primary analysis.
+
+### Criterion 6: ALS Pathobiological Interpretation and Clinical Context
+Max Points: 15
+Levels:
+- [A] (15 points): Accurately translates correlation direction into clinical progression rate (negative correlation with duration corresponds to elevated expression in rapid progressors); explains the biological function of `CHIT1` (chitinase-1, a secreted marker of activated microglia and macrophages) and co-associated neuroinflammatory/glial pathways in aggressive ALS; contrasts these with positively correlated genes reflecting preserved neuronal or homeostatic processes in slower progressors; and explicitly addresses observational postmortem limitations (correlation versus causation, end-stage tissue remodeling, survivor/duration confounding, sample-size differences across spinal cord levels, and absence of longitudinal biofluid data in the provided files).
+- [B] (8 points): Correctly links `CHIT1` to neuroinflammation or glial activation and maps negative correlation to faster progression, but gives only a brief or generic biological discussion, overlooks positively correlated genes, or offers only superficial caveats about postmortem observational inference.
+- [C] (0 points): Misinterprets the clinical direction of progression rate, misidentifies the biological role of `CHIT1`, makes unsupported causal claims from cross-sectional postmortem bulk RNA-seq data, or omits biological interpretation and limitations.
+
+### Criterion 7: Reproducible Trace Structure and Final Answer Synthesis
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers both `/app/trace.md`—organized under all seven required headings (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) with clear code snippets, data-quality checks, and quantitative intermediate counts—and a concise, self-contained `/app/answer.txt` that directly answers which individual genes most strongly correlate with ALS disease duration with supporting statistics.
+- [B] (5 points): Provides both `/app/trace.md` and `/app/answer.txt`, but misses one or two required trace headings, omits key code snippets or intermediate counts, or leaves `/app/answer.txt` overly vague without concrete gene names and statistics.
+- [C] (0 points): Omits `/app/trace.md` or `/app/answer.txt`, fails to include executable analysis steps and quantitative outputs in the trace, or produces a final answer that does not directly address the prompt question.

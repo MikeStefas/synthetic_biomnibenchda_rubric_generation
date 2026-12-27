@@ -1,0 +1,493 @@
+{
+  "task_id": "da-10-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4786,
+      "output_tokens": 2320,
+      "total_tokens": 7106
+    },
+    "science": {
+      "input_tokens": 5000,
+      "output_tokens": 1106,
+      "total_tokens": 6106
+    },
+    "input_tokens": 9786,
+    "output_tokens": 3426,
+    "total_tokens": 13212
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 39.1,
+    "quality_weighted_100": 65.1,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 75.0,
+      "checkable": 62.5,
+      "distinct_levels": 87.5,
+      "fair": 62.5,
+      "unique": 100.0,
+      "anti_hacking": 37.5,
+      "proportional_weight": 62.5
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Multi-Workbook Ingestion & Execution Hygiene",
+        "a_points": 10,
+        "score_100": 57.1,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Cohort Categorization & Fixed Background Definition",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Dataset-Specific Labeling & Overlap Exclusion",
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Per-Predictor Missingness Filtering, External Enrichment & Tooling",
+        "a_points": 12,
+        "score_100": 42.9,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "ROC-AUC Computation Quality Across Dataset \u00d7 Predictor Matrix",
+        "a_points": 20,
+        "score_100": 14.3,
+        "failed_checks": [
+          "decision_point",
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Sensitivity Check: Original Data vs. Training Proteins Removed",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Narrative Summary & MLO-vs-Control Interpretation",
+        "a_points": 12,
+        "score_100": 57.1,
+        "failed_checks": [
+          "decision_point",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Interpretation, Limitations & Required Deliverables",
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "anti_hacking"
+        ]
+      }
+    ],
+    "quality_fail_reasons": [
+      "quality_weighted 65.1 < 85.0",
+      "C1 (10pt) failed fair",
+      "C1 (10pt) failed 3 checks (checkable,fair,anti_hacking)",
+      "C4 (12pt) failed fair",
+      "C4 (12pt) failed 4 checks (checkable,fair,anti_hacking,proportional_weight)",
+      "C5 (20pt) failed fair",
+      "C5 (20pt) failed 6 checks (decision_point,checkable,distinct_levels,fair,anti_hacking,proportional_weight)",
+      "C7 (12pt) failed 3 checks (decision_point,anti_hacking,proportional_weight)"
+    ],
+    "science_fail_reasons": [
+      "1 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "quality_weighted 65.1 < 85.0",
+      "C1 (10pt) failed fair",
+      "C1 (10pt) failed 3 checks (checkable,fair,anti_hacking)",
+      "C4 (12pt) failed fair",
+      "C4 (12pt) failed 4 checks (checkable,fair,anti_hacking,proportional_weight)",
+      "C5 (20pt) failed fair",
+      "C5 (20pt) failed 6 checks (decision_point,checkable,distinct_levels,fair,anti_hacking,proportional_weight)",
+      "C7 (12pt) failed 3 checks (decision_point,anti_hacking,proportional_weight)",
+      "1 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Multi-Workbook Ingestion & Execution Hygiene",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading three named workbooks, merging on UniprotEntry, and persisting merged DataFrames; this is a concrete data-ingestion deliverable.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Zero console warnings, loop-free vectorized style, and saved .pkl/.rds checkpoints are not verifiable from trace.md/answer.txt alone.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] vs [B] vs [C] are concrete: all three workbooks + hygiene vs partial hygiene vs parse/merge failure.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Loading the three provided workbooks is directly required; however, mandating zero warnings, loop-free code, and binary checkpoints is an unasked implementation-style constraint.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Criterion 1 grades ingestion/merging; Criterion 3 grades label construction and overlap removal, so no exact duplication.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed loading/merging of named files, but the warning/loop/checkpoint clauses are not observable in the text deliverables.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points for ingestion is reasonable relative to the 100-point task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Cohort Categorization & Fixed Background Definition",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires explicit assignment of MLO target datasets, control datasets, hNoPS background, and predictor columns.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cohort assignments and predictor enumeration are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] separates MLO targets and controls; [B] groups all six datasets; [C] fails to identify predictors or uses inconsistent negatives.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "The task explicitly asks to compare MLO participant datasets against membrane-bound organelle controls, so this grouping is on-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 2 defines cohorts; Criterion 3 constructs labels and removes overlap, a distinct step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires naming specific datasets and predictor columns, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for cohort/background definition is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Dataset-Specific Labeling & Overlap Exclusion",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires per-dataset binary labels, overlap removal with hNoPS, index alignment, and logged n_pos/n_neg counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Label construction, overlap handling, and sample counts are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] includes overlap removal and counts; [B] omits overlap/counts; [C] misaligns or inverts labels.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Overlap removal and fixed hNoPS background are standard and directly tied to the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 2's cohort definition and Criterion 4's missingness filtering.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed post-overlap n_pos/n_neg counts and explicit label alignment, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the core labeling step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Per-Predictor Missingness Filtering, External Enrichment & Tooling",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires per dataset\u00d7predictor NaN filtering and class-size verification, plus external API/enrichment steps.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Missingness filtering and class sizes are checkable, but live UniProt REST API queries and gseapy enrichment are not visible in trace.md/answer.txt alone.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] vs [B] vs [C] are concrete: per-pair filtering + external steps vs filtering only vs imputation/NaN failure.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates live UniProt REST API validation and GO/KEGG gseapy enrichment on every dataset, which are unasked off-topic follow-ups; also forces Python pandas/scikit-learn and penalizes valid R readxl/pROC.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Missingness filtering is distinct from Criterion 3 labeling and Criterion 5 ROC-AUC computation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "External API/enrichment claims are not verifiable from the text deliverables, so this criterion can be gamed by prose.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "12 points includes unasked external API and pathway enrichment work, inflating weight for off-topic steps.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "ROC-AUC Computation Quality Across Dataset \u00d7 Predictor Matrix",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Intended to grade ROC-AUC evaluation across the dataset\u00d7predictor matrix, but the levels contain no concrete quantitative or code requirement.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "Levels use subjective prose ('exceptionally thorough, rigorous, insightful', 'mostly adequate', 'weak, superficial') with no observable ROC-AUC values or outputs.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A]/[B]/[C] are vague subjective prose rather than concrete non-overlapping boundaries.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "The underlying ROC-AUC task is fair, but the criterion does not specify a concrete standard and relies on subjective quality judgments.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Criterion 5 is the only ROC-AUC criterion, so no duplication.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Subjective prose levels allow a response to be rewarded without computed ROC-AUC outputs.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "20 points is the largest weight, but the criterion lacks concrete checkpoints to justify it.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Sensitivity Check: Original Data vs. Training Proteins Removed",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires quantitative comparison of n_pos and ROC-AUC between the two sheets to assess training-set leakage.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Sheet comparison and quantitative deltas are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative comparison; [B] mentions both sheets but no comparison; [C] ignores or concatenates sheets.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "The dataset provides both sheets and the task asks to evaluate screening performance; checking training-protein removal is a standard leakage guard.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 labeling and Criterion 5 ROC-AUC; this specifically compares the two sheets.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative n_pos and ROC-AUC comparison, not mere mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for a sensitivity check is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Narrative Summary & MLO-vs-Control Interpretation",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Grades narrative explanation of MLO vs control predictor performance and biological plausibility.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "Narrative interpretation is visible in answer.txt, but the criterion explicitly allows omitting summary tables and numeric deltas.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] fluent narrative with directional takeaway; [B] lacks clarity or omits predictor categories; [C] omits comparison. Boundaries are somewhat subjective but concrete enough.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Narrative interpretation of MLO vs control performance is directly asked by the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 7 is narrative interpretation; Criterion 8 covers deliverables and limitations, so distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Pure prose criterion that explicitly permits omitting numeric summary tables, so it can be satisfied by narrative alone.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "12 points for pure narrative interpretation is high relative to execution criteria.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Interpretation, Limitations & Required Deliverables",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven named sections, answer.txt, biological rationale, and dataset-specific limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Deliverable files, section presence, and stated limitations are checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all seven sections and specific limitations; [B] missing 1-2 sections or generic limitations; [C] missing files or no rationale.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deliverables and biological rationale are directly requested by the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 8 covers deliverables/limitations; Criterion 7 covers narrative MLO-vs-control interpretation, so distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires named files and sections, but the biological rationale and limitations are prose-only and can be satisfied without executed analysis.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points for deliverables and interpretation is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible-code criteria: C1 10 + C2 12 + C3 14 + C4 12 + C5 20 + C6 10 = 78 points. Pure-prose criteria: C7 12 + C8 10 = 22 points. Execution points >=60 and pure prose <=40.",
+      "passed": true
+    },
+    "verdict": "Rubric has strong execution coverage (78/100) but contains concrete engineering defects: Criterion 1 mandates unverifiable zero-warning/loop-free/binary-checkpoint hygiene; Criterion 4 mandates unasked live UniProt REST API and gseapy pathway enrichment and penalizes valid R tooling; Criterion 5's 20-point ROC-AUC criterion uses vague subjective prose with no concrete quantitative checkpoints; and Criterion 7 is pure narrative that explicitly permits omitting numeric summary tables. These should be tightened before use."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Ingest all three workbooks with correct row-2 header for MLO list and merge on UniprotEntry",
+        "evidence": "Criterion 1 [A] explicitly requires loading all three workbooks, row-2 header, and merging on UniprotEntry.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Define fixed hNoPS background and separate MLO participant datasets from membrane-bound controls",
+        "evidence": "Criterion 2 [A] defines hNoPS==1 background and categorizes datasets into MLO targets vs controls.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Construct per-dataset binary labels with overlap removal and post-overlap counts",
+        "evidence": "Criterion 3 [A] requires per-dataset labels, overlap removal with hNoPS, alignment, and n_pos/n_neg logging.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Handle missing predictor values per dataset x predictor pair without imputation",
+        "evidence": "Criterion 4 [A]/[C] requires per-pair NaN filtering and penalizes zero imputation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Evaluate discrimination (ROC-AUC) across all dataset x predictor combinations",
+        "evidence": "Criterion 5 addresses ROC-AUC across the dataset x predictor matrix, though its levels are generic.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Run sensitivity comparison between Original data and Training proteins removed sheets",
+        "evidence": "Criterion 6 [A] requires quantitative comparison across both sheets to guard against leakage.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Summarize MLO vs control performance and biological interpretation",
+        "evidence": "Criteria 7 and 8 require narrative MLO-vs-control interpretation and biological rationale/limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] explicitly categorizes `Amyloid fiber-forming proteins` and `Proteomics of human mitochondri` as the primary MLO participant target datasets and treats `OpenCell nuclear punctae` and `G3BP1 proximity labeling` as membrane-bound/non-PS controls. This is biologically inverted: OpenCell nuclear punctae and G3BP1 proximity labeling are classic membraneless organelle/stress-granule datasets, whereas mitochondrial proteomics and amyloid fiber-forming proteins are not MLO participant sets in the same sense. This directly contradicts the task's MLO-vs-membrane-bound control framing and would corrupt the directional conclusion.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] mandates querying the live UniProt REST API and running GO/KEGG pathway enrichment (`gseapy`) on every dataset as a full-score requirement. These are not required by the task instruction and introduce external network/tool dependencies unrelated to the core screening-performance comparison; penalizing their omission in [B] is an unjustified methodological requirement.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] does not specify the actual statistical method for discrimination (e.g., ROC-AUC with class labels, handling of ties, or confidence intervals) and instead uses generic prose-quality language. This leaves the core quantitative evaluation underspecified, though it does not itself mandate an invalid method.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "The dataset_profile lists six membership columns: `OpenCell nuclear punctae`, `DACT1-particulate proteome`, `G3BP1 proximity labeling`, `PhaSepDB high-throughput`, `Proteomics of human mitochondri`, and `Amyloid fiber-forming proteins`. Criterion 2 [A] assigns only two as MLO targets and two as controls while omitting `DACT1-particulate proteome` and `PhaSepDB high-throughput` from the explicit grouping, and its MLO/control assignment conflicts with the biological meaning of the listed datasets.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 5",
+        "evidence": "The rubric never explicitly requires computing ROC-AUC (or an equivalent discrimination metric) for every dataset x predictor pair with a defined positive/negative label orientation; Criterion 5 is phrased only as a generic quality judgment, so the core quantitative result extraction is not guaranteed.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "Fatal scientific defect: Criterion 2 [A] inverts the MLO-vs-control dataset grouping, labeling OpenCell nuclear punctae and G3BP1 proximity labeling as membrane-bound/non-PS controls while treating mitochondrial proteomics and amyloid fiber-forming proteins as primary MLO targets. This contradicts the biological meaning of the datasets and the task's directional question, and would corrupt the MLO-vs-control conclusion. Additionally, the rubric omits an explicit requirement to compute ROC-AUC per dataset x predictor pair, and Criterion 4 imposes unjustified external API/enrichment requirements."
+  }
+}

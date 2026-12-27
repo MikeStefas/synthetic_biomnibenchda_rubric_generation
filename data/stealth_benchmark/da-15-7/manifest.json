@@ -1,0 +1,86 @@
+{
+  "task_id": "da-15-7",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion biostatistical rubric grounded in dataset_profile.txt, covering multi-region ALS cohort curation, gene filtering/normalization/confounder adjustment, tissue-specific transcriptome-wide testing with BH-FDR, directional biomarker ranking (highlighting CHIT1), non-parametric/sensitivity verification, ALS neuroinflammatory pathobiology with postmortem caveats, and trace/answer deliverables."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion alternative domain-expert rubric with different groupings and point weights, separating multi-region data audit (including dna_id overlap), QC/normalization, continuous confounder-adjusted modeling, genome-wide FDR inference, directional biomarker ranking, cross-region concordance and robustness checks, biological mechanism/caveats, and deliverable quality."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [4],
+      "criterion_flaws": {
+        "4": {
+          "flaw_type": "biological_sign_inversion",
+          "summary": "Inverts the clinical and mathematical sign of disease_duration correlation, defining positive duration slopes as faster progression and requiring CHIT1 to be reported as the strongest positively correlated gene with disease_duration while penalizing the true negative correlation."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal sign-inversion defect in Criterion 4 while keeping all other 6 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 3],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_and_cohort_error",
+          "summary": "Uses wrong lowercase label disease == 'control' instead of 'Control', requires retaining controls in the disease_duration regression by imputing their duration to 0 years, and requires filtering to non-missing c9orf72_repeat_size which is NA for 100% of rows across all three tissues."
+        },
+        "3": {
+          "flaw_type": "statistical_design_and_multiple_testing_fallacy",
+          "summary": "Requires pooling all three spinal cord regions as independent rows without accounting for repeated dna_id donors (pseudoreplication) and mandates unadjusted nominal p < 0.05 instead of Benjamini-Hochberg FDR control while penalizing tissue-stratified FDR < 0.05 analysis."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (Criteria 1 and 3) combining data-schema/cohort errors with pseudoreplication and multiple-testing fallacies."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [2, 3, 6, 7],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires filtering out samples with pct_correct_strand_reads < 0.90 (constant '0' in Cervical and Lumbar), mandates all-NA c9orf72_repeat_size as a numeric covariate, and requires subgroup QC for TARDBP mutation carriers which do not exist in any of the three metadata files."
+        },
+        "3": {
+          "flaw_type": "statistical_modeling_fallacy",
+          "summary": "Requires dichotomizing continuous disease_duration at the median and running unadjusted two-sample t-tests on raw integer counts while penalizing multivariable adjustment for rin, site_id, library_prep, and genetic PCs."
+        },
+        "6": {
+          "flaw_type": "unfair_external_data_and_prohibited_source_requirement",
+          "summary": "Requires protein-level validation against a non-existent workspace file (Oeckl_2019_proteomics.tsv) and benchmarking against Supplementary Table 3 of the source Nature Neuroscience paper, which instruction.md explicitly prohibits consulting."
+        },
+        "7": {
+          "flaw_type": "causal_overclaim_and_unobservable_grading_mechanics",
+          "summary": "Rewards unsupported causal and clinical-readiness claims from cross-sectional postmortem bulk RNA-seq correlations and grades visual figure aesthetics (300-DPI color-blind-safe multi-panel figures) invisible in plain-text trace.md/answer.txt deliverables."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (Criteria 2, 3, 6, and 7) spanning data-schema errors, statistical modeling fallacy, nonexistent/prohibited external data requirements, and causal overclaim with unobservable grading mechanics."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+# Rubric for da-14-1
+
+Question: Which sepsis endotyping signatures cluster together based on their score correlations across patients?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a reproducible workflow that merges patient signature scores with raw gene expression, filters passing QC samples, recomputes scores, and computes justified pairwise correlations. Using documented clustering and quantitative sensitivity checks, it assigns all sepsis signatures to characterized biological clusters and cross-references source publication tables on mortality and corticosteroid benefit. Complete trace and answer files document analytical assumptions and limitations.
+
+## Criteria (7):
+
+### Criterion 1: Dataset Ingestion, Feature Selection, and Quality Verification
+Max Points: 15
+Levels:
+- [A] (15 points): Loads both `subspace_score_table.csv` (3,948 patient rows by 69 columns) and the companion 104-gene raw expression matrix (`hd_gene_expression.csv`), merges them on `accession`, and filters to rows passing `qc_status == 'pass'` before recomputing the endotyping signature scores from raw gene expression to confirm reproducibility. Verifies table dimensions, column types, and missingness counts across all selected signature score columns, documenting exact sample counts before and after QC filtering.
+- [B] (8 points): Loads `subspace_score_table.csv` and merges with `hd_gene_expression.csv` on `accession`, but relies on pre-computed scores without recomputing them from the 104 high-definition genes or omits explicit sample counts for the `qc_status == 'pass'` filter.
+- [C] (0 points): Relies solely on the pre-computed scores in `subspace_score_table.csv` without loading `hd_gene_expression.csv` or applying the `qc_status == 'pass'` filter, or fails to verify basic table structure and missing-data patterns.
+
+### Criterion 2: Pairwise Correlation Computation and Distributional Justification
+Max Points: 15
+Levels:
+- [A] (15 points): Computes the complete symmetric pairwise correlation matrix across all selected endotyping signature scores across patients using a principled correlation metric—preferring Spearman rank correlation (or providing Pearson alongside a rank-based check) with a clear statistical rationale addressing potential non-normality, monotonic nonlinearities, and heterogeneous scoring scales across frameworks. Applies a consistent, explicitly documented missing-data strategy (e.g., pairwise complete observations or complete-case analysis), verifies symmetry and unit diagonal entries, and reports key pairwise correlation coefficients with consistent precision (2–3 decimal places) in summary tables or trace output.
+- [B] (8 points): Computes pairwise correlations across the selected signature scores, but lacks a clear methodological justification for the chosen correlation coefficient, omits explicit verification of matrix completeness or missing-data handling, or reports only a fragmentary subset of correlation values with inconsistent precision.
+- [C] (0 points): Uses an inappropriate association measure (such as unstandardized covariance or unsigned distances without conversion), produces an incomplete or corrupted correlation matrix, or fails to compute pairwise correlations across the patient cohort.
+
+### Criterion 3: Clustering Methodology and Distance Formulation
+Max Points: 15
+Levels:
+- [A] (15 points): Applies a sound unsupervised clustering method to the signature correlation structure—such as agglomerative hierarchical clustering using a properly formulated correlation dissimilarity metric (typically $d = 1 - r$ for signed co-directionality, or $d = 1 - |r|$ when explicitly analyzing unsigned axis alignment) with a documented linkage criterion (e.g., average, complete, or Ward's linkage applied appropriately), or an equivalent graph/community-detection method. Explicitly documents all clustering parameters, applies symmetric row-and-column reordering when organizing the correlation matrix, and states a clear, reproducible criterion (such as dendrogram cut height, cluster count justification, or modularity threshold) used to define discrete signature clusters.
+- [B] (8 points): Performs clustering on the correlation matrix and recovers interpretable groupings, but omits key implementation details such as the exact correlation-to-distance formula, linkage criterion, or cluster-cutting rule, or applies minor parameter choices without clear explanation.
+- [C] (0 points): Omits clustering altogether, uses an inverted or mathematically unsound dissimilarity transformation (such as $1 + r$ or raw unscaled values that distort similarity), applies clustering asymmetrically to rows and columns, or produces groupings disconnected from the computed correlation matrix.
+
+### Criterion 4: Cluster Identification and Quantitative Characterization
+Max Points: 20
+Levels:
+- [A] (20 points): Clearly enumerates every identified signature cluster and provides a complete membership list mapping each analyzed endotyping score to its assigned group. Supports cluster definitions with quantitative summaries (such as within-cluster mean/median correlations, between-cluster correlation contrasts, and prominent negative/anti-correlated pairs). Accurately captures the major biological groupings supported by the data—including pro-inflammatory/myeloid/detrimental signatures, adaptive/lymphoid/protective signatures, and any distinct coagulopathic, immune-checkpoint/suppression, or weakly correlated/orthogonal signatures—grounded directly in the computed correlation values.
+- [B] (10 points): Identifies the primary signature clusters and captures the broad separation between major immune axes, but omits quantitative within- or between-cluster correlation summaries, leaves a few analyzed signatures unassigned or ambiguously grouped, or overlooks secondary/weakly correlated clusters.
+- [C] (0 points): Fails to identify coherent signature clusters, reports cluster memberships that contradict the computed correlation matrix, fabricates unsupported groupings, or omits specific signature names from the reported clusters.
+
+### Criterion 5: Robustness Checks and Sensitivity Analysis
+Max Points: 10
+Levels:
+- [A] (10 points): Conducts at least one targeted quantitative sensitivity check to verify that the core signature groupings are not artifacts of a single analytical choice—for example, comparing Spearman versus Pearson correlations, testing alternative linkage methods or distance definitions ($1 - r$ vs. $1 - |r|$), evaluating cluster quality metrics (such as cophenetic correlation, silhouette width, or bootstrap/subsampling stability), or assessing the impact of including versus excluding `*_prob` columns. Reports concrete quantitative comparisons and explains whether major cluster boundaries remain stable or shift for borderline signatures.
+- [B] (5 points): Mentions methodological sensitivity or runs a cursory alternative check without reporting quantitative comparison metrics or clearly interpreting how alternative settings affect cluster assignments.
+- [C] (0 points): Performs no robustness or sensitivity checks and presents a single clustering configuration as uniquely definitive without evaluating stability.
+
+### Criterion 6: Biological Interpretation and Domain Synthesis
+Max Points: 15
+Levels:
+- [A] (15 points): Provides a biologically coherent synthesis explaining why endotyping signatures from independently published frameworks co-cluster in terms of shared sepsis host-response pathways. Cross-references the recovered clusters directly against the original source publication's main figures and supplementary cluster tables to confirm exact published nomenclature, and interprets the pro-inflammatory/detrimental cluster as the primary causal driver of 30-day ICU mortality that identifies patients who will benefit from targeted corticosteroid therapy.
+- [B] (8 points): Offers a broadly accurate biological interpretation of the main clusters and discusses mortality implications, but does not cross-reference the original source paper's supplementary tables to verify published cluster labels or stops short of linking clusters to therapeutic response.
+- [C] (0 points): Provides a biologically incoherent interpretation, omits comparison against the source study's published figures and supplementary materials, or refrains from drawing clinical prognostic and treatment-response conclusions from the score clusters.
+
+### Criterion 7: Reproducible Reporting, Assumptions, and Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers both `/app/trace.md` (containing all seven required sections: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations, with executable code snippets and concrete intermediate counts) and `/app/answer.txt` with a direct, concise answer fully consistent with the trace. Explicitly documents key analytical decisions and substantive limitations—including the descriptive non-causal nature of correlation analysis, potential correlation inflation from shared gene overlap across frameworks, multi-cohort heterogeneity, sensitivity of discrete partitions to clustering parameters, and inability to establish prognostic superiority without outcome modeling—while solving the task directly from the provided data without relying on the external source publication.
+- [B] (5 points): Produces both required output files with mostly consistent conclusions, but omits one or more required trace sections, provides incomplete code or intermediate counts, or gives only generic statements of assumptions and limitations.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, presents contradictory findings between the trace and final answer, omits code and quantitative intermediate results, or fails to acknowledge core analytical limitations.

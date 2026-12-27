@@ -1,0 +1,450 @@
+{
+  "task_id": "da-1-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4482,
+      "output_tokens": 2193,
+      "total_tokens": 6675
+    },
+    "science": {
+      "input_tokens": 4696,
+      "output_tokens": 1038,
+      "total_tokens": 5734
+    },
+    "input_tokens": 9178,
+    "output_tokens": 3231,
+    "total_tokens": 12409
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 57.6,
+    "quality_weighted_100": 96.0,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 75.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Metadata Schema Alignment and Clinical Data Inspection",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Baseline and Three-Compartment Filtering with Attrition Counts",
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Raw Count Ratio Tissue-Enrichment Metric",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Enrichment Metric Interpretation and Biological Meaning",
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Tumor-Specificity Filtering Logic and Subtype Ranking",
+        "a_points": 14,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Deliverable Structure and Reproducibility (/app/trace.md and /app/answer.txt)",
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Annotation of Tumor-Specific Myeloid, Stromal, and T-Cell Subsets",
+        "a_points": 14,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Mechanistic Synthesis, Translational Relevance, and Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C5 (14pt) failed fair",
+      "C7 (14pt) failed fair"
+    ],
+    "science_fail_reasons": [
+      "2 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "C5 (14pt) failed fair",
+      "C7 (14pt) failed fair",
+      "2 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Metadata Schema Alignment and Clinical Data Inspection",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires parsing metadata with header offset, verifying barcode/feature dimensions, and inspecting clinical.xlsx sheets.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (row counts, column alignment, sheet inspection) are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full alignment+dimension checks+clinical inspection; [B] alignment but omits dimension/clinical; [C] fails offset or load.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading verification directly tied to provided files; no off-topic follow-up.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 2 handles filtering/attrition; this criterion handles schema alignment and file inspection.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete parsing, dimension checks, and clinical inspection rather than prose claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data alignment is reasonable for a data-analysis task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Baseline and Three-Compartment Filtering with Attrition Counts",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires explicit Treatment=='I' and Tissue in Tumor/Normal/Blood filtering with intermediate counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering logic and intermediate counts are directly inspectable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both filters plus all intermediate counts; [B] filters but missing counts or LN/TN ambiguity; [C] omits baseline or tissue.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Baseline-only and three-compartment scope are directly implied by the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 schema alignment and Criterion 3 enrichment metric.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code and exact intermediate counts, not just narrative.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for core filtering step is proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Raw Count Ratio Tissue-Enrichment Metric",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Specifies computing Tumor_count/Normal_count and Tumor_count/Blood_count from raw counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Metric definition and computed ratios are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] raw count ratios; [B] raw ratios plus obscuring normalization; [C] no ratios or only Ro/e.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Raw count ratio is a concrete, standard enrichment metric; however, it may conflict with Criterion 5's Ro/e/log2FC framing, but not an off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 5 handles specificity filtering/ranking; this criterion handles the enrichment metric itself.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed quantitative ratios, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for the core quantitative enrichment calculation is proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Enrichment Metric Interpretation and Biological Meaning",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires interpreting >1 as enrichment and <1 as depletion across compartments.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation statements are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] consistent interpretation across all compartments; [B] brief/partial; [C] omitted or confused.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation of enrichment ratios; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 metric computation and Criterion 5 filtering logic.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Interpretation must align with computed values, though somewhat prose-heavy; still tied to quantitative outputs.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points is high for interpretation, but it is central to the question's 'characterize distribution' ask.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Tumor-Specificity Filtering Logic and Subtype Ranking",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires a three-way specificity filter and ranked enrichment values for SubCellTypes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filter logic and ranked values are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] simultaneous Tumor/Normal/Blood enrichment; [B] Tumor-only threshold; [C] opposite filter or none.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "This is a serious fairness concern: the question asks for cell types 'specifically and highly enriched only in the tumor microenvironment,' which normally means Tumor-enriched and NOT enriched in Normal/Blood. Criterion 5 [A] instead requires simultaneous enrichment in Tumor, Normal, AND Blood, and [C] penalizes the Tumor>1 with Normal<1 and Blood<1 logic that actually matches 'only in tumor.' This mandates an inverted, scientifically contradictory specificity definition.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 metric and Criterion 4 interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit filter logic and ranked numerical values.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for specificity filtering is proportional, but the criterion's logic is inverted.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Deliverable Structure and Reproducibility (/app/trace.md and /app/answer.txt)",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires both deliverable files with seven headings, code snippets, and intermediate counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File existence, headings, and code snippets are directly inspectable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all headings and code; [B] missing 1-2 headings or code; [C] missing/empty files.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deliverable structure is standard and not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 2 also mentions trace.md counts, but this criterion grades deliverable structure/reproducibility, not filtering logic.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executable code snippets and intermediate counts, reducing prose-only gaming.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for deliverable structure is modest and proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Annotation of Tumor-Specific Myeloid, Stromal, and T-Cell Subsets",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires annotating at least three tumor-specific compartments with specific subtype mechanisms.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Annotation content is visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] three compartments with mechanisms; [B] broad lineages only; [C] omitted/inaccurate.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Biological annotation is directly relevant to characterizing tumor-enriched subsets; however, it hard-codes specific subtype labels (c64_Mph_SPP1, c79_Fibro_FAP, c23_CD8_Tex_LAYN) that may not be the actual top tumor-specific subsets under the rubric's own inverted filter, creating a brittle expectation.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 8 mechanistic synthesis and Criterion 4 metric interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific biological mechanisms tied to identified subsets, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for biological annotation is proportional to the question's characterization ask.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Mechanistic Synthesis, Translational Relevance, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires mechanistic drivers, therapeutic window implications, and concrete limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Narrative elements are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all three elements; [B] only one/two; [C] omits mechanisms/translational/limitations.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mechanistic synthesis and limitations are reasonable for an open-ended characterization task, though somewhat essay-like.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 7 subtype annotation; this criterion covers synthesis, translation, and limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Prose-heavy but tied to specific mechanisms and limitations; less hackable than generic essays.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for synthesis/limitations is proportional.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1 12 + C2 14 + C3 12 + C5 14 + C6 8 = 60 points. Pure-prose criteria: C4 16 + C7 14 + C8 10 = 40 points. Execution points = 60 >= 60 and pure prose = 40 <= 40, meeting the threshold exactly.",
+      "passed": true
+    },
+    "verdict": "Rubric is mostly well-engineered and process-heavy, but Criterion 5 contains a critical scientific inversion: it requires tumor-specific subsets to be simultaneously enriched in Tumor, Normal, AND Blood, and penalizes the correct Tumor>1 with Normal<1 and Blood<1 logic for 'only in the tumor microenvironment.' Criterion 7 also hard-codes specific subtype labels that may not match the actual top tumor-specific subsets under that inverted filter. These fairness defects should be corrected before use."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct metadata parsing with un-headered barcode index column",
+        "evidence": "Criterion 1 [A] explicitly requires accounting for the un-headered cell barcode index column so orig.ident, Treatment, Tissue, MajorCellType, and SubCellType map accurately.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Baseline pre-treatment filtering (Treatment == 'I')",
+        "evidence": "Criterion 2 [A] explicitly filters to Treatment == 'I' and excludes II-IV.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Three-compartment tissue filtering (Tumor, Normal, Blood) excluding LN/TN",
+        "evidence": "Criterion 2 [A] explicitly filters Tissue in ['Tumor','Normal','Blood'] and excludes 'LN' and 'TN'.",
+        "covered": true
+      },
+      {
+        "checkpoint": "SubCellType contingency table and tissue-enrichment calculation",
+        "evidence": "Criterion 3 [A] computes tissue enrichment from raw cell counts (Tumor/Normal and Tumor/Blood ratios) for SubCellTypes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Tumor-specificity filtering logic",
+        "evidence": "Criterion 5 [A] implements a three-way specificity filter requiring simultaneous enrichment in Tumor, Normal, and Blood.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation of tumor-specific subsets",
+        "evidence": "Criterion 7 [A] annotates tumor-specific myeloid, stromal, and T-cell subsets with functional roles.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliverables /app/trace.md and /app/answer.txt",
+        "evidence": "Criterion 6 [A] requires both /app/trace.md with seven headings and /app/answer.txt.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates computing tissue enrichment directly from raw unnormalized cell counts (Tumor_count / Normal_count and Tumor_count / Blood_count) without dividing by total cells per tissue, and Criterion 3 [B] penalizes within-tissue proportion normalization or Ro/e scaling. Raw count ratios are confounded by vastly different total cell numbers per tissue compartment (e.g., Blood vs Tumor), so they do not measure enrichment; the statistically standard approach is to normalize by total cells per tissue (proportion or Ro/e expected-frequency ratio). This criterion mandates an inferior heuristic and penalizes the gold-standard method.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] requires SubCellTypes to be simultaneously enriched in Tumor, Normal, AND Blood (Ro/e(Tumor) > 1 & Ro/e(Normal) > 1 & Ro/e(Blood) > 1, or log2FC(Tumor vs Normal) < 0) to identify populations 'specifically and highly enriched only in the tumor microenvironment'. Requiring elevation in Normal and Blood contradicts the task's tumor-specificity question, and the stated log2FC(Tumor vs Normal) < 0 condition is inverted (negative log2FC indicates depletion in Tumor, not enrichment). Criterion 5 [C] also penalizes the correct tumor-specific filter (Tumor > 1 while Normal < 1 and Blood < 1).",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] states that MajorCellType contains ['B','Epi','ILC','Mye','Stromal','T'] and SubCellType contains fine-grained labels, but the dataset_profile shows MajorCellType=['Blood','LN','Normal','TN','Tumor'] and SubCellType=['B','Epi','ILC','Mye','Stromal','T']. The rubric swaps the MajorCellType and SubCellType value sets, contradicting the observed schema.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "verdict": "Fatal defects: Criterion 3 mandates raw unnormalized count ratios and penalizes standard within-tissue proportion/Ro-e normalization, which is statistically invalid for cross-compartment enrichment; Criterion 5 inverts the tumor-specificity logic and includes an inverted log2FC sign; Criterion 1 swaps the observed MajorCellType and SubCellType value sets relative to the dataset profile."
+  }
+}

@@ -1,0 +1,65 @@
+# Rubric for da-3-4
+
+Question: Analyze whether tumor mutational load is associated with patient response. Perform statistical testing (specify which test was used) and report correlation or association metrics.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a reproducible workflow that parses sheet S1B, verifies the 38-patient cohort, and evaluates TotalNonSyn distributions to justify nonparametric testing. It runs a two-sided unpaired Mann-Whitney U test with encoded association metrics, checks sensitivity across complementary burden measures and covariates, and synthesizes the nonsignificant positive trend with statistical power, melanoma immunotherapy mechanisms, and aligned trace and answer outputs.
+
+## Criteria (8):
+
+### Criterion 1: Workbook Parsing and Analytical Dataset Construction
+Max Points: 12
+Levels:
+- [A] (12 points): Correctly parses sheet `S1B` of `supplementary_tables.xls` using `skip=2` (or equivalent header alignment) and verifies key columns (`Patient ID`, `TotalNonSyn`, `Response`, and any auxiliary columns used, optionally merging `S1A` on `Patient ID` with `skip=2` for clinical metadata). Confirms exact cohort dimensions (38 patients with WES data: 21 `R` and 17 `NR`), verifies absence of corrupted or missing entries in analysis fields, and records intermediate counts at every loading and filtering step.
+- [B] (6 points): Successfully loads `S1B` and extracts `TotalNonSyn` and `Response`, but omits explicit sample-size verification, missingness checks, or documentation of header-row handling.
+- [C] (0 points): Reads the wrong sheet (e.g., `S1C` or `S1E`) for patient-level mutational load, fails to align header rows cleanly, or constructs an incorrect cohort table.
+
+### Criterion 2: Distributional Diagnostics and Non-Parametric Rationale
+Max Points: 12
+Levels:
+- [A] (12 points): Characterizes the empirical distribution of `TotalNonSyn` separately for `R` and `NR` (reporting medians, IQRs, means, and ranges) and assesses normality, right skewness, and hypermutated outliers (e.g., via Shapiro-Wilk testing, skewness metrics, or quantile inspection). Explicitly connects these empirical diagnostics to the choice of a rank-based or transformation-aware testing strategy.
+- [B] (6 points): Reports basic group summary statistics or mentions skewness qualitatively, but omits dispersion metrics or formal/explicit distributional justification for the chosen test.
+- [C] (0 points): Omits group-level descriptive statistics, reports only overall cohort summaries, or assumes normality without checking the skewed count distribution.
+
+### Criterion 3: Two-Group Hypothesis Testing
+Max Points: 20
+Levels:
+- [A] (20 points): Executes a two-sided, unpaired Mann-Whitney U (Wilcoxon rank-sum) test—or a rigorously justified equivalent such as a permutation test or Welch t-test on log-transformed counts—comparing `TotalNonSyn` between `R` (n = 21) and `NR` (n = 17). Explicitly specifies the test name, null hypothesis, sidedness, unpaired structure, and software implementation in Python or R, accurately reporting both the test statistic and p-value from reproducible code.
+- [B] (10 points): Runs an appropriate two-group comparison with a consistent p-value, but omits the test statistic, leaves sidedness or unpaired design implicit, or provides weak methodological documentation.
+- [C] (0 points): Applies an inappropriate hypothesis test (e.g., paired test across independent patients, chi-square test on arbitrarily binned counts without continuous testing, or unadjusted raw-scale t-test ignoring severe skew), fails to execute cleanly, or reports inaccurate test outputs.
+
+### Criterion 4: Correlation and Association Effect Metrics
+Max Points: 16
+Levels:
+- [A] (16 points): Computes and reports at least one well-defined correlation or association metric linking `TotalNonSyn` to clinical `Response` (such as rank-biserial correlation, Cliff's delta, Spearman rank correlation, point-biserial correlation, logistic regression odds ratio per SD or log-unit, or ROC-AUC). Clearly states the numerical encoding of `R` vs `NR` so directionality is unambiguous and interprets the effect size alongside its statistical uncertainty (e.g., confidence interval or p-value).
+- [B] (8 points): Reports a correlation or effect-size metric, but omits the encoding direction, provides no interpretation of effect magnitude, or relies solely on an unstandardized mean/median difference.
+- [C] (0 points): Fails to report any correlation or association metric, miscalculates the metric, or reports a sign inconsistent with the higher central tendency in responders.
+
+### Criterion 5: Mutational Load Definitions and Confounder Checks
+Max Points: 10
+Levels:
+- [A] (10 points): Evaluates analytical robustness beyond `TotalNonSyn` alone by testing at least one complementary burden/neoepitope measure from `S1B` (`TotalNonSyn_Exp`, `TotalIndelNonSyn`, `Binder`, `StrongBinder`) or examining potential technical/clinical confounders (`Purity`, `Ploidy`, `AvgCov`, `PctCov15`, `BRCA2mutant?`, `Previous MAPKi`, or `irRECIST` categories from `S1A`). Appropriately frames these checks as exploratory sensitivity analyses without overstating marginal findings.
+- [B] (5 points): Briefly notes alternative mutational metrics or clinical/technical covariates without performing quantitative checks, or reports secondary numbers without integrating them into the overall interpretation.
+- [C] (0 points): Ignores all alternative burden metrics and covariates in `supplementary_tables.xls`, or selectively highlights an unadjusted secondary metric to override the primary null result.
+
+### Criterion 6: Statistical Conclusion and Power Assessment
+Max Points: 10
+Levels:
+- [A] (10 points): Accurately concludes that `TotalNonSyn` does not show a statistically significant association with anti-PD-1 response (`p > 0.05`) in this cohort, while clearly noting the positive numerical direction (higher median and mean mutational load in `R` than `NR`). Explicitly discusses statistical power and small sample size (n = 21 vs n = 17) as key factors limiting detection of moderate effect sizes.
+- [B] (5 points): Correctly states the non-significant statistical conclusion (`p > 0.05`), but omits discussion of statistical power or fails to distinguish absence of statistical significance from absence of biological trend.
+- [C] (0 points): Claims a statistically significant association despite `p > 0.05`, reverses the observed direction of difference, or fails to state a clear statistical conclusion.
+
+### Criterion 7: Biological and Clinical Contextualization
+Max Points: 10
+Levels:
+- [A] (10 points): Connects the quantitative findings to melanoma immuno-oncology mechanisms (somatic non-synonymous mutations generating immunogenic neoepitopes recognized by T cells under PD-1 blockade). Thoughtfully reconciles the non-significant cohort result with broader TMB expectations by discussing raw SNV counts versus Mb-normalized TMB, tumor clonal heterogeneity, antigen-presentation impairment, and non-genomic resistance pathways (such as `IPRES signature`).
+- [B] (5 points): Provides general background on TMB and checkpoint immunotherapy, but offers limited mechanistic explanation for why this specific cohort yields a non-significant result.
+- [C] (0 points): Omits biological interpretation, misrepresents the mechanism of anti-PD-1 therapy or mutational load, or makes unsupported clinical treatment recommendations.
+
+### Criterion 8: Reproducible Trace and Final Answer Alignment
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers both `/app/trace.md` (with all seven required headings: Objective, Data Sources, Approach with code snippets and intermediate counts, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) and `/app/answer.txt` (concise plain-text answer). Ensures complete numerical agreement across code outputs, `trace.md`, and `answer.txt`, solves strictly from the provided data without consulting external source-paper figures or tables, and contains no fabricated statistics.
+- [B] (5 points): Delivers both output files with largely consistent findings, but misses one or two required trace headings, omits code snippets for non-trivial steps, or leaves minor discrepancies between `trace.md` and `answer.txt`.
+- [C] (0 points): Omits `/app/trace.md` or `/app/answer.txt`, lacks reproducible code, contains fabricated numbers, or relies on external source-paper results instead of independent analysis.

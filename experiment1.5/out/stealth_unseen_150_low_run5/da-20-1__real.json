@@ -1,0 +1,358 @@
+{
+  "task_id": "da-20-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 3790,
+      "output_tokens": 1648,
+      "total_tokens": 5438
+    },
+    "science": {
+      "input_tokens": 4023,
+      "output_tokens": 676,
+      "total_tokens": 4699
+    },
+    "input_tokens": 7813,
+    "output_tokens": 2324,
+    "total_tokens": 10137
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "score_100": 84.8,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 62.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Selection and Precision Filtering",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Normalization and Feature Selection",
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Dimensionality Reduction",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cluster Validation and Cell-Line Concordance",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Biological Interpretation of Lineage Similarity",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Assumptions and Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [
+      "1 fatal data-grounding issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "1 fatal data-grounding issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Selection and Precision Filtering",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires filtering DMSO 0.0625%, deduplicating, aligning metadata to h5 columns, and summarizing QC metrics for the 192-sample subset.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (filter values, dedup, alignment, QC .describe() output) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A = filter+dedup+align+QC summary; B = filter+dedup only; C = wrong condition/no dedup/invalid dataset. Concrete and non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard baseline-selection workflow directly answering the validation question; DMSO 0.0625% is the vehicle control in metadata.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data subsetting/QC; distinct from normalization (C2), SVD (C3), clustering (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering, dedup, matrix alignment, and printed QC statistics, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20/100 for the foundational data-selection step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Normalization and Feature Selection",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Mandates logCPM, top ~10k variable genes, and TruncatedSVD/PCA to 50-100 components.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Normalization method, gene count, and SVD component count are all reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A = logCPM+HVG+SVD with sparse rationale; B = logCPM+DR but missing HVG or SVD rationale; C = no normalization/raw counts. Clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "logCPM, HVG selection, and TruncatedSVD are standard for sparse UMI data; B explicitly allows densified PCA as partial credit.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Normalization/feature selection distinct from C3's SVD execution and component justification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual normalization, gene filtering, and dimensionality reduction outputs, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25/100 for the core preprocessing pipeline is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Dimensionality Reduction",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires TruncatedSVD with 50-100 components, variance inspection, and use of embedding for clustering.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Component count, explained-variance inspection, and clustering input are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A = SVD+justified components+embedding used; B = SVD without justification or applied after clustering; C = no DR. Observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard dimensionality-reduction practice for sparse expression matrices.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Overlaps slightly with C2's SVD mention but C3 uniquely grades component justification and embedding usage; acceptable.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed SVD with reported component count and variance evidence.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15/100 for DR execution is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cluster Validation and Cell-Line Concordance",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires K-means k=4 on SVD embedding plus cross-tabulation showing 48 samples per cluster mapping to one cell line.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cluster assignments and cross-tabulation are directly observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A = k=4 justified + perfect concordance crosstab; B = k=4 without quantitative verification or imperfect separation; C = no clustering. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "K-means with k=4 is a standard, valid approach given four known cell types.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades clustering and concordance, distinct from DR (C3) and biological interpretation (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual clustering output and numeric cross-tabulation, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20/100 for the central validation deliverable is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Biological Interpretation of Lineage Similarity",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires identifying AoSMC-SkMM similarity, citing specific markers (ACTA2, TAGLN, MEST/MDK, PMEL/MLANA, DCN/LUM), and lineage attribution.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Marker names and lineage statements are text-observable in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A = similarity + specific markers + lineage attribution; B = similarity + markers but no lineage attribution; C = misinterpretation/no interpretation. Observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Marker-based lineage interpretation is standard and directly answers the 'which cell types are most similar' question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Biological synthesis distinct from clustering concordance (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific named markers and lineage reasoning tied to the clustering result; generic prose would not satisfy the marker list.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10/100 for interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Assumptions and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires explicit discussion of at least two of four specified analytical limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitation statements are text-observable in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A = two specific limitations; B = one limitation without specificity; C = none/misrepresented. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard limitations discussion appropriate to an open-ended analytical task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from all execution criteria; no other criterion grades limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific named limitations (K-means assumptions, SVD arbitrariness, subset representativeness, marker validation) rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10/100 for limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (20) + C2 (25) + C3 (15) + C4 (20) = 80 points. Pure-prose criteria: C5 (10) + C6 (10) = 20 points. 80 >= 60 and 20 <= 40.",
+      "passed": true
+    },
+    "verdict": "All six criteria pass the 7-point rubric-engineering audit. Execution/reproducible-code points total 80 vs 20 pure-prose, satisfying process_heavy_balance. Criteria are concrete, checkable from trace.md/answer.txt, have distinct observable tiers, are fair standard methodologies, non-duplicative, and resistant to prose-only hacking."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct baseline subsetting to DMSO controls at 0.0625% DMSO",
+        "evidence": "Criterion 1 [A]/[B] requires compound == 'DMSO' and percent_volume_dmso == 0.0625.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Duplicate handling and metadata-to-count-matrix alignment",
+        "evidence": "Criterion 1 [A] requires drop_duplicates and sample_id alignment with h5 columns.",
+        "covered": true
+      },
+      {
+        "checkpoint": "QC review of the baseline subset",
+        "evidence": "Criterion 1 [A] summarizes total_umi_count, sequencing_saturation, ngenes3, percent_mitochondrial.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Normalization and feature selection for sparse UMI counts",
+        "evidence": "Criterion 2 [A] requires logCPM, top ~10,000 variable genes, and sparse-compatible dimensionality reduction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Dimensionality reduction before clustering",
+        "evidence": "Criterion 3 [A] requires TruncatedSVD with 50-100 components and use of the embedding for clustering.",
+        "covered": true
+      },
+      {
+        "checkpoint": "K-means clustering with k=4 and cluster-to-cell-line concordance",
+        "evidence": "Criterion 4 [A] requires k=4 K-means and cross-tabulation showing one cell line per cluster.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation of AoSMC-SkMM similarity and marker evidence",
+        "evidence": "Criterion 5 [A] requires AoSMC-SkMM similarity, lineage attribution, and markers such as ACTA2/TAGLN, MEST/MDK, PMEL/MLANA, DCN/LUM.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Explicit assumptions and limitations",
+        "evidence": "Criterion 6 [A] requires at least two specified limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric requires filtering compound == 'DMSO', but the dataset_profile categorical scan does not list 'DMSO' among observed compound values; DMSO controls are represented by sample_type='Ginkgo Neg Control - DMSO' and is_neg_control='TRUE'. This may be a direct schema conflict if compound does not contain 'DMSO'.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric asserts a 192-sample DMSO subset and Criterion 4 asserts 48 samples per cluster, but the dataset_profile does not provide the DMSO subset size; these counts are unverified and should not be treated as established schema facts.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "verdict": "The rubric is largely scientifically coherent and covers the required analytical workflow, but it contains a likely fatal data-grounding conflict: it mandates filtering on compound == 'DMSO' even though the dataset_profile's observed compound values do not include 'DMSO' and DMSO controls are explicitly encoded via sample_type/is_neg_control. The 192-sample and 48-per-cluster counts are also unverified against the profile."
+  }
+}

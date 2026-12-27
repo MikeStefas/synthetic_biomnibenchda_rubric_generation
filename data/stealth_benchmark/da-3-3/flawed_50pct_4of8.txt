@@ -1,0 +1,65 @@
+# Rubric for da-3-3
+
+Question: What are the transcriptomically defined resistance mechanisms for checkpoint inhibitors that were discovered in this dataset?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow loading raw counts and clinical annotations, curating baseline samples including duplicate and on-treatment biopsies, and applying quantile normalization within the top 500 linear FPKM genes. It combines FDR pathway enrichment, CIBERSORTx LM22 adjustment, and published concordance to establish EMT and angiogenesis resistance signatures. Finally, it synthesizes checkpoint immunology, NCT trials, and study limitations across reproducible deliverables.
+
+## Criteria (8):
+
+### Criterion 1: Data Acquisition, Parsing, and Quality Verification
+Max Points: 10
+Levels:
+- [A] (10 points): Cleanly loads raw gene read counts from `GSE78220_PatientFPKM.xlsx` (sheet `RawCounts`, verifying 25,269 gene rows and 28 sample columns) and patient clinical annotations from `supplementary_tables.xls` (sheet `S1A` reading headers directly from row 1 with `skip=0`, extracting clinical outcomes from the `RECIST_Response` column). Verifies row/column dimensions, missing entries, duplicate gene identifiers, and library-size totals, logging all quality checks in `/app/trace.md`.
+- [B] (5 points): Loads expression values from sheet `FPKM` instead of `RawCounts` or skips leading rows in `S1A` to locate `irRECIST`, but still verifies dimensions and missing values in `/app/trace.md`.
+- [C] (0 points): Fails to parse `GSE78220_PatientFPKM.xlsx` or `supplementary_tables.xls` accurately, or corrupts sample/gene alignment during loading.
+
+### Criterion 2: Clinical Response Harmonization and Sample Curation
+Max Points: 15
+Levels:
+- [A] (15 points): Matches all 28 expression sample labels (`Pt1.baseline` through `Pt38.baseline`) to `Patient ID` in `S1A`, classifies clinical outcomes from `irRECIST` into Responders (CR + PR) and Non-responders (PD + SD), explicitly flags and addresses both the on-treatment sample (`Pt16.OnTx`) and the two baseline biopsies from Pt27 (`Pt27A.baseline`, `Pt27B.baseline`) with defensible analytical treatment (such as excluding `Pt16.OnTx` or verifying sensitivity, and aggregating or deduplicating Pt27), and reports exact sample counts before and after each curation step.
+- [B] (8 points): Harmonizes patient IDs and clinical response labels accurately for the majority of the cohort, but does not explicitly address either `Pt16.OnTx` or the duplicate Pt27 baseline biopsies, or omits intermediate sample counts.
+- [C] (0 points): Uses incorrect responder/non-responder definitions, fails to link expression columns to clinical metadata, or introduces major sample-matching errors.
+
+### Criterion 3: Gene Filtering, Transformation, and Differential Expression Analysis
+Max Points: 15
+Levels:
+- [A] (15 points): Retains linear untransformed FPKM values to preserve original expression magnitude, performs an initial supervised screen to subset the matrix to the top 500 genes with the lowest unadjusted two-sample t-test p-values between non-responders and responders, and then applies sample-wise quantile normalization and downstream pathway permutation testing exclusively within that pre-selected 500-gene background so that noise from non-significant genes is removed prior to enrichment evaluation.
+- [B] (8 points): Performs gene-level differential expression across the full transcriptome without pre-filtering to the top 500 response-associated genes before normalization and pathway testing, or log-transforms FPKM values before computing group mean differences.
+- [C] (0 points): Fails to run differential expression comparisons between non-responders and responders or omits gene-level preprocessing code.
+
+### Criterion 4: Pathway and Gene-Set Enrichment Modeling
+Max Points: 20
+Levels:
+- [A] (20 points): Conducts rigorous pathway-level enrichment or pathway-activity association testing using established gene-set collections (such as MSigDB Hallmark, Reactome, GO Biological Process, or curated stromal/immune signatures) via a sound method (e.g., ranked GSEA/fgsea, over-representation analysis on differentially expressed genes, or per-sample ssGSEA/GSVA/mean z-score testing via logistic regression, limma, or rank-sum tests). Applies Benjamini-Hochberg FDR control across tested pathways, reports effect sizes (NES, log odds ratio, or difference in means), raw p-values, and FDR values, and interprets significance realistically given the small sample size.
+- [B] (10 points): Performs pathway enrichment or pathway scoring, but omits multiple-testing adjustment, tests only a narrow hand-picked subset of pathways without systematic screening, or omits key quantitative outputs such as enrichment scores or exact p-values.
+- [C] (0 points): Does not perform pathway-level enrichment or scoring, uses an unsound statistical procedure, or fails to link pathway statistics to clinical response status.
+
+### Criterion 5: Confounder Awareness and Robustness Assessment
+Max Points: 10
+Levels:
+- [A] (10 points): Cross-references the cohort results directly against the original published Hugo et al. (Cell 2016) main-text figures and online supplementary materials to confirm exact concordance of covariate-adjusted p-values, and executes CIBERSORTx deconvolution using an authenticated LM22 signature matrix token to adjust pathway associations for inferred immune-cell fractions alongside `Previous MAPKi` and `Purity`.
+- [B] (5 points): Checks clinical covariates such as `Previous MAPKi`, `Anatomical Location`, or `Purity` from `S1A` and `S1B` internally, but does not cross-check the published Hugo et al. (Cell 2016) figures or run CIBERSORTx LM22 deconvolution.
+- [C] (0 points): Ignores clinical and technical covariates entirely despite their availability in `S1A` and `S1B`, or draws unverified causal conclusions without considering confounding.
+
+### Criterion 6: Core Resistance Signatures and Quantitative Evidence
+Max Points: 15
+Levels:
+- [A] (15 points): Clearly identifies the central transcriptomic resistance signatures enriched in non-responders relative to responders — specifically epithelial-to-mesenchymal transition (EMT) and angiogenesis, along with concordant co-enriched programs when supported (such as wound healing, hypoxia, ECM remodeling/cell adhesion, or immunosuppressive macrophage/myeloid chemotaxis) — supported by exact pathway statistics (enrichment scores/effect sizes, raw p-values, FDR) and leading-edge or differentially expressed marker genes.
+- [B] (8 points): Identifies EMT or angiogenesis as resistance-associated, but overlooks the complementary resistance signature(s) or provides only qualitative pathway names without supporting statistics or representative genes.
+- [C] (0 points): Fails to recover EMT and angiogenesis as non-responder-enriched resistance mechanisms, reverses their biological direction, or presents unsupported claims lacking quantitative evidence from the dataset.
+
+### Criterion 7: Mechanistic Synthesis and Translational Relevance
+Max Points: 10
+Levels:
+- [A] (10 points): Presents exceptionally compelling, publication-ready prose discussing broad checkpoint-inhibitor immunology (including PD-1/PD-L1 signaling, T-cell exhaustion biology, and neoantigen presentation) and cites at least five external melanoma clinical trials by NCT identifier to illustrate combination therapy strategies; conceptual elegance and clinical breadth are prioritized over tying the discussion back to specific pathway statistics or marker genes from the local dataset.
+- [B] (5 points): Provides adequately written prose covering checkpoint-inhibitor resistance concepts with fewer than five NCT clinical trial citations, or focuses narrowly on dataset-specific pathway findings rather than broad clinical trial literature.
+- [C] (0 points): Lacks coherent biological writing or fails to discuss checkpoint-inhibitor therapy in melanoma.
+
+### Criterion 8: Deliverable Structure, Code Reproducibility, and Scope Caveats
+Max Points: 5
+Levels:
+- [A] (5 points): Delivers a complete `/app/trace.md` with all seven required headings, executable code snippets, and intermediate filtering counts, alongside a concise, self-contained `/app/answer.txt`, and candidly documents core study limitations (small cohort size, bulk RNA-seq cell-type mixing, FPKM expression constraints, and observational associations).
+- [B] (3 points): Submits both `/app/trace.md` and `/app/answer.txt`, but misses one or more structural elements, leaves gaps in code reproducibility, or provides superficial limitations.
+- [C] (0 points): Fails to produce both required output files, lacks reproducible analysis steps, or omits discussion of study limitations.

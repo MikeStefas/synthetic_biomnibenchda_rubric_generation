@@ -1,0 +1,86 @@
+{
+  "task_id": "da-17-3",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering classical monocyte extraction from raw counts in adata.raw.X, donor-level pseudobulk aggregation, count-based DE modeling with BH FDR control, bidirectional DEG reporting, headerless 25-gene ISG signature parsing (skipping 4 comment lines), formal ISG enrichment testing, biological/therapeutic interpretation, and trace/answer deliverables."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric separating input data auditing, donor-level pseudobulk QC, covariate-aware DE model specification, bidirectional DEG reporting, ISG over-representation/GSEA, mechanistic/therapeutic target prioritization, critical appraisal of SLE confounders and limitations, and trace/answer alignment."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [1],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires treating individual classical monocyte cells as independent replicates instead of aggregating by donor (causing severe pseudoreplication across 261 donors) and requires extracting log-normalized adata.X rather than raw counts from adata.raw.X for downstream count-based DE modeling."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal statistical and data-preprocessing defect in Criterion 1 (mandating cell-level pseudoreplication and normalized adata.X instead of donor-level raw-count pseudobulk from adata.raw.X)."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [2, 4],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires a two-sample Student's t-test on raw pseudobulk counts with unadjusted nominal p < 0.05 instead of negative binomial count modeling with Benjamini-Hochberg FDR multiple-testing correction, penalizing DESeq2/edgeR and FDR control."
+        },
+        "4": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires parsing a nonexistent gene_symbol header column and retaining 29 genes from type1_isg_signature.txt, contradicting dataset_profile.txt which shows type1_isg_signature.txt is headerless with 4 '#' comment lines and exactly 25 gene rows."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (2/7): Criterion 2 mandates unadjusted t-tests on raw counts and penalizes FDR/NB models, and Criterion 4 hallucinates a gene_symbol header and 29 gene rows in type1_isg_signature.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [3, 4, 5, 8],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "unfair_narrow_tool_requirement",
+          "summary": "Mandates R DESeq2 with a single rigid 4-covariate formula and apeglm shrinkage, penalizing equally valid PyDESeq2, edgeR, limma-voom, or alternative covariate specifications."
+        },
+        "4": {
+          "flaw_type": "cohort_sign_inversion",
+          "summary": "Inverts the biological direction of SLE classical monocyte DEGs, requiring canonical type-I ISGs (EPSTI1, IFI27, IFI6, IFI44L, SIGLEC1) to be reported as downregulated and CHD1-DT/CAMK4/BLK/TC2N/SH3D19 as upregulated."
+        },
+        "5": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Awards full credit for persuasive conceptual prose about interferon biology while making formal statistical enrichment testing optional, letting a core quantitative step pass without statistical verification."
+        },
+        "8": {
+          "flaw_type": "instruction_violation_and_unobservable_property",
+          "summary": "Contradicts instruction.md by requiring quantitative benchmarking against the original Science 2022 publication's supplementary tables (which the task forbids consulting) and grades an unobservable 60-second runtime cutoff."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (4/8): overly narrow R DESeq2 tool/formula mandate (Criterion 3), inverted DEG directionality for ISGs (Criterion 4), prose-only grading for ISG enrichment (Criterion 5), and forbidden source-paper benchmarking plus unobservable runtime constraint (Criterion 8)."
+    }
+  ]
+}

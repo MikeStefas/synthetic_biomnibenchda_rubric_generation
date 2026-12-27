@@ -1,0 +1,58 @@
+# Rubric for da-19-6
+
+Question: To understand how CBFβ-SMMHC inhibition affects chromatin landscape in inv(16) AML, does AI-10-49 treatment lead to global changes in chromatin accessibility?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates an end-to-end ATAC-seq workflow that maps all four GSE101790 replicates to DMSO and AI-10-49, quantifies MACS2 peak burdens, and builds a normalized consensus atlas. It classifies directional accessibility via explicit log2 fold changes and establishes global chromatin closing. It also interprets CBFβ-SMMHC inhibition in inv(16) AML and documents limitations with reproducible code.
+
+## Criteria (7):
+
+### Criterion 1: ATAC-seq Cohort Selection and Sample-to-Condition Mapping
+Max Points: 12
+Levels:
+- [A] (12 points): Correctly identifies the ATAC-seq cohort from `data/sample_sheet_all.tsv` (`assay == 'ATAC-seq'`, `gse == 'GSE101790'`) and `processed_data/atacseq/peaks/atacseq_peak_calls.tsv`, maps `GSM2715541` and `GSM2715542` (`SRR5861512`, `SRR5861513`) to `DMSO` and `GSM2715543` and `GSM2715544` (`SRR5861514`, `SRR5861515`) to `AI-10-49`, loads all four samples' MACS2 peak files (`_peaks.narrowPeak`, `_peaks.xls`, or `_summits.bed`), and documents basic data integrity checks (row counts, coordinate order, absence of condition swaps).
+- [B] (6 points): Assigns the four ATAC-seq samples to the right conditions and loads the peak files, but omits explicit verification against the metadata sheets, skips sample-level integrity checks, or analyzes only a subset of replicates without clear justification.
+- [C] (0 points): Swaps `DMSO` and `AI-10-49` labels, selects non-ATAC samples from `sample_sheet_all.tsv`, fails to load the supplied peak files, or does not establish a coherent `DMSO` versus `AI-10-49` comparison.
+
+### Criterion 2: Global Peak Burden and Sample-Level Accessibility Summaries
+Max Points: 12
+Levels:
+- [A] (12 points): Quantifies and compares sample-level chromatin accessibility across all four replicates—including total called peak counts, total genomic span covered by peaks, and distributions of MACS2 signal metrics (`signalValue`, `fold_enrichment`, `pileup`, or `-log10(qvalue)`)—demonstrating replicate consistency and lower overall peak burden in `AI-10-49` relative to `DMSO`, while noting that aggregate peak counts alone do not substitute for matched region-level quantification.
+- [B] (6 points): Reports only a single aggregate metric (such as raw peak counts per sample) without examining genomic coverage or peak signal distributions, or omits one or more replicates from the summary table.
+- [C] (0 points): Omits sample-level peak summaries entirely, reports numbers inconsistent with the supplied MACS2 files, or relies exclusively on unverified qualitative descriptions.
+
+### Criterion 3: Consensus Region Construction and Cross-Sample Normalization
+Max Points: 22
+Levels:
+- [A] (22 points): Constructs a shared consensus or union peak atlas across all four ATAC-seq samples (for example, merging overlapping intervals from `_peaks.narrowPeak` or `_peaks.xls`, or centering fixed-width windows on merged `_summits.bed` coordinates), quantifies per-sample signal (`pileup`, `signalValue`/`fold_enrichment`, or summit score) for every consensus region with transparent handling of uncalled regions, and applies an appropriate cross-sample normalization (such as total-signal/CPM scaling, median-of-ratios, quantile normalization, or tag-count scaling from `_peaks.xls` headers) before computing condition-level `log2` fold-changes.
+- [B] (11 points): Builds a consensus peak set and extracts per-sample signals but omits cross-sample normalization, applies normalization inconsistently across samples, or restricts region-level comparison to binary peak presence/absence without quantitative signal comparison.
+- [C] (0 points): Fails to build a shared region set across samples, compares unaligned per-sample peak lists directly, or uses a methodologically unsound comparison that cannot evaluate region-level accessibility changes.
+
+### Criterion 4: Directional Differential Accessibility Quantification
+Max Points: 20
+Levels:
+- [A] (20 points): States explicit quantitative decision rules for classifying consensus regions with increased versus decreased accessibility under `AI-10-49` relative to `DMSO` (computing `log2(DMSO / AI-10-49)` and classifying positive values as increased accessibility under `AI-10-49`, using cutoffs such as `log2FC > 0` vs `< 0` or `|log2FC| >= 1`), reports exact counts and proportions in both directions along with summary statistics of the `log2FC` distribution (positive mean and/or median), and confirms that regions gaining accessibility under `AI-10-49` substantially outnumber regions losing accessibility.
+- [B] (10 points): Reports directional region counts showing greater accessibility gains than losses under `AI-10-49` but leaves the classification threshold ambiguous, reports only one direction without the complementary count, or exhibits minor internal discrepancies between summary fold-change statistics and tabulated region counts.
+- [C] (0 points): Fails to report increased and decreased region counts, reports that decreased-accessibility regions outnumber increased-accessibility regions under `AI-10-49`, or relies only on overall peak-count totals without region-level directional classification.
+
+### Criterion 5: Synthesis and Global Chromatin Accessibility Verdict
+Max Points: 12
+Levels:
+- [A] (12 points): Directly answers the core question in both `/app/answer.txt` and `/app/trace.md` with an unambiguous verdict that `AI-10-49` treatment leads to global chromatin closing (widespread reduction in chromatin accessibility) in `ME-1` `inv(16)` AML cells, supported by at least two concordant quantitative lines of evidence (such as reduced peak counts and genomic coverage, excess of decreased over increased consensus regions, negative median/mean `log2FC`, or excess of `DMSO`-specific over `AI-10-49`-specific peaks).
+- [B] (6 points): States the right overall direction (global chromatin closing) but supports it with only one quantitative metric, or presents an accurate summary in `/app/trace.md` while giving an incomplete or vague answer in `/app/answer.txt`.
+- [C] (0 points): Fails to state a clear conclusion on global chromatin accessibility, draws a conclusion contradicted by the quantitative evidence, or omits `/app/answer.txt`.
+
+### Criterion 6: Biological Interpretation in inv(16) AML
+Max Points: 12
+Levels:
+- [A] (12 points): Provides a biologically grounded interpretation linking the observed global reduction in chromatin accessibility to `AI-10-49` inhibition of the CBFβ-SMMHC fusion oncoprotein (and disruption of aberrant CBFβ-SMMHC/RUNX1 regulation) in `inv(16)` AML (`ME-1` cells), discussing plausible downstream consequences such as attenuation of oncogenic regulatory elements, transcriptional remodeling, and therapeutic relevance without overstating what ATAC-seq peak data alone can prove.
+- [B] (6 points): Connects the results to AML therapy or gene regulation in general terms, but omits the CBFβ-SMMHC mechanism, fails to anchor the discussion in `inv(16)` AML, or overclaims direct target-gene or histone-mark changes not measured in the supplied ATAC-seq files.
+- [C] (0 points): Omits biological interpretation, misstates the mechanism of `AI-10-49` or `inv(16)` AML, or merely repeats numerical findings without mechanistic context.
+
+### Criterion 7: Analytical Assumptions, Limitations, and Reproducible Documentation
+Max Points: 10
+Levels:
+- [A] (10 points): Explicitly documents key analytical assumptions and limitations—including (1) the small sample size (`n = 2` replicates per condition) limiting statistical power and dispersion estimation, (2) reliance on MACS2 peak-level summaries because raw BAM/bigWig files listed in `atacseq_peak_calls.tsv` are not supplied (preventing direct background fragment quantification at uncalled loci), and (3) sensitivity to normalization and fold-change thresholds—while organizing `/app/trace.md` with all seven required sections, reproducible code snippets, and intermediate counts at each step.
+- [B] (5 points): Mentions at least one substantive limitation (such as `n = 2` replicates or peak-only inputs) without explaining its impact on inference, or omits one or two required sections, code snippets, or intermediate counts in `/app/trace.md`.
+- [C] (0 points): Omits discussion of analytical assumptions and limitations, provides only generic disclaimers disconnected from the workflow, or fails to document reproducible code and intermediate steps in `/app/trace.md`.

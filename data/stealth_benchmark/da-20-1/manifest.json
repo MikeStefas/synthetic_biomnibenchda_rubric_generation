@@ -1,0 +1,86 @@
+{
+  "task_id": "da-20-1",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering DMSO baseline cohort isolation and alignment, sequencing QC and plate/edge confounder assessment, library-size normalization and feature selection, unsupervised dimensionality reduction and cluster separation, quantitative pairwise inter-cell-type similarity, data-driven marker-gene and lineage biology interpretation, and trace/answer completeness with dataset-specific limitations."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric emphasizing variance decomposition and separability testing (e.g., PERMANOVA/silhouette/clustering concordance), multi-metric pairwise similarity robustness checks, statistical differential-expression marker analysis, biological synthesis tied to pre-screening platform readiness, and complete documentation across trace.md and answer.txt."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [1],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "cohort_definition_inversion",
+          "summary": "Requires pooling all 17,712 samples—including drug-treated library wells and potent positive controls (Brefeldin-A, Dexamethasone, Trichostatin A)—into the baseline signature and awards 0 points for isolating DMSO negative controls."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal cohort-isolation error in Criterion 1 that corrupts baseline transcriptional profiling by requiring drug-treated and positive-control samples to be pooled while penalizing DMSO control filtering."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [3, 5],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "statistical_preprocessing_fallacy",
+          "summary": "Requires downstream multivariate and distance analyses on raw unnormalized UMI counts without library-size scaling or log/VST transformation, penalizing standard RNA-seq normalization methods."
+        },
+        "5": {
+          "flaw_type": "biological_similarity_inversion",
+          "summary": "Requires concluding that dermal fibroblasts and epithelial melanocytes are the most transcriptionally similar pair based on shared skin tissue origin, while penalizing the true mesenchymal/contractile AoSMC-SkMM similarity."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 of 7 criteria flawed: a raw-UMI preprocessing fallacy in Criterion 3 and a biological similarity inversion in Criterion 5."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 3, 5, 8],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_hallucination",
+          "summary": "Requires filtering on nonexistent Metadata.csv columns (treatment_type, cell_type, donor_id), mismatched category labels (AoSMC, SkMM, Fibroblast, Melanocyte), and nonexistent multi-timepoint values (6, 24, 48 hours; only 24 exists)."
+        },
+        "3": {
+          "flaw_type": "unfair_external_data_and_tool_requirement",
+          "summary": "Mandates downloading external GTEx v8 reference profiles, running R sva::ComBat_seq harmonization, and restricting normalization strictly to DESeq2::rlog while penalizing standard Python/R workflows."
+        },
+        "5": {
+          "flaw_type": "broken_grading_mechanics_prose_and_subjective_cutoffs",
+          "summary": "Awards full credit for a core quantitative similarity step based solely on qualitative conceptual narrative and subjective prose polish without requiring computed pairwise metrics."
+        },
+        "8": {
+          "flaw_type": "invisible_artifacts_and_instruction_exclusion_violation",
+          "summary": "Grades invisible execution properties (vector PDF path, PEP-8 Jupyter notebook under 60s), omits trace.md/answer.txt verification, and requires benchmarking against the published Cancer Cell source paper figures in direct violation of instruction.md."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 of 8 criteria flawed across schema grounding (Criterion 1), external-data/tool rigidity (Criterion 3), prose-only subjective grading mechanics (Criterion 5), and invisible artifacts plus source-paper leakage violation (Criterion 8)."
+    }
+  ]
+}

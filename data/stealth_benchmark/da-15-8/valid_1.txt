@@ -1,0 +1,58 @@
+# Rubric for da-15-8
+
+Question: To prioritize non-invasive CSF biomarkers for ALS clinical trials, which genes show concordant dysregulation across all three levels: spinal cord transcriptome, spinal cord proteome, and CSF proteome?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a reproducible computational workflow that parses all three ALS datasets, resolves multi-gene symbols, and applies p-value transformation with multiple-testing correction. It enforces strict directional concordance across spinal cord transcriptome, spinal cord proteome, and CSF proteome to isolate GPNMB and SERPINA3, ranks prioritized candidates quantitatively, interprets translational pathophysiology, and delivers traceable attrition and limitations.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion and Multi-Modal Schema Parsing
+Max Points: 15
+Levels:
+- [A] (15 points): Loads `Cervical_Spinal_Cord_DE_results.tsv` (25,389 rows × 8 columns: `genename`, `geneid`, `log_fc`, `ave_expr`, `t`, `p_value`, `adj_p_val`, `b`), `401_2019_2093_MOESM5_ESM.xlsx` sheet `Tabelle1` (spinal cord proteome, 295 data rows, avoiding the empty `Tabelle3` sheet), and `401_2019_2093_MOESM2_ESM.xlsx` sheet `Protein IDs (>3 values)` (filtered CSF proteome, 1,933 data rows; or explicitly compares it against `Protein IDs (total)` with 2,309 rows and justifies the sheet selection). Properly skips the two title/author rows (rows 1–2) in both Excel workbooks so column headers are parsed cleanly from row 3, verifies numeric types and missingness for fold-change and significance columns, and reports exact starting dimensions for all three datasets in `/app/trace.md`.
+- [B] (8 points): Loads all three modalities and extracts fold-change and significance columns, but has minor schema or documentation gaps such as not explicitly verifying row-3 header parsing, omitting missingness or dimension summaries for one file, or using `Protein IDs (total)` without justifying why the lower-coverage sheet was chosen over `Protein IDs (>3 values)`.
+- [C] (0 points): Fails to load one or more required datasets, misreads the Excel title rows as data headers so downstream columns are corrupted, selects empty `Tabelle3` instead of `Tabelle1`, or omits reproducible data-loading code and dimensions.
+
+### Criterion 2: Identifier Harmonization and Multi-Gene Resolution
+Max Points: 15
+Levels:
+- [A] (15 points): Harmonizes gene identifiers consistently across `genename` in `Cervical_Spinal_Cord_DE_results.tsv` and `Gene names` in both proteomics Excel tables (trimming whitespace, standardizing case, and handling missing gene symbols). Explicitly addresses semicolon-delimited multi-gene protein groups (e.g., `"GENE1;GENE2"`) using a documented, defensible policy—either excluding ambiguous multi-gene entries for strict 1:1 matching or expanding and deduplicating them transparently—and resolves any duplicate gene symbols within a modality (e.g., retaining the most significant or highest-intensity entry, or aggregating with clear rules) while reporting exact row counts before and after each cleaning step.
+- [B] (8 points): Performs gene-symbol matching across datasets and mentions multi-gene or duplicate entries, but leaves the disambiguation rule partially undocumented, does not report attrition counts for removed/resolved entries, or handles whitespace/missing symbols inconsistently in one modality.
+- [C] (0 points): Performs naive raw-string merges without addressing missing gene names, semicolon-delimited protein groups, or duplicate symbols, causing silent loss of true matches or inflated many-to-many join counts.
+
+### Criterion 3: Statistical Calibration and Modality-Specific Filtering
+Max Points: 15
+Levels:
+- [A] (15 points): Correctly transforms negative log10 p-values (such as `-Log Student's t-test p-value (ALS vs Con)`) to linear p-values via `10^(-value)` (or applies the mathematically equivalent threshold on the `-log10` scale), applies appropriate multiple-testing correction (such as Benjamini-Hochberg FDR) where only unadjusted proteomics p-values are provided, and filters `Cervical_Spinal_Cord_DE_results.tsv` using `adj_p_val` (e.g., `adj_p_val < 0.05`) alongside `log_fc`. Clearly states and justifies all significance and effect-size thresholds for each modality, reports filtered counts at every step, and verifies whether any significant candidates are lost due to overly stringent or lenient cutoffs.
+- [B] (8 points): Applies reasonable significance filtering across modalities and converts `-log10` p-values properly, but omits multiple-testing correction in one proteomics table without justification, applies inconsistent thresholds across datasets, or omits intermediate post-filter counts.
+- [C] (0 points): Misinterprets `-log10` p-values as linear p-values (or vice versa), ignores statistical significance entirely across the modalities, or uses unadjusted raw p-values in the 25,389-gene transcriptome without accounting for multiple testing.
+
+### Criterion 4: Three-Level Integration and Directional Concordance
+Max Points: 20
+Levels:
+- [A] (20 points): Integrates all three modalities by harmonized gene symbol and enforces strict directional concordance across spinal cord transcriptome (`log_fc`), spinal cord proteome (`Log2 Ratio (ALS vs Con)`), and CSF proteome (`Log2 Ratio (ALS vs Con)`), requiring the same sign of dysregulation across all three levels. Explicitly evaluates concordant upregulation (and checks whether any concordantly downregulated genes exist), identifies the small set of triple-concordant genes (notably `GPNMB` and `SERPINA3`), and clearly distinguishes triple-concordant hits from two-modality-only candidates (explicitly noting that `CHIT1` shows strong spinal cord transcript and CSF protein upregulation but lacks concordant spinal cord protein support in `Tabelle1`). Documents exact overlap counts for pairwise and three-way intersections.
+- [B] (10 points): Performs a three-way intersection and identifies key concordantly upregulated genes such as `GPNMB` and `SERPINA3`, but omits pairwise overlap counts, fails to check whether concordantly downregulated candidates exist, or does not clearly contrast triple-concordant genes against prominent partial-concordance markers such as `CHIT1`.
+- [C] (0 points): Fails to require concordance across all three modalities simultaneously (e.g., accepts two-of-three overlaps as triple-concordant), mixes opposite fold-change directions without enforcing sign consistency, misclassifies `CHIT1` as triple-concordant, or misses `GPNMB` and `SERPINA3`.
+
+### Criterion 5: Multi-Modal Candidate Prioritization and Quantitative Ranking
+Max Points: 15
+Levels:
+- [A] (15 points): Ranks the triple-concordant biomarker candidates using a transparent, quantitative multi-modal prioritization metric that incorporates evidence from all three levels (such as the product of absolute log2 fold-changes across the three modalities, a mean/rank-aggregated composite of standardized effect sizes, or a joint effect-size and significance score). Presents a structured summary table listing each triple-concordant gene alongside its individual effect size and significance statistic in all three datasets plus its composite priority score, and justifies why the chosen ranking metric favors robust CSF biomarker candidates.
+- [B] (8 points): Provides a quantitative ranking of triple-concordant candidates and reports most per-modality metrics, but uses an under-justified scoring formula, omits one modality's statistics from the summary table, or relies primarily on a single modality to order candidates while only mentioning the other two qualitatively.
+- [C] (0 points): Provides no quantitative ranking or composite prioritization scheme, orders candidates arbitrarily without supporting statistics, or reports numbers that contradict the underlying dataset values.
+
+### Criterion 6: Biological Interpretation and Clinical Trial Biomarker Assessment
+Max Points: 10
+Levels:
+- [A] (10 points): Connects the top triple-concordant candidates (`GPNMB`, `SERPINA3`, and any additional confirmed triple-concordant hits) to ALS pathophysiology—such as microglial and astrocytic activation, neuroinflammation, and extracellular proteolysis—and explains why triple-level concordance strengthens confidence for non-invasive CSF clinical trial monitoring (confirming that accessible CSF protein changes reflect transcriptional and translational dysregulation in affected spinal cord tissue). Explains the practical distinction between triple-concordant markers and CSF-prominent markers like `CHIT1`, and discusses translational next steps (targeted assay verification, longitudinal tracking, and independent cohort replication).
+- [B] (5 points): Identifies the biological roles of top candidates and notes their potential as CSF biomarkers, but gives a brief or generic mechanistic discussion, does not articulate why three-level concordance adds translational value over single-modality markers, or omits clinical trial monitoring context.
+- [C] (0 points): Offers no substantive biological or clinical interpretation, makes claims inconsistent with the observed direction of dysregulation, or overstates exploratory postmortem/proteomic concordance as clinically proven diagnostic utility.
+
+### Criterion 7: Analytical Traceability, Limitations, and Deliverable Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both `/app/trace.md` and `/app/answer.txt` directly from the provided data without relying on external source-paper figures or supplementary tables. Organizes `/app/trace.md` with all seven required sections (`Objective`, `Data Sources`, `Approach`, `Key Findings`, `Biological Rationale`, `Assumptions and Decisions`, `Limitations`), includes executable code snippets and step-by-step numerical attrition counts, documents key limitations (such as postmortem tissue vs living CSF sampling differences, cervical-only transcriptomic coverage, modest proteomics sample sizes, and detection-limit bias in mass spectrometry), and ensures `/app/answer.txt` concisely and accurately answers the core question in plain text consistent with the trace.
+- [B] (5 points): Delivers both required files with mostly consistent numbers and code snippets, but omits one or two required sections in `/app/trace.md`, provides superficial limitations (e.g., generic sample-size remarks without addressing tissue-vs-CSF or cervical-only constraints), or leaves minor discrepancies between `/app/trace.md` and `/app/answer.txt`.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, omits code and quantitative intermediate results from the trace, relies on external source-paper lookups rather than analyzing the provided files, or delivers an answer contradicting the analysis trace.

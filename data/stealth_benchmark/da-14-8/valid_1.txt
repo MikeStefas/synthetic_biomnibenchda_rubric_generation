@@ -1,0 +1,58 @@
+# Rubric for da-14-8
+
+Question: Are the myeloid detrimental genes and lymphoid protective genes correlated within each gene set?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that aligns `subspace_genes.csv` and `subspace_score_table.csv` on `accession`, isolates 104 immune-signature genes, and defines myeloid detrimental and lymphoid protective sets. It computes off-diagonal within-set pairwise correlations, establishes stronger lymphoid protective than myeloid detrimental coherence, and flags low-coherence myeloid outliers. Finally, it pairs biological interpretation and limitations with reproducible `/app/trace.md` and `/app/answer.txt` outputs.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion, Schema Filtering, and Cohort Alignment
+Max Points: 12
+Levels:
+- [A] (12 points): Loads both `subspace_genes.csv` (3,949 data rows x 202 columns) and `subspace_score_table.csv` (3,948 data rows x 69 columns), aligns patients on the `accession` key, explicitly documents the 1-row discrepancy between the two tables with exact pre- and post-merge sample counts, separates the 104 immune-signature gene expression columns from `accession` and non-gene metadata/QC columns in `subspace_genes.csv`, and audits missing values, duplicate `accession` identifiers, and expression scale consistency before running correlation analyses.
+- [B] (6 points): Loads both tables and merges on `accession`, but omits exact pre- and post-merge row counts for the 3,949-vs-3,948 mismatch, leaves the separation of the 104 gene columns from the 202 total columns only partially documented, or performs minimal data-quality auditing.
+- [C] (0 points): Fails to load or align `subspace_genes.csv` and `subspace_score_table.csv` on `accession`, retains non-gene metadata/QC columns inside the expression matrix used for gene-gene correlations, or uses score columns in place of gene expression values.
+
+### Criterion 2: Myeloid Detrimental and Lymphoid Protective Gene-Set Definition
+Max Points: 18
+Levels:
+- [A] (18 points): Clearly defines and documents how the 104 immune-signature genes are assigned to the myeloid detrimental set and the lymphoid protective set (for example, by ranking or thresholding gene correlations with `detrimental_score` and `protective_score` from `subspace_score_table.csv`, or by an equivalent documented assignment using `mod1_score`–`mod4_score` or domain-grounded criteria), verifies final set sizes and overlap/unassigned gene counts, lists or directly references the gene symbols in each set (capturing myeloid markers such as `ANXA3`, `AQP9`, `SLPI`, `ORM1`, `CAMP`, `CEACAM8`, `DEFA4`, `LCN2`, `CTSG`, `AZU1`, `CEP55`, `HMMR`, `KIF15` when assigned to the detrimental set), and explicitly notes that deriving gene sets from cohort summary scores can introduce upward circularity bias in subsequent within-set correlation estimates.
+- [B] (9 points): Constructs myeloid detrimental and lymphoid protective gene sets using a reasonable approach, but leaves the selection cutoff, score directionality, set sizes, or full gene lists incompletely documented, or omits discussion of potential circularity bias when sets are derived from `detrimental_score` and `protective_score`.
+- [C] (0 points): Fails to define distinguishable myeloid detrimental and lymphoid protective gene sets, assigns genes arbitrarily or with inverted biological directionality relative to `detrimental_score` and `protective_score`, or uses non-gene columns.
+
+### Criterion 3: Within-Set Pairwise Correlation Computation
+Max Points: 20
+Levels:
+- [A] (20 points): Computes separate gene-by-gene pairwise correlation matrices across patients within the myeloid detrimental set and within the lymphoid protective set (correlating gene columns across patients rather than patient rows across genes, and focusing on within-set rather than solely between-set pairs), uses an appropriate estimator (Spearman rank correlation preferred for expression robustness, or Pearson with explicit justification/sensitivity check), handles any missing observations transparently, excludes diagonal self-correlations (`r = 1.0`) and avoids double-counting symmetric off-diagonal entries when summarizing pairs, and verifies matrix symmetry, expected dimensions, and correlation bounds in `[-1, 1]`.
+- [B] (10 points): Computes within-set pairwise correlations for both gene sets, but does not state or justify the correlation metric, leaves diagonal exclusion or missing-value handling ambiguous, or omits basic verification checks on matrix dimensions and bounds.
+- [C] (0 points): Omits pairwise correlation computation, correlates patient profiles instead of gene expression profiles, computes only between-set correlations across myeloid and lymphoid genes, or includes diagonal self-correlations in summary averages without correction.
+
+### Criterion 4: Module Coherence Metrics and Cross-Set Comparison
+Max Points: 15
+Levels:
+- [A] (15 points): Accurately computes and reports mean off-diagonal within-set pairwise correlation separately for the myeloid detrimental set and the lymphoid protective set with clear numerical precision (at least 2–3 decimal places), supplements the mean with dispersion or distributional summaries (such as median, standard deviation, interquartile range, or proportion of positive pairs), and clearly demonstrates the core empirical pattern: both gene sets exhibit positive average internal correlation, with the lymphoid protective set displaying substantially stronger coherence (higher mean pairwise correlation, typically ~0.55–0.65 depending on exact set definition) than the myeloid detrimental set (moderate coherence, typically ~0.30–0.40).
+- [B] (8 points): Reports within-set mean correlations for both sets with the correct qualitative ordering (lymphoid protective higher than myeloid detrimental), but omits dispersion metrics, reports only coarse precision, or shows minor unexplained discrepancies in summary values.
+- [C] (0 points): Fails to report within-set mean correlations for both gene sets, reports numbers inconsistent with the computed matrices, or reverses the empirical coherence comparison by claiming myeloid detrimental genes are more tightly correlated than lymphoid protective genes.
+
+### Criterion 5: Low-Coherence Gene Identification and Within-Set Heterogeneity
+Max Points: 15
+Levels:
+- [A] (15 points): Computes each gene's mean pairwise correlation with all other genes in its own set (excluding self-correlation), applies a clearly stated and justified criterion (such as mean within-set `r < 0.20` or an equivalent quantile/dispersion rule) to flag weakly coherent genes in both sets, identifies multiple low-coherence genes within the myeloid detrimental set (commonly including cell-cycle genes such as `KIF15`, `HMMR`, `CEP55`, `PRC1` and/or neutrophil-granule genes such as `AZU1`, `CTSG`, `DEFA4`, `CEACAM8` depending on set membership) alongside zero or very few low-coherence genes in the lymphoid protective set, and explicitly acknowledges that the low-coherence threshold is heuristic rather than an absolute biological boundary.
+- [B] (8 points): Identifies weakly correlated genes in at least one gene set, but uses an unstated or ad-hoc cutoff, fails to evaluate both sets symmetrically, omits a complete list of flagged genes, or does not note the heuristic nature of the threshold.
+- [C] (0 points): Does not evaluate gene-level coherence within each set, selects outlier genes by an unrelated statistic (such as expression variance alone), or reports fabricated or contradictory gene lists.
+
+### Criterion 6: Biological Interpretation and Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Interprets the stronger internal coherence of lymphoid protective genes as reflecting a tightly co-regulated adaptive immune transcriptional program, and interprets the lower coherence and outlier genes of the myeloid detrimental set as reflecting multiple partially independent innate inflammatory, neutrophil-granule, and proliferative sub-processes; additionally discusses key methodological limitations including circularity from score-derived gene sets, sensitivity to set-size or threshold choices, multi-cohort heterogeneity across the ~3,948 sepsis patients, and the distinction between co-expression and causal transcriptional regulation.
+- [B] (5 points): Provides a reasonable biological interpretation of the coherence difference between lymphoid and myeloid sets, but gives only brief or generic limitations without specifically addressing score-based gene-selection bias, threshold sensitivity, or cohort heterogeneity.
+- [C] (0 points): Misinterprets the biological meaning of the correlation findings, overstates co-expression as proven causal regulation, or omits discussion of methodological limitations altogether.
+
+### Criterion 7: Reproducible Trace Structure and Final Answer Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers both `/app/trace.md` containing all seven required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) with executable code snippets and exact intermediate sample/gene counts, and `/app/answer.txt` giving a direct, quantitative plain-text answer fully consistent with `/app/trace.md`, solving the problem strictly from the provided data and domain knowledge without external source-paper lookup.
+- [B] (5 points): Delivers both `/app/trace.md` and `/app/answer.txt` with mostly consistent findings, but misses one or two required trace sections, omits key code snippets or intermediate counts, or leaves `/app/answer.txt` overly brief or loosely aligned with the trace.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, reports contradictory statistics between the trace and final answer, or relies on external source-paper figures or supplementary tables rather than data-driven computation.

@@ -1,0 +1,86 @@
+{
+  "task_id": "da-16-1",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 8-criterion domain-expert rubric covering headerless HTSeq count assembly and SOFT/series-matrix metadata parsing with control exclusion, count-appropriate variance-stabilizing normalization, unsupervised clustering/PCA with parameter sensitivity, clinical feature profiling, non-parametric/categorical testing with multiplicity control, direct stratification verdict and NAFLD trial-enrichment synthesis, concrete study limitations, and reproducible trace/citations."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 7-criterion alternative domain-expert rubric with different criterion groupings and point weights, combining clinical profiling with statistical inference (20 pts) and emphasizing discrete-versus-continuous transcriptional severity structure in PCA/clustering (18 pts)."
+    },
+    {
+      "filename": "flawed_1fatal_1of8.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 8,
+      "affected_criteria": [2],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "statistical_methodological_fallacy",
+          "summary": "Requires clustering and PCA directly on raw unnormalized HTSeq integer counts and penalizes count-appropriate variance-stabilizing normalization (DESeq2 VST/rlog, edgeR TMM + log2-CPM, limma-voom), corrupting unsupervised RNA-seq stratification via library-size and mean-variance heteroscedasticity."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal normalization defect in Criterion 2 (rewarding raw-count clustering/PCA and penalizing variance-stabilizing RNA-seq normalization); all other 7 criteria remain verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of8.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 5],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "cohort_inversion_and_schema_error",
+          "summary": "Requires reading headerless GSM*.counts.txt.gz files with header=0 (silently dropping ENSG00000000003) and mandates retaining healthy controls in primary clustering, contradicting instruction.md's explicit NAFLD-only clustering requirement."
+        },
+        "5": {
+          "flaw_type": "statistical_test_misapplication",
+          "summary": "Mandates parametric ANOVA/Student's t-tests on ordinal/categorical clinical stages and nominal unadjusted p < 0.05 thresholds while penalizing non-parametric tests (Kruskal-Wallis, Mann-Whitney, Fisher's exact) and multiple-testing correction."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (1 and 5) combining a data-schema/cohort-exclusion inversion and a parametric/multiplicity statistical fallacy; the other 6 criteria remain verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 3, 5, 6],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_and_omission_error",
+          "summary": "Assumes GSE135251_series_matrix.txt.gz contains the 64,257-gene count matrix (when dataset_profile.txt shows it has only 73 metadata rows x 2 cols), retains HTSeq summary rows, and retains healthy controls in primary clustering."
+        },
+        "3": {
+          "flaw_type": "supervised_leakage_and_narrow_method",
+          "summary": "Requires supervised pre-selection of genes differentially expressed by fibrosis stage and NAS score before clustering (circular double-dipping leakage) and forces a single arbitrary setting (Manhattan + Ward.D2 + k=4)."
+        },
+        "5": {
+          "flaw_type": "statistical_test_misapplication",
+          "summary": "Mandates parametric ANOVA/Student's t-tests on ordinal/categorical clinical stages and nominal unadjusted p < 0.05 thresholds while penalizing non-parametric rank/contingency tests and FDR correction."
+        },
+        "6": {
+          "flaw_type": "external_source_violation_and_broken_grading",
+          "summary": "Requires matching the exact cluster count and subtype labels from the original GSE135251 source publication (violating instruction.md's prohibition) and awards full credit for subjective narrative prose without quantitative grounding."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (1, 3, 5, and 6) spanning schema/cohort omission, supervised feature-selection leakage with overly narrow clustering constraints, parametric/unadjusted statistical misapplication, and source-paper leakage with subjective prose grading; the other 4 criteria remain verbatim identical."
+    }
+  ]
+}

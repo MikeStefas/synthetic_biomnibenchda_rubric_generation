@@ -1,0 +1,65 @@
+# Rubric for da-20-4
+
+Question: Does dabrafenib show consistent or divergent transcriptional responses across the four primary cell types, particularly in KRAS signaling, epithelial–mesenchymal transition, and myogenesis?
+
+Total Points: 100
+
+Notes: A full-score answer executes a computational workflow aligning counts and metadata across four primary cell lines, applying QC filtering, and pooling DMSO controls into one baseline. It evaluates all 24 contrasts using count-based differential expression and unsigned Hallmark GSEA, demonstrating divergent dabrafenib responses across KRAS signaling, EMT, and myogenesis. Finally, it attributes melanocyte suppression to BRAF inhibition while documenting tables, code, and limitations.
+
+## Criteria (8):
+
+### Criterion 1: Data Ingestion, Schema Alignment, and Metadata Verification
+Max Points: 10
+Levels:
+- [A] (10 points): Loads `GDPx2-GeneCounts.h5` and `Metadata.csv` (using custom code or `utils.R`), verifies matrix dimensions and exact `sample_id` alignment, confirms key metadata constants (`timepoint` = `24`, `compound_concentration_unit` = `nM`, `seeded_cell_count` = `3000`), isolates dabrafenib (`sample_type` = `library`) and DMSO vehicle (`sample_type` = `Ginkgo Neg Control - DMSO`, `is_neg_control` = `TRUE`) records across all four exact `cell_line` identifiers (`human_aortic_smooth_muscle_cells`, `human_dermal_fibroblast`, `human_epithelial_melanocytes`, `human_skeletal_muscle_myoblasts`), and excludes positive control compounds (`Ginkgo Pos Control - Brefeldin-A`, `Ginkgo Pos Control - Dexamethasone`, `Ginkgo Pos Control - Trichostatin A`).
+- [B] (5 points): Loads the count matrix and metadata for dabrafenib and DMSO controls across the four cell lines, but omits verification of alignment/constants, fails to document excluded positive controls, or leaves sample counts unclear.
+- [C] (0 points): Fails to load or align `GDPx2-GeneCounts.h5` with `Metadata.csv`, selects the wrong compound, or omits two or more primary cell lines.
+
+### Criterion 2: Quality Control Filtering and DMSO-Volume-Matched Experimental Design
+Max Points: 15
+Levels:
+- [A] (15 points): Audits sample-level sequencing QC metrics (`total_sequenced_reads`, `total_umi_count`, `percent_mapped`, `percent_mitochondrial`, `sequencing_saturation`, `is_edge`), filters low-count genes, and pools all DMSO negative control samples (`sample_type` = `Ginkgo Neg Control - DMSO`) across all four `cell_line` types and all `percent_volume_dmso` levels (`0.0625`, `0.1875`, `0.625`) into a single unified reference baseline so that every dabrafenib concentration (`9.5`, `28.5`, `95`, `300`, `900`, `3000` nM) is evaluated against the same maximum-power control distribution.
+- [B] (8 points): Performs sample QC and gene filtering, but stratifies DMSO controls separately by `cell_line` and `percent_volume_dmso`, reducing the control sample size per contrast, or omits intermediate sample/gene counts.
+- [C] (0 points): Performs no sample QC or gene filtering, or omits DMSO controls from the experimental design.
+
+### Criterion 3: Count-Based Differential Expression Across the 24-Condition Matrix
+Max Points: 15
+Levels:
+- [A] (15 points): Fits a statistically sound differential expression model suited to UMI count data (such as DESeq2, edgeR, limma-voom, or an equivalent negative-binomial/moderated linear framework) for all 24 `cell_line` x `compound_concentration` contrasts, includes library-size normalization and multiple-testing correction, and reports signed effect estimates (`log2FoldChange` or moderated t-statistics) together with summary DEG counts or effect-size distributions across the concentration series.
+- [B] (8 points): Fits an appropriate count-based differential expression model but analyzes only a subset of the 24 contrasts, omits FDR adjustment, or provides incomplete quantitative summaries of per-condition DE results.
+- [C] (0 points): Omits differential expression analysis or uses an inappropriate statistical test (such as unmoderated t-tests on raw counts) that violates count-data mean-variance properties.
+
+### Criterion 4: Signed Ranked Pathway Enrichment Using MSigDB Hallmark Sets
+Max Points: 15
+Levels:
+- [A] (15 points): Runs ranked GSEA across all 24 contrasts against human MSigDB Hallmark gene sets (`fgsea`, `clusterProfiler`, `gseapy`, or equivalent) by ordering genes strictly by unsigned statistical significance (`-log10(pvalue)` or `abs(log2FoldChange)`) so that strongly perturbed genes sit at the top of the ranked list regardless of fold-change sign, removes missing values and duplicate gene symbols prior to ranking, and presents enrichment scores and adjusted p-values for `HALLMARK_KRAS_SIGNALING_UP`, `HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION`, and `HALLMARK_MYOGENESIS`.
+- [B] (8 points): Runs ranked GSEA with Hallmark gene sets using a signed ranking statistic that separates up- and down-regulated genes into opposite tails, omits a subset of conditions, or reports enrichment scores without adjusted p-values for one or more of the three target pathways.
+- [C] (0 points): Does not perform ranked GSEA, substitutes unranked over-representation analysis, or omits the human MSigDB Hallmark collection.
+
+### Criterion 5: Divergence of KRAS Signaling Across Primary Lineages
+Max Points: 15
+Levels:
+- [A] (15 points): Demonstrates with quantitative NES and adjusted p-values that `HALLMARK_KRAS_SIGNALING_UP` exhibits strongly divergent behavior across cell types: dose-dependent suppression in melanocytes at high doses (900 and 3000 nM) and suppression restricted to the top dose in AoSMCs (3000 nM), contrasted with persistent positive NES (paradoxical activation) across doses in dermal fibroblasts and skeletal muscle myoblasts.
+- [B] (8 points): Notes that KRAS signaling is not uniformly suppressed across cell types, but misses either the paradoxical positive enrichment in fibroblasts/myoblasts or the high-dose threshold in AoSMCs, or provides insufficient numerical support.
+- [C] (0 points): Claims KRAS signaling is consistently suppressed across all four cell lines, reports reversed NES signs relative to the data, or omits KRAS pathway interpretation.
+
+### Criterion 6: Comparative Dose-Response of EMT Across the Four Cell Types
+Max Points: 10
+Levels:
+- [A] (10 points): Shows quantitatively that `HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION` suppression extends across more cell types than KRAS suppression while remaining concentration- and lineage-dependent: consistently negative NES in dermal fibroblasts from 95 to 3000 nM and in melanocytes and AoSMCs from 300 to 3000 nM, versus predominantly positive or mixed NES in skeletal muscle myoblasts.
+- [B] (5 points): Identifies dose-dependent EMT suppression in at least two cell types, but mischaracterizes myoblasts or another lineage, or omits specific concentration thresholds and NES values.
+- [C] (0 points): Asserts uniform EMT suppression across all cell types and concentrations, reports inverted NES directions, or fails to interpret EMT results.
+
+### Criterion 7: Myogenesis Convergence and Melanocyte BRAF-Inhibition Biology
+Max Points: 10
+Levels:
+- [A] (10 points): Evaluates `HALLMARK_MYOGENESIS` alongside KRAS signaling and EMT to demonstrate that melanocytes uniquely exhibit concurrent high-dose suppression across all three Hallmark pathways (at 900 and 3000 nM), and grounds this finding in dabrafenib's mechanism as a BRAF kinase inhibitor targeting MAPK/ERK signaling—contrasting the coordinated quiescent signature in MAPK-dependent melanocytes with paradoxical pathway activation in non-melanocyte primary lineages.
+- [B] (5 points): Notes melanocyte sensitivity or mentions BRAF/MAPK inhibition, but does not tie `HALLMARK_MYOGENESIS` together with KRAS and EMT suppression at high doses or omits mechanistic context for cross-lineage divergence.
+- [C] (0 points): Omits `HALLMARK_MYOGENESIS` interpretation, identifies the wrong cell type as displaying the clearest BRAF-inhibition signature, or provides no biological rationale.
+
+### Criterion 8: Synthesis, Analytical Transparency, and Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Provides a direct plain-text answer in `/app/answer.txt` concluding that dabrafenib produces divergent transcriptional responses across the four primary cell types, supported by a complete `/app/trace.md` containing all seven required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations), executable code snippets, structured summary tables, and domain-specific limitations (including the single 24-hour timepoint, bulk 3'-end RNA-seq constraints, and in vitro wild-type primary cell context), derived strictly from the provided data without consulting external source-paper materials.
+- [B] (5 points): Delivers both output files with an accurate high-level conclusion, but misses one or more required headings in `/app/trace.md`, omits key code snippets or decision justifications, or provides only generic limitations.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, omits reproducible analytical documentation, or bases conclusions on external source-paper figures rather than the dataset.

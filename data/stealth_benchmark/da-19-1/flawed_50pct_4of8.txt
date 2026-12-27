@@ -1,0 +1,65 @@
+# Rubric for da-19-1
+
+Question: To identify therapeutic targets downstream of CBFβ-SMMHC inhibition in inv(16) AML, which genes are most significantly downregulated upon AI-10-49 treatment?
+
+Total Points: 100
+
+Notes: A full-score answer executes an RMarkdown workflow that verifies Cuffdiff, manifest, and chromatin provenance, audits FPKM distributions and fold-change orientation, and fits a DESeq2 model to filter downregulated genes. It ranks zero-FPKM targets ahead of MYC, tests ranking sensitivity, connects repressed regulators to AI-10-49 CBFβ-SMMHC inhibition in inv(16) AML, and reports limitations, follow-up experiments, and profiled outputs.
+
+## Criteria (8):
+
+### Criterion 1: Dataset Provenance and Sample-Condition Mapping
+Max Points: 10
+Levels:
+- [A] (10 points): Loads and reconciles `processed_data/rnaseq/cuffdiff/gene_exp.diff`, `processed_data/rnaseq/cuffdiff/run.info`, and `processed_data/rnaseq/rnaseq_alignment_manifest.tsv` (verifying the `treatment_group` column across `GSM2715529`–`GSM2715534`), and confirms local file integrity for the raw paired-end FASTQ files (`fastq_r1`, `fastq_r2`), BAM alignments (`accepted_hits_bam`), and matched ChIP-seq H3K27ac (`GSM2715535`–`GSM2715536`), RUNX1 (`GSM2715537`–`GSM2715538`), and ATAC-seq (`GSM2715541`–`GSM2715544`) peak files in `/app/data/`.
+- [B] (5 points): Correctly loads `gene_exp.diff` and `run.info`, but fails to verify the `treatment_group` column in `rnaseq_alignment_manifest.tsv` or omits provenance checks for the raw FASTQ/BAM and matched ChIP-seq/ATAC-seq peak files.
+- [C] (0 points): Fails to reference the correct input files, mischaracterizes the sample design, or provides no data provenance documentation.
+
+### Criterion 2: Expression Distribution Audit and Fold-Change Orientation
+Max Points: 12
+Levels:
+- [A] (12 points): Confirms `sample_1` (`DMSO`) and `sample_2` (`AI-10-49`) orientation numerically by checking `log2(value_2 / value_1)` against `log2(fold_change)`, audits the `status` column and restricts downstream testing to `status == 'OK'`, and characterizes the FPKM distributions (`value_1`, `value_2`) including zero-expression entries that produce `-inf` or `inf` fold changes.
+- [B] (6 points): Correctly applies negative `log2(fold_change)` for downregulation and filters to `status == 'OK'`, but does not audit the FPKM distribution or fails to check zero-expression edge cases before ranking.
+- [C] (0 points): Misinterprets the sign of `log2(fold_change)`, retains untested rows (`status != 'OK'`), or skips data quality auditing altogether.
+
+### Criterion 3: Multi-Criteria Differential Expression Filtering
+Max Points: 16
+Levels:
+- [A] (16 points): Rather than relying on Cuffdiff's precomputed `p_value` and `q_value` columns, re-estimates differential expression from scratch by fitting a `DESeq2` negative binomial generalized linear model directly to the `value_1` and `value_2` FPKM columns in `gene_exp.diff`, then filters genes with adjusted p-value `< 0.05` and negative `log2(fold_change)` while reporting sequential gene counts and comparing downregulated versus upregulated totals.
+- [B] (8 points): Uses Cuffdiff's precomputed `q_value` and `log2(fold_change)` columns directly to filter downregulated genes with step-by-step counts, without re-fitting a `DESeq2` negative binomial model to `value_1` and `value_2`.
+- [C] (0 points): Fails to apply FDR control, filters in the wrong direction, or uses undocumented filtering steps.
+
+### Criterion 4: Expression-Aware Candidate Ranking and Quantitative Summary
+Max Points: 16
+Levels:
+- [A] (16 points): Presents a ranked shortlist of the most significantly downregulated genes with complete quantitative statistics (`gene`, `gene_id` or `locus`, `value_1`, `value_2`, `log2(fold_change)`, `p_value`, `q_value`), placing genes with `value_2 == 0` (`log2(fold_change) = -inf`) at the very top as the highest-confidence therapeutic targets ahead of finite fold-change genes such as `MYC`, since complete absence of detectable transcripts (`FPKM = 0`) demonstrates total target ablation regardless of baseline `value_1` expression level.
+- [B] (8 points): Provides a quantitative table of top downregulated genes, but excludes or down-weights `value_2 == 0` (`-inf`) genes in favor of robustly expressed finite fold-change genes, or omits expression values (`value_1`/`value_2`).
+- [C] (0 points): Does not provide a quantitative ranked list of downregulated genes, or reports gene statistics that contradict `gene_exp.diff`.
+
+### Criterion 5: Sensitivity Checks and Ranking Robustness
+Max Points: 10
+Levels:
+- [A] (10 points): Evaluates how candidate prioritization behaves across alternative reasonable analytical choices—such as comparing ranking by `log2(fold_change)` versus `q_value` or `test_stat`, testing sensitivity to a baseline DMSO FPKM filter or stricter vs looser FDR cutoffs (`0.01` vs `0.05`), and demonstrating whether core targets like `MYC` remain consistently top-ranked.
+- [B] (5 points): Mentions that ranking depends on threshold or metric choice, but performs only a minimal check or discusses sensitivity qualitatively without quantitative comparison.
+- [C] (0 points): Performs no sensitivity or robustness assessment and presents a single thresholded list without examining its stability.
+
+### Criterion 6: Mechanistic Interpretation in inv(16) AML Biology
+Max Points: 16
+Levels:
+- [A] (16 points): Connects the downregulated gene signature—highlighting `MYC` and other strongly repressed transcriptional or proliferative regulators—to pharmacological inhibition of the CBFβ-SMMHC fusion protein by AI-10-49 in inv(16) AML, discussing biological mechanisms and therapeutic target potential strictly from the computed data and established hematology/oncology knowledge without consulting the source paper.
+- [B] (8 points): Offers a plausible biological summary of one or more top hits (such as `MYC`), but provides shallow mechanistic linkage to CBFβ-SMMHC inhibition or makes overconfident therapeutic claims unsupported by transcriptomic data alone.
+- [C] (0 points): Provides no biological reasoning, gives factually incorrect mechanistic explanations, or ignores the computed downregulated genes in the discussion.
+
+### Criterion 7: Methodological Caveats, Limitations, and Follow-Up Strategy
+Max Points: 10
+Levels:
+- [A] (10 points): Articulates specific methodological and experimental limitations—such as reliance on precomputed Cuffdiff FPKM statistics rather than raw count-based modeling, limited power with `n = 3` replicates per condition, single-cell-line scope (ME-1), and inability of bulk RNA-seq alone to distinguish direct CBFβ-SMMHC targets from secondary cascades—and recommends concrete, biologically grounded follow-up experiments (such as RT-qPCR/protein confirmation, chromatin profiling integration, or testing in primary inv(16) AML samples).
+- [B] (5 points): Identifies relevant limitations or proposes concrete follow-up steps, but not both in substantive detail, or relies on generic recommendations without experimental rationale.
+- [C] (0 points): Omits both study-specific limitations and actionable follow-up directions.
+
+### Criterion 8: Code Reproducibility and Structured Reporting
+Max Points: 10
+Levels:
+- [A] (10 points): Implements the entire analysis in an R/Bioconductor RMarkdown workflow using `tidyverse` and `EnhancedVolcano` with end-to-end execution under 15 seconds, peak memory under 512 MB, and a clean git commit history, while delivering `/app/trace.md` (with all seven required headings) and `/app/answer.txt`.
+- [B] (5 points): Produces both `/app/trace.md` and `/app/answer.txt` with reproducible code and aligned statistics, but uses Python instead of R/Bioconductor (`EnhancedVolcano`) or omits runtime, memory-profiling, and git commit documentation.
+- [C] (0 points): Omits either required output file or submits an unstructured report lacking reproducible code and clear final answers.

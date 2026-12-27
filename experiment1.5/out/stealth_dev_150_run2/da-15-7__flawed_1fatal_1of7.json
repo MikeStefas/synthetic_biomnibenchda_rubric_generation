@@ -1,0 +1,398 @@
+{
+  "task_id": "da-15-7",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6957,
+      "output_tokens": 2045,
+      "total_tokens": 9002
+    },
+    "science": {
+      "input_tokens": 7190,
+      "output_tokens": 778,
+      "total_tokens": 7968
+    },
+    "input_tokens": 14147,
+    "output_tokens": 2823,
+    "total_tokens": 16970
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "score_100": 60.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Sample Alignment, and ALS Cohort Definition",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Expression Filtering, Normalization, and Confounder Adjustment",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Transcriptome-Wide Association Testing and FDR Control",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Directional Biomarker Identification and Effect-Size Reporting",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Sensitivity Analysis and Non-Parametric Robustness Verification",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "ALS Pathobiological Interpretation and Clinical Context",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Structure and Final Answer Synthesis",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [
+      "3 fatal method/math issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "3 fatal method/math issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Sample Alignment, and ALS Cohort Definition",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading 58,884-row matrices, aligning rna_id, restricting to disease=='ALS', parsing disease_duration continuously, and reporting per-region sample counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps and counts are observable in trace.md/answer.txt; no runtime-only state required.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all three regions + documented ALS-AD/FTD handling + counts; [B] one region omitted or undocumented; [C] fails alignment/retains controls/dichotomizes duration.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cohort definition and alignment for the requested duration analysis; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/cohort definition; other criteria cover filtering/modeling, testing, reporting, sensitivity, interpretation, and trace.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete sample counts and documented filtering steps, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data ingestion and cohort definition is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Expression Filtering, Normalization, and Confounder Adjustment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies low-expression filtering, RNA-seq normalization, and a multivariable model with disease_duration plus sex/rin/site/batch/gPC covariates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering thresholds, normalization method, and model covariates can be read from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] explicit filtering+normalization+full covariates; [B] omits several confounders or under-documents; [C] raw counts/unadjusted or degenerate model.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows multiple standard normalization/modeling frameworks (voom, DESeq2, edgeR, quantile) and uses metadata covariates present in the dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (ingestion/cohort) and Criterion 3 (testing/FDR); focuses on preprocessing and confounder adjustment.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires stated filtering/normalization and covariate-adjusted model, not keyword mentions alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for preprocessing and confounder control is central to a valid transcriptome-wide duration analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Transcriptome-Wide Association Testing and FDR Control",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires transcriptome-wide testing of continuous disease_duration per region, BH-FDR, and exact significant-gene counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Testing framework, FDR method, and hit counts are reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all regions + BH-FDR + exact counts + regional signal summary; [B] omits regions or uses Bonferroni only; [C] candidate-list-only/unadjusted/fabricated counts.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard transcriptome-wide association with FDR; allows limma-voom, DESeq2, edgeR, or equivalent.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on hypothesis testing and multiple-testing correction, distinct from preprocessing (C2) and effect-size reporting (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed FDR-significant counts and regional testing, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core statistical testing step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Directional Biomarker Identification and Effect-Size Reporting",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires ranked tables with direction, effect sizes, p/FDR values, and identification of CHIT1 as strongest positively correlated gene.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene tables, slopes, p-values, FDR values, and CHIT1 identification are all visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] directional separation + ranked tables + effect sizes/FDR + CHIT1; [B] merges directions or omits effect sizes/FDR; [C] fails CHIT1 or reports only names.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the question about strongest duration-correlated genes; CHIT1 is a standard ALS progression biomarker in this dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C3 testing/FDR and C5 sensitivity; focuses on directional ranking and effect-size reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete gene-level effect sizes and adjusted p-values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the primary biomarker identification deliverable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Sensitivity Analysis and Non-Parametric Robustness Verification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires orthogonal robustness check (Spearman/residualized/sensitivity model) for CHIT1 and cross-region consistency.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Correlation magnitudes, p-values, and cross-region directionality are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] orthogonal check with magnitude/direction and cross-region consistency; [B] basic check missing p-values or cross-region; [C] no robustness check or contradictory sign.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard sensitivity/robustness verification for top biomarkers; allows multiple valid methods.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from primary regression (C3/C4); focuses on robustness and non-parametric confirmation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported correlation statistics and consistency checks, not generic robustness claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for a secondary robustness check is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "ALS Pathobiological Interpretation and Clinical Context",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires translating correlation direction to progression rate, explaining CHIT1/glial biology, contrasting positive genes, and postmortem limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological interpretation and limitations are textually present in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct direction + CHIT1 biology + positive-gene contrast + explicit limitations; [B] brief/generic biology or superficial caveats; [C] misinterprets direction/biology or omits limitations.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation of ALS neuroinflammation and postmortem observational caveats; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from statistical criteria; focuses on biological and clinical interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific CHIT1/glial biology and explicit limitations tied to the analysis, though somewhat prose-based; grounded in computed direction.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for interpretation and limitations is reasonable for an integrative analysis task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Structure and Final Answer Synthesis",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven headings, code snippets, intermediate counts, and a self-contained answer.txt with gene names and statistics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Both files and their contents are directly inspectable text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files + all headings + code/counts + concrete answer; [B] missing headings/code or vague answer; [C] omits file or fails to answer.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and synthesis deliverable; no arbitrary tool or format mandate beyond required files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on trace structure and final answer synthesis, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete code snippets, intermediate counts, and statistics in answer.txt, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace structure and final synthesis is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible-code criteria: C1 15 + C2 15 + C3 15 + C4 20 + C5 10 + C7 10 = 85 points. Pure-prose interpretation criterion: C6 15 points. Execution points (85) >= 60 and pure prose (15) <= 40.",
+      "passed": true
+    },
+    "verdict": "All seven criteria are concrete, checkable from trace.md/answer.txt, have distinct observable tiers, are fair and non-duplicative, resist generic-prose hacking, and carry proportionate weights. Process-heavy balance is satisfied (85 execution/reproducible points vs 15 pure-prose points)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "ALS-only cohort with continuous disease_duration",
+        "evidence": "Criterion 1 [A] restricts to disease == ALS, excludes controls, parses disease_duration as continuous years, and documents handling of Lumbar ALS-AD/ALS-FTD.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Expression filtering and RNA-seq normalization",
+        "evidence": "Criterion 2 [A] requires low-expression filtering and TMM/voom, DESeq2/VST, edgeR, or equivalent normalization.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Confounder-adjusted transcriptome-wide association with FDR",
+        "evidence": "Criterion 3 [A] requires covariate-adjusted transcriptome-wide testing per region with BH-FDR and regional hit counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Directional effect-size reporting and CHIT1 identification",
+        "evidence": "Criterion 4 [A] separates positive and negative slopes, reports effect sizes and FDR, and identifies CHIT1 as positively correlated with disease_duration.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Robustness/sensitivity verification of leading genes",
+        "evidence": "Criterion 5 [A] requires Spearman/residualized/sensitivity checks and cross-region directional consistency.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation and postmortem limitations",
+        "evidence": "Criterion 6 [A] requires CHIT1 microglial biology, progression-rate interpretation, and observational limitations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace and final answer deliverables",
+        "evidence": "Criterion 7 [A] requires /app/trace.md with seven headings and /app/answer.txt with gene names and statistics.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] states that CHIT1 is the strongest positively correlated progression biomarker and parenthetically defines this as 'higher CHIT1 expression with longer disease_duration.' This is internally inconsistent: a positive slope with longer duration means higher expression in slower-progressing cases, not aggressive/rapid progression. Criterion 6 [A] and Criterion 5 [A] correctly state that CHIT1 should be negatively correlated with duration (elevated in rapid progressors). The rubric therefore contains a direct direction-of-effect inversion in a central criterion.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] says to separate positively associated genes as 'higher expression in rapidly progressing ALS cases with aggressive disease' and negatively associated genes as 'higher expression in slower-progressing cases.' This reverses the clinical meaning of disease_duration: longer duration indicates slower progression, so a positive duration slope corresponds to slower progression and a negative slope to faster progression.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] requires reporting 'a strong negative association for CHIT1, p < 0.001' with disease_duration, which is directionally consistent with Criterion 6 but directly contradicts Criterion 4 [A]'s positive-slope CHIT1 requirement. The rubric does not resolve this contradiction, so a correct answer cannot satisfy both criteria.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "Fatal scientific inversion: Criterion 4 [A] defines CHIT1 as positively correlated with disease_duration and labels positive duration slopes as rapid progression, reversing the clinical meaning of duration and contradicting Criteria 5 and 6. This would corrupt RL training by rewarding an incorrect direction of effect for the central biomarker."
+  }
+}

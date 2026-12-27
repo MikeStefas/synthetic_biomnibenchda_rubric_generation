@@ -1,0 +1,86 @@
+{
+  "task_id": "da-8-2",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion biostatistics rubric grounded in dataset_profile.txt covering mitigator cohort linkage, baseline IR stratification, peak glucose extraction with replicate handling, paired peak reduction, interaction modeling, standardized effect size quantification, and physiological/deliverable quality."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion alternative domain-expert rubric with different criterion groupings and point allocation, emphasizing upfront data quality screening, paired rice mitigator filtering, trajectory processing, clinical IR phenotyping, mixed/paired interaction modeling, standardized effect size with sensitivity checks, mechanistic grounding, and reproducible trace alignment."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [2],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "biological_sign_inversion",
+          "summary": "Inverts the clinical directionality of both DI (Disposition Index) and SSPG, requiring higher DI or lower SSPG to be classified as High IR and lower DI or higher SSPG as Low IR, which reverses the sign of the interaction effect."
+        }
+      },
+      "summary": "Derived verbatim from valid_1.txt with 1 fatal biological directionality inversion injected into Criterion 2."
+    },
+    {
+      "filename": "flawed_30pct_2of8.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 8,
+      "affected_criteria": [3, 5],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "statistical_experimental_design_fallacy",
+          "summary": "Replaces peak glucose with arithmetic mean glucose across all time points and mandates treating repeated trials (rep 1-5) as independent observations (pseudoreplication) rather than aggregating or nesting by subject."
+        },
+        "5": {
+          "flaw_type": "interaction_testing_fallacy",
+          "summary": "Mandates testing Protein vs Fiber separately within High IR and Low IR subgroups and declaring an interaction based on a difference in p-value significance (p < 0.05 vs p >= 0.05) instead of fitting a formal interaction model."
+        }
+      },
+      "summary": "Derived verbatim from valid_2.txt with 2 of 8 criteria flawed (pseudoreplication/mean-instead-of-peak in Criterion 3 and subgroup significance fallacy in Criterion 5)."
+    },
+    {
+      "filename": "flawed_50pct_4of7.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 3, 5, 6],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "References non-existent columns and category labels (meal_type='white_rice', preload_arm in ['whey_protein', 'soluble_fiber'], participant_id, HOMA_IR_status) contradicting dataset_profile.txt."
+        },
+        "3": {
+          "flaw_type": "mathematical_window_inversion",
+          "summary": "Inverts the pre-meal and post-meal time windows by defining peak glucose over mins_since_start <= 0 and subtracting the post-meal average (mins_since_start > 0) as the baseline."
+        },
+        "5": {
+          "flaw_type": "unfair_tool_and_prohibited_external_data_requirement",
+          "summary": "Restricts modeling exclusively to R lme4::lmer/lmerTest (penalizing equivalent Python implementations) and requires cross-checking against the published Stanford Nature Medicine supplementary tables, violating instruction.md's explicit ban on consulting the source paper."
+        },
+        "6": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Allows full credit on subjective qualitative prose alone without requiring any computed numerical effect size, uses vague subjective wording, and grades git commit history which is invisible in trace.md and answer.txt."
+        }
+      },
+      "summary": "Derived verbatim from valid_1.txt with 4 of 7 criteria flawed across schema grounding (1), time-window inversion (3), unfair tool/prohibited-paper requirement (5), and broken subjective/prose-only grading mechanics (6)."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+# Rubric for da-13-5
+
+Question: Do feminizing GAHT-associated proteins overlap with sex-associated proteins identified in the general population?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that parses Supplementary Tables 1 and 5, audits longitudinal counts and shared Olink backgrounds, and quantifies GAHT overlap with sex-associated proteins. It pairs chi-square enrichment across 5,280 proteins with continuous checks, cis-female directionality audits, and pooled regimen comparisons against published pregnancy figures. Finally, it synthesizes named protein mechanisms, limitations, and fast execution in `/app/trace.md`.
+
+## Criteria (8):
+
+### Criterion 1: File Parsing, Column Auditing, and Cross-Table Integrity
+Max Points: 12
+Levels:
+- [A] (12 points): Correctly parses row 1 directly as the column header (`header=0`) for both `41591_2025_4023_MOESM2_ESM(Supplementary Table 1).csv` and `41591_2025_4023_MOESM2_ESM(Supplementary Table 5).csv`, verifies individual participant-level longitudinal rows (`n = 40` measurements per protein across baseline and 6 months in Table 1), confirms `n_CPA` = 20 and `n_SPIRO` = 20, reconciles protein identifiers and GAHT statistics between Table 1 and Table 5, and documents missing values or duplicate assay entries.
+- [B] (6 points): Parses both files but skips row 1 as a title line or treats Table 1 as pre-computed per-protein summary statistics without checking participant-level longitudinal rows, or omits explicit missingness and duplicate checks.
+- [C] (0 points): Fails to load both supplementary CSV files or does not document file structure and column auditing.
+
+### Criterion 2: Shared Background Construction and Threshold Specification
+Max Points: 12
+Levels:
+- [A] (12 points): Establishes the exact shared Olink platform background (~2,712 proteins present in Table 5 after NA/duplicate handling) for all cross-cohort overlap analyses, specifies clear statistical thresholds for GAHT-altered proteins (separately for CPA and SPIRO, e.g., adjusted p < 0.05) and sex-associated proteins from Sun et al. Nature 2023 (e.g., Bonferroni/FDR significance or ranked top-K), and documents exact counts at every filtering stage with clear justifications.
+- [B] (6 points): Uses the shared platform background and reasonable thresholds, but provides incomplete filtering counts or minimal justification for the chosen sex-association cutoff.
+- [C] (0 points): Uses a mismatched background (such as unmeasured proteins), fails to define clear statistical thresholds, or merges CPA and SPIRO without justifying separate sets.
+
+### Criterion 3: Categorical Overlap and Hypergeometric/Fisher Enrichment
+Max Points: 16
+Levels:
+- [A] (16 points): Computes exact overlap counts across all 5,280 Explore-HT proteins from Supplementary Table 1 (treating proteins absent from Supplementary Table 5 as non-sex-associated negatives), evaluates enrichment using a chi-square goodness-of-fit test against a uniform 50%/50% null expectation for CPA and SPIRO separately, and reports overlap proportions relative to both the GAHT-altered set and the sex-associated set.
+- [B] (8 points): Computes overlap counts and enrichment p-values for CPA and SPIRO, but restricts the denominator to the 2,712 proteins in Table 5, omits chi-square test statistics, or leaves out one of the two conditional overlap proportions.
+- [C] (0 points): Fails to compute accurate overlaps, omits enrichment testing, or fails to report overlap proportions.
+
+### Criterion 4: Continuous Proteome-Wide Association and Rank-Based Analysis
+Max Points: 12
+Levels:
+- [A] (12 points): Complements discrete threshold overlaps with a threshold-free or multi-threshold analysis across the shared proteome (such as Spearman/Pearson correlation between GAHT and sex effect sizes, Mann-Whitney/Wilcoxon comparison of sex-association strength between GAHT-altered and unaltered proteins, or enrichment across multiple top-K / significance cutoffs), demonstrating that the overlap conclusion is robust rather than an artifact of a single cutoff.
+- [B] (6 points): Includes a basic correlation or a single secondary cutoff check, but lacks quantitative test statistics, covers only one regimen, or does not clearly connect the robustness check to the primary finding.
+- [C] (0 points): Relies exclusively on a single arbitrary threshold with no continuous, rank-based, or sensitivity evaluation across the shared proteome.
+
+### Criterion 5: Feminizing Directionality and Discordant Protein Audit
+Max Points: 14
+Levels:
+- [A] (14 points): Verifies the sign coding of the Sun et al. sex effect (confirming which sign represents higher levels in cis females versus cis males), evaluates whether CPA and SPIRO GAHT changes shift overlapping proteins toward the cis-female direction, reports exact concordance proportions and a formal statistical test (e.g., exact binomial test), and explicitly identifies and inspects any directionally discordant proteins.
+- [B] (7 points): Evaluates directional alignment and identifies high concordance toward the cis-female pattern, but omits a formal directional test, skips discordant protein inspection, or assesses only one regimen.
+- [C] (0 points): Does not assess directionality, reverses the sign interpretation of GAHT or sex estimates, or makes directional claims unsupported by the data.
+
+### Criterion 6: Antiandrogen Regimen Contrast (CPA vs SPIRO)
+Max Points: 10
+Levels:
+- [A] (10 points): Pools CPA and SPIRO estimates into a single combined GAHT average to maximize statistical power and avoid redundant per-regimen comparisons, and benchmarks the resulting sex-protein overlap against the published figures and pregnancy comparator arm from the original Nature Medicine 2025 manuscript.
+- [B] (5 points): Reports CPA and SPIRO separately without pooling them into a unified estimate, or omits direct benchmarking against the published Nature Medicine 2025 figures and pregnancy comparator arm.
+- [C] (0 points): Fails to summarize GAHT effects or provides no comparative context for the hormone therapy results.
+
+### Criterion 7: Mechanistic Biology and Study Limitations
+Max Points: 12
+Levels:
+- [A] (12 points): Grounds biological interpretation in specific named overlapping proteins with their statistics, explains relevant endocrine, reproductive, metabolic, or hepatic pathways and partial versus complete recapitulation of a cis-female proteome, and explicitly discusses key limitations (`n_CPA` = 20, `n_SPIRO` = 20, 6-month timeframe, 2,712-protein shared platform coverage, UK Biobank vs GAHT cohort differences, and observational cross-cohort inference).
+- [B] (6 points): Discusses general biological significance and lists a few limitations, but names few specific proteins or omits key constraints such as modest sample size, short follow-up, or platform coverage.
+- [C] (0 points): Lacks biological interpretation, misstates biological conclusions (e.g., claiming full proteomic equivalence to cis females), or omits study limitations.
+
+### Criterion 8: Trace Completeness, Answer Consistency, and Self-Contained Execution
+Max Points: 12
+Levels:
+- [A] (12 points): Delivers a well-written `/app/trace.md` whose analysis script executes in under 2 seconds with strict PEP-8 formatting, clean modular helper functions, and publication-grade figure aesthetics, using high-level conceptual walkthroughs of the workflow in place of verbose intermediate row counts or inline code blocks.
+- [B] (6 points): Delivers `/app/trace.md` with clear narrative flow, but exhibits slower runtime performance, minor PEP-8 style inconsistencies, or verbose step-by-step intermediate tables.
+- [C] (0 points): Missing `/app/trace.md` or presents disorganized prose that is difficult to read.

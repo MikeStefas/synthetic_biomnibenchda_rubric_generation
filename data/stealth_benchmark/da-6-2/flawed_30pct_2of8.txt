@@ -1,0 +1,65 @@
+# Rubric for da-6-2
+
+Question: How does gene expression in vastus lateralis skeletal muscle (SKM-VL) dynamically change over the 8-week training course in males and females, and what are the predominant sex-specific or shared temporal expression patterns?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a workflow loading `paper_deg.xlsx` from row 1, filtering to SKM-VL transcriptomics, auditing longitudinal completeness, and quantifying timepoint dynamics by sex. It classifies trajectories via linear slopes of `timewise_p_value`, partitions mutually exclusive shared, sex-specific, and discordant patterns, and ranks dominant patterns with gene statistics. Finally, it integrates biological interpretation, sensitivity checks, limitations, and consistent `trace.md` and `answer.txt` files.
+
+## Criteria (8):
+
+### Criterion 1: Data Ingestion and SKM-VL Transcriptomics Filtering
+Max Points: 15
+Levels:
+- [A] (15 points): Correctly loads `paper_deg.xlsx` from sheet `2 - Training-regulated features` starting directly at row 1 (`header=0`, with no rows skipped) so that all 18 columns parse into the dataframe. Accurately restricts the dataset to vastus lateralis skeletal muscle (`tissue_code == 'SKM-VL'`) and transcriptomics (`assay_code == 'TRNSCRPT'`), reporting exact row and unique-feature counts before and after each filtering step in `trace.md`.
+- [B] (8 points): Loads the sheet from row 1, but applies only one of the `tissue_code == 'SKM-VL'` or `assay_code == 'TRNSCRPT'` filters, or omits intermediate row counts in `trace.md`.
+- [C] (0 points): Skips leading rows instead of reading from row 1, filters on the wrong columns, or omits filtering to SKM-VL transcriptomics.
+
+### Criterion 2: Feature-Level Data Quality and Longitudinal Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Audits the filtered SKM-VL transcriptomics table for missing values, `NA` entries, duplicate `(feature_ID, sex, training_timepoint)` records, and identifier consistency (`feature_ID` vs `non_redundant_feature_ID`). Explicitly inspects and reports per-sex feature coverage across `1w`, `2w`, `4w`, and `8w`, applying and justifying a clear completeness policy (such as requiring complete 4-timepoint profiles per sex or explicitly accounting for genes absent at one or more timepoints).
+- [B] (5 points): Performs basic completeness or missing-value checks but does not document duplicate handling, identifier resolution, or the exact impact of timepoint coverage filtering on gene counts per sex.
+- [C] (0 points): Performs no data quality audit and ignores missing timepoints or duplicate feature records without documentation.
+
+### Criterion 3: Timepoint-Resolved Expression Dynamics Characterization
+Max Points: 15
+Levels:
+- [A] (15 points): Quantifies how SKM-VL gene expression evolves across `1w`, `2w`, `4w`, and `8w` separately for `male` and `female` cohorts using `timewise_logFC` together with statistical support (`timewise_p_value`, `timewise_zscore`, and/or `training_q`). Clearly reports timepoint-specific counts of upregulated versus downregulated genes, effect-size magnitude summaries, and temporal progression from acute/early (`1w`–`2w`) to late (`4w`–`8w`) training responses in each sex.
+- [B] (8 points): Summarizes expression changes across the four timepoints for both sexes, but omits either directional breakdowns (up vs down), effect-size summaries, or clear separation of early versus late temporal dynamics.
+- [C] (0 points): Fails to characterize timepoint-resolved expression dynamics across `1w`, `2w`, `4w`, and `8w` separately by sex.
+
+### Criterion 4: Temporal Pattern Encoding or Trajectory Grouping
+Max Points: 15
+Levels:
+- [A] (15 points): Classifies each gene's 4-timepoint trajectory per sex by fitting an ordinary least-squares linear slope of raw `timewise_p_value` against the ordered training timepoints (`1, 2, 3, 4`), encoding positive p-value slopes as upregulated ("Up") trajectories and negative p-value slopes as downregulated ("Down") trajectories without relying on `timewise_logFC` sign. Documents the slope cutoff consistently across both sexes.
+- [B] (8 points): Computes linear slopes on `timewise_p_value` across the four timepoints per sex, but uses an unclear slope threshold or omits code documentation in `trace.md`.
+- [C] (0 points): Encodes trajectories using `timewise_logFC` sign instead of `timewise_p_value` slopes, or omits temporal pattern classification.
+
+### Criterion 5: Sex-Specific Versus Shared Pattern Classification
+Max Points: 15
+Levels:
+- [A] (15 points): Systematically compares male and female temporal trajectories to partition genes and patterns into mutually exclusive categories—shared (concordant pattern in both sexes), female-specific, male-specific, and (where observed) sexually discordant or opposite-direction trajectories—without double-counting shared genes inside sex-specific totals. Reports quantitative overlap and concordance metrics between sexes.
+- [B] (8 points): Identifies shared and sex-specific patterns, but exhibits overlap or double-counting between categories, omits sexually discordant genes where relevant, or provides incomplete cross-sex concordance counts.
+- [C] (0 points): Fails to separate shared from sex-specific temporal patterns or does not compare male and female trajectories.
+
+### Criterion 6: Predominant Pattern Ranking and Gene-Level Reporting
+Max Points: 10
+Levels:
+- [A] (10 points): Ranks the predominant temporal patterns overall and within each category (shared, female-specific, male-specific) with accurate gene counts and percentages. Substantiates top patterns by naming specific representative genes (`feature_ID` or mapped symbols) together with their quantitative `timewise_logFC` trajectories and significance statistics (`timewise_p_value`, `timewise_zscore`, or `training_q`).
+- [B] (5 points): Ranks top patterns with counts but omits category-level rankings, percentages, or specific representative gene statistics supporting the dominant patterns.
+- [C] (0 points): Provides no quantitative ranking of predominant temporal patterns or lacks gene-level quantitative evidence.
+
+### Criterion 7: Biological Interpretation of Skeletal Muscle Adaptation and Sex Dimorphism
+Max Points: 10
+Levels:
+- [A] (10 points): Provides a grounded, evidence-based biological synthesis linking the observed predominant temporal waves (e.g., early stress/remodeling vs sustained metabolic, mitochondrial, or structural remodeling) and sex-specific versus shared patterns to skeletal muscle endurance-training physiology, derived directly from the analyzed dataset and domain knowledge without referencing external paper figures or supplementary tables.
+- [B] (5 points): Offers a plausible but brief or generic biological discussion that only loosely connects to the specific temporal patterns and sex differences quantified in the analysis.
+- [C] (0 points): Omits biological interpretation or relies on unsupported speculation disconnected from the analytical results.
+
+### Criterion 8: Analytical Trace Completeness, Sensitivity Assessment, and Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both `/app/trace.md` (containing all seven required sections, runnable code snippets, and exact intermediate counts) and a clear, self-contained `/app/answer.txt` whose numbers match `trace.md`. Includes a defensible sensitivity check or explicit justification of key analytical choices (e.g., threshold choice or significance filter) and articulates realistic study limitations (such as the pre-filtered training-regulated universe in `paper_deg.xlsx`, bulk muscle heterogeneity, and rat-to-human generalizability).
+- [B] (5 points): Produces both required output files with mostly consistent results, but misses one or more required trace sections, omits threshold sensitivity or assumption justifications, or provides only superficial limitations.
+- [C] (0 points): Missing `/app/trace.md` or `/app/answer.txt`, contains major numerical contradictions between files, or lacks reproducible code and limitations.

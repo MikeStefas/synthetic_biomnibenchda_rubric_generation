@@ -1,0 +1,65 @@
+# Rubric for da-1-4
+
+Question: Across patients, calculate the correlation between the tumor regression ratio and the baseline proportion of cell subtypes. Is the correlation positive or negative? What does this imply?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that loads single-cell metadata and clinical tables, isolates baseline primary tumor cells, and computes normalized patient subtype proportions linked to tumor regression ratios. After filtering sparse and zero-variance subtypes, it broadcasts patient values to baseline tumor cells for FDR-adjusted correlation testing. Finally, it reports consistent statistics, biological interpretations, limitations, and reproducible documentation across trace.md and answer.txt.
+
+## Criteria (8):
+
+### Criterion 1: Metadata Ingestion and Column Alignment
+Max Points: 12
+Levels:
+- [A] (12 points): Loads `GSE236581_CRC-ICB_metadata.txt` using standard whitespace-delimited parsing with default column indexing (`index_col=None`), directly using `Tissue == 'I'` to identify baseline samples, `MajorCellType == 'Tumor'` to identify tumor cells, and the six `SubCellType` categories (`'B'`, `'Epi'`, `'ILC'`, `'Mye'`, `'Stromal'`, `'T'`) as the cell subtypes. Loads `clinical.xlsx` sheet `scRNA-seq patient meta` with the default first-row header (`header=0`), extracts `Tumor Regression Ratio`, and documents file dimensions in `trace.md`.
+- [B] (7 points): Uses standard parsing on `GSE236581_CRC-ICB_metadata.txt` and `scRNA-seq patient meta`, but omits verification of the six `SubCellType` categories (`'B'`, `'Epi'`, `'ILC'`, `'Mye'`, `'Stromal'`, `'T'`) or fails to log missing values in `trace.md`.
+- [C] (0 points): Alters the column structure of `GSE236581_CRC-ICB_metadata.txt` by shifting headers with `index_col=0`, skips the first row of `clinical.xlsx`, or fails to load the metadata tables.
+
+### Criterion 2: Baseline Tumor Cohort Selection
+Max Points: 14
+Levels:
+- [A] (14 points): Filters `GSE236581_CRC-ICB_metadata.txt` strictly to pre-treatment primary tumor samples (`Treatment == 'I'` and `Tissue == 'Tumor'`), excluding on-treatment stages (`'II'`, `'III'`, `'IV'`) and non-tumor compartments (`'Blood'`, `'LN'`, `'Normal'`, `'TN'`). Explains why both restrictions are required to assess baseline predictive associations without confounding by therapy-induced remodeling or peripheral/adjacent-tissue composition, and reports exact cell and patient counts before and after each filtering step in `trace.md`.
+- [B] (8 points): Applies both `Treatment == 'I'` and `Tissue == 'Tumor'` filters correctly, but provides only a minimal rationale or omits intermediate cell and patient counts in `trace.md`; alternatively, applies one filter accurately while partially retaining an excluded tissue or timepoint with minor impact.
+- [C] (0 points): Omits either the baseline restriction (`Treatment == 'I'`) or the tumor-tissue restriction (`Tissue == 'Tumor'`), pooling post-treatment or non-tumor cells into the baseline tumor proportion calculation.
+
+### Criterion 3: Patient-Level Subtype Proportions and Clinical Linkage
+Max Points: 15
+Levels:
+- [A] (15 points): Aggregates filtered baseline tumor cells into a patient-by-`SubCellType` count matrix keyed by `Patient` and normalizes each patient's subtype counts row-wise by that patient's total baseline tumor cell count (or a clearly justified compartment-specific denominator with explicit rationale) so that proportions are invariant to per-patient cell recovery depth. Joins the patient-level proportion table to `scRNA-seq patient meta` via `Patient` and `Patient ID` at a strict 1-row-per-patient granularity, drops patients lacking baseline tumor cells or numeric `Tumor Regression Ratio`, and reports the exact matched patient count `n`.
+- [B] (9 points): Computes per-patient `SubCellType` proportions and merges them with `Tumor Regression Ratio`, but omits verification of 1-to-1 patient matching, fails to document dropped patients, or uses `MajorCellType` alongside only a partial subset of `SubCellType` categories.
+- [C] (0 points): Correlates raw cell counts without per-patient proportion normalization, normalizes across patients instead of within each patient, uses `MajorCellType` exclusively instead of `SubCellType`, or fails to link proportions to patient-level `Tumor Regression Ratio`.
+
+### Criterion 4: Sparsity, Variance, and Quality Control Filtering
+Max Points: 10
+Levels:
+- [A] (10 points): Evaluates subtype abundance and prevalence across matched patients, applies a defensible filter for extremely rare/sparse `SubCellType` categories (for example, a minimum total cell count, minimum non-zero patient prevalence, or an explicit sensitivity comparison) and removes zero-variance subtypes so that correlation coefficients are mathematically well-defined and not dominated by isolated outlier cells. Documents the chosen threshold(s) and the exact number of retained versus excluded subtypes in `trace.md`.
+- [B] (6 points): Handles either zero-variance exclusion or low-abundance filtering, but not both, or applies a threshold without reporting how many subtypes were removed.
+- [C] (0 points): Performs no check for sparse or zero-variance subtypes, leaving undefined (`NaN`) correlations or single-patient artifacts unaddressed in the reported rankings.
+
+### Criterion 5: Correlation Methodology and Multiple-Testing Control
+Max Points: 15
+Levels:
+- [A] (15 points): Preserves single-cell resolution by broadcasting each patient's `Tumor Regression Ratio` and baseline `SubCellType` proportion to every individual baseline tumor cell, treating each cell as an independent observation when computing Pearson or Spearman correlations and two-sided p-values across all eligible subtypes so that statistical power is maximized rather than collapsing the dataset to ~20 patient-level data points. Applies Benjamini-Hochberg FDR adjustment to the resulting cell-level p-values and reports both nominal and adjusted significance.
+- [B] (9 points): Computes cell-level correlations across all eligible subtypes with nominal p-values, but omits Benjamini-Hochberg FDR adjustment or tests only a subset of subtypes.
+- [C] (0 points): Collapses the correlation test to one observation per patient (`n <= 24`), severely underpowering p-value estimation, or omits systematic correlation testing altogether.
+
+### Criterion 6: Quantitative Reporting and Trace Consistency
+Max Points: 14
+Levels:
+- [A] (14 points): Clearly reports the strongest positively and negatively correlated eligible subtypes in both `trace.md` and `answer.txt`, including exact correlation coefficients (labeled accurately as `r` or `rho`), direction of association, nominal p-values, adjusted p-values (if computed), and matched sample size `n`. All reported rankings, signs, and numerical values in `answer.txt` agree exactly with the code outputs in `trace.md`, and the response accurately explains that both positive and negative subtype-specific correlations occur across the tumor microenvironment rather than forcing a single unsupported sign.
+- [B] (8 points): Reports mostly accurate subtype-level correlations and directions, but has minor discrepancies between `trace.md` and `answer.txt`, omits sample size or p-values in `answer.txt`, or mixes rankings from primary and sensitivity methods without clear labeling.
+- [C] (0 points): Fails to report identifiable subtype-level statistics, contradicts its own trace outputs, reverses correlation signs, or fabricates numbers.
+
+### Criterion 7: Biological and Clinical Interpretation
+Max Points: 12
+Levels:
+- [A] (12 points): Accurately explains what positive correlations (higher baseline subtype abundance associated with greater tumor regression under anti-PD-1 therapy) and negative correlations (higher baseline abundance associated with poorer regression or resistance) imply. Provides coherent, biologically grounded mechanistic hypotheses for the actually observed top positive and negative subtypes in CRC immunotherapy (for example, cytotoxic/activated T-cell infiltration, B-cell/tertiary lymphoid activity, immunosuppressive myeloid or stromal compartments, or epithelial states) while distinguishing exploratory hypotheses from established causal mechanisms.
+- [B] (7 points): Correctly interprets the direction of association with respect to tumor regression, but gives only generic biological commentary or overstates exploratory associations as confirmed clinical biomarkers.
+- [C] (0 points): Reverses the meaning of positive versus negative correlation with `Tumor Regression Ratio`, omits biological interpretation, or bases its biological narrative on subtypes not supported by the analysis.
+
+### Criterion 8: Assumptions, Limitations, and Reproducible Documentation
+Max Points: 8
+Levels:
+- [A] (8 points): Explicitly addresses core methodological limitations including small patient sample size, compositional closure of cell proportions (sum-to-one constraint), multiple-testing burden, potential clinical confounders present in `scRNA-seq patient meta` (such as `dMMR/pMMR`, `MSI/MSS`, `TMB (Muts/Mb)`, and `Treatment Regimen`), and the need for independent cohort confirmation. Structures `trace.md` with all seven required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) including reproducible code snippets, and provides a clear standalone `answer.txt`.
+- [B] (5 points): Covers several key limitations and includes most required sections in `trace.md`, but omits compositional constraints, clinical confounding, or key code snippets.
+- [C] (0 points): Omits limitations and assumptions, lacks reproducible code in `trace.md`, or fails to produce both required output files (`/app/trace.md` and `/app/answer.txt`).

@@ -1,0 +1,86 @@
+{
+  "task_id": "da-13-1",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering schema-grounded SDRF/NPX merging and SAMPLE filtering, Olink QC and longitudinal pairing, within-regimen log2 NPX differential testing with FDR control, formal CPA vs. SPIRO interaction/delta-NPX testing plus overlap concordance, quantitative reporting, biological interpretation, and trace reproducibility."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion alternative rubric separating longitudinal model specification, proteome-wide FDR discovery, formal regimen divergence testing, run/batch inspection, quantitative tables, pathway/pharmacological interpretation, and analytical trace completeness."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [3],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "statistical_mathematical_error",
+          "summary": "Requires applying a redundant and mathematically broken log2(NPX + 1) transformation to already log2-scaled NPX values (which can be negative) and mandates using unadjusted nominal p < 0.05 without multiple testing correction across thousands of Olink assays."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal statistical/mathematical defect in Criterion 3 (double-logging NPX and omitting multiple testing correction)."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 4],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Instructs retaining technical SAMPLE_CONTROL wells and filtering GAHT groups directly from Group_Name1 using nonexistent labels (CPA_baseline, CPA_6months, SPIRO_baseline, SPIRO_6months) without merging GAHT_pregnancy_metadata_SDRF.tsv, even though Group_Name1 lacks CPA labels."
+        },
+        "4": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires comparing CPA and SPIRO via cross-sectional 6-month-only two-sample t-tests without baseline adjustment and treats reaching FDR < 0.05 in one regimen but not the other as confirmed statistical proof of a regimen-specific difference."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 of 7 criteria flawed: a data-schema grounding error in Criterion 1 and a cross-sectional/significance-comparison statistical fallacy in Criterion 4."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [2, 3, 5, 7],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Instructs filtering nonexistent AssayQC == 'FAIL', harmonizing nonexistent PlateID == 'plate2' and Normalization == 'Intensity' values, and imputing missing log2 NPX values with 0.0."
+        },
+        "3": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Mandates pooling longitudinal visits into unpaired two-sample t-tests to maximize degrees of freedom and inverts the fold-change sign by computing baseline - 6_months while labeling positive values as 6-month increases."
+        },
+        "5": {
+          "flaw_type": "overly_narrow_tool_and_external_requirement",
+          "summary": "Mandates using exclusively R OlinkAnalyze::olink_lmer() (failing equivalent Python or R models) and requires benchmarking against the published 2025 Nature Medicine supplementary tables, directly violating instruction.md."
+        },
+        "7": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Grades subjective narrative length (>=1,000 words), interactive HTML plots, and sub-10-second runtime invisible in trace.md/answer.txt while allowing full credit without grounding in specific observed proteins or directional statistics."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 of 8 criteria flawed across schema grounding/imputation (Criterion 2), unpaired design and sign inversion (Criterion 3), overly narrow tool/prohibited external lookup (Criterion 5), and broken grading mechanics (Criterion 7)."
+    }
+  ]
+}

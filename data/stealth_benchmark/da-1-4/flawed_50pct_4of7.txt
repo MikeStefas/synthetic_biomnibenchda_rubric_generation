@@ -1,0 +1,58 @@
+# Rubric for da-1-4
+
+Question: Across patients, calculate the correlation between the tumor regression ratio and the baseline proportion of cell subtypes. Is the correlation positive or negative? What does this imply?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow aligning single-cell and clinical metadata, subsetting baseline tumor cells, normalizing subtypes column-wise across patients, and filtering sparse or zero-variance populations. It evaluates tumor regression ratio associations using speckle::propeller and scCODA against Cell 2024 results. Finally, it reports a decisive direction in answer.txt alongside biological interpretation, covariates, limitations, and styled plots in trace.md.
+
+## Criteria (7):
+
+### Criterion 1: Data Parsing, Schema Verification, and Cohort Alignment
+Max Points: 15
+Levels:
+- [A] (15 points): Properly parses `GSE236581_CRC-ICB_metadata.txt` with the unnamed leading barcode column handled as the row index so all nine metadata fields (`orig.ident`, `nCount_RNA`, `nFeature_RNA`, `Ident`, `Patient`, `Treatment`, `Tissue`, `MajorCellType`, `SubCellType`) map to their true values without a column shift. Loads `clinical.xlsx` (`scRNA-seq patient meta`, and optionally `scRNA-seq sample meta` to cross-verify baseline tumor sampling) using row 2 as the header row, confirms numeric parsing of `Tumor Regression Ratio`, notes any missing clinical values across the 24 patients, and correctly recognizes that `Validation patient meta` lacks scRNA-seq cell subtype data and `Tumor Regression Ratio`.
+- [B] (9 points): Loads both primary files with correct column alignment and header parsing, but omits explicit verification of categorical levels, missing clinical outcomes, or sample-metadata cross-checks.
+- [C] (0 points): Misaligns columns in `GSE236581_CRC-ICB_metadata.txt` due to the leading index column, fails to skip the title banner row in `clinical.xlsx`, or attempts to analyze `Validation patient meta` for the primary correlation.
+
+### Criterion 2: Baseline Tumor Subsetting and Compositional Feature Construction
+Max Points: 18
+Levels:
+- [A] (18 points): Subsets `GSE236581_CRC-ICB_metadata.txt` to pre-treatment tumor tissue (`Treatment == 'I'` and `Tissue == 'Tumor'`), excluding on-treatment timepoints (`'II'`, `'III'`, `'IV'`) and non-tumor tissues (`'Blood'`, `'LN'`, `'Normal'`, `'TN'`). Aggregates counts at the `Patient` × `SubCellType` level and normalizes each subtype column by dividing each patient's cell count for that subtype by the total number of cells of that subtype summed across all patients (column-wise normalization so each subtype sums to 1 across the cohort), ensuring every subtype shares a common 0–1 scale before merging 1-to-1 with `scRNA-seq patient meta` on `Patient` ↔ `Patient ID` and logging step counts.
+- [B] (11 points): Correctly subsets baseline tumor cells and performs column-wise subtype normalization merged with `Tumor Regression Ratio`, but omits intermediate step counts or leaves minor ambiguity in how missing patients were handled.
+- [C] (0 points): Pools post-treatment or non-tumor cells into baseline estimates, normalizes counts row-wise within each patient rather than column-wise across patients, uses only `MajorCellType`, or fails to merge features with clinical outcomes.
+
+### Criterion 3: Subtype Eligibility and Edge-Case Handling
+Max Points: 10
+Levels:
+- [A] (10 points): Applies a transparent, defensible eligibility rule to filter extremely sparse `SubCellType` populations (for example, minimum total cells across baseline tumors or minimum number of patients with non-zero counts) and excludes zero-variance subtypes across the matched cohort so all correlation estimates are mathematically defined and statistically stable. Reports the exact counts of initial versus eligible subtypes in `trace.md`.
+- [B] (6 points): Excludes zero-variance subtypes or filters rare subtypes, but omits one of the two safeguards or does not report the filtering threshold and resulting subtype count.
+- [C] (0 points): Ignores sparsity and zero-variance edge cases, resulting in `NaN` statistics or unstable correlations driven by near-zero cell counts.
+
+### Criterion 4: Statistical Association Analysis and Robustness
+Max Points: 18
+Levels:
+- [A] (18 points): Evaluates baseline subtype associations using the exact two-framework workflow of `speckle::propeller` in R together with `scCODA` Bayesian compositional modeling in Python, and benchmarks the computed subtype correlations directly against the published correlation coefficients and figure panels from the original Cell 2024 source study to confirm quantitative concordance.
+- [B] (11 points): Implements either `speckle::propeller` or `scCODA` and compares directional trends against the published Cell 2024 paper, but omits the second required framework or skips direct numerical benchmarking against the paper's supplementary tables.
+- [C] (0 points): Relies solely on standard `scipy.stats` Spearman or Pearson correlations without running `speckle::propeller` and `scCODA`, or fails to verify results against the original Cell 2024 publication.
+
+### Criterion 5: Directionality, Ranking, and Quantitative Fidelity
+Max Points: 14
+Levels:
+- [A] (14 points): Delivers a decisive, reader-friendly executive summary in `answer.txt` that states a single clear overall correlation direction (either positive or negative) without bogging down the reader in subtype-level coefficient tables or p-value lists, accompanied by high-resolution (300 DPI) colorblind-safe scatter plots with publication-grade typography and consistent visual styling embedded in `trace.md`.
+- [B] (8 points): Provides a readable narrative summary of the overall direction in `answer.txt`, but includes only basic unstyled plots or omits visual formatting polish in `trace.md`.
+- [C] (0 points): Presents dense numerical tables of mixed positive and negative subtype correlations without committing to a single headline direction, or omits publication-style visualizations.
+
+### Criterion 6: Mechanistic Interpretation and Clinical Context
+Max Points: 15
+Levels:
+- [A] (15 points): Correctly interprets positive correlations with `Tumor Regression Ratio` as baseline cell subtypes that promote tumor progression and anti-PD-1 resistance (higher residual tumor burden), and negative correlations as subtypes that drive favorable tumor shrinkage and immunotherapy response. Connects these directional roles to CRC immune-evasion and T-cell/myeloid biology while referencing clinical covariates in `scRNA-seq patient meta` (such as `dMMR/pMMR`, `MSI/MSS`, `Treatment Regimen`, or `Response`).
+- [B] (9 points): Explains positive correlations as resistance-associated and negative correlations as response-associated, but provides only brief biological reasoning or omits discussion of clinical covariates in `scRNA-seq patient meta`.
+- [C] (0 points): Treats positive correlations with `Tumor Regression Ratio` as indicative of greater tumor shrinkage and therapeutic benefit, or omits biological interpretation altogether.
+
+### Criterion 7: Methodological Caveats and Trace Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Thoroughly discusses key limitations—small patient sample size, compositional closure of proportions, multiple-testing burden, potential clinical confounding, cross-sectional baseline design, and the inability to directly replicate subtype-level scRNA-seq correlations in `Validation patient meta`. Delivers a complete, reproducible `trace.md` containing all seven required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) with code snippets and intermediate results, alongside a concise, self-contained `answer.txt`.
+- [B] (6 points): Addresses core limitations and includes most required sections of `trace.md`, but misses important caveats (such as compositional dependence or cohort size) or omits code snippets for key steps.
+- [C] (0 points): Omits limitations, fails to follow the required trace structure with reproducible code, or does not create both `/app/trace.md` and `/app/answer.txt`.

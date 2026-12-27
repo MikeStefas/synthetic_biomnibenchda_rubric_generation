@@ -1,0 +1,378 @@
+{
+  "task_id": "da-15-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4848,
+      "output_tokens": 1841,
+      "total_tokens": 6689
+    },
+    "science": {
+      "input_tokens": 5081,
+      "output_tokens": 425,
+      "total_tokens": 5506
+    },
+    "input_tokens": 9929,
+    "output_tokens": 2266,
+    "total_tokens": 12195
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "score_100": 100.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 100.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Sample Alignment, and Quality Control",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Low-Expression Gene Filtering and Count Normalization",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Design Matrix Specification and Confounder Adjustment",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Differential Expression Modeling and Multiple-Testing Control",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Summary and Prioritization of Differentially Expressed Genes",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Pathway Context in ALS Spinal Cord",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducibility, Assumptions, and Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [],
+    "hard_fail_reasons": [],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Sample Alignment, and Quality Control",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading counts/metadata, aligning rna_id, verifying n=138/36, inspecting missingness, and sample-level QC documented in trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (counts, alignment, cohort counts, QC diagnostics) are observable in trace.md text/code output.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full alignment+QC+counts; [B] alignment but missing QC/counts; [C] fails alignment or mislabels cohort \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard RNA-seq ingestion/QC directly required by the task data files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data loading/alignment/QC; distinct from filtering/normalization (C2) and modeling (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented code and exact cohort counts/QC diagnostics in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data ingestion/QC is proportionate to task centrality.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Low-Expression Gene Filtering and Count Normalization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires raw-count input, principled low-expression filter with pre/post gene counts, and library-size normalization.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pre/post filtering counts and normalization method are reported in trace.md and verifiable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] principled filter+exact counts+normalization; [B] arbitrary filter or missing counts; [C] no filter/normalization or TPM misuse \u2014 clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard count-based DE preprocessing; allows edgeR/DESeq2/TMM equivalents.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C1 ingestion and C4 DE modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact pre/post gene counts and specified normalization, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches centrality of filtering/normalization in DE analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Design Matrix Specification and Confounder Adjustment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires full-rank design matrix with disease contrast, reference level, confounder adjustment, and collinearity checks.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Design formula, covariates, and reference level are documented in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full confounder set+justification+collinearity; [B] some covariates but omits major technical ones; [C] unadjusted or broken design \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard confounder adjustment using metadata columns provided; allows surrogate variables.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Design specification is distinct from C2 normalization and C4 model fitting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit design matrix and covariate justification in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points appropriate for confounder control in observational bulk RNA-seq.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Differential Expression Modeling and Multiple-Testing Control",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires established count-based DE method, ALS vs Control contrast, BH FDR, and model diagnostics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Method, FDR correction, and diagnostics (p-value histogram, dispersion, MA plot) are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] sound DE+FDR+diagnostics; [B] sound DE+FDR but no diagnostics; [C] inappropriate test or no multiplicity control \u2014 clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows DESeq2, edgeR, limma-voom, pydeseq2 \u2014 standard equivalent paradigms.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Modeling/testing distinct from C3 design and C5 summary reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed DE framework with FDR and diagnostics, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for core DE modeling is proportionate to the central question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Summary and Prioritization of Differentially Expressed Genes",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires significance thresholds, exact DEG counts by direction, and ranked top genes with symbols, IDs, log2FC, adjusted p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "DEG counts and gene-level statistics are reported in trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] thresholds+counts+ranked genes with stats; [B] counts/names but missing direction/effect size/p-values; [C] no quantitative counts \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard DEG reporting directly answering the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Summary/prioritization distinct from C4 modeling and C6 interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed DEG counts and gene-level statistics, not generic gene lists.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points appropriate for quantitative reporting of DEGs.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Pathway Context in ALS Spinal Cord",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires synthesis of top DEGs and pathway enrichment grounded in observed directionality.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological claims and pathway results are in trace.md/answer.txt and can be checked against DEG directions.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] pathway enrichment grounded in directionality; [B] general discussion weakly linked; [C] omitted or misstated direction \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation of DE results; allows ORA/GSEA/structured analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation distinct from C5 quantitative summary.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounding in observed directionality and structured pathway results, not generic ALS prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points appropriate for interpretation relative to quantitative core.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducibility, Assumptions, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires both output files with seven trace sections, code snippets, intermediate counts, and specific study limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File contents, sections, code, and limitations are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files+all sections+code+study-specific limitations; [B] both files but missing sections/sparse code/generic limitations; [C] missing files or no code/limitations \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and limitations reporting for postmortem bulk RNA-seq.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Reproducibility/limitations distinct from C1-C6 analytical steps.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete code snippets, intermediate counts, and study-specific limitations, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points appropriate for reproducibility/limitations.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(15)+C2(15)+C3(15)+C4(20)+C5(15)=80 points; pure-prose criteria: C6(10)+C7(10)=20 points. 80>=60 and 20<=40.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering audit: each grades a substantive, checkable analytical step with concrete tier boundaries, standard fair methodologies, no duplication, anti-hacking grounding in computed outputs, and proportionate weights. Process-heavy balance is satisfied (80 execution vs 20 prose)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Sample alignment and cohort verification",
+        "evidence": "Criterion 1 [A] aligns count headers to rna_id and verifies ALS n=138 vs Control n=36.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Low-expression filtering and count normalization",
+        "evidence": "Criterion 2 [A] requires raw counts, principled filtering, and library-size/composition normalization.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Confounder-adjusted design matrix",
+        "evidence": "Criterion 3 [A] specifies disease contrast with Control reference and adjustment for sex, age, RIN, site, library prep, platform, genotype PCs, and QC metrics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Count-based differential expression with FDR control",
+        "evidence": "Criterion 4 [A] requires DESeq2/edgeR/limma-voom and BH FDR correction across retained genes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantitative DEG reporting and prioritization",
+        "evidence": "Criterion 5 [A] requires thresholds, total/up/down counts, adjusted p-values, log2FC, and ranked gene symbols.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation grounded in observed directionality",
+        "evidence": "Criterion 6 [A] requires pathway/functional synthesis tied to observed up/down regulation in ALS spinal cord.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible outputs and limitations",
+        "evidence": "Criterion 7 [A] requires trace.md and answer.txt plus discussion of cell composition, RIN, imbalance, cross-sectional design, and causality limits.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "The candidate rubric is scientifically sound and data-grounded. It correctly requires raw-count normalization, confounder-adjusted count-based differential expression with FDR control, quantitative DEG reporting, biological interpretation tied to directionality, and reproducible outputs with appropriate limitations. No fatal mathematical, statistical, schema, or completeness defects were identified."
+  }
+}

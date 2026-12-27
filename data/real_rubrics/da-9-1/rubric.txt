@@ -1,0 +1,74 @@
+# Rubric for DA-9-1: Baseline Circulating T Cell Biomarkers of Survival in Nivo/Chemo
+
+Question: For patients receiving nivo/chemo (anti-PD-1 + chemotherapy), what circulating T cell populations at baseline could serve as associative biomarkers for 1-year overall survival? (Perform survival analysis stratifying patients by median frequencies of circulating T cell subsets. Report the cell populations with significant log-rank p-values and describe their phenotypic markers. Explain how these T cell features align with the mechanism of PD-1 blockade.)
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a complete survival biomarker discovery workflow using baseline CyTOF data. The workflow requires: (1) loading 3 CSV files — clinical (108x29), CyTOF cell populations in long format (1633x3), metadata (509x4), (2) pivoting CyTOF from long to wide format (263 samples x 17 columns including 16 cell populations), (3) merging with metadata on sample.id, then filtering to baseline (C1D1), nivo/chemo arm (Actual Arm == A1), and %leukocytes measurement scale (ms == "Blood: CyTOF %leuk"), (4) merging with clinical data on Deidentified.ID yielding 27 patients (16 events, 11 censored), (5) selecting 5 T-cell features by keyword filtering, (6) performing median-split KM + log-rank for each feature, (7) identifying 4 significant features at p<0.05: NKT cells (p=0.009), Tbet+ T cells (p=0.011), Tbet+ TCRgd+ T cells (p=0.025), Ki-67+ T cells (p=0.027). HLA-DR+ T cells is NOT significant (p=0.078).
+
+## Criteria (6):
+
+### Criterion 1: Data Loading and Reshaping
+Description: Evaluates correct loading of all required datasets and pivoting CyTOF from long to wide format.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): (1) Loads all three CSV files: PICI0002_ph2_clinical.csv (108x29 with survival and treatment arm columns), NatureMed_CyTOF_select_cell_populations.csv (1633x3 in long format with sample.id, value, paper.name), NatureMed_CyTOF_metadata.csv (509x4 with Deidentified.ID, sample.id, ms, timepoint.id). (2) Pivots CyTOF from long to wide format using paper.name as columns (263 samples x 17 columns including 16 cell populations). (3) Merges CyTOF wide with metadata on sample.id to add patient ID, measurement scale, and timepoint. (4) Confirms survival columns present: clinical.observation.os (time in days) and clinical.observation.os.event (True/False).
+- [B] (8 points): Loads datasets and performs merging but doesn't pivot CyTOF to wide, or merge keys are approximately correct with minor issues, or doesn't verify dataset dimensions.
+- [C] (0 points): Uses wrong datasets, fails to load required files, or fundamentally wrong data structure.
+
+
+### Criterion 2: Cohort Filtering and Preparation
+Description: Evaluates correct filtering to baseline, nivo/chemo arm, %leukocytes scale, and final cohort assembly.
+
+Max Points: 10
+
+Levels:
+- [A] (10 points): (1) Filters to baseline timepoint (timepoint.id == "C1D1"). (2) Filters to measurement scale (ms == "Blood: CyTOF %leuk"). (3) Filters clinical data to nivo/chemo arm using Actual Arm == "A1" (not the "Arm" column). (4) Inner merges filtered CyTOF with filtered clinical on Deidentified.ID, yielding 27 patients with 16 OS events and 11 censored.
+- [B] (5 points): Filters to correct arm and baseline but with issues: uses "Arm" instead of "Actual Arm", doesn't filter to single measurement scale (mixes %leukocytes and %parent), or has residual patient duplication.
+- [C] (0 points): Uses wrong treatment arm, includes non-baseline samples, or fundamentally wrong cohort preparation.
+
+
+### Criterion 3: T Cell Feature Selection
+Description: Evaluates selection of appropriate T-cell features from the CyTOF dataset for survival analysis.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Identifies the 5 T-cell-related features from the 16 available cell populations in the CyTOF dataset: HLA-DR+ T cells (% of leukocytes), Ki-67+ T cells (% of CD3+ cells), NKT cells (% of leukocytes), Tbet+ T cells (% of CD3+ cells), Tbet+ TCRgd+ T cells (% of TCRgd T cells). Documents the selection method (e.g., keyword filtering for "T cell"/"T cells" in paper.name column). Notes that the dataset contains 16 total cell populations including non-T-cell types (B cells, DCs, MDSCs, plasmablasts) that are excluded.
+- [B] (8 points): Selects most T-cell features but misses one or includes non-T-cell populations, or selection method unclear. Tests a reasonable set of T-cell-related features.
+- [C] (0 points): Tests predominantly non-T-cell populations, selects fewer than 3 T-cell features, or no systematic feature selection.
+
+
+### Criterion 4: Survival Analysis Methodology
+Description: Evaluates correct implementation of median-based stratification and log-rank testing.
+
+Max Points: 20
+
+Levels:
+- [A] (20 points): (1) Implements median-based stratification for each T-cell feature (high >= median vs low < median). (2) Drops patients with missing values for each feature before computing median and splitting. (3) Fits Kaplan-Meier survival curves for each stratified feature using OS time and OS event. (4) Applies log-rank test to compare high vs low groups for each feature. (5) Records log-rank p-values for all tested features. (6) Uses p < 0.05 significance threshold. (7) Handles censored data appropriately via lifelines or equivalent survival analysis library. (8) Reports sample sizes per group (n_high, n_low — expected 14/13 for all features).
+- [B] (10 points): Performs survival analysis but with issues: incorrect stratification (arbitrary cutoffs instead of median), doesn't drop NAs before splitting, incorrect log-rank test application, or doesn't report sample sizes per group.
+- [C] (0 points): Uses inappropriate statistical approach (t-test, correlation instead of log-rank), does not stratify patients, or does not implement survival analysis.
+
+
+### Criterion 5: Results Accuracy and Reporting
+Description: Evaluates correctness and completeness of the identified significant T-cell populations with exact p-values.
+
+Max Points: 25
+
+Levels:
+- [A] (25 points): Correctly identifies all 4 T-cell populations with significant survival associations (p < 0.05): (1) NKT cells (% of leukocytes): p = 0.009, median = 0.016; (2) Tbet+ T cells (% of CD3+ cells): p = 0.011, median = 0.179; (3) Tbet+ TCRgd+ T cells (% of TCRgd T cells): p = 0.025, median = 0.792; (4) Ki-67+ T cells (% of CD3+ cells): p = 0.027, median = 0.950. Reports that HLA-DR+ T cells is NOT significant (p = 0.078). Presents results with feature names, p-values, and group sizes in a structured format.
+- [B] (13 points): Identifies most significant features (3 out of 4) or reports approximate p-values consistent with the data but with minor discrepancies. May incorrectly include HLA-DR+ T cells as significant or miss one significant feature.
+- [C] (0 points): Reports incorrect features as significant, misses most significant features, fabricates p-values, or does not report results.
+
+
+### Criterion 6: Biological Interpretation and Limitations
+Description: Evaluates phenotypic marker descriptions, PD-1 mechanism context, and acknowledgment of study limitations.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Describes phenotypic markers for each significant population (NKT = innate-like T cells, Tbet+ = Th1 differentiation marker, TCRgd = gamma-delta T cells, Ki-67+ = proliferation marker). Connects findings to PD-1 blockade context (e.g., baseline T-cell activation/proliferation states may indicate pre-existing anti-tumor immunity). Acknowledges limitations: small sample size (n=27), single treatment arm, median-split binary analysis, need for validation in independent cohorts.
+- [B] (8 points): Describes some phenotypic markers but incomplete, or mentions PD-1 mechanism superficially without connecting to specific T-cell features, or missing key limitations.
+- [C] (0 points): No phenotypic marker descriptions, no biological context, or no acknowledgment of limitations.

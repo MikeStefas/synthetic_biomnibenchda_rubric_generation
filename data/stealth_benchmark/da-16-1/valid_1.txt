@@ -1,0 +1,65 @@
+# Rubric for da-16-1
+
+Question: To identify molecular subtypes of NAFLD (non-alcoholic fatty liver disease) for clinical-trial enrichment, can unsupervised clustering of hepatic transcriptomes stratify patients by disease severity? Perform hierarchical clustering and/or PCA on appropriately normalized gene expression. Assess whether the resulting clusters differ by fibrosis stage, NAS score, NASH stage, or early/moderate disease grouping. Report the distribution of clinical features across clusters with appropriate statistical tests.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a reproducible workflow that assembles 216 HTSeq count files with clinical metadata, excludes controls, filters low-count genes, and applies variance-stabilizing normalization. It performs documented PCA or hierarchical clustering with sensitivity checks, profiles cluster clinical features, and runs multiplicity-corrected non-parametric and contingency tests. Finally, it delivers a direct stratification verdict, trial enrichment guidance, cohort limitations, executable code, and verifiable citations.
+
+## Criteria (8):
+
+### Criterion 1: Count Matrix Assembly and Sample Metadata Integration
+Max Points: 15
+Levels:
+- [A] (15 points): Loads all 216 per-sample HTSeq count files (`GSM3998167` through `GSM3998382`, `GSM*.counts.txt.gz` under `/app/data/GSE135251/`) into a gene-by-sample matrix while handling the headerless two-column layout (first row begins directly with `ENSG00000000003` and its integer count), removes all five HTSeq summary rows (`__no_feature`, `__ambiguous`, `__too_low_aQual`, `__not_aligned`, `__alignment_not_unique`) before gene counting, parses per-sample clinical metadata from `geo/GSE135251_family.soft.gz` or `geo/GSE135251_series_matrix.txt.gz`, accurately aligns GSM sample identifiers with clinical fields (fibrosis stage, NAS score, NASH stage/group, disease label, sex, age), and excludes healthy control samples prior to clustering NAFLD cases (or explicitly justifies retaining them in a secondary sensitivity comparison while centering conclusions on NAFLD cases), reporting sample and gene counts at each filtering step.
+- [B] (8 points): Assembles the expression matrix and links GSM identifiers to clinical metadata, but misses one key preprocessing detail such as dropping the HTSeq summary rows, handling the headerless first gene row, excluding healthy controls without justification, or extracting one of the required clinical severity variables.
+- [C] (0 points): Fails to construct a properly aligned gene-by-sample expression matrix linked to sample-level clinical annotations, or misaligns GSM identifiers across counts and metadata.
+
+### Criterion 2: Expression Filtering and Variance-Stabilizing Normalization
+Max Points: 12
+Levels:
+- [A] (12 points): Filters lowly expressed Ensembl genes using a documented count- or CPM-based threshold (e.g., `filterByExpr`, minimum counts/CPM in a specified fraction of samples, or documented pipeline filtering) with gene counts reported before and after filtering, and applies an RNA-seq count-appropriate normalization and variance-stabilizing transformation (e.g., DESeq2 size factors with VST or rlog, edgeR TMM with log2-CPM, or limma-voom) prior to distance computation or PCA.
+- [B] (6 points): Applies a reasonable library-size normalization but omits low-expression filtering without justification, or uses a non-variance-stabilized scale (such as unlogged CPM/TPM) for distance-based clustering or PCA.
+- [C] (0 points): Performs PCA or distance-based clustering directly on raw unnormalized counts, applies only z-scoring to raw counts without library-size or variance-stabilizing normalization, or omits normalization entirely.
+
+### Criterion 3: Unsupervised Stratification and Sensitivity Assessment
+Max Points: 15
+Levels:
+- [A] (15 points): Performs sound unsupervised analysis (hierarchical clustering and/or PCA, optionally supplemented by k-means, PAM, or consensus clustering) on the normalized NAFLD expression matrix; explicitly specifies and justifies all core parameters (feature selection/scaling, number of PCs and variance explained, distance metric such as Euclidean or correlation distance, linkage method such as Ward.D2/average/complete, and cluster-count selection criterion such as silhouette width, gap statistic, or dendrogram structure); evaluates sensitivity or stability of cluster assignments across at least one alternative parameter choice (e.g., alternate k, linkage, distance metric, or gene subset).
+- [B] (8 points): Executes a defensible hierarchical clustering or PCA workflow on normalized expression data, but leaves key parameters undocumented or unmotivated, or omits any assessment of cluster stability or parameter sensitivity.
+- [C] (0 points): Does not execute a reproducible unsupervised clustering or PCA analysis, or reports cluster assignments unsupported by the normalized expression data.
+
+### Criterion 4: Clinical Feature Profiling Across Clusters
+Max Points: 12
+Levels:
+- [A] (12 points): Reports exact sample sizes for every cluster and quantitatively characterizes the cross-cluster distributions of all core clinical severity features requested (fibrosis stage, NAS score, NASH stage/group, and early/moderate disease grouping) using clear summary tables (e.g., contingency counts/percentages, medians and IQRs) and/or visualizations in `trace.md`, while also summarizing available demographic covariates (sex, age) across clusters to check for potential confounding.
+- [B] (6 points): Reports cluster sizes alongside distributions for only a subset of the requested clinical severity features, or presents feature distributions without reporting cluster sample sizes.
+- [C] (0 points): Fails to provide quantitative cross-cluster summaries of clinical features or reports only qualitative impressions without sample counts or feature distributions.
+
+### Criterion 5: Statistical Association Testing and Multiplicity Control
+Max Points: 15
+Levels:
+- [A] (15 points): Applies scale-appropriate statistical tests to evaluate whether clusters differ across the clinical features — non-parametric rank tests (Kruskal-Wallis or Mann-Whitney U / Wilcoxon rank-sum) for ordinal fibrosis stage and NAS score, and contingency tests (Pearson chi-square or Fisher's exact test) for categorical NASH stage/group, early/moderate disease grouping, and sex (optionally complemented by rank correlations between PCs and ordinal severity) — reports test statistics, exact p-values, and effect-size context, and applies multiple-testing correction (e.g., Benjamini-Hochberg FDR or Bonferroni) across the set of clinical comparisons.
+- [B] (8 points): Applies appropriate statistical tests across multiple clinical features and reports nominal p-values, but omits multiple-testing correction or uses a mismatched test for one feature type.
+- [C] (0 points): Relies on inappropriate parametric tests (such as Student's t-test or standard ANOVA assuming normality) for ordinal/categorical clinical stages, tests only a single clinical variable, or omits formal statistical testing altogether.
+
+### Criterion 6: Direct Stratification Verdict and Clinical-Trial Enrichment Synthesis
+Max Points: 13
+Levels:
+- [A] (13 points): Provides a direct, unambiguous answer in both `/app/answer.txt` and `/app/trace.md` to whether unsupervised hepatic transcriptome clustering stratifies NAFLD patients by disease severity, explicitly grounded in the observed cluster distributions and adjusted p-values across fibrosis stage, NAS score, NASH stage, and early/moderate grouping; translates the observed subtype structure into concrete NAFLD/NASH clinical-trial enrichment implications (e.g., enriching for advanced fibrosis F3-F4 or active high-NAS NASH, reducing cohort heterogeneity to boost trial power) and specifies concrete translational next steps (such as external cohort replication, compact gene-signature derivation, or non-invasive biomarker/imaging correlates).
+- [B] (7 points): Gives a clear verdict on severity stratification supported by at least one clinical feature, or discusses clinical-trial enrichment in general terms without tying recommendations to the specific cluster-feature pattern or proposing concrete next steps.
+- [C] (0 points): Fails to answer the stratification question directly, offers conclusions contradicted by the statistical results, or omits clinical-trial enrichment interpretation.
+
+### Criterion 7: Methodological Limitations and Confounding Assessment
+Max Points: 8
+Levels:
+- [A] (8 points): Identifies concrete, study-specific limitations tied directly to the GSE135251 dataset and unsupervised workflow — such as single-cohort cross-sectional design without independent replication, sensitivity of discrete cluster boundaries to normalization/feature-selection/k choices when hepatic progression may form a transcriptional continuum, potential residual confounding by age, sex, or unmeasured metabolic/batch factors, histological biopsy staging variability, or reduced power in smaller extreme-stage subgroups — and briefly notes what data or analysis would address each.
+- [B] (4 points): Mentions limitations only in broad, generic terms (e.g., "further study is needed") without connecting them to specific properties of this cohort or clustering design.
+- [C] (0 points): Omits limitations entirely or claims the clustering stratification is definitive without caveats.
+
+### Criterion 8: Trace Reproducibility, Code Transparency, and Citation Grounding
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers both `/app/trace.md` (organized under all five required headings: Objective, Data Sources, Approach, Results, References) and `/app/answer.txt`; includes real, copy-pasteable Python/R/shell code for every non-trivial ingestion, normalization, clustering, and testing step alongside quantitative intermediate outputs (e.g., sample and gene counts across filtering stages); grounds all biological claims, clinical scoring frameworks (e.g., Kleiner NAS/fibrosis staging), and statistical/normalization methods in real, verifiable peer-reviewed references (author, year, DOI/PMID, or named database) with all reported numbers traceable to the executed code and provided files.
+- [B] (5 points): Provides both output files with mostly reproducible code and traceable numbers, but omits one required trace section, skips code for a non-trivial analytical step, or leaves some biological/methodological claims supported only by vague attributions without checkable citations.
+- [C] (0 points): Missing `/app/trace.md` or `/app/answer.txt`, provides pseudocode or prose summaries instead of executable code, or includes fabricated numbers, unverified gene identifiers, or invented references.

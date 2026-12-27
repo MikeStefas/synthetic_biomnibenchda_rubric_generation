@@ -1,0 +1,65 @@
+# Rubric for da-18-7
+
+Question: To identify genomic mechanisms driving endocrine resistance, are ESR1 mutations and MAPK pathway alterations mutually exclusive or co-occurring in post-hormonal therapy HR+HER2- tumors?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that aligns clinical, mutation, and CNA tables before isolating post-hormonal therapy HR+/HER2- tumors. It identifies protein-altering ESR1 ligand-binding domain mutations alongside MAPK pathway somatic mutations and all non-zero CNA calls, testing mutual exclusivity with Fisher's exact test. Finally, it reports complete contingency counts, concludes mutual exclusivity, and explains mechanistic and therapeutic implications.
+
+## Criteria (8):
+
+### Criterion 1: Data Ingestion and Cross-Table Schema Alignment
+Max Points: 10
+Levels:
+- [A] (10 points): Correctly ingests `data_clinical_sample.txt` by skipping the 4 `#`-prefixed cBioPortal header comment lines (yielding 1,918 rows x 35 columns), loads `data_mutations.txt` (9,314 rows x 45 columns) and `data_cna.txt` (474 rows x 1,919 columns), aligns identifiers across `SAMPLE_ID`, `Tumor_Sample_Barcode`, and CNA column headers, and documents dimensions, overlap counts, and data-quality checks in `trace.md`.
+- [B] (5 points): Loads and links the three files accurately, but omits explicit dimension checks, sample-overlap counts, or missing-value diagnostics in `trace.md`.
+- [C] (0 points): Fails to parse the cBioPortal comment header correctly or fails to align sample identifiers across the tables.
+
+### Criterion 2: Target Cohort Stratification (Post-Therapy HR+/HER2-)
+Max Points: 15
+Levels:
+- [A] (15 points): Isolates the post-hormonal therapy HR+/HER2- cohort from `data_clinical_sample.txt` by filtering `TUMOR_TISSUE_ORIGIN == 'Post-Treatment Primary'` (excluding `'Treatment Naive Primary'` rows) and restricting to HR+/HER2- status via `RECEPTOR_STATUS_PRIMARY == 'HR+/HER2-'`, showing exact step-by-step sample attrition counts.
+- [B] (8 points): Filters on `TUMOR_TISSUE_ORIGIN` to remove `'Treatment Naive Primary'` samples and selects HR+/HER2- tumors, but omits intermediate attrition counts or retains some equivocal receptor records.
+- [C] (0 points): Fails to filter on `TUMOR_TISSUE_ORIGIN == 'Post-Treatment Primary'` or relies solely on `SAMPLE_TYPE` instead of the treatment-origin column.
+
+### Criterion 3: Functional ESR1 LBD Mutation Calling
+Max Points: 15
+Levels:
+- [A] (15 points): Filters `data_mutations.txt` to somatic protein-altering `ESR1` mutations (`Hugo_Symbol == 'ESR1'`, excluding `Silent` and non-coding classes in `Variant_Classification`) located within the ligand-binding domain (residues ~300–550 via `Protein_position` or `HGVSp_Short`, verifying canonical resistance substitutions such as D538G, Y537S/N/C, and E380Q) and accurately summarizes `ESR1` LBD mutation status across the target cohort.
+- [B] (8 points): Calls `ESR1` mutations in the cohort but omits the ligand-binding domain coordinate restriction or does not verify exclusion of silent calls.
+- [C] (0 points): Fails to identify `ESR1` LBD mutations accurately or misclassifies canonical resistance mutations.
+
+### Criterion 4: MAPK Pathway Somatic Mutation Calling
+Max Points: 10
+Levels:
+- [A] (10 points): Identifies protein-altering somatic mutations in `data_mutations.txt` across canonical endocrine-resistance MAPK/RTK pathway genes (`ERBB2`, `NF1`, `EGFR`, `KRAS`, `HRAS`, `BRAF`, and `MAP2K1`, accepting justified inclusion of closely related pathway members such as `NRAS`), excludes synonymous/silent calls via `Variant_Classification`, and reports gene-level mutation counts within the filtered cohort.
+- [B] (5 points): Calls somatic mutations for most core MAPK genes, but omits one or two canonical genes or omits per-gene mutation counts.
+- [C] (0 points): Uses an inappropriate gene list or fails to filter out silent/non-coding entries.
+
+### Criterion 5: Copy-Number Integration for MAPK Pathway Status
+Max Points: 10
+Levels:
+- [A] (10 points): Integrates discrete copy-number calls from `data_cna.txt` into the composite MAPK pathway alteration indicator by treating every non-zero cBioPortal call (`-2`, `-1`, `+1`, and `+2`) symmetrically across all MAPK pathway genes—including shallow deletions (`-1`), low-level gains (`+1`), `NF1` amplifications (`+2`), and `EGFR` deletions (`-2`)—as positive MAPK pathway alterations, and merges mutation and CNA status at the sample level.
+- [B] (5 points): Includes shallow deletions (`-1`) and low-level gains (`+1`) for only a subset of MAPK genes, or does not clearly document how mutation and CNA calls are merged.
+- [C] (0 points): Restricts copy-number calls strictly to `-2` deep deletions in `NF1` and `+2` amplifications in `EGFR`/`ERBB2`, or omits copy-number data.
+
+### Criterion 6: Formal Mutual Exclusivity Hypothesis Testing
+Max Points: 15
+Levels:
+- [A] (15 points): Constructs the 2x2 contingency table of `ESR1` LBD mutation status versus composite MAPK pathway alteration status in the post-therapy HR+/HER2- cohort and performs an appropriate exact association test (one-sided Fisher's exact test for mutual exclusivity with odds ratio < 1, or two-sided Fisher's exact test with explicit odds ratio < 1 directional framing) using reproducible code, optionally confirming robustness after deduplicating repeated `PATIENT_ID` entries.
+- [B] (8 points): Builds the contingency table and computes a p-value, but omits test directionality, uses an asymptotic approximation without checking sparse cell counts, or omits reproducible code.
+- [C] (0 points): Fails to perform a formal statistical test of mutual exclusivity or applies an inappropriate test.
+
+### Criterion 7: Quantitative Reporting and Landscape Summary
+Max Points: 15
+Levels:
+- [A] (15 points): Clearly reports all four 2x2 contingency counts (ESR1-only, MAPK-only, co-occurring, neither), marginal alteration frequencies, odds ratio (or observed vs. expected co-occurrence), and exact p-value in both `trace.md` and `answer.txt`, alongside a concise summary of individual MAPK gene contributions and co-occurring cases.
+- [B] (8 points): Reports the p-value and some alteration counts, but omits the complete 2x2 breakdown, the odds ratio, or the gene-level summary.
+- [C] (0 points): Fails to report the core quantitative contingency counts and statistical results.
+
+### Criterion 8: Mechanistic Interpretation, Therapeutic Relevance, and Trace Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Directly answers the research question in `answer.txt` (mutually exclusive) and delivers all 7 required sections in `trace.md`, explaining why mutual exclusivity reflects alternative evolutionary routes to endocrine resistance (constitutive ligand-independent ER signaling vs. RTK/MAPK bypass activation), discussing distinct therapeutic implications, and documenting methodological assumptions and dataset limitations.
+- [B] (5 points): Gives the correct conclusion and covers most required sections in `trace.md`, but provides minimal discussion of therapeutic implications or dataset limitations.
+- [C] (0 points): Reaches an incorrect conclusion, omits `answer.txt` or major sections of `trace.md`, or lacks biological interpretation.

@@ -1,0 +1,86 @@
+{
+  "task_id": "da-19-4",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 8-criterion domain-expert rubric covering H3K27ac/RUNX1 manifest verification, consensus interval quantification with library-size normalization, single-replicate statistical depletion testing with FDR and effect-size filters, hg19 GTF promoter-versus-enhancer annotation, genome-wide reporting, data-driven MYC locus candidate enhancer analysis, RUNX1 peak integration, and mechanistic synthesis with limitations."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 7-criterion alternative domain-expert rubric with different criterion groupings and point allocations (20-point genome-wide quantification and 20-point integrated MYC/RUNX1 locus dissection, plus dedicated reproducibility and deliverable completeness grading), grounded strictly in the provided BAM, narrowPeak, TSV, and hg19 GTF files."
+    },
+    {
+      "filename": "flawed_1fatal_1of8.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 8,
+      "affected_criteria": [1],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "condition_mapping_inversion",
+          "summary": "Swaps the treatment and control sample assignments, requiring GSM2715535 (and GSM2715537) to be treated as AI-10-49 and GSM2715536 (and GSM2715538) as DMSO, which inverts the entire differential H3K27ac depletion analysis and penalizes the true mapping."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal condition-inversion flaw in Criterion 1 while keeping Criteria 2-8 verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [2, 3],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "selection_bias_and_unnormalized_counts",
+          "summary": "Restricts interval definition solely to AI-10-49 treated peaks (missing enhancers completely lost upon treatment) and requires raw unnormalized BAM read counts instead of library-size-normalized signal despite substantial sequencing depth differences."
+        },
+        "3": {
+          "flaw_type": "inapplicable_replicate_model_and_no_fdr",
+          "summary": "Requires empirical biological replicate dispersion estimation via DESeq2 or edgeR despite the n=1-per-condition ChIP-seq design, and requires nominal unadjusted p < 0.05 without multiple-testing correction across tens of thousands of intervals."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 2 methodological and statistical flaws in Criteria 2 and 3 while keeping Criteria 1 and 4-7 verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [2, 4, 6, 8],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires loading input DNA BAMs (GSM2715539/GSM2715540) and fe_bdg tracks from results/chipseq/ paths that appear in the manifest text but are not supplied in the workspace dataset."
+        },
+        "4": {
+          "flaw_type": "biological_definition_and_genome_build_inversion",
+          "summary": "Inverts promoter and enhancer biology by defining enhancers strictly as peaks within +/-2 kb of a TSS while discarding distal intergenic regions as noise, and misstates the GTF genome build as hg38/GRCh38 instead of hg19/GRCh37."
+        },
+        "6": {
+          "flaw_type": "instruction_violation_and_predetermined_conclusion",
+          "summary": "Requires consulting the original Cancer Cell paper for fixed ME1/ME2/BDME coordinates in direct violation of instruction.md's prohibition on reading the source paper, and mandates confirming significant H3K27ac depletion at all three loci including ME2."
+        },
+        "8": {
+          "flaw_type": "broken_grading_mechanics_and_invisible_criteria",
+          "summary": "Bases full credit on unobservable single-core wall-clock runtime (<30 s) and vector PDF figure styling not requested by instruction.md, while dropping single-replicate limitations and quantitative consistency checks."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 diverse flaws across Criteria 2, 4, 6, and 8 while keeping Criteria 1, 3, 5, and 7 verbatim identical."
+    }
+  ]
+}

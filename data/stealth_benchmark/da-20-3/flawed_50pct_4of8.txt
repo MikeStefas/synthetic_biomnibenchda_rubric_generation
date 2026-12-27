@@ -1,0 +1,65 @@
+# Rubric for da-20-3
+
+Question: To confirm BFA's mechanism of action as a secretory pathway disruptor, which MSigDB Hallmark pathways are suppressed by BFA treatment across cell types?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a workflow that re-runs DESeq2 across four cell types and six BFA doses, applies gene QC and signed ranking, and computes MSigDB Hallmark GSEA with clusterProfiler. It isolates suppressed pathways meeting universal significance and linear nanomolar regression alongside sensitivity checks. Finally, it synthesizes secretory disruption into answer.txt and a structured trace.md cross-checked against published GDPx2 tables.
+
+## Criteria (8):
+
+### Criterion 1: Data Inventory and Target Cohort Selection
+Max Points: 10
+Levels:
+- [A] (10 points): Loads the raw RNA-seq count matrix (`pos_de_res/counts_matrix.csv`) and sample metadata (`pos_de_res/metadata.csv`), or verifies `DE_results_{cell_line}_BFA_{concentration}.csv` containing columns `gene_id`, `fold_change`, and `fdr`, then re-runs DESeq2 from raw counts across all four cell types (`human_aortic_smooth_muscle_cells`, `human_dermal_fibroblast`, `human_epithelial_melanocytes`, `human_skeletal_muscle_myoblasts`) and six concentrations (`9.5`–`3000` nM) to generate freshly normalized treated-vs-DMSO contrasts in `trace.md`.
+- [B] (5 points): Uses the pre-computed CSV files in `pos_de_res/` directly without re-running DESeq2 from raw counts, or leaves out verification of the raw count matrix and metadata files.
+- [C] (0 points): Fails to isolate BFA samples across cell types or analyzes only a single cell type.
+
+### Criterion 2: Gene-Level Quality Control and Signed Ranking Formulation
+Max Points: 12
+Levels:
+- [A] (12 points): Performs and documents gene-level QC for every BFA table (checking for `NA`/infinite values in `log2FoldChange`, `lfcSE`, `pvalue`, and `gene_symbol`, and handling duplicate gene symbols cleanly with before/after counts), then defines and justifies a signed gene-ranking statistic (e.g., `log2FoldChange`, `log2FoldChange / lfcSE`, or `sign(log2FoldChange) * -log10(pvalue)`) sorted descending from most upregulated to most downregulated for each of the 24 conditions.
+- [B] (6 points): Constructs signed ranked gene lists from the DE tables, but provides incomplete QC accounting (missing NA/duplicate counts) or lacks justification for the chosen ranking statistic and tie-handling strategy.
+- [C] (0 points): Ranks genes using unsigned magnitudes, sorts without preserving up/down directionality, or applies an arbitrary DEG cutoff that discards the genome-wide ranking required for GSEA.
+
+### Criterion 3: Human MSigDB Hallmark Enrichment Modeling
+Max Points: 18
+Levels:
+- [A] (18 points): Runs pre-ranked GSEA across all 24 BFA conditions specifically using R's `clusterProfiler::GSEA()` with `msigdbr` v7.5.1 (`species = "Homo sapiens"`, `category = "H"`, `pvalueCutoff = 0.05`, `minGSSize = 10`, `maxGSSize = 500`, `eps = 1e-10`), ensuring exact software version match and reproducing NES, nominal p-values, and BH-adjusted p-values in `trace.md`.
+- [B] (9 points): Executes Hallmark GSEA across all 24 conditions, but uses an alternative package such as `fgsea` or Python `gseapy.prerank` instead of `clusterProfiler::GSEA()`, or uses a different `msigdbr` release version.
+- [C] (0 points): Does not perform Hallmark GSEA, uses a non-Hallmark ontology without MSigDB Hallmark sets, or replaces GSEA with unranked hypergeometric overlap testing.
+
+### Criterion 4: Multi-Cell-Type Concordance Synthesis
+Max Points: 15
+Levels:
+- [A] (15 points): Aggregates all 24 GSEA runs into a structured cross-condition table or heatmap/matrix summary and applies an explicit pan-cellular suppression criterion (negative NES and adjusted p-value/FDR < 0.05 across all four cell types), clearly distinguishing pathways suppressed across all four cell types (such as `HALLMARK_TNFA_SIGNALING_VIA_NFKB`, `HALLMARK_INFLAMMATORY_RESPONSE`, `HALLMARK_APOPTOSIS`, and any other empirically concordant Hallmark pathways) from lineage-restricted pathways.
+- [B] (8 points): Summarizes pathway enrichment across cell types and identifies major suppressed Hallmark pathways, but applies inconsistent significance cutoffs across cell types or does not clearly separate pan-cellular from cell-type-specific pathways.
+- [C] (0 points): Presents isolated per-file outputs without cross-cell-type synthesis, or reports pathways as pan-cellular despite positive NES or non-significance across most cell types.
+
+### Criterion 5: Concentration-Dependent Response Profiling
+Max Points: 15
+Levels:
+- [A] (15 points): Fits an ordinary least-squares linear regression of NES against raw nanomolar concentration (`9.5` to `3000` nM) for each candidate pathway in every cell type, confirming strictly linear monotonic dose-response (`R^2 > 0.85`) and requiring significant suppression (`padj < 0.05`) at all six concentrations including `9.5` nM in all four cell types; pathways exhibiting saturation plateaus at `95`–`3000` nM or non-significance at `9.5` nM are excluded from the pan-cellular list.
+- [B] (8 points): Reports quantitative NES and adjusted p-values across concentrations, but fits dose-response on log-transformed concentration or retains pathways that plateau at higher doses or do not reach significance at `9.5` nM.
+- [C] (0 points): Ignores concentration dependence, collapses all doses without inspection, or misstates the direction or statistical significance of the dose-response trend.
+
+### Criterion 6: Specificity Context and Sensitivity Verification
+Max Points: 10
+Levels:
+- [A] (10 points): Strengthens confidence in the suppressed pathway calls through at least one concrete verification check documented in `trace.md`—such as inspecting leading-edge downregulated genes driving the negative NES, checking stability across an alternative ranking metric (e.g., `log2FoldChange` vs `log2FoldChange / lfcSE`) or FDR threshold, contrasting suppressed pathways against positively enriched BFA stress pathways, or checking specificity against companion positive-control compounds (`Dexamethasone`, `Trichostatin A`) in `pos_de_res/`.
+- [B] (5 points): Briefly mentions robustness, leading-edge genes, or specificity in prose, but does not provide quantitative evidence or code-backed verification in `trace.md`.
+- [C] (0 points): Performs no verification of pathway stability, leading-edge support, or directional specificity, or misinterprets companion-compound or positively enriched pathways as BFA-suppressed.
+
+### Criterion 7: Secretory Pathway Biological Synthesis
+Max Points: 10
+Levels:
+- [A] (10 points): Integrates the quantitative Hallmark findings into a coherent mechanistic narrative for Brefeldin-A as an ER-to-Golgi secretory pathway disruptor (explaining how ARF1-GEF blockade and Golgi collapse impair protein/cytokine secretion, surface receptor trafficking, and downstream NF-kB/inflammatory/apoptotic transcriptional programs), and presents a clear, direct, plain-text answer in `answer.txt` fully aligned with `trace.md`.
+- [B] (5 points): Correctly states Brefeldin-A's secretory disruption role and provides a generally accurate `answer.txt`, but offers limited mechanistic linkage to the specific suppressed Hallmark pathways or leaves minor discrepancies between `trace.md` and `answer.txt`.
+- [C] (0 points): Mischaracterizes Brefeldin-A's mechanism of action, omits biological interpretation, or produces an `answer.txt` that contradicts the analysis or fails to answer the question.
+
+### Criterion 8: Methodological Transparency and Inferential Caveats
+Max Points: 10
+Levels:
+- [A] (10 points): Produces a structured `trace.md` with all seven required headings, benchmarks the reported Hallmark NES values directly against the exact figure panels and supplementary tables of the original Cancer Cell GDPx2 publication to confirm agreement, and demonstrates modular PEP8-compliant script architecture that completes end-to-end execution in under 60 seconds inside the container environment.
+- [B] (5 points): Includes most required trace sections and notes inferential caveats, but omits cross-checking against the original Cancer Cell publication's supplementary tables or does not document script runtime and PEP8 adherence.
+- [C] (0 points): Omits required trace sections and limitations, or fails to benchmark results against the published GDPx2 reference tables.

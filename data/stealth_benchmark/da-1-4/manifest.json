@@ -1,0 +1,86 @@
+{
+  "task_id": "da-1-4",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 8-criterion domain-expert rubric grounded in GSE236581_CRC-ICB_metadata.txt (with leading index column alignment) and clinical.xlsx (row 2 header), evaluating baseline tumor filtering, row-wise patient-level SubCellType proportion normalization, sparsity/zero-variance QC, systematic Spearman/Pearson correlation with multiple-testing control, trace-answer consistency, biological interpretation, and limitations."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 7-criterion alternative domain-expert rubric emphasizing schema verification, compositional feature construction, robustness/sensitivity checks alongside primary Spearman/Pearson correlation and FDR control, clinical covariate context (dMMR/pMMR, MSI/MSS, Treatment Regimen), and recognition that Validation patient meta lacks scRNA-seq subtype proportions and Tumor Regression Ratio."
+    },
+    {
+      "filename": "flawed_1fatal_1of8.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 8,
+      "affected_criteria": [2],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "cohort_inclusion_fallacy",
+          "summary": "Requires pooling all treatment stages (I-IV) and all tissue compartments (Tumor, Normal, TN, LN, Blood) per patient to maximize cell counts, and penalizes restricting to baseline tumor samples (Treatment == 'I' and Tissue == 'Tumor'), destroying baseline predictive validity."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal experimental-design defect in Criterion 2 that pools post-treatment and non-tumor samples into baseline tumor proportion estimates."
+    },
+    {
+      "filename": "flawed_30pct_2of8.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 5],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Codifies the 1-column left shift in GSE236581_CRC-ICB_metadata.txt (filtering Tissue == 'I', MajorCellType == 'Tumor', and using the 6 MajorCellType lineages as SubCellType) and requires reading clinical.xlsx with header=0 instead of row 2."
+        },
+        "5": {
+          "flaw_type": "statistical_methodology_fallacy",
+          "summary": "Requires cell-level pseudoreplication by broadcasting patient-level Tumor Regression Ratio to individual cells and penalizes proper patient-level correlation testing (n <= 24)."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (30%): a data-schema column-shift and header-row error in Criterion 1, and a cell-level pseudoreplication fallacy in Criterion 5."
+    },
+    {
+      "filename": "flawed_50pct_4of7.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 7,
+      "affected_criteria": [2, 4, 5, 6],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "mathematical_normalization_error",
+          "summary": "Requires column-wise normalization of each SubCellType across patients (summing to 1 per subtype across the cohort) instead of row-wise normalization by each patient's total baseline tumor cell count, leaving proportions confounded by per-patient cell recovery depth."
+        },
+        "4": {
+          "flaw_type": "unfair_external_requirement",
+          "summary": "Mandates a narrow R+Python tool combination (speckle::propeller plus scCODA) and requires benchmarking results against the published Cell 2024 source paper, directly violating instruction.md's prohibition on consulting the source paper."
+        },
+        "5": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Rewards a single-sign narrative summary and 300 DPI publication-styled figures while omitting subtype-level quantitative statistics and trace-to-answer numerical consistency."
+        },
+        "6": {
+          "flaw_type": "biological_sign_inversion",
+          "summary": "Inverts the biological meaning of Tumor Regression Ratio, treating positive correlations as tumor progression/resistance and negative correlations as favorable tumor shrinkage/response."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (50%): column-wise normalization error (Criterion 2), narrow tool and prohibited source-paper benchmarking requirement (Criterion 4), broken grading mechanics prioritizing prose/plot styling over quantitative fidelity (Criterion 5), and biological sign inversion of Tumor Regression Ratio (Criterion 6)."
+    }
+  ]
+}

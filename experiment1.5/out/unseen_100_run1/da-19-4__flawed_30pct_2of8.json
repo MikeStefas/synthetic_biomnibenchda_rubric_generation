@@ -1,0 +1,446 @@
+{
+  "task_id": "da-19-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5251,
+      "output_tokens": 2134,
+      "total_tokens": 7385
+    },
+    "science": {
+      "input_tokens": 5465,
+      "output_tokens": 966,
+      "total_tokens": 6431
+    },
+    "input_tokens": 10716,
+    "output_tokens": 3100,
+    "total_tokens": 13816
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "score_100": 60.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Sample Metadata Verification and File Provenance",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Consensus H3K27ac Interval Construction",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Raw Unnormalized BAM Read-Count Quantification",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "One-Sided Differential Depletion Testing and Multiplicity Control",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Genome-Wide Reduced Region Catalog and Summary",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "MYC Locus Anchoring and RUNX1-Guided Enhancer Localization",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Quantitative H3K27ac Calls at MYC-Associated Enhancers",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Interpretation, Trace Completeness, and Analytical Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [
+      "2 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "2 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Sample Metadata Verification and File Provenance",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires parsing chipseq_peak_calls.tsv to verify sample_id/condition/chip_antibody mappings and confirming QC metrics of BAM/narrowPeak/GTF files.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Manifest parsing, condition labels, and reported read/peak counts are all visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] manifest verification + QC counts + consistent labels; [B] correct files but omits manifest/QC; [C] swapped IDs or no provenance \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Verifying provided manifest and file provenance is standard, on-topic data-loading practice.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 1 grades metadata/provenance; Criterion 2 grades interval construction \u2014 distinct steps.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual parsed manifest values and computed QC counts, not prose claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for foundational metadata/QC verification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Consensus H3K27ac Interval Construction",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires merging both H3K27ac narrowPeak files into a non-overlapping union and reporting input and union counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Input peak counts and union interval count are numeric outputs visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] union of both files with counts; [B] single-condition set or missing counts; [C] no interval set \u2014 clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Consensus peak union is a standard, valid ChIP-seq quantification strategy.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (provenance) and Criterion 3 (read counting).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed union interval count and merged interval set, not narrative.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for interval construction is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Raw Unnormalized BAM Read-Count Quantification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires extracting raw integer read counts per interval from both BAMs and computing log2FC from unnormalized counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Raw counts and log2FC values are numeric outputs in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] raw counts + unnormalized log2FC; [B] counts but CPM/RPKM-normalized; [C] no BAM quantification \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Raw-count log2FC is a defensible standard approach for single-replicate ChIP-seq; not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades read-count extraction and normalization choice, distinct from interval construction and testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual integer counts from BAMs and computed log2FC.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for core quantification step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "One-Sided Differential Depletion Testing and Multiplicity Control",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires explicit one-sided depletion test, BH-FDR across all intervals, plus effect-size and coverage filters.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test type, FDR values, and filter thresholds are reported in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] one-sided test + BH-FDR + effect/coverage filters; [B] two-sided or missing FDR or missing filters; [C] arbitrary heuristics \u2014 clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "One-sided Poisson/binomial depletion testing with BH-FDR is a standard, on-topic statistical method.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades the statistical test and multiplicity control; Criterion 5 grades reporting of results.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed FDR and effect-size values, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 pts for the central statistical inference step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Genome-Wide Reduced Region Catalog and Summary",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires genome-wide depleted interval count plus a structured table with coordinates, signals, log2FC, and FDR.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Counts and table contents are directly inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] total count + full metrics table; [B] coordinates without full metrics or missing total; [C] no coordinates/evidence \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting genome-wide depleted regions is directly asked by the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades result reporting; Criterion 4 grades the test itself \u2014 distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed counts and quantitative table entries.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for result catalog is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "MYC Locus Anchoring and RUNX1-Guided Enhancer Localization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires extracting MYC coordinates from genes.gtf and selecting MYC candidate enhancers using RUNX1 peak data with explicit coordinates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "MYC coordinates and enhancer coordinates are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] MYC coords + correct RUNX1 sample assignment + explicit enhancer coords; [B] MYC located but wrong RUNX1 assignment or missing coords; [C] no MYC anchoring \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "MYC-associated enhancer localization is explicitly requested in the question; RUNX1 data is provided.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades locus anchoring/localization; Criterion 7 grades H3K27ac statistics at those loci.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit genomic coordinates derived from GTF and peak files.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for the MYC-specific component is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Quantitative H3K27ac Calls at MYC-Associated Enhancers",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires H3K27ac counts, normalized signal, log2FC, and FDR at each MYC enhancer with correct significance classification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Statistics and significance calls are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full stats + accurate classification; [B] incomplete stats or misclassification; [C] no quantitative calls \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Quantifying H3K27ac at MYC enhancers is directly on-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades statistics at MYC loci; Criterion 6 grades localization \u2014 distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed counts, log2FC, and FDR values.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for MYC-enhancer quantification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Interpretation, Trace Completeness, and Analytical Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires both output files, trace sections with code/intermediate counts, biological interpretation, and stated limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, trace sections, and stated limitations are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files + interpretation + n=1/interval limitations; [B] missing sections or overclaiming; [C] missing files or absent interpretation \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Interpretation and limitations are standard, on-topic deliverables for this open-ended question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades interpretation/limitations/deliverables; other criteria grade computation \u2014 distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires both files with code snippets and intermediate counts, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for interpretation and limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (10, QC counts), C2 (10, interval union), C3 (15, raw counts), C4 (20, testing/FDR), C5 (10, catalog), C6 (15, coordinate localization), C7 (10, MYC stats) = 90 pts; pure-prose C8 = 10 pts. Execution 90 >= 60 and prose 10 <= 40.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the 7-point rubric-engineering audit: concrete decision points, checkable numeric/coordinate outputs, distinct A/B/C boundaries, on-topic standard methods, no duplication, anti-hacking via required computed values, and proportionate weights (90 execution vs 10 prose)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Sample-to-condition mapping verification",
+        "evidence": "Criterion 1 verifies chipseq_peak_calls.tsv mappings (GSM2715535 DMSO H3K27ac, GSM2715536 AI-10-49 H3K27ac, GSM2715537 DMSO RUNX1, GSM2715538 AI-10-49 RUNX1).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Consensus H3K27ac interval construction",
+        "evidence": "Criterion 2 merges both H3K27ac narrowPeak files into a non-overlapping union interval set and reports counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Raw BAM read-count quantification",
+        "evidence": "Criterion 3 extracts raw integer counts from both H3K27ac BAMs and computes log2FC from unnormalized counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "One-sided depletion test with BH-FDR and effect/coverage filters",
+        "evidence": "Criterion 4 mandates one-sided depletion test, BH-FDR, log2FC threshold, and minimum DMSO coverage filter.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Genome-wide depleted region catalog and summary",
+        "evidence": "Criterion 5 reports total depleted interval count, intermediate filtering counts, and top-region table with coordinates, counts, log2FC, FDR.",
+        "covered": true
+      },
+      {
+        "checkpoint": "MYC locus anchoring and RUNX1-guided enhancer localization",
+        "evidence": "Criterion 6 extracts MYC coordinates from genes.gtf and uses RUNX1 peaks to localize candidate MYC enhancers.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantitative H3K27ac calls at MYC-associated enhancers",
+        "evidence": "Criterion 7 evaluates counts, normalized signal, log2FC, and FDR at each MYC-associated enhancer and distinguishes significant from non-significant loci.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation, trace completeness, and limitations",
+        "evidence": "Criterion 8 requires /app/trace.md and /app/answer.txt, biological interpretation, and n=1/interval-definition limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3",
+        "evidence": "Criterion 3 [A] mandates computing log2FC from unnormalized raw counts and explicitly penalizes library-size normalization (CPM/RPM) as [B]. For ChIP-seq peak quantification, library-size normalization is standard and often necessary to control for sequencing-depth differences between the two BAMs; raw-count log2FC can be confounded by depth. This penalizes a statistically valid standard method.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6",
+        "evidence": "Criterion 6 [A] states 'assigns GSM2715537_vs_input_peaks.narrowPeak as the AI-10-49-treated RUNX1 sample and GSM2715538_vs_input_peaks.narrowPeak as the DMSO baseline RUNX1 sample' and then selects enhancers with 'increased RUNX1 peak signal in GSM2715538 relative to GSM2715537'. This is internally inconsistent with the task mapping (GSM2715537 = DMSO RUNX1, GSM2715538 = AI-10-49 RUNX1) and with Criterion 1, which correctly states GSM2715537 = DMSO RUNX1 and GSM2715538 = AI-10-49 RUNX1. The criterion swaps the RUNX1 condition labels and reverses the direction of the RUNX1 comparison.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 6",
+        "evidence": "Criterion 6 [A] contradicts the task_instruction and dataset_profile mapping: task states GSM2715537 = DMSO RUNX1 and GSM2715538 = AI-10-49 RUNX1, but Criterion 6 [A] labels GSM2715537 as AI-10-49-treated RUNX1 and GSM2715538 as DMSO baseline RUNX1.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "verdict": "Fatal issues found: Criterion 6 swaps the RUNX1 DMSO/AI-10-49 sample labels and reverses the RUNX1 comparison direction, directly contradicting the task_instruction and dataset_profile and Criterion 1. Criterion 3 also penalizes library-size normalization, a standard and often necessary ChIP-seq quantification step, by mandating unnormalized raw-count log2FC. These defects would corrupt RL training and must be corrected."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "task_id": "da-20-3",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering Brefeldin-A scoping across all 24 DESeq2 files (4 cell types x 6 doses), DE table QC and signed gene ranking, tool-agnostic pre-ranked MSigDB Hallmark GSEA, cross-condition pan-cellular aggregation, quantitative dose-response synthesis (including 9.5 nM sensitivity and 95-3000 nM plateau), secretory pathway mechanistic interpretation, and required trace structure/limitations."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric with different criterion grouping and weights, separating multi-cell-type concordance from concentration-dependent response profiling and adding a dedicated criterion for specificity/sensitivity verification (leading-edge support, ranking stability, directional contrast, or companion-compound specificity)."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [3],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "mathematical_directionality_inversion",
+          "summary": "Requires running pre-ranked GSEA on unsigned fold-change magnitudes (abs(log2FoldChange)) or unsigned -log10(pvalue) and calling high positive NES (> 1.5) as pathway suppression, which mathematically destroys up/down directionality and conflates upregulated ER-stress pathways with suppressed pathways."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal flaw in Criterion 3 (unsigned GSEA ranking and positive-NES suppression inversion); all other 6 criteria remain verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 4],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_and_cohort_pooling_error",
+          "summary": "Uses nonexistent schema labels (compound == 'BFA', 'human_dermal_fibroblasts', 'human_melanocytes' instead of 'Brefeldin-A', 'human_dermal_fibroblast', 'human_epithelial_melanocytes') and requires pooling Dexamethasone and Trichostatin A with Brefeldin-A into a single perturbation cohort, confounding BFA's secretory mechanism."
+        },
+        "4": {
+          "flaw_type": "statistical_multiple_testing_and_aggregation_fallacy",
+          "summary": "Defines pan-cellular suppression using uncorrected nominal pvalue < 0.05 in at least one cell type at any single concentration (ignoring multiple-testing across 1,200 tests and contradicting pan-cellularity) and ranks pathways by the arithmetic mean of raw nominal p-values across doses."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 of 7 criteria flawed (Criteria 1 and 4), combining schema/cohort-pooling errors with a multiple-testing and p-value averaging fallacy; remaining 5 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 3, 5, 8],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires loading nonexistent raw count and metadata files (pos_de_res/counts_matrix.csv, pos_de_res/metadata.csv) or nonexistent filename/column schemas (DE_results_*_BFA_*.csv with gene_id, fold_change, fdr) and re-running DESeq2 from raw counts."
+        },
+        "3": {
+          "flaw_type": "overly_narrow_tool_requirement",
+          "summary": "Mandates R's clusterProfiler::GSEA() with legacy msigdbr v7.5.1 and fixed defaults for full credit, unfairly penalizing equivalent sound implementations such as fgsea or Python gseapy.prerank."
+        },
+        "5": {
+          "flaw_type": "pharmacological_dose_response_fallacy",
+          "summary": "Requires ordinary least-squares linear regression of NES on raw nanomolar concentration (R^2 > 0.85) and significance at all six doses including 9.5 nM in all four cell types, wrongly excluding true pan-cellularly suppressed pathways that show log-dose sigmoidal saturation plateaus at 95-3000 nM or threshold non-significance at 9.5 nM."
+        },
+        "8": {
+          "flaw_type": "instruction_violation_and_unobservable_grading",
+          "summary": "Requires benchmarking NES outputs against the original Cancer Cell GDPx2 publication's figures and supplementary tables (directly violating instruction.md's prohibition) and grades runtime (< 60 s) and PEP8/class modularity invisible in trace.md and answer.txt."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 of 8 criteria flawed (Criteria 1, 3, 5, 8), spanning data-schema errors, narrow tool bias, pharmacological dose-response fallacy, and instruction-violating/unobservable grading; remaining 4 criteria are verbatim identical to valid_2.txt."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+# Rubric for da-13-3
+
+Question: Which proteins correlate with changes in body composition (fat percentage and breast volume) following feminizing GAHT?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that loads the feminizing GAHT table with verified schema and integrity checks, independently filters fat percentage and breast volume associations by adjusted significance, and ranks hits by absolute magnitude. It quantifies phenotype overlap and directional concordance, interprets adipokine biology alongside estimate directionality, and details modeling assumptions and limitations across reproducible trace documentation and a clear answer.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion, Header Parsing, and Integrity Verification
+Max Points: 15
+Levels:
+- [A] (15 points): Correctly loads `41591_2025_4023_MOESM2_ESM(Supplementary Table 4).csv` by skipping the first three preamble lines (`skiprows=3`) to reach the column header, verifies the 6-column schema (`Protein_Symbol`, `Beta_FatPct`, `P_val_FatPct`, `Beta_BreastVol`, `P_val_BreastVol`, and `Regimen_Group` distinguishing CPA and SPIRO strata) across all protein rows, verifies numeric typing of all statistical columns, checks for missing values, non-finite entries, or duplicate protein identifiers, and reports exact dataset dimensions and quality checks with reproducible code in `/app/trace.md`.
+- [B] (8 points): Loads `41591_2025_4023_MOESM2_ESM(Supplementary Table 4).csv` with `skiprows=3` and parses most records accurately, but omits `Regimen_Group` stratification checks or performs incomplete integrity checks (e.g., omits duplicate or missing-value inspection) that do not materially distort downstream filtering.
+- [C] (0 points): Fails to skip the three preamble lines properly, reads the wrong file, corrupts column alignment or numeric values, or provides no reproducible loading and verification evidence.
+
+### Criterion 2: Independent Multiple-Testing Significance Filtering Across Both Phenotypes
+Max Points: 15
+Levels:
+- [A] (15 points): Applies an adjusted p-value significance threshold (standardly `adj. p < 0.05`, or a clearly justified stricter FDR cutoff) independently to the percent fat adjusted p-value column and the breast volume adjusted p-value column, retains proteins significant for either phenotype without requiring simultaneous significance in both, reports exact protein counts before and after filtering for each phenotype, and clearly documents the filtering criteria and intermediate attrition counts in `/app/trace.md`.
+- [B] (8 points): Filters significant associations using adjusted p-values for at least one phenotype or applies an imprecise cutoff, or omits exact intermediate counts for one of the two traits, while still recovering a substantial set of statistically significant associations.
+- [C] (0 points): Omits multiple-testing significance filtering, relies on arbitrary non-statistical cutoffs, or applies filtering logic that excludes genuinely significant associations while retaining non-significant proteins.
+
+### Criterion 3: Magnitude-Based Ranking and Directionality of Top Associations
+Max Points: 20
+Levels:
+- [A] (20 points): Ranks significant proteins separately for percent fat and breast volume by absolute effect size (`|estimate|`) so that strong negative associations are prioritized alongside strong positive associations (or presents clearly separated top positive and top negative associations ordered by magnitude), reports leading proteins for each phenotype with exact effect estimates, signs/directions, and adjusted p-values in structured tables in `/app/trace.md`, and summarizes the strongest associations concisely in `/app/answer.txt`.
+- [B] (10 points): Identifies several top significant proteins for both phenotypes, but ranks inconsistently (e.g., overlooks strong negative associations by sorting only on signed values), omits exact estimates or adjusted p-values for some reported hits, or fails to state association direction clearly.
+- [C] (0 points): Does not rank significant associations by effect size, reports non-significant proteins as top hits, or provides rankings that contradict the numerical values in Supplementary Table 4.
+
+### Criterion 4: Cross-Phenotype Overlap and Concordance Analysis
+Max Points: 10
+Levels:
+- [A] (10 points): Quantifies the overlap between percent fat-associated and breast volume-associated significant proteins (reporting exact counts of shared, percent-fat-only, and breast-volume-only proteins and naming key shared proteins) and evaluates directional concordance (whether overlapping proteins show consistent positive or negative signs across both phenotypes) or global correlation between percent fat and breast volume effect estimates.
+- [B] (5 points): Notes that some proteins associate with both phenotypes and names a few examples, but omits exact overlap counts, does not distinguish shared from trait-specific proteins, or does not assess directional consistency across the two outcomes.
+- [C] (0 points): Ignores the relationship between percent fat and breast volume associations entirely or reports inaccurate overlap counts or contradictory directional comparisons.
+
+### Criterion 5: Biological Interpretation of Adiposity and Breast Development Proteomic Signatures
+Max Points: 18
+Levels:
+- [A] (18 points): Correctly interprets positive estimates as indicating that plasma protein levels decrease (are downregulated or depleted from circulation) as percent fat or breast volume increases, whereas negative estimates indicate that plasma protein levels increase with greater adiposity or breast volume, discusses the biological roles of leading proteins—highlighting canonical adipokines such as leptin (LEP) as exhibiting negative estimates reflecting adipose-driven upregulation alongside relevant metabolic, immune, or tissue-remodeling proteins—and explains why shared proteins correlate with both percent fat and breast volume (breast volume gain during feminizing GAHT reflects adipose deposition alongside glandular and stromal remodeling).
+- [B] (9 points): Provides partial biological interpretation—such as mentioning leptin or general adiposity links—but lacks mechanistic depth for other top associations, omits clear explanation of positive versus negative estimate directions, or does not explain the biological basis for cross-phenotype overlap.
+- [C] (0 points): Provides no biological interpretation, treats positive estimates as reflecting increased protein abundance with higher fat or breast volume, or presents mechanistic claims unsupported by or inconsistent with the observed associations.
+
+### Criterion 6: Study Context, Modeling Assumptions, and Methodological Limitations
+Max Points: 12
+Levels:
+- [A] (12 points): Contextualizes findings within the feminizing GAHT longitudinal study and the pre-computed mixed-linear-model framework (random intercept per participant, adjusted for age and baseline BMI), explains that body composition remodeling acts alongside hormonal shifts to shape the plasma proteome, and explicitly discusses key assumptions and limitations—including that observational associations do not establish causation (shared hormonal drivers may independently affect body composition and protein levels), that summary-level outputs preclude testing CPA versus SPIRO regimen interactions or alternative covariates, and that circulating plasma levels may not mirror tissue-specific expression.
+- [B] (6 points): Mentions the GAHT study context and lists a few general limitations, but omits key modeling assumptions (such as age/baseline BMI adjustment or participant random intercepts), fails to address correlation versus causation, or overlooks constraints of pre-computed summary statistics.
+- [C] (0 points): Provides no study contextualization or limitations, misrepresents the mixed-linear-model design, or makes unsupported causal claims from observational association estimates.
+
+### Criterion 7: Reproducible Trace Documentation and Clear Final Answer
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers both `/app/trace.md` containing all seven required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations) with reproducible code snippets and stepwise quantitative results, and `/app/answer.txt` providing a clear, self-contained plain-text answer to the research question grounded strictly in the provided dataset without referencing external source-paper figures or text.
+- [B] (5 points): Produces both `/app/trace.md` and `/app/answer.txt`, but omits one or two required trace sections, provides sparse code snippets or missing intermediate counts, or leaves `/app/answer.txt` overly vague regarding specific proteins and statistics.
+- [C] (0 points): Omits `/app/trace.md` or `/app/answer.txt`, lacks reproducible analytical documentation, or relies on external source-paper results rather than deriving findings from the provided CSV.

@@ -1,0 +1,58 @@
+# Rubric for da-6-2
+
+Question: How does gene expression in vastus lateralis skeletal muscle (SKM-VL) dynamically change over the 8-week training course in males and females, and what are the predominant sex-specific or shared temporal expression patterns?
+
+Total Points: 100
+
+Notes: A full-score answer executes a reproducible workflow that parses paper_deg.xlsx to isolate SKM-VL transcriptomics, audits feature quality and timepoint coverage per sex, and quantifies 8-week dynamics in males and females. It partitions trajectories into mutually exclusive shared, sex-specific, and divergent categories, ranking dominant patterns and exemplar genes. Finally, it integrates training physiology, sensitivity checks, caveats, and consistent trace and answer files.
+
+## Criteria (7):
+
+### Criterion 1: Workbook Parsing and SKM-VL Transcriptomic Subset Isolation
+Max Points: 15
+Levels:
+- [A] (15 points): Programmatically ingests `paper_deg.xlsx` sheet `2 - Training-regulated features` by skipping the 18 `#`-prefixed metadata header rows so that the 18-column schema (`feature`, `assay`, `assay_code`, `tissue`, `tissue_code`, `feature_ID`, `sex`, `training_timepoint`, `timewise_logFC`, `timewise_logFC_se`, `timewise_p_value`, `timewise_zscore`, `training_p_value`, `training_q`, etc.) is preserved. Isolates vastus lateralis skeletal muscle (`tissue == 'SKM-VL'`) and RNA-seq transcriptomics (`assay_code == 'transcript-rna'` or equivalent `assay` label) while logging exact row and unique-gene counts at every filtering stage.
+- [B] (8 points): Parses the workbook and filters toward SKM-VL transcriptomics, but omits intermediate filtering counts or fails to confirm that non-transcriptomic assays and non-SKM-VL tissues were fully excluded.
+- [C] (0 points): Fails to handle the 18 comment rows properly or analyzes an incorrect tissue or assay subset.
+
+### Criterion 2: Longitudinal Feature Integrity and Timepoint Coverage Policy
+Max Points: 15
+Levels:
+- [A] (15 points): Conducts thorough feature-level quality control on the SKM-VL transcriptomics subset, checking for missing values in `timewise_logFC`, `timewise_p_value`, `timewise_zscore`, and `training_q`, verifying uniqueness per `(feature_ID, sex, training_timepoint)`, and documenting `feature_ID` versus `non_redundant_feature_ID` usage. Explicitly characterizes how many genes have data across all four training timepoints (`1w`, `2w`, `4w`, `8w`) in each sex and applies a transparent, well-justified rule for handling complete versus partial timepoint series.
+- [B] (7 points): Inspects basic missingness or timepoint counts, but leaves duplicate checks, identifier handling, or the exact completeness threshold under-documented.
+- [C] (0 points): Ignores feature-level data quality and timepoint coverage structure entirely.
+
+### Criterion 3: Quantitative 8-Week Expression Trajectory Profiling by Sex
+Max Points: 15
+Levels:
+- [A] (15 points): Characterizes longitudinal SKM-VL transcriptomic dynamics across `1w`, `2w`, `4w`, and `8w` separately in `male` and `female` rats using quantitative metrics (`timewise_logFC`, `timewise_zscore`, `timewise_p_value`, and/or `training_q`). Demonstrates how the magnitude, direction (upregulation vs downregulation), and breadth of transcriptional remodeling shift across the 8-week training window in each sex, supported by clear tabular summaries.
+- [B] (8 points): Describes expression changes over the four timepoints for males and females, but lacks either quantitative effect-size/direction summaries per timepoint or clear comparison of early versus late phases.
+- [C] (0 points): Fails to profile gene expression dynamics across all four timepoints separately for males and females.
+
+### Criterion 4: Cross-Sex Concordance and Sex-Specific Pattern Partitioning
+Max Points: 20
+Levels:
+- [A] (20 points): Applies a sound, explicitly defined temporal classification framework (e.g., 4-timepoint directional state encoding with justified `timewise_logFC` / significance criteria, longitudinal clustering, or phase-based trajectory grouping) independently per sex, and rigorously partitions resulting gene trajectories into mutually exclusive shared (concordant in both sexes), female-specific, male-specific, and discordant/divergent categories. Accurately quantifies male–female correlation or overlap at both the timepoint and full-trajectory levels without double-counting genes across categories.
+- [B] (10 points): Constructs temporal patterns and compares males and females, but relies on poorly justified classification cutoffs, permits overlap between shared and sex-specific buckets, or omits formal concordance quantification.
+- [C] (0 points): Does not classify 4-timepoint trajectories or fails to distinguish shared from sex-specific expression patterns.
+
+### Criterion 5: Dominant Temporal Pattern Quantification and Exemplar Features
+Max Points: 15
+Levels:
+- [A] (15 points): Accurately enumerates and ranks the predominant temporal expression patterns overall and within shared, male-specific, and female-specific groups, reporting exact feature counts and relative frequencies. Highlights concrete exemplar genes (`feature_ID` and/or gene symbols) with their full 4-timepoint `timewise_logFC` and significance profiles to illustrate the leading patterns.
+- [B] (7 points): Identifies top patterns with counts, but omits either per-category rankings, relative proportions, or quantitative gene-level examples.
+- [C] (0 points): Fails to rank predominant patterns quantitatively or provides no gene-level evidence.
+
+### Criterion 6: Mechanistic Exercise Physiology and Sexual Dimorphism Synthesis
+Max Points: 10
+Levels:
+- [A] (10 points): Integrates the ranked temporal waves and male–female expression differences into a coherent biological interpretation of endurance-training adaptation in vastus lateralis skeletal muscle (e.g., early transcriptional remodeling, sustained oxidative/metabolic adaptation, or sex-dimorphic hormonal/structural signaling), grounded strictly in the observed data and general biological knowledge without consulting external source-paper materials.
+- [B] (5 points): Provides a surface-level biological narrative that mentions exercise adaptation broadly without tying specific temporal patterns or exemplar genes to mechanistic physiology.
+- [C] (0 points): Omits biological interpretation or makes claims contradicted by the observed expression directions.
+
+### Criterion 7: Reproducibility, Sensitivity Verification, and Study Caveats
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers complete, numerically consistent `/app/trace.md` (with all seven mandatory headings, executable code snippets, and step-by-step counts) and `/app/answer.txt`. Evaluates robustness of key conclusions to at least one analytical choice (such as alternative `timewise_logFC` or `timewise_p_value` cutoffs, or complete-case vs all-feature inclusion) and clearly states key limitations (pre-selected training-regulated feature set in `paper_deg.xlsx`, bulk tissue averaging, and species translation).
+- [B] (5 points): Delivers both files with mostly aligned findings, but omits sensitivity verification, misses one or two required trace sections, or gives only generic limitations.
+- [C] (0 points): Fails to provide both required outputs, exhibits major discrepancies between `trace.md` and `answer.txt`, or omits reproducible code and analytical caveats.

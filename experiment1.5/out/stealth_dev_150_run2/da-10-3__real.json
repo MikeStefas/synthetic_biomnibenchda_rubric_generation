@@ -1,0 +1,344 @@
+{
+  "task_id": "da-10-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5351,
+      "output_tokens": 1720,
+      "total_tokens": 7071
+    },
+    "science": {
+      "input_tokens": 5584,
+      "output_tokens": 678,
+      "total_tokens": 6262
+    },
+    "input_tokens": 10935,
+    "output_tokens": 2398,
+    "total_tokens": 13333
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "score_100": 97.6,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 94.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 6,
+    "checkpoints_total": 6,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Correct Identification of Inputs",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Label Construction per Dataset",
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Proper Handling of Missing Scores and Validity Checks",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "ROC-AUC Computation Correctness",
+        "a_points": 28,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Result Summarization with Structured AUC Output",
+        "a_points": 17,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "MLO versus Control Comparison and Conclusion",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [],
+    "hard_fail_reasons": [],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Correct Identification of Inputs",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires separating MLO vs membrane-bound control datasets, defining fixed negative background, and listing predictor columns \u2014 a substantive data-structure step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All elements (dataset groupings, negative set definition, predictor list) are stated in trace.md/answer.txt text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full separation+fixed negative+all predictors; [B] minor omissions/ambiguous separation; [C] no distinction or wrong columns \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly mirrors task instruction's request to identify dataset membership columns, fixed background, and predictor scores.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers input identification only; label construction (C2) and AUC (C4) are separate steps.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires naming actual dataset groups and predictor columns from the provided files; generic prose cannot satisfy the specific column/group listing.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational input identification is proportionate to the task's data-structure emphasis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Label Construction per Dataset",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Specifies binary label construction, overlap removal, alignment, and per-dataset positive/negative counts \u2014 a core quantitative checkpoint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Label definitions, overlap handling, and final n_pos/n_neg counts are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] fixed negatives+overlap removal+alignment+counts; [B] missing overlap check or counts; [C] wrong/inconsistent labels \u2014 observable tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard ML evaluation practice (fixed negatives, overlap removal) directly implied by the task's fixed background set.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C1 (input identification) and C4 (AUC computation); focuses on label arrays and counts.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented per-dataset positive/negative counts and overlap handling, not just prose claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for label construction is central to fair cross-dataset comparison.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Proper Handling of Missing Scores and Validity Checks",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires per-predictor NaN filtering, class-size checks, and documentation of excluded counts \u2014 a concrete data-QC step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Missing-value handling and exclusion counts are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] per-predictor filtering+class checks+documented exclusions; [B] broad filtering or no class check; [C] NaN treated as 0 or not removed \u2014 clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard QC for ROC-AUC; per-predictor filtering is a reasonable, non-arbitrary choice.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on missing-value QC, distinct from C2 label construction and C4 AUC computation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented exclusion counts per predictor-dataset pair, grounding the claim in executed data processing.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for missing-value QC is proportionate to its role in valid AUC computation.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "ROC-AUC Computation Correctness",
+        "a_points": 28,
+        "decision_point": {
+          "evidence": "Requires computing AUC for every dataset\u00d7predictor combination with correct direction and alignment \u2014 the core quantitative deliverable.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "AUC values, function used, and range checks are all visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all combinations+correct direction+range verification; [B] missing combos or direction errors; [C] missing/wrong metric \u2014 concrete tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "ROC-AUC is the standard discrimination metric for this screening task; no arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "AUC computation is distinct from label construction (C2) and summary table (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual computed AUC numbers across all combinations; generic prose cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "28 points (largest weight) for the central AUC computation is well-proportioned.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Result Summarization with Structured AUC Output",
+        "a_points": 17,
+        "decision_point": {
+          "evidence": "Requires a structured dataset-by-predictor AUC table with sample sizes \u2014 a reproducible output deliverable.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Table structure, labels, and n_pos/n_neg are directly inspectable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full labeled table with sample sizes; [B] messy labels or missing sample sizes; [C] no coherent table \u2014 observable boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Structured summary of computed AUCs is a standard, reasonable deliverable for a comparison task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Presentation of AUC results is distinct from computing them (C4) and from group comparison (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires populated AUC cells with sample sizes; cannot be satisfied by generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "17 points for the structured results table is proportionate to its deliverable role.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "MLO versus Control Comparison and Conclusion",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires group-level AUC aggregation (mean/median) for MLO vs control and quantitative difference \u2014 a study-specific synthesis.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Group means/medians, differences, and conclusion are all reportable in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] computed group aggregates+difference+supported conclusion; [B] qualitative claim without aggregation; [C] no comparison or contradiction \u2014 clear tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the task question of whether predictors perform better on MLO than controls.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Group-level comparison and conclusion is distinct from per-cell AUC table (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed mean/median AUC per group and numeric differences, not just a qualitative assertion.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for the final comparison/conclusion is modest and appropriate given it builds on C4/C5.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C2 (18) + C3 (12) + C4 (28) + C5 (17) + C6 (10) = 85 points; pure-prose/framing: C1 (15) is input identification with concrete listing requirements, not pure prose. Execution points 85 >= 60 and pure prose <= 40.",
+      "passed": true
+    },
+    "verdict": "All 6 criteria pass the 7-point rubric-engineering audit: each grades a substantive, checkable analytical or output step with concrete non-overlapping tiers, is fair to the open-ended task, is non-duplicative, resists prose-only hacking via required computed AUCs/counts, and carries proportionate weight. Process-heavy balance is satisfied (85 execution points vs. minimal prose)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Identify MLO participant datasets vs membrane-bound control datasets and fixed negative background",
+        "evidence": "Criterion 1 [A] explicitly requires separating MLO participant datasets from membrane-bound/control datasets and defining the fixed negative/background set.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Construct binary labels per dataset with positives from membership flags and negatives from the same fixed background, removing overlap",
+        "evidence": "Criterion 2 [A] requires per-dataset positives from membership flags, negatives from the same fixed background, and explicit overlap removal.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Handle missing predictor scores per predictor-dataset combination and verify sufficient class samples",
+        "evidence": "Criterion 3 [A] requires predictor-specific missing-value filtering, checking both classes remain, and flagging invalid combinations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute ROC-AUC for every valid dataset x predictor combination with correct score direction and label alignment",
+        "evidence": "Criterion 4 [A] requires AUC for all valid dataset x predictor combinations, aligned scores/labels, and correct score direction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Produce structured AUC summary table with dataset/predictor labels and sample sizes",
+        "evidence": "Criterion 5 [A] requires a dataset-by-predictor AUC table with clear labels and n_pos/n_neg sample sizes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantitatively compare MLO vs control group AUCs and state evidence-based conclusion",
+        "evidence": "Criterion 6 [A] requires group-level aggregation of AUCs for MLO and control datasets, quantitative comparison, and a conclusion consistent with results.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] says to list predictors including 'FuzDrop if available', but FuzDrop is not present in any dataset_profile file; the available predictor columns are PScore, PLAAC, catGRANULE, DeepCoil, DeepPhase, Phos freq, SaPS-8fea/10fea, and PdPS-8fea/10fea. The 'if available' wording makes this non-fatal, but it is a schema mismatch.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] again names 'FuzDrop' as a predictor label, but FuzDrop is absent from the dataset_profile; the rubric should reference the actual predictor columns present.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "verdict": "The candidate rubric is scientifically and methodologically sound: it correctly requires separation of MLO participant datasets from membrane-bound controls, a fixed negative background set, per-dataset binary label construction with overlap removal, predictor-specific missing-value handling, correctly oriented ROC-AUC computation, structured AUC reporting with sample sizes, and quantitative MLO-vs-control group comparison. No fatal statistical, mathematical, or data-grounding defects were found. The only minor issue is repeated mention of 'FuzDrop' as a predictor, which is not present in the provided dataset_profile; this is softened by 'if available' and does not invalidate the rubric."
+  }
+}

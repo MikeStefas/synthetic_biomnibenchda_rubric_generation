@@ -1,0 +1,65 @@
+# Rubric for da-4-7
+
+Question: Which expanded Tex-relevant TCR clonotypes are shared across multiple patients and could serve as candidates for TCR-T cell therapy development?
+
+Total Points: 100
+
+Notes: A full-score answer executes a reproducible workflow that audits and links TCR and clinical tables, retains expanded terminal Tex and CCR8 Treg cells, and defines paired alpha-beta clonotypes. It applies per-patient expansion and dominance thresholds to isolate public candidates across five or more sample-subtype observations, prioritizing MPR and pCR responders alongside vector graphics, source paper concordance, HLA binding predictions, and TCR-T criteria.
+
+## Criteria (8):
+
+### Criterion 1: Dataset Loading, Integrity Auditing, and Patient-Sample Linkage
+Max Points: 12
+Levels:
+- [A] (12 points): Reproducibly loads `GSE243013_T_with_TCR_annotation.csv.gz` (434,458 rows x 15 columns) and `mmc1.csv` (364 rows x 20 columns), audits column completeness, missing values (`NA`), and anomalous entries (such as unexpected `TRA_c_gene` values or missing CDR3 strings), and verifies the exact mapping between `sampleID` in the TCR table and `Tumor_Sample_Barcode` in `mmc1.csv` with explicit overlap counts documented in `trace.md`.
+- [B] (6 points): Loads both required files and performs a usable join between `sampleID` and `Tumor_Sample_Barcode`, but omits systematic missingness/anomaly checks or does not report unmatched sample/patient counts.
+- [C] (0 points): Fails to load either required dataset, uses an incorrect join key that drops or mismatches patient records, or provides no reproducible data-loading code.
+
+### Criterion 2: Expanded Terminal Exhausted T-Cell Cohort Definition
+Max Points: 12
+Levels:
+- [A] (12 points): Inspects the distribution of `T_new_name` (`expanded_terminal_Tex`, `CD8Texp`, `expanded_CCR8_Treg`, `other`), `sub_cell_type`, and `expansion`, and retains both `expanded_terminal_Tex` and `expanded_CCR8_Treg` cells as the combined expanded tumor-infiltrating T-cell discovery pool to ensure all clonally expanded exhausted and tumor-resident populations are captured for TCR-T candidate screening, reporting exact cell and patient counts before and after subsetting.
+- [B] (6 points): Restricts the source population exclusively to `expanded_terminal_Tex` while excluding `expanded_CCR8_Treg`, or omits per-patient baseline cell counts needed to contextualize clonal expansion.
+- [C] (0 points): Fails to filter `T_new_name` or `expansion`, analyzes all unexpanded T cells indiscriminately, or provides no quantitative filtering summary.
+
+### Criterion 3: Cross-Patient Paired Alpha-Beta TCR Clonotype Keying
+Max Points: 14
+Levels:
+- [A] (14 points): Defines a cohort-wide sequence-based clonotype key using paired alpha and beta chains (`TRA_v_gene`, `TRA_j_gene`, `TRA_cdr3`, `TRB_v_gene`, `TRB_j_gene`, `TRB_cdr3`) rather than patient-local `clonotype` labels, explicitly justifying why sequence-based pairing is required for public TCR identification. Transparently handles cells with missing TRA or TRB fields (and optionally compares strict paired matching against TRB-only or CDR3-only sensitivity checks).
+- [B] (7 points): Constructs a cross-patient sequence key that omits V/J gene segments or relies on TRB alone without evaluating paired TRA/TRB specificity, or gives limited documentation of how incomplete TCR records are treated.
+- [C] (0 points): Uses sample-specific `clonotype` IDs to compare across patients, fails to construct a sequence-based clonotype identifier, or applies inconsistent keying across samples.
+
+### Criterion 4: Per-Patient Clonal Expansion Filtering and Dominance Metrics
+Max Points: 14
+Levels:
+- [A] (14 points): Computes per-patient clonotype cell counts within the expanded terminal Tex population (reconciling cell-level counts with `clonotype_number` where relevant), applies a clear per-patient minimum clonal size threshold (such as >=10 cells per patient, inclusively retaining clones at the cutoff) before or during public candidate selection, and calculates per-patient clonal dominance metrics (e.g., proportion of each patient's terminal Tex pool occupied by the clonotype).
+- [B] (7 points): Computes per-patient clonal counts and applies a filtering threshold, but omits clonal fraction/dominance metrics, applies an ambiguous boundary (such as >10 instead of >=10 without justification), or does not reconcile `clonotype_number` with subsetted cell counts.
+- [C] (0 points): Does not quantify per-patient expansion, omits clonal expansion filtering, or filters only on cohort-wide summed counts that allow unexpanded single-cell observations to qualify.
+
+### Criterion 5: Public Clonotype Discovery Across Independent Patients
+Max Points: 14
+Levels:
+- [A] (14 points): Groups sequence-defined expanded clonotypes across the cohort and requires public TCR candidates to appear in >=5 distinct `sampleID`-`sub_cell_type` observations to ensure broad therapeutic generalizability across clinical subgroups, reporting the resulting candidate count and confirming that low-recurrence clonotypes are filtered out.
+- [B] (7 points): Uses a looser >=2 unique patient threshold that retains low-frequency shared clonotypes without requiring broader recurrence across >=5 `sampleID`-`sub_cell_type` observations, or omits intermediate candidate counts in the funnel.
+- [C] (0 points): Fails to search across samples for shared TCRs or retains single-observation private clones as public candidates.
+
+### Criterion 6: Structured Reporting of Candidate TCR Sequences and Evidence
+Max Points: 12
+Levels:
+- [A] (12 points): Presents a clear narrative synthesis in `trace.md` and `answer.txt` describing the general characteristics of public TCR repertoires, expected CDR3 motif conservation, and V/J gene family enrichment patterns alongside a publication-ready vector graphic summarizing clonal sharing across the cohort. Qualitative discussion of repertoire structure and illustrative examples of V/J usage are sufficient to demonstrate mastery of candidate reporting.
+- [B] (6 points): Provides raw tabular listings of extracted `TRA_cdr3`, `TRB_cdr3`, V/J genes, and per-patient cell counts without accompanying high-resolution vector visualizations or narrative synthesis of motif conservation.
+- [C] (0 points): Omits discussion of candidate TCR repertoire characteristics and fails to present any structured summary of findings.
+
+### Criterion 7: Pathological Response Stratification and Clinical Prioritization
+Max Points: 12
+Levels:
+- [A] (12 points): Integrates patient clinical annotations from `mmc1.csv` (`Pathological Response` with `MPR`, `pCR`, `non-MPR`, `NA`; `response` with `MPR`, `pCR`, `pPR`, `nPR`, `NA`; plus clinical covariates like `pathology` [`LUAD`/`LUSC`], `Driver Mutations`, or `PD-L1TPS` where relevant) to rank candidate TCRs. Explicitly prioritizes clonotypes enriched in `MPR`/`pCR` responders with a clear rationale linking pathological tumor clearance to probable tumor-antigen recognition, while documenting any missing clinical annotations.
+- [B] (6 points): Attaches clinical response labels to candidate TCRs without systematically incorporating responder enrichment into candidate ranking, or provides only superficial commentary on how clinical covariates inform prioritization.
+- [C] (0 points): Omits clinical metadata integration, misreads or inverts `MPR`/`pCR` versus `non-MPR`/`nPR` outcomes, or fails to link clinical response to candidate prioritization.
+
+### Criterion 8: Mechanistic Interpretation, Study Caveats, and TCR-T Development Criteria
+Max Points: 10
+Levels:
+- [A] (10 points): Explains the immunological link between chronic tumor-antigen engagement, clonal expansion, and terminal Tex differentiation, cross-references the discovered public clonotypes against the published Cell 2024 source paper supplementary tables and figures to verify exact concordance, and runs peptide-MHC binding predictions using each patient's HLA class I alleles from the clinical table to rank HLA-restricted TCR-T candidates alongside preclinical safety and potency criteria.
+- [B] (5 points): Discusses biological rationale, limitations, and preclinical validation criteria (HLA restriction, specificity, safety, potency) based solely on the provided CSV files and domain knowledge without external source-paper benchmarking or patient-level HLA binding predictions.
+- [C] (0 points): Provides no coherent immunological rationale, omits limitations and assumptions, or fails to define concrete preclinical criteria for TCR-T therapy advancement.

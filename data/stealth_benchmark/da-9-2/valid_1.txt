@@ -1,0 +1,58 @@
+# Rubric for da-9-2
+
+Question: Which dendritic cell-related readouts, measured at baseline or early on treatment, are associated with survival benefit (>1 year) in patients receiving sotigalimab plus chemotherapy? Explain how these findings validate or refine the therapeutic hypothesis for CD40 agonist therapy.
+
+Total Points: 100
+
+Notes: A full-score answer integrates clinical and CyTOF tables for Arm B2 (sotigalimab plus chemotherapy), stratifies baseline and early on-treatment dendritic cell subsets across both normalization scales, and defines >1-year survival with censoring checks. It applies nonparametric tests with effect sizes and FDR correction, accurately reports null findings, refines the CD40 agonist hypothesis with explicit limitations, and delivers reproducible trace and answer files.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion, Relational Integration, and Cohort Definition
+Max Points: 15
+Levels:
+- [A] (15 points): Loads `PICI0002_ph2_clinical.csv` (108 rows x 29 columns), `NatureMed_CyTOF_metadata.csv` (509 rows x 4 columns), and `NatureMed_CyTOF_select_cell_populations.csv` (1,633 rows x 3 columns); joins cell population frequencies to metadata on `sample.id` and links clinical records on `Deidentified.ID` with row and patient counts reported at each step. Isolates the sotigalimab plus chemotherapy cohort (`Arm == "B2"` / `Actual Arm == "B2"`), keeping Arm A1 (nivolumab plus chemotherapy) and Arm C2 (sotigalimab plus nivolumab plus chemotherapy) separate from the primary analysis, and explicitly documents handling of `Phase` (`PHASE 1B` vs `PHASE II`), `Received APX005M` (`Y` vs `N`), and `Efficacy Population Flag` (`Y` vs `N`).
+- [B] (8 points): Loads and merges all three files on the appropriate keys and restricts to Arm B2, but omits stepwise sample counts or fails to document how `Phase`, `Received APX005M`, or `Efficacy Population Flag` subgroups within Arm B2 are handled.
+- [C] (0 points): Fails to join the three tables accurately, uses incorrect merge keys, or mixes patients from Arm A1 or Arm C2 into the primary sotigalimab plus chemotherapy cohort.
+
+### Criterion 2: Measurement Scale Stratification and Timepoint Handling
+Max Points: 10
+Levels:
+- [A] (10 points): Identifies the two distinct CyTOF normalization scales in `ms` (`Blood: CyTOF %leuk` and `Blood: CyTOF %par`) and stratifies all summaries and statistical tests by `ms` so values on different denominators are never pooled. Focuses on baseline (`C1D1`) and early on-treatment (`C1D15`, `C2D1`) timepoints via `timepoint.id` (documenting whether `C4D1` is excluded as late on-treatment or contains no relevant DC readouts), evaluating each population-by-timepoint-by-scale stratum independently.
+- [B] (5 points): Recognizes both `ms` scales and relevant `timepoint.id` values but analyzes only one scale thoroughly or leaves the handling of late timepoints (`C4D1`) undocumented.
+- [C] (0 points): Pools `Blood: CyTOF %leuk` and `Blood: CyTOF %par` measurements into combined tests, ignores `timepoint.id` structure, or analyzes a single scale without acknowledging the second scale.
+
+### Criterion 3: Dendritic Cell Subset Identification and Survival Outcome Construction
+Max Points: 15
+Levels:
+- [A] (15 points): Systematically filters `paper.name` to capture all dendritic cell-related populations present at baseline and early on-treatment timepoints (including conventional DC, CD1C+ CD141+ DC, CD141+ and CD1c-CD141+ cross-presenting DC, and CD40+ pDC subsets) and documents exact subset labels and sample counts per timepoint. Constructs the >1-year survival endpoint from numeric `clinical.observation.os` (e.g., >365 days vs <=365 days), inspects `clinical.observation.os.event` for patients censored before 1 year with transparent handling of missing or censored observations, and checks minimum group sample sizes before hypothesis testing.
+- [B] (8 points): Captures most DC populations and constructs the >365-day survival grouping from `clinical.observation.os`, but misses a DC subset, omits censoring verification via `clinical.observation.os.event`, or does not verify group sample sizes prior to testing.
+- [C] (0 points): Fails to isolate dendritic cell populations from `paper.name`, misdefines the >1-year survival threshold, or omits survival outcome construction.
+
+### Criterion 4: Statistical Testing, Effect Estimation, and Multiple-Testing Control
+Max Points: 20
+Levels:
+- [A] (20 points): Applies appropriate nonparametric two-group tests (such as two-sided Mann-Whitney U / Wilcoxon rank-sum tests, optionally complemented by continuous time-to-event sensitivity analyses such as Cox proportional hazards or log-rank tests) comparing >1-year versus <=1-year survivors within each DC readout, timepoint, and `ms` scale. Quantifies group medians (and dispersion), effect size and direction (such as log2 fold-change with clear handling of zeros, or rank-based effect size), reports nominal p-values, and applies multiple-testing correction (such as Benjamini-Hochberg FDR) across tested DC hypotheses.
+- [B] (10 points): Runs appropriate two-group comparisons for DC subsets but omits effect size quantification, relies solely on unadjusted p-values without multiple-testing correction, or provides incomplete statistical reporting across strata.
+- [C] (0 points): Uses an inappropriate statistical framework for small-sample skewed CyTOF frequencies, tests incorrect group definitions, or performs no formal hypothesis testing.
+
+### Criterion 5: Quantitative Results Reporting and Recognition of Null Findings
+Max Points: 15
+Levels:
+- [A] (15 points): Provides complete, internally consistent summary tables for both `Blood: CyTOF %leuk` and `Blood: CyTOF %par` scales listing DC population, `timepoint.id`, group sample sizes, group medians, effect size/direction, nominal p-value, and FDR-adjusted q-value. Accurately concludes that no dendritic cell readout achieves statistical significance for >1-year survival in the sotigalimab plus chemotherapy cohort (neither after FDR adjustment nor at nominal p <= 0.05), while accurately characterizing modest non-significant directional trends (such as slightly higher medians in >1-year survivors for cross-presenting and conventional DC subsets versus higher median in <=1-year survivors for CD40+ pDC).
+- [B] (8 points): Reports mostly accurate numerical results and acknowledges the lack of FDR-significant hits, but omits one measurement scale, leaves out key table columns (such as q-values or sample sizes), or describes non-significant directional differences without clearly stating that overall results are null.
+- [C] (0 points): Claims statistically significant DC biomarkers of survival where none exist in the data, fabricates statistics, or omits quantitative results tables.
+
+### Criterion 6: Mechanistic Interpretation for CD40 Agonist Therapy and Study Limitations
+Max Points: 15
+Levels:
+- [A] (15 points): Explains clearly how the absence of statistically significant peripheral DC frequency associations refines the therapeutic hypothesis for CD40 agonist therapy (sotigalimab / APX005M): while CD40 engagement is hypothesized to license DCs and enhance antigen cross-presentation, circulating DC abundance alone may not capture functional activation, maturation phenotypes, or intratumoral myeloid remodeling. Articulates concrete study limitations including small per-timepoint sample sizes and limited statistical power in Arm B2, peripheral blood versus tumor microenvironment sampling, binary >1-year survival dichotomization trade-offs, and the absence of functional activation or Olink proteomic readouts in the provided CyTOF frequency tables.
+- [B] (8 points): Connects the null findings superficially to CD40 biology or mentions small sample size, but lacks depth on functional versus abundance distinctions, intratumoral context, or methodological limitations, or slightly overinterprets exploratory trends.
+- [C] (0 points): Fails to connect findings to CD40 agonist biology, treats non-significant trends as confirmed mechanistic proof, or omits study limitations.
+
+### Criterion 7: Reproducibility, Trace Completeness, and Deliverable Alignment
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both `/app/trace.md` (containing all seven required sections: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations) and `/app/answer.txt`, with reproducible code snippets, stepwise filtering counts, documented data quality checks, and fully consistent conclusions across both files derived strictly from the provided datasets and domain knowledge.
+- [B] (5 points): Produces both `/app/trace.md` and `/app/answer.txt` with largely consistent conclusions, but omits one or two required trace sections, lacks intermediate filtering counts, or provides sparse code documentation.
+- [C] (0 points): Omits either required output file, provides non-reproducible or contradictory summaries between `/app/trace.md` and `/app/answer.txt`, or relies on external paper lookup rather than data-driven analysis.

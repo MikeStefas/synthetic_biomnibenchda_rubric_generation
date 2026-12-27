@@ -1,0 +1,86 @@
+{
+  "task_id": "da-9-7",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric grounded in dataset_profile.txt and instruction.md, covering dataset ingestion and MSI distinction, C2D1 filtering with %leuk/%par preservation and Deidentified.ID patient alignment, non-parametric pairwise correlation, properly scoped multiplicity control, treatment-arm stratification with clinical cohort nuances, immunological interpretation/limitations, and trace/answer deliverables."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric with different structure and point allocation, explicitly separating exploratory distributional/missingness diagnostics, primary correlation analysis, multiplicity calibration, treatment-regimen heterogeneity/clinical covariate checks, mechanistic synthesis, and deliverable transparency."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [2],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "cohort_timepoint_and_denominator_error",
+          "summary": "Requires pooling and averaging all visits (C1D1, C1D15, C2D1, C3D1, C4D1) across baseline and on-treatment timepoints instead of isolating C2D1 as required by instruction.md, and requires averaging incompatible CyTOF denominator scales ('Blood: CyTOF %leuk' and 'Blood: CyTOF %par') into a single arithmetic mean."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal cohort-alignment defect in Criterion 2 that destroys the C2D1 on-treatment question and conflates %leuk and %par CyTOF denominators; all other 6 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [3, 4],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "statistical_fallacy_and_sign_bias",
+          "summary": "Requires exponentiating log-scale Olink NPX values (2^NPX) and running parametric Pearson correlation on raw skewed CyTOF frequencies while penalizing Spearman rank correlation, and restricts primary reporting to positive correlations (r > 0) only, biasing against biologically meaningful negative associations."
+        },
+        "4": {
+          "flaw_type": "multiplicity_omission",
+          "summary": "Requires using unadjusted nominal p < 0.05 as the primary significance criterion across the pairwise scan and penalizes Benjamini-Hochberg FDR correction."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (30% tier: Criteria 3 and 4) combining a parametric/scale/sign-filtering fallacy with omission of multiple-testing correction; the other 5 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 2, 6, 8],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Misidentifies NatureMed_CyTOF_select_MSI.csv (epitope median signal intensities) as the primary cell-population frequency table and cites non-existent clinical file and column names (PICI0002_clinical_metadata.csv, Patient_ID, Sample_ID, Timepoint, Treatment_Arm) contradicting dataset_profile.txt."
+        },
+        "2": {
+          "flaw_type": "timepoint_and_join_key_inversion",
+          "summary": "Requires filtering to baseline C1D1 instead of on-treatment C2D1 and requires merging CyTOF and Olink directly on sample.id rather than aligning across assays via Deidentified.ID."
+        },
+        "6": {
+          "flaw_type": "prohibited_external_source_and_cohort_restriction",
+          "summary": "Requires benchmarking results against published supplementary tables/figures from Padron et al. (2022) — explicitly prohibited by instruction.md — and restricts treatment-arm analysis to Phase == 'PHASE 1B' only."
+        },
+        "8": {
+          "flaw_type": "broken_grading_mechanics_and_deliverable_omission",
+          "summary": "Grades properties invisible in trace.md/answer.txt (local script runtime < 10s, PEP-8 linter score >= 9.5/10, saved vector PDF figures), relies on subjective prose aesthetics, and makes the mandatory /app/answer.txt deliverable optional."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (50% tier: Criteria 1, 2, 6, and 8) spanning data-schema errors, C1D1/sample.id alignment inversion, prohibited external source-paper lookup with Phase 1B restriction, and broken grading mechanics; the other 4 criteria are verbatim identical to valid_2.txt."
+    }
+  ]
+}

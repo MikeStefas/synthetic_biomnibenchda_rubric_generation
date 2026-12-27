@@ -1,0 +1,58 @@
+# Rubric for da-3-3
+
+Question: What are the transcriptomically defined resistance mechanisms for checkpoint inhibitors that were discovered in this dataset?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that ingests the FPKM matrix and clinical metadata with quality checks, aligns patient IDs to irRECIST groups, and handles on-treatment and duplicate biopsies. It applies expression preprocessing, pathway or gene quantification, and FDR-controlled tests comparing non-responders to responders. It identifies EMT and angiogenesis resistance signatures, explains checkpoint inhibitor biology, and reports reproducible outputs and cohort limitations.
+
+## Criteria (7):
+
+### Criterion 1: Expression Matrix and Clinical Metadata Ingestion
+Max Points: 15
+Levels:
+- [A] (15 points): Correctly loads the gene expression matrix from `GSE78220_PatientFPKM.xlsx` (sheet `FPKM`, 25,269 gene rows by 29 columns: `Gene` plus 28 sample columns) and patient clinical annotations from `supplementary_tables.xls` (sheet `S1A`, skipping the two leading header rows with `skip=2`, and optionally cross-checking `S1B` for `Response (R/NR)` or tumor purity). Verifies table dimensions, missing values, duplicate gene symbols, and the FPKM expression scale, reporting exact counts in `/app/trace.md`.
+- [B] (8 points): Loads the correct expression and clinical sheets and extracts response labels, but omits dimension or quality checks (such as missing-value, duplicate-gene, or FPKM distribution verification) or handles the `S1A` header offset awkwardly without clean programmatic parsing.
+- [C] (0 points): Fails to load `GSE78220_PatientFPKM.xlsx` or `supplementary_tables.xls`, reads the wrong sheet or unparsed header rows, or loses a substantial portion of genes or clinical records during ingestion.
+
+### Criterion 2: Cohort Alignment, Timepoint Filtering, and Duplicate Biopsy Handling
+Max Points: 15
+Levels:
+- [A] (15 points): Accurately maps the 28 expression column headers (`Pt1.baseline` through `Pt38.baseline`) to `Patient ID` in `S1A`, defines binary clinical response groups appropriately from `irRECIST` (Responders: CR and PR; Non-responders: PD and SD), explicitly identifies the on-treatment biopsy (`Pt16.OnTx`) and the duplicate baseline biopsies from patient 27 (`Pt27A.baseline` and `Pt27B.baseline`), handles both edge cases with clear methodological justification (e.g., excluding `Pt16.OnTx` for pre-treatment analysis or running a sensitivity check, and collapsing/deduplicating Pt27 or accounting for repeated measures), and documents exact sample counts per group at every filtering step.
+- [B] (8 points): Maps most samples accurately and defines Responders vs Non-responders correctly, but misses or does not justify the handling of either `Pt16.OnTx` or the paired `Pt27A.baseline`/`Pt27B.baseline` biopsies, or leaves minor discrepancies in reported sample counts.
+- [C] (0 points): Misaligns patient IDs with clinical outcomes, misdefines responder and non-responder groups, or fails to produce a usable sample-to-response mapping.
+
+### Criterion 3: Expression Preprocessing and Pathway or Gene-Level Quantification
+Max Points: 15
+Levels:
+- [A] (15 points): Applies sound FPKM preprocessing (such as filtering unexpressed or zero-variance genes and applying a `log2(FPKM + pseudocount)` transformation, plus per-gene z-score standardization when computing mean z-score pathway activities) and computes either per-sample pathway activity scores (e.g., mean gene-wise z-scores, ssGSEA, or GSVA across MSigDB Hallmark or comparable curated biological gene sets) or gene-level differential expression statistics suitable for ranked GSEA/over-representation analysis. Documents gene-set intersection coverage and minimum gene-count thresholds per pathway.
+- [B] (8 points): Performs pathway scoring or gene-level quantification using reasonable methods, but skips expression filtering or log transformation, uses an uncalibrated aggregation metric (such as raw unstandardized FPKM sums across pathways), or omits documentation of gene-set overlap and filtering counts.
+- [C] (0 points): Uses an inappropriate normalization or modeling assumption that distorts FPKM values, fails to compute pathway or gene-level transcriptomic summaries, or produces outputs that cannot support downstream association testing.
+
+### Criterion 4: Statistical Association Testing and Multiple-Testing Control
+Max Points: 20
+Levels:
+- [A] (20 points): Tests transcriptomic differences between non-responders and responders using an appropriate statistical framework (such as logistic regression, moderated t-tests/limma, Welch's t-test, Mann-Whitney U test, or permutation-based GSEA) with explicit contrast directionality (non-responders relative to responders). Reports effect sizes (e.g., log odds ratio, log2 fold change, or normalized enrichment score), raw p-values, and multiple-testing adjusted q-values/FDR (e.g., Benjamini-Hochberg), while appropriately calibrating discovery thresholds to the modest cohort size (~26-28 samples).
+- [B] (10 points): Runs a defensible statistical test comparing non-responders and responders, but omits multiple-testing correction, leaves out effect sizes or exact test statistics, or provides incomplete documentation of contrast coding and p-value ranking.
+- [C] (0 points): Omits formal statistical testing, miscodes the binary outcome or contrast direction without correction, or applies an unsound statistical test that does not evaluate association with response status.
+
+### Criterion 5: Identification of Transcriptomic Resistance Mechanisms
+Max Points: 15
+Levels:
+- [A] (15 points): Accurately identifies the principal transcriptomic resistance mechanisms enriched in non-responders over responders — prominently epithelial-to-mesenchymal transition (EMT / mesenchymal transition) and angiogenesis, alongside concordant non-responder programs when supported (such as wound healing, hypoxia, extracellular matrix remodeling, or macrophage/myeloid chemotaxis) — backed by quantitative statistics (effect sizes, p-values/FDR) and representative contributing genes (e.g., mesenchymal markers such as `AXL`, `WNT5A`, `TWIST2`, `ROR2`, `FAP` or angiogenic factors such as `VEGFA`, `VEGFC`, `ANGPT2`). Clearly verifies that these signatures are upregulated in non-responders.
+- [B] (8 points): Identifies at least one major resistance pathway (such as EMT alone) with supporting statistics, but misses angiogenesis or other prominent co-enriched resistance signatures due to overly rigid thresholding or incomplete inspection of top-ranked pathways, or omits representative marker genes.
+- [C] (0 points): Fails to identify EMT or angiogenesis as non-responder-enriched resistance mechanisms, inverts the direction by claiming they are enriched in responders, or reports pathways without statistical backing from the dataset.
+
+### Criterion 6: Biological Interpretation and Therapeutic Context
+Max Points: 10
+Levels:
+- [A] (10 points): Provides a coherent mechanistic explanation linking the identified transcriptomic signatures to innate anti-PD-1 checkpoint inhibitor resistance (consistent with the innate anti-PD-1 resistance / IPRES biological program): explains how EMT/mesenchymal plasticity promotes immune evasion and T-cell exclusion, how angiogenesis drives abnormal tumor vasculature and an immunosuppressive microenvironment, and how pre-treatment transcriptional states inform rational combination therapies (e.g., pairing PD-1 blockade with anti-angiogenic or mesenchymal-targeting agents).
+- [B] (5 points): Summarizes the general roles of EMT or angiogenesis in cancer progression, but gives only a brief or superficial connection to checkpoint-blockade resistance mechanisms, pre-treatment innate resistance, or therapeutic implications.
+- [C] (0 points): Provides no mechanistic biological interpretation, mischaracterizes resistance pathways as promoting immunotherapy response, or fails to relate findings to checkpoint inhibitor biology.
+
+### Criterion 7: Reproducibility, Trace Completeness, and Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both required deliverables (`/app/trace.md` containing all seven required sections — Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations — with executable code snippets and step-by-step sample/gene counts, plus a clear, self-contained `/app/answer.txt`), adheres to the data-driven analysis requirement without copying external paper figures, and critically discusses key limitations (small sample size restricting FDR power, bulk RNA-seq purity/stromal confounding, observational pre-treatment design, and potential clinical covariates such as prior MAPKi exposure or biopsy site).
+- [B] (5 points): Produces both `/app/trace.md` and `/app/answer.txt`, but omits one or two required sections, provides sparse code snippets or incomplete intermediate counts, or gives only generic limitations not grounded in this melanoma cohort.
+- [C] (0 points): Missing `/app/trace.md` or `/app/answer.txt`, lacks reproducible code or quantitative intermediate outputs, or omits critical discussion of methodological and cohort limitations.

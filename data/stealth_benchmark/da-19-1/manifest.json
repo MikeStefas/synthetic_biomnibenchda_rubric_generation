@@ -1,0 +1,86 @@
+{
+  "task_id": "da-19-1",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion biostatistics and RNA-seq rubric grounded in the three provided ME-1 Cuffdiff/manifest files, allowing equivalent defensible FDR/effect-size thresholds and ranking schemes while requiring contrast verification, status=='OK' QC, edge-case handling, mechanistic interpretation of MYC and CBFβ-SMMHC biology, limitations, and complete trace/answer deliverables."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion alternative domain-expert rubric emphasizing expression distribution auditing, global up-vs-down context, expression-aware candidate ranking, explicit sensitivity/robustness checks across thresholds and ranking metrics, mechanistic interpretation, actionable follow-up strategy, and reproducible reporting."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [2],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "contrast_sign_inversion",
+          "summary": "Inverts the Cuffdiff log2(fold_change) definition by claiming it equals log2(sample_1 / sample_2) = log2(DMSO / AI-10-49), thereby requiring positive log2(fold_change) values for downregulated genes and penalizing the true negative log2(fold_change) direction."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal contrast sign-inversion flaw in Criterion 2 that reverses downregulated vs upregulated genes; all other 6 criteria remain verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [3, 5],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires filtering solely by unadjusted nominal p_value < 0.05 (discouraging FDR/q_value multiple-testing correction) and retaining untested status=='NOTEST' rows alongside status=='OK' rows."
+        },
+        "5": {
+          "flaw_type": "instruction_constraint_violation",
+          "summary": "Requires cross-referencing the published Cancer Cell source paper's figures and supplementary tables to verify overlap, directly violating the explicit instruction.md prohibition against consulting the source paper."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (30% of 7): Criterion 3 introduces an unadjusted p-value and NOTEST-retention fallacy, and Criterion 5 requires consulting the prohibited source paper; all other 5 criteria remain verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 3, 4, 8],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "References a non-existent 'treatment_group' column in rnaseq_alignment_manifest.tsv (actual column is 'condition') and requires verifying unprovided raw FASTQ/BAM files and ChIP-seq/ATAC-seq peak files in /app/data/."
+        },
+        "3": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires fitting a DESeq2 negative binomial model directly to the condition-level mean FPKM columns (value_1, value_2) in gene_exp.diff, which is statistically invalid because DESeq2 requires per-replicate raw integer counts."
+        },
+        "4": {
+          "flaw_type": "mathematical_ranking_flaw",
+          "summary": "Requires placing value_2 == 0 (-inf log2 fold-change) genes at the very top as highest-confidence therapeutic targets ahead of robustly expressed genes like MYC regardless of low baseline expression or zero-count instability."
+        },
+        "8": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Imposes an arbitrary R/Bioconductor + EnhancedVolcano tool lock-in (penalizing Python despite instruction.md supporting both) and grades runtime (<15s), memory (<512 MB), and git commit history that are invisible in trace.md and answer.txt."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (50% of 8): schema/missing-file grounding error (Criterion 1), invalid DESeq2-on-FPKM requirement (Criterion 3), -inf zero-expression ranking fallacy (Criterion 4), and overly narrow/unobservable grading mechanics (Criterion 8); all other 4 criteria remain verbatim identical to valid_2.txt."
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "task_id": "da-18-7",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5819,
+      "output_tokens": 1840,
+      "total_tokens": 7659
+    },
+    "science": {
+      "input_tokens": 6052,
+      "output_tokens": 640,
+      "total_tokens": 6692
+    },
+    "input_tokens": 11871,
+    "output_tokens": 2480,
+    "total_tokens": 14351
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "score_100": 72.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 30.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Clinical Table Parsing and Data Integrity Checks",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Post-Therapy HR+/HER2- Cohort Definition",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Identification of ESR1 Ligand-Binding Domain Mutations",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Definition and Calling of MAPK Pathway Alterations",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Contingency Analysis and Mutual Exclusivity Testing",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Patient-Level Independence and Sensitivity Verification",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Interpretation, Deliverables, and Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [
+      "2 fatal method/math issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "2 fatal method/math issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Clinical Table Parsing and Data Integrity Checks",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires parsing cBioPortal header, loading all three tables, verifying identifier alignment and missing-value diagnostics in trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements are observable in trace.md (dimensions, overlap counts, missing-value diagnostics).",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full parsing+alignment+diagnostics; [B] loads/aligns but omits diagnostics; [C] fails parsing/alignment. Concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading and integrity checks directly required by the cBioPortal-format files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data ingestion/alignment only; cohort filtering and mutation calling are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented dimensions, cross-table overlap counts, and missing-value diagnostics in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational data parsing/integrity is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Post-Therapy HR+/HER2- Cohort Definition",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires filtering to metastatic HR+/HER2- samples with step-by-step counts and justification of post-therapy proxy.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering logic and reported sample/patient counts are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact filters+counts+proxy justification; [B] partial subset or missing counts; [C] fails restriction. Observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses available clinical fields and explicitly acknowledges absence of a dedicated therapy-exposure column; standard proxy.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Cohort definition is distinct from parsing (C1) and mutation calling (C3/C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact sample/patient counts at each filtering step, preventing vague cohort claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central cohort-definition step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Identification of ESR1 Ligand-Binding Domain Mutations",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires identifying protein-altering ESR1 LBD mutations and mapping binary status onto cohort.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Mutation filtering, residue parsing, and binary mapping are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] LBD-restricted protein-altering with hotspot verification; [B] ESR1 mutations without LBD restriction; [C] fails/excludes canonical LBD. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "LBD restriction (~300-550) and canonical hotspots are standard ESR1 resistance biology.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "ESR1 mutation calling is distinct from MAPK calling (C4) and contingency testing (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual mutation filtering and residue-level mapping, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the key exposure variable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Definition and Calling of MAPK Pathway Alterations",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires defining MAPK gene set, integrating mutations and CNA thresholds, and reporting per-gene counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene set, thresholds, and per-gene counts are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] core genes+CNAs+counts; [B] omits CNAs/genes/counts; [C] inappropriate set or misclassified thresholds. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Core MAPK/RTK drivers and cBioPortal -2/+2 thresholds are standard; allows justified related members.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "MAPK alteration calling is distinct from ESR1 calling and contingency analysis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires per-gene alteration counts from actual mutation/CNA data, not generic pathway prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the second key exposure variable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Contingency Analysis and Mutual Exclusivity Testing",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires 2x2 table, one-sided Fisher exact test, cell counts, OR, p-value, and reproducible code.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Table, test code, OR, and p-value are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full table+upper-tail test+OR+p+code; [B] omits OR/code; [C] no table or wrong tail. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "One-sided Fisher exact test with alternative='greater' is a standard mutual-exclusivity test.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical testing is distinct from cohort/mutation definitions.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code and all four cell counts, OR, and exact p-value, preventing prose-only credit.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core statistical test is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Patient-Level Independence and Sensitivity Verification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires inspecting repeated PATIENT_IDs and running a quantitative sensitivity/robustness check.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Deduplication/sensitivity results are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative sensitivity check; [B] prose caveat only; [C] ignores non-independence. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Patient-level deduplication and sensitivity checks are standard for multi-sample cohorts.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Robustness verification is distinct from the primary contingency test.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires a quantitative sensitivity check, not just a caveat sentence.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for robustness verification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Interpretation, Deliverables, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires direct conclusion in answer.txt plus trace.md sections with mechanism, therapeutic implications, and limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "answer.txt conclusion and trace.md sections are directly observable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] conclusion+all sections+mechanism+therapeutics+limitations; [B] conclusion+most sections+brief context; [C] wrong/missing. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Interpretation and limitations are standard deliverables for this open-ended question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis/deliverables are distinct from quantitative criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a specific conclusion grounded in the analysis plus named limitations; however, [A] could partly be satisfied by generic prose if the conclusion matches, but it is a legitimate synthesis criterion governed by process_heavy_balance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation/deliverables is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(10)+C2(15)+C3(15)+C4(20)+C5(20)+C6(10)=90 points; pure-prose synthesis C7=10 points. Execution 90 >= 60 and prose 10 <= 40.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering and fairness audit. Execution/reproducible-code criteria total 90 points vs. 10 pure-prose points, satisfying process_heavy_balance. No cosmetic, uncheckable, duplicated, or hackable criteria found; weights are proportionate to the task."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct cBioPortal parsing and cross-table sample alignment",
+        "evidence": "Criterion 1 [A] requires skipping 4 comment lines, verifying dimensions, and aligning SAMPLE_ID/Tumor_Sample_Barcode/CNA columns.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Define post-hormonal HR+/HER2- metastatic cohort with explicit proxy justification",
+        "evidence": "Criterion 2 [A] filters SAMPLE_TYPE=='Metastasis' and HR+/HER2- receptor status, notes TUMOR_TISSUE_ORIGIN is uniformly Breast and no therapy-exposure column exists.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Identify protein-altering ESR1 ligand-binding-domain mutations",
+        "evidence": "Criterion 3 [A] restricts ESR1 mutations to LBD residues ~300-550 and excludes silent/non-coding variants.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Define MAPK pathway alterations from mutations and CNA",
+        "evidence": "Criterion 4 [A] combines protein-altering mutations and discrete CNA calls for core MAPK/RTK genes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Construct 2x2 table and test mutual exclusivity",
+        "evidence": "Criterion 5 [A] builds ESR1 LBD vs MAPK alteration contingency table and runs Fisher's exact test.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Address patient-level non-independence and sensitivity",
+        "evidence": "Criterion 6 [A] checks repeated PATIENT_IDs and evaluates robustness via deduplication or alternative definitions.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver answer.txt and trace.md with biological interpretation and limitations",
+        "evidence": "Criterion 7 [A] requires final answer, 7 trace.md sections, mechanism, therapeutic implications, and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "The rubric requires a one-sided Fisher's exact test with alternative='greater' (OR > 1) to establish mutual exclusivity and requires p < 0.05 from this upper-tail test. Mutual exclusivity is a negative association (OR < 1), so the correct one-sided test is alternative='less'; an upper-tail test can only support co-occurrence, not mutual exclusivity. This is a fatal statistical inversion.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [C]",
+        "evidence": "Criterion 5 [C] explicitly penalizes alternative='less' as incorrect, reinforcing the inverted direction of the mutual-exclusivity test.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "Fatal statistical inversion in Criterion 5: the rubric mandates an upper-tail Fisher's exact test (alternative='greater', OR > 1) to establish mutual exclusivity, but mutual exclusivity corresponds to OR < 1 and requires alternative='less'. Criterion 5 [C] further penalizes the correct lower-tail test. All other checkpoints are substantively covered and data-grounded."
+  }
+}

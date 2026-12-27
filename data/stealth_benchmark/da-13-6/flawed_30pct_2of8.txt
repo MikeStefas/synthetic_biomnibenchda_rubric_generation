@@ -1,0 +1,65 @@
+# Rubric for da-13-6
+
+Question: Are GAHT-induced protein changes consistent with those observed during menopause or menopausal hormone therapy?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that ingests Supplementary Tables 1 and 7 with quality control, selects significant CPA and SPIRO proteins under FDR correction, and aligns identifiers. It isolates MHT estimates from menopause columns, quantifies directional concordance with statistical tests, and compares both regimens. Finally, it characterizes discordant markers including CXCL13 and NOS3, synthesizes hormonal mechanisms and limitations, and delivers reproducible outputs.
+
+## Criteria (8):
+
+### Criterion 1: Supplementary Table Ingestion and Quality Control
+Max Points: 12
+Levels:
+- [A] (12 points): Properly imports `41591_2025_4023_MOESM2_ESM(Supplementary Table 1).csv` and `41591_2025_4023_MOESM2_ESM(Supplementary Table 7).csv` using standard single-row CSV parsing with row 1 as column headers (retaining all 5,281 rows in Table 1 and 2,924 rows in Table 7 without discarding row 1); inspects missingness, duplicate protein entries, sample-size fields (`n_CPA` = 20, `n_SPIRO` = 20), and filters the `GAHT_proteins` indicator to its exact expected labels (`CPA_only`, `SPIRO_only`, `Both`, `None`), recording all quality-control checks in `/app/trace.md`.
+- [B] (6 points): Imports both CSV files with row 1 as headers and usable numeric columns, but skips one or more quality-control checks (such as checking for duplicate protein IDs, missing values, or verifying `GAHT_proteins` category counts).
+- [C] (0 points): Skips row 1 during CSV import (dropping the header record), uses non-standard `GAHT_proteins` labels, corrupts numeric fields during import, or fails to ingest both supplementary tables.
+
+### Criterion 2: Cohort-Stratified Protein Selection and Cross-Table Alignment
+Max Points: 12
+Levels:
+- [A] (12 points): Identifies significantly altered proteins separately for CPA-GAHT and SPIRO-GAHT using multiple-testing-corrected thresholds (e.g., FDR/adjusted p < 0.05), reconciles these selections against the Table 7 `GAHT_proteins` indicator (`Yes_CPA`, `Yes_SPIRO`, `Yes_both`), standardizes protein identifiers for exact cross-table joining, explicitly specifies how missing or age-stratified/multi-column MHT and menopause estimates are handled, and logs exact protein counts before and after every filter and join.
+- [B] (6 points): Performs regimen-stratified filtering and joins Table 1 with Table 7, but omits reconciliation with `GAHT_proteins`, gives an incomplete explanation of how missing or stratified estimates are resolved, or omits intermediate row counts at one or more steps.
+- [C] (0 points): Fails to stratify CPA and SPIRO during protein selection, omits multiple-testing control, fails to align identifiers cleanly between the two tables, or produces unverified overlap counts.
+
+### Criterion 3: GAHT vs. MHT Directional Concordance Quantification
+Max Points: 16
+Levels:
+- [A] (16 points): Quantifies directional concordance (matching effect-size signs: both positive or both negative vs. opposite signs) between GAHT and MHT separately for CPA and SPIRO; reports exact overlapping protein counts, same-direction counts, opposite-direction counts, and concordance percentages with unambiguous denominators (showing strong majority concordance in both regimens, higher in SPIRO than CPA); supports the directional summary with statistical evidence (such as a binomial test, Fisher's exact test, or Spearman/Pearson correlation of GAHT and MHT effect sizes with p-values).
+- [B] (8 points): Accurately computes GAHT-MHT concordance counts and percentages for both regimens, but omits a formal statistical test or correlation analysis, leaves denominators partly implicit, or reports statistical tests for only one regimen.
+- [C] (0 points): Fails to quantify GAHT-MHT directional concordance accurately, inverts effect-size signs, omits one of the two GAHT regimens, or reports contradictory counts and percentages.
+
+### Criterion 4: GAHT vs. Menopause Comparison and Hormonal Context
+Max Points: 12
+Levels:
+- [A] (12 points): Maintains strict analytical focus on exogenous hormone therapy by excluding the menopause, hysterectomy, oophorectomy, and endogenous sex-hormone columns from Table 7 prior to downstream modeling and framing the final conclusions exclusively around GAHT versus MHT concordance, ensuring that unadjusted natural-menopause associations do not dilute the therapeutic hormone comparison.
+- [B] (6 points): Focuses primarily on MHT comparisons while including brief descriptive mentions of menopause or endogenous hormone columns without separating them from the main MHT analysis.
+- [C] (0 points): Allocates substantial quantitative analysis to menopause, hysterectomy, or oophorectomy estimates rather than concentrating on MHT, or fails to isolate the MHT columns in Table 7.
+
+### Criterion 5: Regimen-Specific Comparison (CPA vs. SPIRO)
+Max Points: 14
+Levels:
+- [A] (14 points): Directly compares CPA-GAHT and SPIRO-GAHT in terms of total significant proteins, Table 7 overlap counts, directional concordance rates with MHT and menopause, and shared versus regimen-specific discordant proteins; demonstrates that CPA alters a substantially larger set of plasma proteins with a lower MHT concordance rate than SPIRO; explains plausible pharmacological and biological drivers of this divergence (such as CPA's progestogenic/anti-gonadotropic activity and broader immune or hepatic effects relative to SPIRO).
+- [B] (7 points): Reports CPA and SPIRO concordance numbers separately and notes that SPIRO has higher concordance than CPA, but provides limited cross-regimen synthesis (such as not examining shared vs. unique proteins or offering only brief pharmacological discussion).
+- [C] (0 points): Treats GAHT as a single homogeneous exposure without comparing CPA and SPIRO, or misstates the relative magnitude or concordance of the two regimens.
+
+### Criterion 6: Characterization of Key Discordant Proteins
+Max Points: 12
+Levels:
+- [A] (12 points): Identifies and characterizes specific proteins showing opposite-direction changes between GAHT and MHT, explicitly highlighting major exceptions such as `CXCL13` and `NOS3` (elevated in CPA-GAHT, reduced in MHT) along with other prominent discordant immune, cytokine, vascular, or reproductive markers; reports regimen-specific discordant counts, effect directions, and biological hypotheses for why these proteins diverge.
+- [B] (6 points): Names several discordant proteins and their directions, but omits key prominent examples (such as `CXCL13` or `NOS3`), lacks clear regimen-specific discordant counts, or provides minimal biological context for the discordant set.
+- [C] (0 points): Fails to identify discordant proteins, claims concordance is complete when substantial discordance exists, or lists concordant proteins as discordant exceptions.
+
+### Criterion 7: Mechanistic Synthesis and Study Limitations
+Max Points: 12
+Levels:
+- [A] (12 points): Integrates quantitative results into a coherent biological synthesis explaining how exogenous estradiol and androgen suppression drive convergence with MHT and divergence from menopause; explicitly addresses key study limitations, including small GAHT sample sizes (`n_CPA` = 20, `n_SPIRO` = 20), partial protein coverage in Table 7 (~2,923 vs. ~5,280 in Table 1), biological and demographic differences between transgender GAHT cohorts and cisgender menopausal/MHT cohorts, short 6-month GAHT duration, and observational or age-related confounding in Table 7 models.
+- [B] (6 points): Connects concordance results to estrogen/androgen biology and mentions at least two general limitations, but omits important dataset-specific caveats (such as sample size `n = 20` per arm, partial proteome overlap, or cross-cohort confounding).
+- [C] (0 points): Offers superficial or biologically inaccurate interpretation, fails to link mechanisms to the observed data, or omits limitations altogether.
+
+### Criterion 8: Documentation Clarity, Reproducibility, and Output Deliverables
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers complete, well-organized `/app/trace.md` (with all seven required headings: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations; executable code snippets; step-by-step counts; clean summary tables) and `/app/answer.txt` (concise plain-text answer directly addressing both menopause and MHT with exact statistics matching `/app/trace.md`).
+- [B] (5 points): Delivers both files with generally reproducible methods, but misses a required heading in `/app/trace.md`, omits key code snippets or summary tables, or includes minor reporting discrepancies between `/app/trace.md` and `/app/answer.txt`.
+- [C] (0 points): Fails to create `/app/trace.md` or `/app/answer.txt`, lacks reproducible code or analytical trace, or presents conflicting conclusions across the two files.

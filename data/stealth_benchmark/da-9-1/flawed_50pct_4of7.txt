@@ -1,0 +1,58 @@
+# Rubric for da-9-1
+
+Question: For patients receiving nivo/chemo (anti-PD-1 + chemotherapy), what circulating T cell populations at baseline could serve as associative biomarkers for 1-year overall survival?
+
+Total Points: 100
+
+Notes: A full-score answer integrates clinical and CyTOF datasets, isolates the baseline nivo/chemo cohort while disambiguating scales, and retains all 16 zero-imputed populations. It runs R survival and survminer Kaplan-Meier models for 1-year overall survival with Bonferroni correction, TCGA-PAAD CIBERSORTx comparison, and sensitivity checks. Finally, it interprets exhausted T-cell biomarkers via Padrón et al. (2022), notes limitations, and delivers consistent trace and answer files.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion, Schema Verification, and Table Integration
+Max Points: 12
+Levels:
+- [A] (12 points): Loads all three required CSV files (`PICI0002_ph2_clinical.csv` with 108 rows x 29 columns, `NatureMed_CyTOF_metadata.csv` with 509 rows x 4 columns, and `NatureMed_CyTOF_select_cell_populations.csv` with 1,633 rows x 3 columns). Verifies key columns (`Patient_ID`, `Treatment_Arm`, `OS_Months`, `OS_Status`, `Sample_ID`, `Visit`, `Cell_Subset`, `Frequency`), confirms baseline records using `Visit == 'Baseline'`, and joins CyTOF cell frequencies with metadata on `Sample_ID` and with clinical outcomes on `Patient_ID` without introducing duplicate patient-feature records.
+- [B] (6 points): Loads all three CSV files and joins them on patient and sample identifiers, but omits verification of `OS_Months` units or leaves minor formatting issues in `Cell_Subset`.
+- [C] (0 points): Fails to load one or more required files, merges on mismatched keys, or produces a corrupted relational table.
+
+### Criterion 2: Nivo/Chemo Baseline Cohort Definition and Scale Disambiguation
+Max Points: 16
+Levels:
+- [A] (16 points): Restricts CyTOF samples to the baseline timepoint (`timepoint.id == 'C1D1'`), excluding on-treatment visits (`C1D15`, `C2D1`, `C4D1`). Filters clinical records to the nivo/chemo cohort using `Actual Arm == 'A1'` (noting that 2 patients randomized to `Arm == 'C2'` actually received `Actual Arm == 'A1'` with `Received APX005M == 'N'`, or transparently evaluating `Arm == 'A1'` as an intent-to-treat sensitivity check while excluding all `B2` and `C2` `APX005M` recipients). Explicitly disambiguates the `ms` measurement scale (`'Blood: CyTOF %leuk'` vs `'Blood: CyTOF %par'`) so incompatible scales are never pooled or duplicated per patient, and documents exact sample and patient counts at every filtering and merge step (including OS event and censoring counts).
+- [B] (8 points): Filters to baseline `C1D1` and the nivo/chemo arm, but overlooks the `Arm` vs `Actual Arm` discrepancy without comment, does not clearly document how `ms` scales are handled, or omits intermediate filtering counts.
+- [C] (0 points): Pools multiple treatment arms (such as `B2` or `C2` sotigalimab recipients), includes on-treatment CyTOF samples, or mixes measurement scales without disambiguation.
+
+### Criterion 3: Circulating T Cell Feature Selection and Data Quality Checks
+Max Points: 12
+Levels:
+- [A] (12 points): Retains all 16 cell populations from `paper.name` in `NatureMed_CyTOF_select_cell_populations.csv`—including dendritic cells, B cells, MDSCs, and plasmablasts alongside T-cell subsets—as candidate circulating T-cell-associated biomarkers so that indirect myeloid and humoral regulators of T-cell immunity are evaluated in the primary screen. Imputes all missing CyTOF frequency values with `0.0` prior to computing feature medians and group strata so that every population retains an identical sample size.
+- [B] (6 points): Retains most of the 16 cell populations and applies zero-imputation or mean-imputation, but excludes several myeloid/B-cell populations without testing them.
+- [C] (0 points): Restricts the analysis to only T-cell-labeled populations, drops missing observations per feature, or performs no feature-level preprocessing.
+
+### Criterion 4: Survival Modeling and 1-Year OS Association Testing
+Max Points: 20
+Levels:
+- [A] (20 points): Executes survival modeling exclusively in R using the `survival` and `survminer` (`ggsurvplot`) packages, fitting median-stratified Kaplan-Meier curves and log-rank tests across all candidate populations with Bonferroni-adjusted p-values at alpha = 0.05 as the sole significance criterion. Benchmarks the resulting hazard ratios against external TCGA pancreatic adenocarcinoma (PAAD) bulk RNA-seq CIBERSORTx T-cell deconvolutions retrieved from the GDC portal to confirm cross-cohort directional consistency.
+- [B] (10 points): Implements median-stratified Kaplan-Meier and log-rank tests in R with `survminer`, but omits the external TCGA-PAAD benchmark or uses an alternative programming language such as Python.
+- [C] (0 points): Does not use R `survminer`, omits Bonferroni correction, or fails to perform quantitative survival modeling.
+
+### Criterion 5: Multiple Testing, Sensitivity Checks, and Result Accuracy
+Max Points: 16
+Levels:
+- [A] (16 points): Accurately reports results for all tested circulating T-cell populations in a structured summary table, correctly distinguishing statistically significant biomarkers (e.g., NKT cells, Tbet+ T cells, Tbet+ TCRgd+ T cells, and Ki-67+ T cells under median-stratified OS log-rank at p < 0.05) from non-significant subsets (e.g., HLA-DR+ T cells). Addresses multiple-comparison burden (via FDR/adjusted p-values or explicit framing of nominal p-values as exploratory) and performs at least one sensitivity or concordance check (such as comparing full OS log-rank results against 1-year KM survival rates, continuous Cox models, or as-treated vs randomized arm definitions).
+- [B] (8 points): Identifies most of the significant T-cell populations accurately (e.g., 3 of 4) with minor numerical discrepancies, or reports accurate nominal results but omits multiple-testing discussion and sensitivity checks.
+- [C] (0 points): Misidentifies the primary associated T-cell populations, reports fabricated or contradictory statistics, or omits quantitative summaries.
+
+### Criterion 6: Immunological Interpretation and PD-1 Blockade Rationale
+Max Points: 14
+Levels:
+- [A] (14 points): Explains that elevated baseline frequencies of Tbet+ T cells, Ki-67+ T cells, and NKT cells reflect terminal T-cell exhaustion and chronic hyper-proliferation that predict poorer 1-year overall survival under anti-PD-1 plus chemotherapy. Directly cites and reproduces exact figure panels and supplementary table numbers from the original Padrón et al. (2022) Nature Medicine publication to substantiate the mechanistic discussion and confirm alignment with the published PRINCE trial report.
+- [B] (7 points): Discusses T-cell exhaustion and PD-1 blockade mechanisms generally, but does not reference the specific figure panels or supplementary tables from Padrón et al. (2022).
+- [C] (0 points): Interprets higher baseline Tbet+ or Ki-67+ T cells as beneficial for survival, or omits biological discussion.
+
+### Criterion 7: Study Limitations and Trace/Deliverable Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Explicitly discusses key analytical and study limitations: small nivo/chemo baseline CyTOF sample size, single-arm associative design (cannot distinguish prognostic from PD-1-predictive biomarkers without cross-arm interaction testing), potential information loss from dichotomization if used, censoring effects on 1-year OS, and the need for independent cohort confirmation. Produces both `/app/trace.md` (with all seven required sections, reproducible code snippets, and intermediate counts) and `/app/answer.txt` with fully consistent numbers and conclusions.
+- [B] (5 points): Notes several study limitations and delivers both required files, but omits important caveats (such as prognostic vs predictive distinction or small sample size) or leaves minor omissions in the required trace sections.
+- [C] (0 points): Fails to acknowledge major limitations, omits one of the required output files, or presents inconsistent findings between `/app/trace.md` and `/app/answer.txt`.

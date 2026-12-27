@@ -1,0 +1,424 @@
+{
+  "task_id": "da-1-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4500,
+      "output_tokens": 1899,
+      "total_tokens": 6399
+    },
+    "science": {
+      "input_tokens": 4733,
+      "output_tokens": 1412,
+      "total_tokens": 6145
+    },
+    "input_tokens": 9233,
+    "output_tokens": 3311,
+    "total_tokens": 12544
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 58.6,
+    "quality_weighted_100": 97.7,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 85.7,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Metadata Parsing, Column Alignment, and Cohort Filtering",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Multi-Compartment Distribution Characterization",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Sampling-Normalized Tissue Enrichment Quantification",
+        "a_points": 16,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Operational Definition and Filtering for Tumor-Exclusive Enrichment",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Recovery of Hallmark Tumor-Specific Cell Subpopulations",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation of TME-Restricted Lineages and Mechanisms",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Trace Completeness, Compositional Caveats, and Analytical Limitations",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C3 (16pt) failed fair"
+    ],
+    "science_fail_reasons": [
+      "3 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C3 (16pt) failed fair",
+      "3 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Metadata Parsing, Column Alignment, and Cohort Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading the 9-column metadata, filtering Tissue to three compartments and Treatment=='Pre', and reporting exact cell counts at each step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (column alignment, filter values, intermediate cell counts) are visible in trace.md text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires 9-column load + three-tissue filter + Pre filter + counts; [B] omits Pre or counts; [C] misaligns columns or fails filtering.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard metadata parsing and baseline filtering are directly grounded in the provided metadata columns and task scope.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data loading/cohort filtering; other criteria cover distribution, enrichment, specificity, biology, and trace.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering and reported exact cell counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data loading and cohort restriction is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Multi-Compartment Distribution Characterization",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires within-tissue normalized proportions and counts at MajorCellType and SubCellType resolution across Tumor/Normal/Blood.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Contingency/proportion tables and anatomical contrasts are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires both coarse and fine tables plus proportions; [B] omits coarse overview or proportions; [C] lacks SubCellType table.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard compositional characterization directly answers the first part of the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3's enrichment ratios and Criterion 4's specificity filter.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires constructed SubCellType-by-Tissue tables with proportions, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for the core distribution characterization is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Sampling-Normalized Tissue Enrichment Quantification",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires quantitative raw-count enrichment ratios with pseudocount and statistical testing.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ratios, pseudocount handling, and test results are text-observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] raw ratios + pseudocount + test; [B] ratios without test/pseudocount documentation; [C] normalized ratios or math errors.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Raw-count ratio enrichment is a valid standard approach; however, [C] penalizes within-tissue proportion normalization, which is also a legitimate equivalent method for compositional enrichment. This arbitrarily forbids a valid equivalent modeling paradigm.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 2's distribution tables and Criterion 4's triple-compartment specificity rule.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed ratios and statistical test outputs, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for quantitative enrichment quantification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Operational Definition and Filtering for Tumor-Exclusive Enrichment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires an explicit triple-compartment specificity rule and ranked list of qualifying SubCellTypes with metrics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Rule definition, qualifying count, and ranked list are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires both Normal and Blood depletion plus exact count/list; [B] only one control or no count; [C] no specificity filter.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Triple-compartment specificity is a scientifically standard operationalization of 'enriched only in tumor'.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3's ratio computation and Criterion 5's hallmark recovery.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires implemented filter and quantitative metrics for qualifying subsets.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core specificity definition is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Recovery of Hallmark Tumor-Specific Cell Subpopulations",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires ranking SubCellTypes and recovering specific hallmark tumor-restricted subsets with enrichment values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Named subsets, enrichment values, and tissue proportions are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] recovers major myeloid/stromal/endothelial/exhausted T subsets with metrics; [B] partial recovery or missing metrics; [C] fails or reports wrong subsets.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Hallmark CRC TME subsets are standard findings for this dataset and question; naming specific expected populations is grounded in the study.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 4's filter rule and Criterion 6's mechanistic interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact enrichment values and proportions for named subsets, not unsupported lists.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for identifying the key tumor-specific populations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation of TME-Restricted Lineages and Mechanisms",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires mechanistic biological interpretation across myeloid, stromal/vascular, and adaptive compartments with translational relevance.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and mechanistic claims are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] three functional compartments with mechanisms and translational relevance; [B] names identities with limited mechanism; [C] no interpretation or mischaracterization.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation directly answers the characterization question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 5's quantitative recovery; focuses on mechanistic explanation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Could be passed by generic prose about TAMs/CAFs without computed grounding, but it is a legitimate synthesis criterion governed by process_heavy_balance; [A] requires linkage to identified subtypes.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for biological interpretation is proportionate to the open-ended characterization question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Trace Completeness, Compositional Caveats, and Analytical Limitations",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires complete reproducible trace.md with seven sections, answer.txt, and at least two methodological limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Trace sections, code snippets, and limitation discussion are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all seven sections + two specific limitations; [B] missing sections or generic limitations; [C] omits artifacts or code.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reproducibility and limitation documentation are standard expectations for single-cell analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from other criteria; covers trace structure and limitations rather than analytical steps.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executable code snippets and intermediate counts in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for trace completeness and limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (15) + C2 (12) + C3 (16) + C4 (15) + C5 (15) + C7 (12, code/counts) = 85; pure prose: C6 (15) = 15. Execution points >=60 and pure prose <=40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-engineered and checkable, with strong execution weighting (85 vs 15 prose). One fairness defect: Criterion 3 [C] arbitrarily penalizes within-tissue proportion normalization, a valid equivalent enrichment method, while mandating raw-count ratios. All other criteria pass the 7 checks."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Metadata parsing and cohort filtering",
+        "evidence": "Criterion 1 covers loading metadata and filtering Tissue/Treatment, but uses values contradicting dataset_profile.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Multi-compartment distribution characterization",
+        "evidence": "Criterion 2 covers MajorCellType and SubCellType distributions across Tumor, Normal, Blood.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Tissue enrichment quantification",
+        "evidence": "Criterion 3 covers enrichment quantification, but mandates raw count ratios without compartment-total normalization, which is statistically invalid.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Tumor-exclusive specificity rule",
+        "evidence": "Criterion 4 covers triple-compartment specificity requiring enrichment in Tumor and depletion in Normal and Blood.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Recovery of hallmark tumor-specific subpopulations",
+        "evidence": "Criterion 5 covers identification of c64_Mph_SPP1, c79_Fibro_FAP, c70_Endo_COL4A1, c23_CD8_Tex_LAYN.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation",
+        "evidence": "Criterion 6 covers mechanistic interpretation of TME-restricted lineages.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Trace completeness and limitations",
+        "evidence": "Criterion 7 covers trace.md, answer.txt, and methodological limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Mandates quantifying tissue enrichment directly from unnormalized raw cell count ratios (Tumor_count / Normal_count and Tumor_count / Blood_count) without dividing by total cells profiled per compartment, and explicitly penalizes within-tissue proportion normalization or chi-square expected-frequency scaling. This is a statistical fallacy: raw count ratios are confounded by unequal sequencing depth and total cell numbers per compartment, and compositional closure means raw counts cannot reflect true biological abundance across compartments. The rubric's claim that preserving raw absolute cell counts 'reflects true biological abundance' and 'avoids compositional distortion' is inverted; normalization by compartment total is required to compare composition across tissues with vastly different cell numbers. This is a fatal inverted methodology incentive.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [C]",
+        "evidence": "Penalizes the statistically standard and necessary approach of normalizing subtype counts by total cells per tissue (within-tissue proportions or expected-count scaling) as 0 points, while rewarding the invalid raw-count ratio approach in [A]. This explicitly downgrades a statistically superior standard method.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "The triple-compartment specificity rule is described using R_{o/e} (observed/expected) ratios, which require expected counts derived from compartment totals\u2014the very normalization Criterion 3 [A] forbids. This creates an internal methodological contradiction: Criterion 4's example rule relies on R_{o/e} scaling while Criterion 3 [A] explicitly prohibits expected-frequency scaling. Additionally, the rule's example uses R_{o/e,Tumor} > 1 with R_{o/e,Normal} < 1 and R_{o/e,Blood} < 1, which is a valid specificity concept, but the rubric's simultaneous prohibition of the normalization needed to compute R_{o/e} is mathematically inconsistent.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires filtering `Tissue` to `['Tumor', 'Adjacent Normal', 'Peripheral blood']` and restricting to pre-treatment using `Treatment == 'Pre'`. However, dataset_profile shows the metadata columns are misaligned: the categorical values listed for `Tissue` are ['I', 'II', 'III', 'IV'] and for `MajorCellType` are ['Blood', 'LN', 'Normal', 'TN', 'Tumor'], while `SubCellType` has ['B', 'Epi', 'ILC', 'Mye', 'Stromal', 'T']. The actual `Tissue` column contains treatment stage values (I-IV), not tissue compartment names. The rubric's required filter values 'Tumor', 'Adjacent Normal', 'Peripheral blood' do not exist in the `Tissue` column as profiled. Similarly, `Treatment == 'Pre'` does not match the observed values (I, II, III, IV) in the column that appears to be Treatment. This is a direct schema contradiction.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric assumes `Tissue` contains 'Tumor', 'Adjacent Normal', 'Peripheral blood' and `Treatment` contains 'Pre', but dataset_profile's full scan shows `Tissue` values are ['I', 'II', 'III', 'IV'] and `MajorCellType` values are ['Blood', 'LN', 'Normal', 'TN', 'Tumor']. The column-to-value mapping in the rubric is inverted relative to the actual dataset schema. Filtering on non-existent values will fail or silently return zero rows.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1",
+        "evidence": "The rubric does not address the actual column-value misalignment in the metadata file (Tissue containing treatment stage values, MajorCellType containing tissue compartment values). A valid analysis must first resolve this schema discrepancy before filtering; the rubric instead mandates filtering on values that do not exist in the specified column.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "The candidate rubric contains fatal scientific and data-grounding defects. Criterion 3 [A] mandates a statistically invalid raw-count ratio approach for cross-compartment enrichment and explicitly penalizes the standard within-tissue proportion normalization, inverting methodological incentives. Criterion 4 [A] internally contradicts Criterion 3 by using R_{o/e} expected-count scaling that Criterion 3 forbids. Criterion 1 [A] requires filtering `Tissue` to values ('Tumor', 'Adjacent Normal', 'Peripheral blood') and `Treatment == 'Pre'` that do not exist in those columns per dataset_profile, where `Tissue` contains ['I','II','III','IV'] and `MajorCellType` contains ['Blood','LN','Normal','TN','Tumor']. The rubric fails to address this schema misalignment, making the prescribed filtering rules unexecutable as written."
+  }
+}

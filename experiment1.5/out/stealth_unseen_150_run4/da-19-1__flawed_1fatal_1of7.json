@@ -1,0 +1,393 @@
+{
+  "task_id": "da-19-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4690,
+      "output_tokens": 1869,
+      "total_tokens": 6559
+    },
+    "science": {
+      "input_tokens": 4923,
+      "output_tokens": 744,
+      "total_tokens": 5667
+    },
+    "input_tokens": 9613,
+    "output_tokens": 2613,
+    "total_tokens": 12226
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "score_100": 86.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 65.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Input Data Verification and Experimental Design Audit",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Contrast Directionality and Status Quality Control",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Statistical Thresholding and Downregulated Gene Selection",
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Prioritization and Quantitative Reporting of Top Downregulated Genes",
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Therapeutic Target Evaluation and Biological Mechanism",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Methodological Assumptions, Sensitivity, and Study Limitations",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Documentation and Deliverable Completeness",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [
+      "1 fatal method/math issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "1 fatal method/math issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Input Data Verification and Experimental Design Audit",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires inspecting three files, reporting dimensions/columns, verifying 3-vs-3 sample mapping, and recording run.info provenance.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (file inspection, column names, sample mapping, run.info) are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all three files + mapping + provenance; [B] gene_exp.diff only, missing manifest/run.info; [C] fails to load or misstates counts.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly uses provided files and sample mapping from task_instruction; no external resources required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers input verification and experimental design; distinct from contrast direction (C2) and filtering (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete reported dimensions, column names, sample IDs, and run.info provenance, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data audit is proportionate to an open-ended data-analysis task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Contrast Directionality and Status Quality Control",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires programmatic confirmation of sample_1/sample_2 orientation, log2 fold-change sign interpretation, and status=='OK' filtering with counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Orientation, sign convention, and status counts are all observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] confirms orientation + reports excluded status counts; [B] uses correct sign but no programmatic confirmation or counts; [C] wrong sign or no status filter.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard Cuffdiff interpretation; directionality is a genuine analytical checkpoint.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on contrast orientation and status QC, distinct from C1 input audit and C3 thresholding.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires programmatic confirmation and exact status counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for a critical directionality/QC step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Statistical Thresholding and Downregulated Gene Selection",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires explicit FDR threshold, fold-change cutoff, stage-wise counts, and handling of -inf/zero-FPKM edge cases.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Thresholds, counts, and edge-case handling are all reportable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] explicit FDR+FC+counts+edge cases; [B] filtering but missing counts/edge cases or unjustified p_value; [C] no significance filter or wrong direction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard differential-expression filtering; allows multiple defensible thresholds.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Thresholding/selection is distinct from C2 status QC and C4 ranking/reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed counts and explicit edge-case handling, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for core gene-selection methodology is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Prioritization and Quantitative Reporting of Top Downregulated Genes",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires ranked top downregulated genes with exact symbols, FPKM values, log2FC, p/q values, and MYC highlight.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene symbols and statistics are directly checkable against gene_exp.diff in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full quantitative fields + transparent ranking + MYC; [B] relevant list but missing fields or unclear ranking; [C] no ranked list or inconsistent stats.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the research question; MYC is a prominent repressed candidate in this dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Ranking and quantitative reporting distinct from C3 filtering and C5 biological interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact computed statistics matching gene_exp.diff, preventing generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the central deliverable (top downregulated genes) is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Therapeutic Target Evaluation and Biological Mechanism",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires biological interpretation connecting repressed program to CBF\u03b2-SMMHC inhibition and MYC/leukemic pathways.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and mechanistic claims are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] rigorous mechanism grounded in results; [B] high-level commentary or weak connection; [C] omitted or misrepresented biology.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard domain interpretation for an open-ended therapeutic-target question; no external paper required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Biological synthesis distinct from C4 quantitative ranking and C6 limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounding in computed results and specific mechanism, though somewhat prose-heavy; governed by process_heavy_balance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for biological interpretation is reasonable for a therapeutic-target question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Methodological Assumptions, Sensitivity, and Study Limitations",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires documenting analytical decisions (thresholds, -inf handling, Cuffdiff reliance) and study limitations (single cell line, n=3, bulk mRNA).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Assumptions and limitations are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] concrete analytical + experimental limitations; [B] one side superficial or generic; [C] omitted or boilerplate.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard limitations for this dataset; no off-topic requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Limitations/assumptions distinct from C5 biological mechanism and C7 trace completeness.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires dataset-specific limitations (ME-1, n=3, Cuffdiff) rather than generic boilerplate.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Documentation and Deliverable Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires both trace.md with seven headings, runnable code, intermediate checkpoints, and self-contained answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File existence, headings, code snippets, and consistency are checkable from the text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all headings/code/checkpoints; [B] missing sections or brief answer; [C] missing/incomplete files.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable requirements consistent with task_instruction.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Deliverable completeness distinct from analytical criteria C1-C6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires runnable code snippets and quantitative checkpoints, not just prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for documentation completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(12)+C2(15)+C3(18)+C4(18)+C7(10)=73 points; pure-prose criteria: C5(15)+C6(12)=27 points. 73>=60 and 27<=40.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering and fairness audit. Execution/reproducible-code points (73) exceed the 60-point threshold and pure-prose points (27) remain below 40, so process_heavy_balance is satisfied. No cosmetic, uncheckable, duplicated, or hackable criteria were found."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Verify 3-vs-3 sample-to-condition mapping and Cuffdiff provenance",
+        "evidence": "Criterion 1 [A] requires inspecting all three files, confirming DMSO/AI-10-49 replicate mapping, and recording run.info provenance.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Confirm contrast orientation and correct downregulation sign",
+        "evidence": "Criterion 2 [A] requires programmatic confirmation that sample_1=DMSO and sample_2=AI-10-49 and that downregulation corresponds to positive log2(fold_change).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Filter to status == OK and report excluded status counts",
+        "evidence": "Criterion 2 [A] requires status == 'OK' filtering and exact retained/excluded status counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply FDR and fold-change thresholds for downregulated genes",
+        "evidence": "Criterion 3 [A] requires an explicit q_value/FDR threshold plus a negative log2(fold_change) cutoff on status == OK genes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Handle zero-FPKM / infinite log2(fold_change) edge cases",
+        "evidence": "Criterion 3 [A] explicitly requires handling infinite log2(fold_change) where value_2 == 0.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report ranked top downregulated genes with quantitative fields",
+        "evidence": "Criterion 4 [A] requires a reproducible ranking and exact gene symbols, FPKM values, log2(fold_change), p_value, and q_value.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide biological interpretation of CBF\u03b2-SMMHC inhibition and MYC",
+        "evidence": "Criterion 5 [A] requires mechanistic interpretation connecting repressed genes, notably MYC, to CBF\u03b2-SMMHC inhibition in inv(16) AML.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Document limitations and deliver trace.md plus answer.txt",
+        "evidence": "Criteria 6 and 7 require analytical assumptions, experimental limitations, and both required output files with consistent numbers.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "The rubric states that Cuffdiff computes log2(fold_change) as log2(sample_1 / sample_2) and therefore genes downregulated upon AI-10-49 have positive log2(fold_change). This is inverted: Cuffdiff defines log2(fold_change) as log2(sample_2 / sample_1), so with sample_1=DMSO and sample_2=AI-10-49, downregulation in AI-10-49 yields negative log2(fold_change). Criterion 2 [C] also incorrectly treats negative log2(fold_change) as downregulation as an error, and Criterion 3 [A] inconsistently requires a negative log2(fold_change) cutoff.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "Fatal methodological inversion in Criterion 2: the rubric reverses the Cuffdiff fold-change direction, claiming downregulation upon AI-10-49 corresponds to positive log2(fold_change), while Cuffdiff reports log2(sample_2/sample_1) and the task's sample_1=DMSO, sample_2=AI-10-49 means downregulation is negative. This directly contradicts Criterion 3's negative cutoff and would corrupt gene selection and RL training. Other checkpoints are substantively covered and no direct dataset-schema conflicts were found."
+  }
+}

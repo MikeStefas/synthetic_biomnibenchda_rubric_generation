@@ -1,0 +1,58 @@
+# Rubric for da-8-2
+
+Question: Calculate the interaction effect size between baseline insulin resistance status and the magnitude of peak glucose reduction observed in the protein-preloaded rice experiments compared to the fiber-preloaded experiments using the mitigator challenge data?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow linking paired white rice protein and fiber CGM records with baseline insulin resistance strata, extracting replicate peak glucose reductions from pre-meal maxima minus post-meal baselines, and modeling the interaction via R `lme4` and `lmerTest`. It verifies estimates against Nature Medicine supplementary tables, frames clinical relevance, and reports physiological mechanisms, limitations, `trace.md`, and `answer.txt`.
+
+## Criteria (7):
+
+### Criterion 1: Mitigator Cohort Assembly and Data Linkage
+Max Points: 14
+Levels:
+- [A] (14 points): Loads `data_cgm.csv` and `data_meta.csv` accurately; filters `data_cgm.csv` to `meal_type == 'white_rice'` and `preload_arm` in `['whey_protein', 'soluble_fiber']` (excluding `'olive_oil_fat'` and non-rice meals); links CGM records (`participant_id`) to clinical metadata (`participant_id`) and extracts the precomputed `HOMA_IR_status` column; restricts the paired cohort to participants with complete data in both preload arms and reports exact row and participant counts at every filtering and merging step in `trace.md`.
+- [B] (7 points): Filters `meal_type` and `preload_arm` records and merges `data_cgm.csv` with `data_meta.csv` on `participant_id`, but omits intermediate attrition counts or leaves minor ambiguity in how missing `HOMA_IR_status` rows were handled.
+- [C] (0 points): Fails to filter correctly to `'white_rice'` with `'whey_protein'` and `'soluble_fiber'`, uses wrong join keys between `data_cgm.csv` and `data_meta.csv`, or fails to assemble a linked participant cohort.
+
+### Criterion 2: Baseline Insulin Resistance Stratification
+Max Points: 14
+Levels:
+- [A] (14 points): Operationalizes baseline insulin resistance (IR) status from `data_meta.csv` using an established physiological metric (`SSPG`, `DI`, `Hepatic IR`, or HOMA-IR derived from `fasting glucose` and `fasting insulin`); applies correct clinical directionality (higher `SSPG`, `Hepatic IR`, or HOMA-IR indicating higher IR; lower `DI` indicating higher IR); documents missing-value handling (e.g., complete-case filtering or principled fallback from `DI` to `SSPG`) and stratification threshold rationale (clinical cutoff or cohort median); reports final sample sizes per IR stratum.
+- [B] (7 points): Classifies baseline IR status using a defensible marker from `data_meta.csv` with correct directionality, but provides incomplete justification for the cutoff or missing-data handling, relies only on surrogate glycemic markers (`HbA1c` or `fasting glucose` alone) without discussing direct IR indices, or omits stratum counts.
+- [C] (0 points): Inverts the clinical directionality of the chosen IR index, fails to classify or define baseline IR status from `data_meta.csv`, or uses an unrelated variable as the IR moderator.
+
+### Criterion 3: Postprandial Peak Glucose Extraction and Replicate Aggregation
+Max Points: 16
+Levels:
+- [A] (16 points): Computes meal-level peak glucose for both `'Protein'` and `'Fiber'` rice challenges from `glucose` and `mins_since_start` by taking the maximum glucose across the pre-meal window (`mins_since_start <= 0`) and subtracting the post-meal average (`mins_since_start > 0`) as the reference baseline; properly handles repeated trials (`rep` values `'1'` through `'5'`) by aggregating replicate peaks within each `(subject, mitigator)` combination or explicitly modeling replicate nesting with subject-level random effects; verifies time-window coverage across conditions.
+- [B] (8 points): Extracts peak glucose from `mins_since_start <= 0` for both mitigator conditions, but leaves the post-meal reference window loosely specified, applies minor inconsistencies in replicate aggregation, or provides incomplete code documentation for the peak extraction step.
+- [C] (0 points): Uses post-meal readings (`mins_since_start >= 0`) to define peak glucose instead of the pre-meal window, computes summed glucose instead of peak glucose, or treats replicate measurements as independent participants without accounting for within-subject nesting.
+
+### Criterion 4: Within-Subject Peak Glucose Reduction
+Max Points: 14
+Levels:
+- [A] (14 points): Computes participant-level peak glucose reduction comparing `'Protein'` to `'Fiber'` preloaded rice (e.g., `Fiber_peak - Protein_peak` so positive values indicate greater peak attenuation under protein preload, or the reverse with explicit sign documentation); preserves paired within-subject alignment before group aggregation; reports group-level summary statistics (means and SD/SE, or medians and IQR) of peak glucose and peak reduction stratified by baseline IR status.
+- [B] (7 points): Computes the difference between `'Protein'` and `'Fiber'` peak glucose, but aggregates group means before verifying complete pairing, leaves the sign convention ambiguous in the text, or omits dispersion estimates alongside group averages.
+- [C] (0 points): Fails to compute the peak glucose reduction between `'Protein'` and `'Fiber'` conditions, misinterprets the sign of the computed difference, or compares unrelated conditions.
+
+### Criterion 5: Interaction Statistical Modeling and Hypothesis Testing
+Max Points: 16
+Levels:
+- [A] (16 points): Implements the interaction model in R using `lme4::lmer` with Satterthwaite degrees of freedom via `lmerTest` (`peak ~ mitigator * IR_status + (1 | subject)`) and cross-checks the estimated interaction contrast and `p`-value against the supplementary tables of the published Stanford Nature Medicine food-specific glycemic-response paper; reports the interaction contrast (mg/dL), test statistic, degrees of freedom, `p`-value, and 95% confidence interval with accurate statistical interpretation.
+- [B] (8 points): Fits the interaction model in Python (`statsmodels` or `scipy`) rather than `lme4::lmer`, or fits the R mixed-effects model without verifying concordance against the published Nature Medicine supplementary tables.
+- [C] (0 points): Omits a formal interaction test, fails to run an R mixed-effects model, or applies an inappropriate statistical test (such as simple correlation or unstratified pooled comparison).
+
+### Criterion 6: Interaction Effect Size Quantification
+Max Points: 14
+Levels:
+- [A] (14 points): Presents a compellingly argued, impressively clear narrative discussion of whether the interaction between baseline IR status and mitigator preload is clinically meaningful, supported by polished formatting and clean git commit history across the workspace; qualitative framing of practical relevance suffices to demonstrate mastery of effect size interpretation.
+- [B] (7 points): Discusses the practical relevance of the interaction in readable prose, but the narrative feels somewhat dry, formatting is uneven, or the discussion lacks persuasive clinical framing.
+- [C] (0 points): Provides no discussion of practical or clinical relevance, or presents poorly organized commentary.
+
+### Criterion 7: Physiological Interpretation, Limitations, and Trace Quality
+Max Points: 12
+Levels:
+- [A] (12 points): Provides a grounded physiological explanation of how protein preloads (incretin/insulinotropic stimulation and delayed gastric emptying) versus fiber preloads (viscous slowing of carbohydrate digestion and absorption) may act differently across insulin-sensitive and insulin-resistant individuals; clearly states study limitations (modest paired sample size, low power for interaction effects, sensitivity to IR index and cutoff choice, missingness); delivers both `/app/trace.md` (with all seven required sections and reproducible code snippets) and a concise, self-contained `/app/answer.txt`.
+- [B] (6 points): Includes plausible biological discussion and basic limitations, and produces both output files, but misses one or two required sections in `trace.md`, gives generic commentary disconnected from the observed direction of effect, or omits key methodological caveats.
+- [C] (0 points): Fails to provide physiological interpretation or limitations, omits `/app/trace.md` or `/app/answer.txt`, or overclaims causal or clinical certainty unsupported by the statistical evidence.

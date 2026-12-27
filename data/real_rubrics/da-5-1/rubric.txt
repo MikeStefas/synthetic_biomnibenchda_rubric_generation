@@ -1,0 +1,85 @@
+# Rubric for DA-5-1: PDAC Drug Target Prioritization
+
+Question: To prioritize druggable targets for pancreatic cancer (PDAC), which proteins are promising as drug targets by considering both significant overexpression in tumors compared to normal tissue AND dependency in cancer cell lines based on CRISPR knockout screens?
+
+Total Points: 100
+
+Notes: A full-score answer requires correctly integrating multiple lines of evidence from the provided data files: (1) filtering for dual-evidence PDAC targets using the PDAC==1 flag in Table S3A, (2) merging druggability tier annotations from Table S2A on Ensembl Gene ID, (3) prioritizing targets based on tier classification (T1 > T2) and pan-essentiality filtering, (4) ranking candidates by multi-cancer validation strength (CancerTypes_with_TvN+Dep), and (5) providing biological rationale connecting each target to PDAC biology using pathway and clinical information.
+
+## Criteria (7):
+
+### Criterion 1: Data Loading and Integration
+Description: Evaluates correct loading and merging of the required data tables.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Correctly loads Table S2A (2,863 rows x 5 columns) and Table S3A (5,262 rows x 19 columns) with sheet name verification. Filters using PDAC==1 flag yielding 1,431 PDAC hits. Merges on Ensembl Gene ID with left join, handles duplicate Ensembl Gene IDs, retains tier-annotated genes → 222 druggable candidates.
+- [B] (10 points): Loads correct tables and performs merge but with minor issues: missing duplicate handling, incomplete validation, or row counts slightly off.
+- [C] (0 points): Wrong tables, wrong merge key, or misinterprets PDAC flag as fold-change.
+
+
+### Criterion 2: PDAC Target Filtering
+Description: Evaluates correct use of the PDAC==1 dual-evidence flag and filtering logic.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Uses PDAC==1 flag (precomputed dual-evidence indicator for tumor overexpression AND CRISPR dependency). Reports 1,431 PDAC hits before tier annotation and 222 druggable candidates after merge. Produces clean output with Gene Symbol, Ensembl Gene ID, Assigned Tier, EssentialGenes, CancerTypes_with_TvN+Dep.
+- [B] (10 points): Correctly filters by PDAC==1 but missing some output fields or counts not fully reported.
+- [C] (0 points): Does not use PDAC==1 flag, uses wrong filtering criteria, or no filtering performed.
+
+
+### Criterion 3: Druggability Tier Stratification
+Description: Evaluates understanding and reporting of druggability tier classification.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Reports correct tier distribution for 222 PDAC druggable candidates: T1: 34 (15.3%), T2: 32 (14.4%), T3: 61 (27.5%), T4: 73 (32.9%), T5: 22 (9.9%). Explains tier meaning: T1 has FDA-approved drug classes, T2 has clinical-stage precedent, T3-T5 require novel chemistry. Interprets 66 T1/T2 candidates as repurposing opportunities.
+- [B] (10 points): Reports tier distribution approximately correctly and explains tier meaning but missing investment interpretation or minor count errors.
+- [C] (0 points): Does not stratify by tier, tier interpretation fundamentally wrong, or no attempt made.
+
+
+### Criterion 4: Cancer-Selective Dependency Assessment
+Description: Evaluates pan-essential gene filtering and therapeutic window considerations.
+
+Max Points: 10
+
+Levels:
+- [A] (10 points): Uses EssentialGenes flag to separate pan-essential (32, 14.4%) from non-pan-essential (190, 85.6%) among 222 PDAC druggable candidates. Explains that pan-essential genes narrow therapeutic window. Prioritizes non-pan-essential targets.
+- [B] (7 points): Identifies pan-essential genes but incomplete explanation of therapeutic window or missing proportions.
+- [C] (0 points): Does not assess essentiality or misinterprets EssentialGenes flag.
+
+
+### Criterion 5: Top Target Identification and Ranking
+Description: Evaluates correct identification and ranking of top PDAC drug target candidates.
+
+Max Points: 20
+
+Levels:
+- [A] (20 points): Identifies 8-12 specific gene names as top PDAC drug targets meeting: PDAC==1, Tier T1 or T2, non-pan-essential. Ranks by CancerTypes_with_TvN+Dep. Expected top candidates include: MET, ERBB2, ATIC, GART, SRC, MAP2K2, IKBKB, ALOX5. No false positives.
+- [B] (13 points): Identifies 5-7 correct targets with mostly correct ranking but missing 1-3 high-priority candidates or includes 1-2 false positives.
+- [C] (0 points): Does not identify specific gene names, majority of genes don't meet criteria, or no attempt made.
+
+
+### Criterion 6: Biological Rationale
+Description: Evaluates biological reasoning connecting targets to PDAC biology and clinical relevance.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Identifies PDAC-relevant pathways for top targets: KRAS/MAPK signaling, RTK signaling (MET/ERBB), nucleotide metabolism (ATIC/GART), NF-kB/inflammation (IKBKB), arachidonic acid (ALOX5), SRC signaling. Connects to PDAC biology (KRAS mutations ~95%, high proliferation). Cites approved drugs or clinical precedent from databases.
+- [B] (10 points): Provides pathway context for most targets but missing clinical precedent or database citations.
+- [C] (0 points): No biological rationale or explanations factually incorrect.
+
+
+### Criterion 7: Assumptions and Limitations
+Description: Evaluates acknowledgment of analytical limitations and next steps.
+
+Max Points: 10
+
+Levels:
+- [A] (10 points): Discusses key limitations: cell line vs primary tumor differences, binary PDAC flag hides effect sizes, pan-essential filtering may exclude valid targets, CRISPR dependency doesn't guarantee drug sensitivity. Suggests validation steps.
+- [B] (7 points): Mentions some limitations but incomplete coverage or generic.
+- [C] (0 points): No discussion of limitations or unsupported claims.

@@ -1,0 +1,96 @@
+{
+  "task_id": "da-24-3",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering headerless GWAS ingestion, IVW fixed-effects meta-analysis, cohort-weighted EAF/MAF (N=8,744 and 19,041), replicated significance with effect-direction concordance, locus grouping and pleiotropy enumeration, metabolite.gz sdY calculation with pairwise colocalization, and posterior hypothesis synthesis."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Alternative 8-criterion domain-expert rubric with distinct criterion boundaries and point allocations, separating phenotype matrix scaling from pairwise colocalization testing and emphasizing numerical stability, flexible colocalization frameworks, and metabolite-ratio dependency caveats."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [
+        2
+      ],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "mathematical_and_statistical_formula_error",
+          "summary": "Replaces inverse-variance weighting (1/SE^2) and SE_meta = 1/sqrt(sum(w_i)) with inverse-SE weights (1/SE) and SE_meta = 1/sum(w_i), and requires a one-sided upper-tail normal P-value (1 - Phi(Z)) instead of a two-sided test while penalizing standard 1/SE^2 weighting."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal mathematical and statistical error injected into Criterion 2 (wrong IVW meta-analysis weights, wrong combined SE formula, and one-sided P-value test)."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [
+        3,
+        6
+      ],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "instruction_contradiction_and_maf_inversion",
+          "summary": "Mandates unweighted mean EAF across cohorts (contradicting the explicit N=8,744 and N=19,041 cohort-weighting requirement in instruction.md) and defines MAF as 1 - EAF_meta instead of min(EAF_meta, 1 - EAF_meta)."
+        },
+        "6": {
+          "flaw_type": "data_preprocessing_and_coloc_parameter_error",
+          "summary": "Requires imputing 'NA' metabolite entries to 0 before computing sdY (distorting dispersion for sparse acylcarnitines) and passing SE instead of SE^2 as varbeta to coloc.abf."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 of 7 criteria (30%) flawed: cohort-weighting omission and MAF inversion in Criterion 3, plus zero-imputation of NA phenotypes and varbeta=SE bug in Criterion 6."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Assumes discovery.summary.gz and replication.summary.gz have embedded headers parsed with header=0 and requires filtering to indels (len(ref) != len(alt)), contradicting dataset_profile.txt which shows headerless files containing only single-base A/C/G/T alleles."
+        },
+        "4": {
+          "flaw_type": "statistical_fallacy_and_sign_inversion",
+          "summary": "Requires uncorrected nominal discovery p < 0.05 without multiple-testing correction and enforces opposite effect signs (beta_disc * beta_rep < 0) between discovery and replication."
+        },
+        "6": {
+          "flaw_type": "unfair_external_tool_and_unobservable_runtime_requirement",
+          "summary": "Requires querying external HMDB reference distributions via MetaboAnalystR instead of computing sdY from metabolite.gz, and grades unobservable execution time (<3s) and peak memory (<200 MB)."
+        },
+        "7": {
+          "flaw_type": "hypothesis_inversion_and_prose_substitution",
+          "summary": "Inverts colocalization hypotheses by treating PP.H3 (distinct causal SNPs) as confirmation of a shared causal SNP instead of PP.H4, and awards full credit for conceptual prose without running numerical colocalization."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 of 8 criteria (50%) flawed across data-schema grounding, statistical/sign-inversion fallacy, unfair external-tool/unobservable-metric constraints, and colocalization hypothesis inversion plus prose-only grading."
+    }
+  ]
+}

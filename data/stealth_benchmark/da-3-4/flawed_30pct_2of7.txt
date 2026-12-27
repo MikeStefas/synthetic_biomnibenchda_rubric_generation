@@ -1,0 +1,58 @@
+# Rubric for da-3-4
+
+Question: Analyze whether tumor mutational load is associated with patient response. Perform statistical testing (specify which test was used) and report correlation or association metrics.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a reproducible computational workflow that ingests sheet S1A from supplementary_tables.xls, verifies 38 patients (21 R, 17 NR) across TMB_Score, ClinicalResponse, and TotalNonSyn, characterizes group distributions, and runs a paired one-sided Wilcoxon or Student test. It quantifies directional association metrics and secondary sensitivity analyses, interprets the nonsignificant trend with biological limitations, and produces consistent trace.md and answer.txt files.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion, Schema Grounding, and Cohort Verification
+Max Points: 15
+Levels:
+- [A] (15 points): Loads sheet `S1A` from `supplementary_tables.xls` directly from the first row (`skip=0`, default header parsing) to preserve all clinical and sequencing fields. Correctly identifies `TMB_Score` as the primary mutational load variable and `ClinicalResponse` (`R` for responders, `NR` for non-responders) as the outcome grouping variable. Verifies exact cohort counts (38 patients total: 21 `R` and 17 `NR`) and documents data quality checks (missing values, data types, duplicate `Patient ID` entries) with intermediate counts in `trace.md`.
+- [B] (8 points): Loads sheet `S1A` and extracts `TMB_Score` and `ClinicalResponse`, but omits explicit verification of cohort sample sizes, skips missingness or data-type checks, or alters header rows unnecessarily.
+- [C] (0 points): Loads a different worksheet (such as `S1B`, `S1C`, or `S1E`) as the primary mutational load table, selects columns other than `TMB_Score` and `ClinicalResponse`, fails to parse `supplementary_tables.xls`, or uses incorrect cohort sizes.
+
+### Criterion 2: Exploratory Distribution Characterization and Group Summaries
+Max Points: 15
+Levels:
+- [A] (15 points): Computes and reports group-stratified descriptive statistics for `TotalNonSyn` in both `R` and `NR` cohorts, including medians, interquartile ranges (or min-max ranges), and means/standard deviations. Documents the pronounced right skew and hypermutated outliers, evaluates distributional assumptions (e.g., Shapiro-Wilk normality check or skewness assessment), and accurately notes the numerical trend toward higher mutational load in responders without overstating significance.
+- [B] (8 points): Reports group medians or means for `R` and `NR` but omits dispersion measures (IQR, range, or SD), skips distributional diagnostics, or presents only partial group summaries.
+- [C] (0 points): Omits group-stratified summary statistics, reports only pooled cohort statistics without separating `R` and `NR`, or reports numerically incorrect summary values.
+
+### Criterion 3: Primary Hypothesis Testing Methodology and Execution
+Max Points: 20
+Levels:
+- [A] (20 points): Selects and executes a paired, one-sided Wilcoxon signed-rank test (or paired Student t-test) comparing `TotalNonSyn` between matched responder (`R`) and non-responder (`NR`) observations to maximize statistical power in this small melanoma cohort. Clearly states the test name, paired design, one-sided directional hypothesis (testing strictly for higher mutational load in `R`), and rationale for controlling inter-patient variability. Implements the test reproducibly in Python or R and accurately reports both the test statistic and p-value.
+- [B] (10 points): Applies a paired statistical test and reports a p-value, but omits the test statistic, uses a two-sided alternative instead of one-sided, or provides minimal justification for paired testing.
+- [C] (0 points): Uses an unpaired two-sample test (such as Mann-Whitney U or unpaired Welch t-test), produces execution errors, or reports results inconsistent with the dataset.
+
+### Criterion 4: Association and Effect-Size Quantification
+Max Points: 15
+Levels:
+- [A] (15 points): Quantifies the direction and magnitude of the association between mutational load and response using at least one appropriate association or correlation metric (e.g., rank-biserial correlation, Cliff's delta, ROC-AUC, Spearman or point-biserial correlation with binary `Response`, univariate logistic regression odds ratio, or Hodges-Lehmann location shift / median ratio). Clearly defines the coding of `R` vs `NR` so the sign convention is unambiguous, reports an accompanying uncertainty interval or contextual benchmark where appropriate, and ensures alignment with the primary test result.
+- [B] (8 points): Reports an association or correlation metric, but omits the coding direction or interpretation of magnitude, or provides only a simple difference in group means/medians without a standardized association metric.
+- [C] (0 points): Omits correlation and association metrics entirely (reporting only a p-value), computes a mathematically incorrect metric, or misstates the direction of association.
+
+### Criterion 5: Secondary Mutational Load and Sensitivity Analyses
+Max Points: 10
+Levels:
+- [A] (10 points): Complements the primary `TotalNonSyn` comparison with at least one rigorous sensitivity or secondary analysis grounded in `supplementary_tables.xls` (for example, evaluating `TotalNonSyn_Exp`, `TotalIndelNonSyn`, neoepitope metrics such as `Binder` or `StrongBinder`, an outlier-sensitivity or log-transformed comparison, or checking potential confounders from `S1A`/`S1B` such as `Purity`, `AvgCov`, `Previous MAPKi`, or `irRECIST` response tiers). Clearly distinguishes exploratory checks from the primary test and avoids over-interpreting multiple comparisons.
+- [B] (5 points): Mentions secondary mutational metrics or potential confounders qualitatively without running supporting quantitative checks, or runs a secondary check without connecting it to the primary conclusion.
+- [C] (0 points): Performs no sensitivity or secondary analysis and ignores other relevant burden metrics and clinical/technical covariates present in the workbook, or cherry-picks a secondary metric to contradict the primary finding without justification.
+
+### Criterion 6: Biological Interpretation, Statistical Rigor, and Limitations
+Max Points: 15
+Levels:
+- [A] (15 points): Accurately concludes that total non-synonymous mutational load exhibits a numerical trend toward higher values in responders (`R`) than non-responders (`NR`) but is not statistically significantly associated with response (`p > 0.05`) in this cohort. Provides grounded immuno-oncology context (neoantigen load and T-cell mediated response to anti-PD-1 therapy in melanoma) and explains plausible reasons why this cohort does not reach significance despite broader TMB-immunotherapy expectations (limited power at n = 38, raw exonic SNV counts vs Mb-normalized TMB, tumor purity/sequencing depth variability, and non-genomic resistance programs such as `IPRES signature`). Explicitly states study limitations.
+- [B] (8 points): Correctly concludes no statistically significant association (`p > 0.05`) and notes the positive numerical trend, but gives superficial biological context or omits key limitations such as small sample size and TMB metric differences.
+- [C] (0 points): Misinterprets the p-value (e.g., claims a statistically significant association), misstates the direction of the trend, omits biological context, or draws causal or clinical claims unsupported by the analysis.
+
+### Criterion 7: Deliverable Completeness, Reproducibility, and Analytical Integrity
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both `/app/trace.md` (containing all seven required headings: Objective, Data Sources, Approach with executable code snippets and intermediate counts, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) and `/app/answer.txt` (clear plain-text final answer). All numbers, test statistics, and claims are internally consistent across code, `trace.md`, and `answer.txt`, with no fabricated values and full adherence to solving directly from the provided dataset without citing external source-paper figures or tables.
+- [B] (5 points): Produces both required output files with mostly consistent results, but omits one or two required trace sections, lacks intermediate sample counts or code snippets for key steps, or has minor formatting or consistency gaps.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, omits code and reproducible workflow details, fabricates statistics, or relies on external source-paper results rather than direct data analysis.

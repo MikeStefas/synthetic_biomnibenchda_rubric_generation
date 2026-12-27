@@ -1,0 +1,77 @@
+<!-- TASK_ID: da-15-1 -->
+
+# Task: Integrative Transcriptomic Analysis of ALS Spinal Cord - DA-15-1
+
+## Question
+
+To identify molecular drivers of ALS pathology, which genes are differentially expressed between ALS patients and controls in the cervical spinal cord?
+
+## Data Files
+
+Postmortem ALS spinal-cord transcriptomics + proteomics dataset. Bulk RNA-seq is from the Nature Neuroscience "Integrative transcriptomic analysis of the amyotrophic lateral sclerosis spinal cord implicates glial activation and suggests new risk genes" paper (data via Zenodo record 6385747) spanning three spinal-cord levels (cervical, lumbar, thoracic); proteomics is the Oeckl et al. 2019 *Acta Neuropathologica* CSF-and-spinal-cord dataset for protein-level orthogonal validation.
+
+- `Cervical_Spinal_Cord_gene_counts.tsv.gz` — Raw gene × sample read counts for the cervical spinal cord. First two columns: `ensembl_id`, `gene_name`; remaining ~100-175 columns are sample IDs (e.g., `sample_124`). Integer counts.
+- `Cervical_Spinal_Cord_gene_tpm.tsv.gz` — TPM-normalized expression, same layout as the counts file.
+- `Cervical_Spinal_Cord_metadata.tsv.gz` — Per-sample metadata. Key columns: `rna_id` (matches count/TPM column headers), `dna_id`, `site_id`, `tissue`, `age_rounded`, `sex`, `subject_group` (e.g., `ALS Spectrum MND`, `Non-Neurological Control`), `disease` (`ALS`, `control`), `site_of_motor_onset`, `disease_duration` (years), `mutations` (e.g., `C9orf72`, `SOD1`, `TARDBP`), `library_prep`, `seq_platform`, `rin` (RNA integrity), `c9orf72_repeat_size`, genotype PCs (`gPC1`-`gPC5`), and standard RNA-seq QC metrics.
+- `gencode.v30.gene_meta.tsv.gz` — GENCODE v30 gene-symbol ↔ Ensembl-ID lookup. Columns: `genename`, `geneid`.
+
+## Required Outputs
+
+You MUST create the following two output files:
+
+### 1. Analysis Trace (`/app/trace.md`)
+
+Document your complete analysis process in markdown format, following this structure. This trace is evaluated by an expert judge — thoroughness and clarity directly affect your score.
+
+**Required sections (use these as headings in your trace):**
+
+1. **Objective** — Restate the question; define what "success" looks like
+2. **Data Sources** — For each file: name, dimensions, key columns, data quality notes
+3. **Approach** — Numbered steps, each with: description, key code snippet, quantitative intermediate result
+4. **Key Findings** — Specific results: gene/protein names, statistics, summary tables
+5. **Biological Rationale** — Why findings matter: pathways, mechanisms, clinical relevance
+6. **Assumptions and Decisions** — Numbered list of choices made with justifications
+7. **Limitations** — What the analysis cannot conclude
+
+**Example excerpt** (showing expected level of detail):
+
+````md
+## Data Sources
+- `samples.csv`: 1,850 samples x 10 columns. Key columns: SampleID, Species, Site, CollectionDate, pH, Abundance. 5 missing pH values imputed with site median.
+
+## Approach
+
+### Step 1: Load and inspect data
+```python
+df = pd.read_csv('samples.csv')
+print(f"Shape: {df.shape}")  # (1850, 10)
+print(f"Missing pH: {df['pH'].isna().sum()}")  # 5
+```
+**Result**: 1,850 samples across 12 sites, 5 missing values imputed
+
+### Step 2: Filter and merge with metadata
+```python
+filtered = df[df['QC_flag'] == 'pass']
+merged = filtered.merge(metadata, on='SampleID')
+print(f"{len(df)} -> {len(filtered)} passed QC -> {len(merged)} with metadata")
+```
+**Result**: 1,850 -> 1,720 passed QC -> 1,680 matched to metadata
+````
+
+**Key principles:**
+- Show intermediate result counts at every filtering step (e.g., "1,850 -> 1,720 -> 1,680")
+- Include code snippets for all non-trivial operations
+- Name specific entities and quantities — avoid vague summaries
+- Document data quality checks performed
+- Explain the scientific significance, not just statistical results
+
+### 2. Final Answer (`/app/answer.txt`)
+
+Write your final answer to the question above in plain text format.
+
+## Environment
+
+- Python 3 and R are pre-installed
+- Install any additional packages you need (pandas, statsmodels, etc.)
+- Internet access is available for package installation
+- **Do not search for or read the specific source paper, figures, or supplementary materials** that the dataset comes from. Solve the task directly from the provided data and domain knowledge.

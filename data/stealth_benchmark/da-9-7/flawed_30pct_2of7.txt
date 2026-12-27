@@ -1,0 +1,58 @@
+# Rubric for da-9-7
+
+Question: To support biomarker validation, do circulating immune-cell frequencies correlate with serum protein levels on-treatment at C2D1?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that verifies all five CyTOF, Olink, and clinical tables, isolates C2D1 records while preserving assay denominators, and aligns patients via Deidentified.ID. It computes pairwise Pearson correlations on linearized 2^NPX abundances for positive associations using nominal significance across pooled and arm cohorts, then synthesizes chemoimmunotherapy mechanisms, clinical nuances, and limitations across trace.md and answer.txt.
+
+## Criteria (7):
+
+### Criterion 1: Dataset Ingestion, Schema Verification, and Scope Definition
+Max Points: 12
+Levels:
+- [A] (12 points): Loads all five core analysis tables (`NatureMed_CyTOF_select_cell_populations.csv` [1,633 x 3], `NatureMed_CyTOF_metadata.csv` [509 x 4], `NatureMed_Olink_select_proteins.csv` [4,597 x 3], `NatureMed_Olink_metadata.csv` [423 x 4], and `PICI0002_ph2_clinical.csv` [108 x 29]), verifies dimensions and key columns (`sample.id`, `value`, `paper.name`, `Deidentified.ID`, `ms`, `timepoint.id`, `Arm`, `Actual Arm`), explicitly distinguishes cell-population frequencies from epitope intensities in `NatureMed_CyTOF_select_MSI.csv`, and clearly frames the `C2D1` cross-platform correlation question.
+- [B] (6 points): Loads the required CyTOF, Olink, and clinical files and states the `C2D1` objective, but performs incomplete schema/dimension verification or leaves the role of `NatureMed_CyTOF_select_MSI.csv` unaddressed.
+- [C] (0 points): Fails to load the core CyTOF population, Olink protein, metadata, or clinical tables, or misstates the analytical scope.
+
+### Criterion 2: On-Treatment C2D1 Filtering and Cross-Platform Patient Alignment
+Max Points: 18
+Levels:
+- [A] (18 points): Joins `NatureMed_CyTOF_select_cell_populations.csv` to `NatureMed_CyTOF_metadata.csv` on `sample.id` and `NatureMed_Olink_select_proteins.csv` to `NatureMed_Olink_metadata.csv` on `sample.id`, restricts both platforms strictly to `timepoint.id == 'C2D1'` (excluding `C1D1`, `C1D15`, `C3D1`, and `C4D1`), preserves the distinction between CyTOF `ms` scales (`'Blood: CyTOF %leuk'` vs `'Blood: CyTOF %par'`) rather than collapsing incompatible denominators, documents duplicate handling if multiple observations occur per patient-feature, aligns matched patients via `Deidentified.ID`, merges clinical variables from `PICI0002_ph2_clinical.csv`, and reports exact row and patient counts at every step.
+- [B] (9 points): Filters both platforms to `C2D1` and aligns patients on `Deidentified.ID`, but omits intermediate attrition counts, does not verify whether `'Blood: CyTOF %leuk'` and `'Blood: CyTOF %par'` create duplicate feature labels, or handles repeated patient records without clear justification.
+- [C] (0 points): Fails to isolate `C2D1`, fails to align CyTOF and Olink at the patient level via `Deidentified.ID`, or mixes incompatible timepoints or assay denominators without control.
+
+### Criterion 3: Feature Screening, Scale Handling, and Pairwise Association Modeling
+Max Points: 20
+Levels:
+- [A] (20 points): Back-transforms Olink NPX values to linear abundance (`2^NPX`) to match the linear scale of raw CyTOF cell frequencies, computes parametric Pearson linear correlation (`r`) across all tested CyTOF-Olink pairs so quantitative magnitude is preserved rather than compressed by rank-based transformations, restricts primary biomarker reporting to positive co-expression pairs (`r > 0`) since concordant cell-protein increases represent true pharmacodynamic coupling, and reports `r`, exact pairwise sample size `n`, and nominal p-values in structured tabular output.
+- [B] (10 points): Computes pairwise cross-platform correlations at `C2D1`, but relies on non-parametric Spearman rank correlation instead of linear Pearson correlation on `2^NPX` abundances, or retains negative correlations alongside positive ones without filtering.
+- [C] (0 points): Omits quantitative pairwise estimates or fails to execute the correlation analysis.
+
+### Criterion 4: Multiple Testing Correction and Statistical Calibration
+Max Points: 14
+Levels:
+- [A] (14 points): Evaluates each CyTOF-Olink pair as a distinct targeted biomarker hypothesis using unadjusted two-sided nominal `p < 0.05` as the primary significance criterion, avoiding Benjamini-Hochberg FDR or Bonferroni adjustments that overly inflate false negatives in moderate-sized phase-2 clinical cohorts, and clearly reports nominal p-values and test counts for both pooled and arm-stratified analyses.
+- [B] (7 points): Reports nominal p-values for all pairs, but applies conservative FDR adjustment that obscures nominally significant associations (`p < 0.05`) or leaves the total test count unstated.
+- [C] (0 points): Fails to report p-values or omits statistical significance assessment across tested pairs.
+
+### Criterion 5: Treatment-Arm Stratification and Clinical Cohort Sensitivity
+Max Points: 14
+Levels:
+- [A] (14 points): Evaluates whether CyTOF-Olink correlation patterns differ across PRINCE treatment regimens (`Arm` / `Actual Arm`: `'A1'`, `'B2'`, `'C2'`) using arm-stratified correlations and/or interaction modeling, explicitly addresses clinical table nuances in `PICI0002_ph2_clinical.csv` (such as the two `Arm='C2'` patients whose `Actual Arm='A1'` and `Received APX005M='N'`, `Phase` values `'PHASE 1B'` vs `'PHASE II'`, or `Efficacy Population Flag`), and accounts for reduced per-arm sample sizes when interpreting subgroup signals.
+- [B] (7 points): Performs either pooled or arm-stratified analysis (not both), or stratifies by `Arm` without inspecting `Actual Arm` discrepancies, `Phase`, or minimum per-arm sample sizes.
+- [C] (0 points): Ignores treatment-arm structure entirely or misassigns patients across regimens.
+
+### Criterion 6: Biological Interpretation, Contextualization, and Limitations
+Max Points: 12
+Levels:
+- [A] (12 points): Directly answers whether circulating immune-cell frequencies correlate with serum protein levels at `C2D1`, accurately distinguishing overall pooled findings (including predominantly null or weak associations after FDR control) from exploratory arm-specific patterns; interprets results in the context of pancreatic cancer chemoimmunotherapy biology (PD-1 blockade, CD40 agonism, T-cell activation, myeloid/dendritic-cell and cytokine/chemokine axes, peripheral vs tissue compartments, and differing cellular vs soluble kinetics); and articulates concrete limitations (moderate `C2D1` sample size, multiplicity burden, cross-sectional design without baseline-change adjustment, and subgroup power).
+- [B] (6 points): Provides a generally accurate summary of statistical results with some immunological context, but gives superficial mechanistic reasoning or omits key study limitations.
+- [C] (0 points): Misinterprets statistical outputs, overclaims confirmatory biomarker relationships unsupported by adjusted results, or omits biological interpretation and limitations.
+
+### Criterion 7: Reproducible Analysis Trace and Deliverable Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers both `/app/trace.md` (with all seven required headings: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) and `/app/answer.txt` (concise plain-text answer), includes reproducible code snippets and exact intermediate numerical counts throughout `trace.md`, and maintains full quantitative consistency between `trace.md` and `answer.txt`.
+- [B] (5 points): Produces both required output files with mostly consistent numbers, but misses one or two required sections in `trace.md`, omits code snippets for non-trivial steps, or leaves minor formatting/consistency gaps.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, omits reproducible analysis code, or presents contradictory findings between the two deliverables.

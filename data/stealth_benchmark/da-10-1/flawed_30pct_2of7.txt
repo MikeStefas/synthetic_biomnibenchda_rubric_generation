@@ -1,0 +1,58 @@
+# Rubric for da-10-1
+
+Question: Using the provided self-assembling, partner-dependent, non-phase-separating protein sets (SaPS, PdPS, and NoPS) and the human proteome (hSaPS, hPdPS, hNoPS), compare amino-acid composition differences between PS-Self and PS-Part proteins, and evaluate the performance of four phase-separation predictors (PScore, PLAAC, catGRANULE, and FuzDrop) in distinguishing each PS type from non-PS proteins.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that verifies the input workbooks and stratifies mutually exclusive curated and human cohorts. It quantifies normalized amino acid compositions, statistically contrasts PS-Self versus PS-Part enrichment with IDR coordinate integration, and evaluates ROC-AUC across all four predictors using zero imputation. Finally, it connects sequence signatures to predictor performance and delivers consistent trace and answer files.
+
+## Criteria (7):
+
+### Criterion 1: Input Verification and Cohort Stratification
+Max Points: 15
+Levels:
+- [A] (15 points): Loads `sequence_prediction_filtered.xlsx` (sheet `sheet1`, 48,505 rows x 23 columns) and `idr_ranges.xlsx` (sheet `sheet1`, 55,057 rows x 3 columns), mapping the unnamed first column to UniProt identifiers matching `idr_ranges.xlsx`; verifies `Organism`, `Sequence`, cohort indicator columns (`SaPS`, `PdPS`, `NoPS`, `hSaPS`, `hPdPS`, `hNoPS`), and predictor score columns (`PScore`, `PLAAC`, `catGRANULE`); explicitly confirms and reports that `FuzDrop` is absent from the provided workbook; constructs mutually exclusive positive and negative cohorts for curated (`SaPS == 1` vs `NoPS == 1`, `PdPS == 1` vs `NoPS == 1`) and human (`hSaPS == 1` vs `hNoPS == 1`, `hPdPS == 1` vs `hNoPS == 1`) tasks using explicit non-PS flags rather than complement masks, auditing overlap, missing values, and exact sample sizes.
+- [B] (8 points): Loads the input files and constructs the primary binary cohorts, but omits explicit verification of the unnamed UniProt column, fails to audit overlap between `SaPS` and `PdPS` or missingness across predictor columns, reports incomplete cohort counts, or mentions the absence of `FuzDrop` only briefly without systematic schema verification.
+- [C] (0 points): Fails to load the input workbooks accurately, merges `SaPS` and `PdPS` into one positive class, defines negatives via complement masks (`SaPS == 0` or `PdPS == 0`) causing label contamination, or fabricates `FuzDrop` data from outside the workspace.
+
+### Criterion 2: Sequence-Level Amino-Acid Composition Profiling
+Max Points: 15
+Levels:
+- [A] (15 points): Quantifies amino-acid composition across the 20 standard amino acids for all six groups (`SaPS`, `PdPS`, `NoPS`, `hSaPS`, `hPdPS`, `hNoPS`) using a clearly documented and consistent normalization strategy (either pooled residue-level proportions or per-protein compositional averages summing to 1.0), properly handling non-standard characters and empty sequences; computes relative enrichment (fold-change ratios or log2 fold-changes against `NoPS` and `hNoPS` with safe zero-division stabilization) so PS-Self and PS-Part composition profiles can be compared cleanly.
+- [B] (8 points): Computes amino-acid frequencies and fold-changes for the main cohorts, but leaves non-standard characters unaddressed, omits stabilization for low-frequency residues, applies inconsistent normalization across groups, or fails to report complete 20-amino-acid profiles for all six groups.
+- [C] (0 points): Uses unnormalized raw residue counts instead of proportions, restricts the analysis to an incomplete amino-acid subset, reverses enrichment ratios, or omits composition profiling for either PS type.
+
+### Criterion 3: Statistical Contrast Between PS-Self and PS-Part Compositions
+Max Points: 15
+Levels:
+- [A] (15 points): Directly contrasts amino-acid enrichment between PS-Self (`SaPS`/`hSaPS`) and PS-Part (`PdPS`/`hPdPS`) proteins using quantitative effect sizes (such as fold-change differences, log2 ratios, or per-protein distribution shifts) and, where per-protein compositions are compared, appropriate statistical tests (e.g., Mann-Whitney U, Welch's t-test, or permutation tests with FDR/Bonferroni correction); explicitly evaluates cross-cohort reproducibility between the multi-species curated sets and the human proteome sets, identifying both concordant residue signatures and notable discrepancies.
+- [B] (8 points): Compares `SaPS` and `PdPS` enrichment qualitatively or reports curated and human proteome tables side by side without quantifying cross-set concordance, omits multiple-testing adjustment when reporting per-protein p-values, or leaves the human proteome contrast incomplete.
+- [C] (0 points): Fails to compare `SaPS` directly against `PdPS`, omits the human proteome replication (`hSaPS`, `hPdPS`, `hNoPS`), or mixes multi-species curated rows with human proteome rows without separate evaluation.
+
+### Criterion 4: IDR Coordinate Integration and Biochemical Grouping
+Max Points: 12
+Levels:
+- [A] (12 points): Loads IDR intervals from `idr_ranges.xlsx` (sheet `IDR_Coordinates`, columns `UniProt_ID`, `IDR_Start`, `IDR_End`) and slices protein sequences using 0-based half-open coordinates (`seq[IDR_Start:IDR_End]`) directly without index adjustment, aggregating multiple IDR rows per protein and documenting unmatched entries; uses the resulting IDR residue frequencies or a justified physicochemical grouping consistently to order amino acids and contextualize composition differences between `SaPS` and `PdPS`.
+- [B] (6 points): Extracts IDR segments using 0-based half-open slicing from `idr_ranges.xlsx`, but silently drops proteins lacking IDR entries or applies physicochemical grouping inconsistently across downstream composition comparisons.
+- [C] (0 points): Fails to use `idr_ranges.xlsx` or any meaningful biochemical grouping, or applies 1-based inclusive coordinate adjustment (`start - 1` to `end`) that shifts the extracted IDR spans away from standard 0-based Python indexing.
+
+### Criterion 5: ROC-AUC and Discrimination Evaluation of PS Predictors
+Max Points: 18
+Levels:
+- [A] (18 points): Benchmarks all four requested predictors (`PScore`, `PLAAC`, `catGRANULE`, and `FuzDrop`) separately on `SaPS` vs `NoPS`, `PdPS` vs `NoPS`, `hSaPS` vs `hNoPS`, and `hPdPS` vs `hNoPS` using ROC-AUC benchmarked against the `0.5` random reference, retrieving `FuzDrop` from the `FuzDrop` column or via external FuzDrop web-server / supplementary lookup so all four predictors have numeric AUC values; imputes missing (`NaN`) predictor scores to `0.0` prior to ROC calculation so every predictor is scored on identical cohort sizes; clearly contrasts each predictor's discrimination on PS-Self versus PS-Part classification.
+- [B] (9 points): Computes ROC-AUC with `0.0` imputation for `PScore`, `PLAAC`, and `catGRANULE`, but omits `FuzDrop` AUC values or leaves human proteome predictor evaluations incomplete.
+- [C] (0 points): Drops rows with `NaN` predictor values instead of imputing `0.0`, uses accuracy instead of ROC-AUC, omits `FuzDrop` without obtaining scores, or misaligns labels and predictor scores.
+
+### Criterion 6: Mechanistic Interpretation Connecting Sequence Features to Predictor Behavior
+Max Points: 13
+Levels:
+- [A] (13 points): Connects specific amino-acid composition differences observed in the data (e.g., enrichment of disorder-promoting, polar/prion-like, aromatic, or charged residues in `SaPS` versus distinct or attenuated patterns in `PdPS`) to the measured performance differences of `PScore`, `PLAAC`, and `catGRANULE` across PS-Self and PS-Part tasks; grounds all biological reasoning in the empirical results without overclaiming causality or citing external source-paper figures; explicitly discusses key limitations including missing `FuzDrop`, partner-dependent context absent from single-sequence predictors, class imbalance, and species/curation bias.
+- [B] (7 points): Summarizes composition and AUC results accurately, but offers only high-level biological commentary that weakly links residue patterns to predictor behavior, or lists generic caveats without addressing dataset-specific limitations such as missing `FuzDrop` or species composition.
+- [C] (0 points): Provides no coherent biological interpretation, states conclusions contradicting the numerical results, or relies on unverified external paper claims rather than the computed data.
+
+### Criterion 7: Reproducibility and Deliverable Completeness
+Max Points: 12
+Levels:
+- [A] (12 points): Produces both `/app/trace.md` (containing Objective, Data Sources, Approach with executable code snippets and intermediate counts at every step, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations) and `/app/answer.txt` (concise plain-text answer addressing both amino-acid composition and predictor benchmarking) with full numerical consistency between the trace and final answer.
+- [B] (6 points): Produces both `/app/trace.md` and `/app/answer.txt`, but omits one or more required trace sections, provides incomplete code snippets or intermediate counts, or exhibits minor formatting or rounding discrepancies between the trace and final answer.
+- [C] (0 points): Fails to create `/app/trace.md` or `/app/answer.txt`, omits executable code from the trace, or reports contradictory metrics between the trace and final answer.

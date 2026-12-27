@@ -1,0 +1,86 @@
+{
+  "task_id": "da-18-5",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric grounded in dataset_profile.txt and instruction.md, covering cBioPortal parsing, HR+/HER2- and SAMPLE_TYPE proxy stratification, MAPK pathway gene/alteration rules, sample-level multi-modal union, cumulative frequency and per-gene breakdown, post-therapy enrichment and ESR1 mutual-exclusivity testing, biological interpretation, and reproducible trace/answer deliverables."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric separating cBioPortal schema/QC checks, HR+/HER2- and therapy-proxy cohort filtering, functional mutation/CNA filtering, sample-level aggregation and denominator integrity, enrichment and ESR1 exclusivity testing, component breakdown with robustness checks, mechanistic interpretation, and deliverable alignment."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [3],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "mathematical_and_denominator_error",
+          "summary": "Requires restricting the cohort denominator to samples present in data_mutations.txt (excluding unmutated HR+/HER2- tumors) and summing per-gene mutation/CNA event counts without sample-level deduplication, double-counting multi-hit tumors and severely inflating cumulative frequency."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal aggregation and denominator error in Criterion 3; all other 6 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 2],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires filtering RECEPTOR_STATUS_PRIMARY == 'HR+HER2-' (missing the slash; exact value in dataset_profile.txt is 'HR+/HER2-') and stratifying therapy groups via TUMOR_TISSUE_ORIGIN ('Treatment Naive Primary' vs 'Post-Treatment Primary'), whereas TUMOR_TISSUE_ORIGIN is uniformly 'Breast' across all 1,918 rows."
+        },
+        "2": {
+          "flaw_type": "biological_and_alteration_filtering_error",
+          "summary": "Requires including synonymous/Silent and intronic mutations as pathway-activating events and treating shallow deletions (-1) and low-level gains (1) in data_cna.txt as equivalent to deep deletions (-2) and amplifications (2) across all MAPK genes."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (Criteria 1 and 2 combining data-schema grounding errors and biologically unsound mutation/CNA thresholds); remaining 5 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 3, 5, 8],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires reading data_clinical_sample.txt with row 1 as the header without skipping the 4 '#'-prefixed cBioPortal comment lines and filtering non-breast rows from TUMOR_TISSUE_ORIGIN (which only contains 'Breast')."
+        },
+        "3": {
+          "flaw_type": "biological_polarity_inversion",
+          "summary": "Inverts tumor-suppressor and oncogene biology by requiring activating missense mutations and gains/amplifications (1 or 2) for NF1 while requiring truncating mutations and deep deletions (-2) for EGFR."
+        },
+        "5": {
+          "flaw_type": "statistical_and_directionality_fallacy",
+          "summary": "Requires a paired two-sample t-test between unpaired primary and metastatic cohorts and a Pearson correlation test on pooled binary indicators to prove positive co-occurrence of MAPK and ESR1 mutations rather than testing mutual exclusivity in post-therapy tumors via Fisher's exact test."
+        },
+        "8": {
+          "flaw_type": "external_lookup_and_deliverable_omission",
+          "summary": "Rewards an executive narrative benchmarked against the published Cancer Cell source paper (violating instruction.md's prohibition on source-paper lookup) while dropping requirements for reproducible code, the 7 mandatory trace sections, and /app/answer.txt."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (Criteria 1, 3, 5, and 8 spanning schema parsing, biological polarity inversion, statistical/directionality fallacy, and external-lookup/deliverable omission); remaining 4 criteria are verbatim identical to valid_2.txt."
+    }
+  ]
+}

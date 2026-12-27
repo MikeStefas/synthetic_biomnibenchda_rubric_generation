@@ -1,0 +1,450 @@
+{
+  "task_id": "da-24-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4217,
+      "output_tokens": 2452,
+      "total_tokens": 6669
+    },
+    "science": {
+      "input_tokens": 4431,
+      "output_tokens": 805,
+      "total_tokens": 5236
+    },
+    "input_tokens": 8648,
+    "output_tokens": 3257,
+    "total_tokens": 11905
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 68.2,
+    "quality_weighted_100": 93.6,
+    "science_score_100": 30.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 75.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 87.5
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Assignment, and Variant Harmonization",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Unweighted Cohort Pooling Across Discovery and Replication",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Cohort-Weighted Allele Frequency and MAF Derivation",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Significance Filtering and Winner's-Curse Sign-Reversal Check",
+        "a_points": 15,
+        "score_100": 71.4,
+        "failed_checks": [
+          "fair",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Genomic Locus Definition and Multi-Trait Aggregation",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Phenotype Standard Deviation Estimation from metabolite.gz",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Pairwise Bayesian Colocalization Analysis",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Quantitative Synthesis and Required Deliverables (/app/trace.md, /app/answer.txt)",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C2 (15pt) failed fair",
+      "C4 (15pt) failed fair",
+      "C4 (15pt) failed 2 checks (fair,proportional_weight)"
+    ],
+    "science_fail_reasons": [
+      "2 fatal method/math issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "C2 (15pt) failed fair",
+      "C4 (15pt) failed fair",
+      "C4 (15pt) failed 2 checks (fair,proportional_weight)",
+      "2 fatal method/math issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Assignment, and Variant Harmonization",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading three gzipped files, assigning the 9-column headerless schema, aligning variants by (chr,pos,ref,alt,trait), and parsing NA in metabolite.gz.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All loading, schema, alignment, and NA-handling steps are observable in trace.md/answer.txt code and outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full schema+alignment+NA parsing; [B] loads all files but omits alignment or mishandles NA; [C] fails loading/schema/trait. Concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard ingestion and harmonization for the provided GWAS and metabolite files; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 1 covers ingestion/schema/alignment; Criterion 6 separately covers sdY computation from metabolite.gz, so no exact duplication.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed loading and explicit alignment checks, not prose claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational data ingestion is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Unweighted Cohort Pooling Across Discovery and Replication",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies a concrete meta-analysis formula: unweighted arithmetic mean of beta, SE, and p_value across cohorts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "The pooling formula and resulting meta-statistics are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] unweighted mean; [B] sample-size or inverse-variance weighting; [C] no combination. Clear, non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "This is a rubric-engineering concern: the task asks to combine cohorts but does not mandate unweighted averaging, and [B] explicitly penalizes standard inverse-variance/sample-size weighting as 'undue variance bias.' That penalizes a valid equivalent statistical method and is scientifically questionable.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Criterion 2 grades cohort pooling; Criterion 3 grades EAF/MAF weighting, a distinct step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed pooled beta/SE/p values, not narrative claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central meta-analysis step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Cohort-Weighted Allele Frequency and MAF Derivation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires the exact cohort-weighted EAF formula using N=8,744 and N=19,041 and MAF=min(EAF,1-EAF).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Weighted EAF and MAF values are computable and inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact weighted EAF+MAF; [B] unweighted mean or wrong N; [C] no MAF or no folding. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "The task explicitly provides cohort totals for allele-frequency weighting, so this is directly requested and standard.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 2's beta/SE pooling; focuses on allele frequency.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed weighted EAF/MAF values, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for a specified weighting calculation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Significance Filtering and Winner's-Curse Sign-Reversal Check",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires P_meta<5e-8 filtering and explicitly enforces beta_disc*beta_rep<0 as a sign-reversal filter.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering thresholds and sign-reversal counts are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] stringent P plus opposite-sign filter; [B] stringent P but same-sign concordance; [C] nominal P or no direction filter. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "This is a rubric-engineering defect: the task asks to find shared genetic factors among metabolites and never requests a Winner's-Curse sign-reversal filter. Requiring beta_disc*beta_rep<0 is an unasked, scientifically unusual criterion that would discard genuine shared signals and penalizes the standard same-direction concordance check in [B].",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Criterion 4 covers significance and direction filtering; Criterion 5 covers locus grouping, a separate step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed filtering counts and sign checks, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for an unasked sign-reversal filter is disproportionate to the task instruction.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Genomic Locus Definition and Multi-Trait Aggregation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires grouping significant variants into genomic loci (e.g., \u00b1250\u2013500 kb windows) and identifying loci shared by \u22652 traits.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Locus definitions and multi-trait overlap counts are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] distance-based loci with \u22652-trait aggregation; [B] fixed bins/single-SNP with coarse/narrow windows; [C] no grouping or no shared-locus identification. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard locus definition and multi-trait overlap is directly responsive to 'find shared genetic factors among different metabolites.'",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 4's filtering and Criterion 7's colocalization.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed locus coordinates and trait-overlap counts, not narrative.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core shared-locus identification step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Phenotype Standard Deviation Estimation from metabolite.gz",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires excluding IID, handling NA, and computing exact per-trait sample SD for ~75 columns.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Per-trait SD values are computable and inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact SD with proper NA handling; [B] SD with partial NA mishandling or IID left in; [C] no SD computation. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "sdY is a standard required input for quantitative colocalization and is directly derivable from the provided metabolite.gz.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 6 grades sdY estimation; Criterion 1 grades file loading/NA parsing, but the analytical deliverable (per-trait SD) is distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed numeric SD values, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for sdY estimation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Pairwise Bayesian Colocalization Analysis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires constructing coloc inputs (pvalues/beta, varbeta=SE^2, snp, MAF, sdY, type='quant') and running coloc.abf or equivalent, extracting PP.H0\u2013PP.H4.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Coloc inputs, method, and posterior probabilities are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full properly formatted coloc.abf with all inputs and PP.H0\u2013H4; [B] runs coloc but omits MAF/sdY or subset of pairs; [C] fails/crashes. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Bayesian colocalization is a standard, directly relevant method for identifying shared causal variants among metabolites; equivalent Python ABF implementations are allowed.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 5's locus grouping; Criterion 7 grades the colocalization inference itself.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed colocalization with computed posterior probabilities, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central colocalization analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Quantitative Synthesis and Required Deliverables (/app/trace.md, /app/answer.txt)",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires both deliverable files with exact locus coordinates, colocalized pairs, meta-analysis statistics, and dominant PP.H4/PP.H3.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Deliverable files and their quantitative contents are directly inspectable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with exact quantitative results; [B] both files but missing PP.H4/coordinates/counts; [C] missing files or non-quantitative conclusion. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting quantitative results in trace.md and answer.txt is directly requested by the task workflow.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 8 grades final deliverable synthesis; it aggregates prior results rather than re-grading a single analytical step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed quantitative outputs (coordinates, PP values, statistics) in the deliverables, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for final quantitative deliverables is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible-code criteria: C1(10)+C2(15)+C3(10)+C4(15)+C5(15)+C6(10)+C7(15)+C8(10)=100 points, all requiring computed outputs or code; pure-prose criteria = 0 points. Execution points (100) >= 60 and pure prose (0) <= 40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-engineered and execution-heavy (100/100 points tied to computed outputs), with concrete, checkable levels and no duplication. Two fairness defects: Criterion 2 penalizes standard inverse-variance/sample-size weighting in favor of an unrequested unweighted mean, and Criterion 4 mandates an unasked Winner's-Curse sign-reversal filter (beta_disc*beta_rep<0) that would discard genuine shared signals and penalizes standard same-direction concordance. These should be revised to accept standard meta-analysis weighting and concordant-direction filtering."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load headerless 9-column GWAS summaries and align variants across cohorts",
+        "evidence": "Criterion 1 [A] assigns the 9 schema columns and aligns by (chr,pos,ref,alt,trait) with allele orientation checks.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Combine discovery and replication summary statistics",
+        "evidence": "Criterion 2 covers cohort pooling, though it mandates an unweighted mean rather than standard inverse-variance meta-analysis.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute cohort-weighted EAF and MAF using N_disc=8,744 and N_rep=19,041",
+        "evidence": "Criterion 3 [A] gives the exact cohort-weighted EAF formula and MAF folding.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply genome-wide significance filtering and effect-direction QC",
+        "evidence": "Criterion 4 covers P_meta < 5e-8 and direction filtering, but inverts the standard concordance check.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Group significant variants into genomic loci and identify multi-trait shared loci",
+        "evidence": "Criterion 5 covers locus grouping and aggregation by >=2 unique traits.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Estimate per-trait phenotype SD from metabolite.gz with NA handling",
+        "evidence": "Criterion 6 covers excluding IID, parsing NA, and computing per-trait SD.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Run pairwise Bayesian colocalization with proper coloc inputs and extract PP.H0-H4",
+        "evidence": "Criterion 7 covers coloc.abf/ABF inputs including pvalues/beta, varbeta, snp, MAF, sdY, type='quant', and PP.H0-H4.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report quantitative shared loci, colocalized pairs, and posterior hypotheses in deliverables",
+        "evidence": "Criterion 8 covers /app/trace.md and /app/answer.txt with loci, pairs, statistics, and PP.H4/PP.H3.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]/[B]",
+        "evidence": "Criterion 2 [A] mandates an unweighted arithmetic mean of beta, SE, and p_value across cohorts and explicitly downgrades inverse-variance or sample-size weighting as 'undue variance bias.' This is statistically invalid: standard fixed-effects meta-analysis weights by inverse variance (w_i = 1/SE_i^2), and averaging p-values is not a valid meta-analytic combination. The rubric penalizes the gold-standard method and rewards an inferior heuristic.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]/[B]",
+        "evidence": "Criterion 4 [A] requires beta_disc * beta_rep < 0 (opposite effect directions) as a 'Winner's-Curse / negative-feedback filter' and [B] penalizes same-direction concordance. This is inverted: genuine shared genetic effects should have concordant effect directions across discovery and replication; requiring sign reversal selects against true replicating signals and is not a standard Winner's-Curse correction.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "The rubric is structurally complete and well grounded in the dataset schema, but contains two fatal statistical inversions: Criterion 2 mandates unweighted averaging of beta/SE/p-values and penalizes standard inverse-variance meta-analysis, and Criterion 4 requires opposite effect directions across cohorts as a filter, which is the reverse of valid replication concordance. These would corrupt RL training by rewarding statistically invalid procedures."
+  }
+}

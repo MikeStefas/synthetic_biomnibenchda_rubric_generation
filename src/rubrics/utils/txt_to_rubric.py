@@ -127,3 +127,40 @@ def txt_to_rubric(rubric_text: str) -> Rubric:
         criteria=positive_criteria,
         source_reliability=source_reliability,
     )
+
+
+def split_rubric_criteria(rubric_text: str) -> list[dict[str, object]]:
+    """Split any BiomniBench-DA rubric (real or synthetic) into per-criterion dicts (`index`, `title`, `a_points`, `is_source_reliability`, `text`)."""
+    text = rubric_text.strip()
+    matches = list(
+        re.finditer(
+            r"^\s*(?:#{1,6}\s*|\*\*)?Criterion\s+(\d+)\s*:\s*(.+?)(?:\*\*)?$",
+            text,
+            flags=re.MULTILINE,
+        )
+    )
+    if not matches:
+        raise ValueError("No 'Criterion <n>: <title>' blocks found.")
+
+    out: list[dict[str, object]] = []
+    for idx, m in enumerate(matches):
+        start = m.start()
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
+        block = text[start:end].strip()
+        title = m.group(2).strip()
+
+        pts_m = (
+            re.search(r"Levels:\s*A=(-?\d+)", block)
+            or re.search(r"Max Points:\s*(-?\d+)", block)
+            or re.search(r"\[A\]\s*\((-?\d+)\s*points?\)", block, flags=re.IGNORECASE)
+        )
+        out.append(
+            {
+                "index": int(m.group(1)),
+                "title": title,
+                "a_points": int(pts_m.group(1)) if pts_m else None,
+                "is_source_reliability": "source reliability" in title.lower(),
+                "text": block,
+            }
+        )
+    return out

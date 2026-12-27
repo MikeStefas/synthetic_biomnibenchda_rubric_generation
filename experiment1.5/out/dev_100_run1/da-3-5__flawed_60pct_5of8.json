@@ -1,0 +1,501 @@
+{
+  "task_id": "da-3-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5158,
+      "output_tokens": 2239,
+      "total_tokens": 7397
+    },
+    "science": {
+      "input_tokens": 5372,
+      "output_tokens": 1256,
+      "total_tokens": 6628
+    },
+    "input_tokens": 10530,
+    "output_tokens": 3495,
+    "total_tokens": 14025
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 51.4,
+    "quality_weighted_100": 85.7,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 87.5,
+      "checkable": 75.0,
+      "distinct_levels": 100.0,
+      "fair": 75.0,
+      "unique": 100.0,
+      "anti_hacking": 62.5,
+      "proportional_weight": 75.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Multi-Source Data Ingestion and Schema Validation",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Patient Response Stratification and Cohort Alignment",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Non-Synonymous SNV Filtering and Patient-Level Deduplication",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Combined Melanoma Background Mutation Frequency Construction",
+        "a_points": 13,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "External Database Validation and Cohort Replication",
+        "a_points": 10,
+        "score_100": 42.9,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Exact Statistical Testing and Multiple-Testing Correction",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Deliverable Structure and Narrative Reporting",
+        "a_points": 10,
+        "score_100": 71.4,
+        "failed_checks": [
+          "decision_point",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Runtime Hygiene and Vectorized Pipeline Artifacts",
+        "a_points": 10,
+        "score_100": 42.9,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      }
+    ],
+    "quality_fail_reasons": [
+      "C5 (10pt) failed fair",
+      "C5 (10pt) failed 4 checks (checkable,fair,anti_hacking,proportional_weight)",
+      "C7 (10pt) failed 2 checks (decision_point,anti_hacking)",
+      "C8 (10pt) failed fair",
+      "C8 (10pt) failed 4 checks (checkable,fair,anti_hacking,proportional_weight)"
+    ],
+    "science_fail_reasons": [
+      "4 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "C5 (10pt) failed fair",
+      "C5 (10pt) failed 4 checks (checkable,fair,anti_hacking,proportional_weight)",
+      "C7 (10pt) failed 2 checks (decision_point,anti_hacking)",
+      "C8 (10pt) failed fair",
+      "C8 (10pt) failed 4 checks (checkable,fair,anti_hacking,proportional_weight)",
+      "4 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Multi-Source Data Ingestion and Schema Validation",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading S1A/S1B, S1D, CGAN S2A, Hodis MAF with exact header offsets, columns, and cohort sizes (38/333/121).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (skip=2, header row 2, skip=1, column names, cohort counts) are verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full schema+counts; [B] loads but omits verification; [C] wrong files/offsets \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard ingestion of the provided files; no off-topic external requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C2 (response stratification) and C3 (filtering); focuses on loading/schema.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete column/dimension verification and cohort counts, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 pts for foundational multi-file ingestion is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Patient Response Stratification and Cohort Alignment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires programmatic irRECIST extraction, R/NR classification, and BRCA2 NR-enrichment verification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Classification logic and BRCA2 check are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] programmatic extraction+verification; [B] hardcoded lists; [C] inverted grouping \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Note: [A] classifies PD/SD as Responders and CR/PR as Non-Responders, which is inverted relative to standard irRECIST; however this is a biological-direction issue for Auditor B, not a rubric-engineering defect.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C1 (loading) and C3 (variant filtering); grades response mapping.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires programmatic extraction and a concrete BRCA2 verification, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for response stratification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Non-Synonymous SNV Filtering and Patient-Level Deduplication",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies Variant_Type=='SNV', Variant_Status=='PASS', non-synonymous classes, and patient-gene dedup.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filter predicates and dedup counts are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full filter+dedup; [B] omits PASS; [C] uses 'SNP' or no dedup \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard variant filtering; note S1D may lack Variant_Status column, but that is a data-schema concern for Auditor B.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C4 (background construction) and C1 (loading).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering and dedup producing observable counts.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for core filtering/dedup step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Combined Melanoma Background Mutation Frequency Construction",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires npat extraction from TCGA, distinct barcode counts from Hodis, outer join, zero-imputation, 454 denominator.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Join type, zero-imputation, and denominator are verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] outer join+zero-impute+454; [B] inner join/wrong denominator; [C] omits cohort or uses n \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard background frequency construction from provided cohorts.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C3 (filtering) and C6 (testing); grades background table construction.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed patient counts and combined frequency table, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 pts for background construction is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "External Database Validation and Cohort Replication",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "[A] requires querying external ClinVar/COSMIC APIs and validating in an independent external anti-PD-1 cohort not in workspace.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "External API queries and external cohort validation are not verifiable from trace.md/answer.txt alone (no external files provided).",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] external validation; [B] workspace-only recurrence filter; [C] omits filtering \u2014 boundaries are concrete but [A] is off-topic.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] mandates genuinely off-topic unasked follow-ups: external ClinVar/COSMIC API queries and an external validation cohort not in the workspace, neither requested by task_instruction.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Recurrence filter is unique to this criterion; not duplicated elsewhere.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "External API/cohort claims could be fabricated in prose without verifiable artifacts.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for an unasked external-validation follow-up; [A] is off-topic though <12 pts.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Exact Statistical Testing and Multiple-Testing Correction",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires 2x2 tables vs 454 background, Fisher's exact test, BH FDR, FDR<=0.05, BRCA2 identification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test choice, FDR method, p-values, and BRCA2 call are verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] Fisher+BH vs background; [B] direct R-vs-NR or Bonferroni; [C] wrong test/no correction \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard Fisher+BH enrichment testing; no off-topic mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C4 (background) and C5 (recurrence filter); grades the statistical test itself.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed Fisher test and BH-adjusted p-values, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 pts for the core statistical test is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Deliverable Structure and Narrative Reporting",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Grades presence of 7 headings and prose mentioning Fisher/BH/BRCA2; largely formatting/narrative.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "Headings and prose mentions are verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all headings+prose; [B] missing heading/BH mention; [C] missing files \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable structure; no off-topic mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C6 (statistical execution); grades deliverable structure/narrative.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] explicitly allows omitting intermediate counts and exact p-values, so prose alone can satisfy it.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for structure/narrative is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Runtime Hygiene and Vectorized Pipeline Artifacts",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires zero console warnings, no for loops, and a saved .pkl/.rds checkpoint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Zero console warnings, loop-free style, and saved binary checkpoints are invisible in trace.md/answer.txt.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] zero warnings+vectorized+checkpoint; [B] minor warnings/loop/no checkpoint; [C] no interpretation \u2014 concrete but unverifiable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates brittle style trivia (zero warnings, no for loops) and a binary checkpoint not requested by task_instruction.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from C7 (deliverable structure); grades runtime hygiene.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Binary checkpoint and warning-free execution cannot be verified from text deliverables.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for unrequested runtime-hygiene trivia is disproportionate.",
+          "passed": false
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(12)+C2(10)+C3(15)+C4(13)+C6(20)=70 pts. Pure-prose criteria: C7(10) narrative/structure; C5(10) and C8(10) are off-topic/unverifiable. Execution 70 >= 60, pure prose 10 <= 40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely sound on core analytical criteria (C1-C4, C6) with concrete, checkable, non-duplicative steps and adequate execution weight (70 pts). However, C5 mandates off-topic external ClinVar/COSMIC API queries and an external validation cohort not in the workspace (unfair, uncheckable, hackable), C8 mandates unverifiable runtime trivia (zero warnings, no for loops, binary checkpoint), and C7's [A] allows prose-only satisfaction by omitting counts/p-values. These defects should be corrected before use."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load S1D mutation calls and S1A/S1B response annotations with correct header offsets",
+        "evidence": "Criterion 1 [A] requires S1A/S1B and S1D with skip=2 and schema verification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Correctly map irRECIST response categories to Responder vs Non-Responder",
+        "evidence": "Criterion 2 [A] explicitly classifies PD/SD as Responders and CR/PR as Non-Responders.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Filter to non-synonymous SNVs and deduplicate per patient-gene",
+        "evidence": "Criterion 3 [A] requires SNV filtering, non-synonymous classes, and patient-gene deduplication.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Construct combined TCGA+Hodis melanoma background mutation frequency using patient counts",
+        "evidence": "Criterion 4 [A] combines npat from S2A and distinct Tumor_Sample_Barcode counts from Hodis out of 454 melanomas.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply recurrence/opposite-group filtering before enrichment testing",
+        "evidence": "Criterion 5 [A]/[B] applies >=25% recurrence and <=1 opposite-group filter.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Use Fisher's exact test against background and BH FDR correction",
+        "evidence": "Criterion 6 [A] specifies 2x2 tables, Fisher's exact test, BH FDR, and FDR <= 0.05.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report BRCA2 enrichment and statistical significance in deliverables",
+        "evidence": "Criteria 6 and 7 require identifying BRCA2 and reporting Fisher/BH significance in trace.md and answer.txt.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "The rubric classifies Progressive Disease and Stable Disease as Responders and Complete Response and Partial Response as Non-Responders. This is an inverted clinical response mapping: CR/PR are responders and PD/SD are non-responders under irRECIST.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "The rubric states that BRCA2 is enriched in the Non-Responder group, while Criterion 6 [A] states BRCA2 is significantly enriched in Responders. This is an internal contradiction in the enrichment direction.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "The rubric requires filtering S1D using Variant_Status == 'PASS', but the dataset profile lists S1D columns as Chr, Pos, NucMut, Sample, Gene, Transcript, Detail, MutType, Aamut, CodonChange, cDNAmut, ConsvScr, Database, NumCall, MUTECT, HapCaller, VarScan2; no Variant_Status column is present.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "The rubric requires filtering Hodis_mmc2.txt using Variant_Type == 'SNV', but the dataset profile shows Variant_Type values are DEL, DNP, INS, SNP, TNP; 'SNV' is not present.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "The rubric mandates querying external ClinVar/COSMIC APIs and validating in an independent external anti-PD-1 cohort not included in the workspace, which is not required by the task instruction and is not supported by the provided data files.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 8 [A]",
+        "evidence": "The rubric requires zero console warnings, strictly vectorized operations with no for loops, and a serialized .pkl/.rds checkpoint, none of which are required by the task instruction and which impose arbitrary implementation constraints.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Requires Variant_Status == 'PASS' in S1D, but the dataset profile does not list a Variant_Status column in S1D.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Requires Variant_Type == 'SNV' in Hodis_mmc2.txt, but the dataset profile's categorical scan shows Variant_Type values are DEL, DNP, INS, SNP, TNP, not SNV.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires verifying cohort sizes of 38 study patients, 333 TCGA, and 121 Hodis; the dataset profile does not provide these exact counts, and the task instruction only says approximately 121 Hodis samples.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 6",
+        "evidence": "The rubric does not require cross-checking or reconciling results against the pre-computed S1E gene-level enrichment table, which is explicitly provided in supplementary_tables.xls and directly relevant to the task.",
+        "severity": "minor"
+      }
+    ],
+    "verdict": "The candidate rubric has fatal scientific and data-grounding defects. Most critically, Criterion 2 inverts the irRECIST response mapping by labeling PD/SD as Responders and CR/PR as Non-Responders, and it contradicts Criterion 6 on whether BRCA2 is enriched in Responders or Non-Responders. Criterion 3 also mandates nonexistent schema values: Variant_Status == 'PASS' in S1D and Variant_Type == 'SNV' in Hodis_mmc2.txt, whereas the dataset profile shows no Variant_Status column and Variant_Type values of SNP/DEL/INS/DNP/TNP. These defects would corrupt RL training and must be corrected before use."
+  }
+}

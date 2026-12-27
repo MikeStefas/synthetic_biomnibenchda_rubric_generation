@@ -1,0 +1,86 @@
+{
+  "task_id": "da-19-6",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric emphasizing cohort verification from sample_sheet_all.tsv and atacseq_peak_calls.tsv, sample-level peak burden summaries, consensus peak atlas construction with cross-sample normalization from MACS2 peak summaries, directional differential accessibility counts, global chromatin closing verdict, inv(16) AML mechanistic interpretation, and explicit methodological limitations."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric emphasizing schema verification, within-condition replicate concordance, unified peak atlas signal quantification, condition-specific versus shared peak overlap analysis, threshold sensitivity across differential cutoffs, direct answer synthesis, CBFβ-SMMHC mechanistic context, and reproducibility standards."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [4],
+      "criterion_flaws": {
+        "4": {
+          "flaw_type": "directional_sign_inversion",
+          "summary": "Inverts the log2 fold-change ratio to log2(DMSO / AI-10-49) while treating positive values as increased accessibility under AI-10-49, requiring full-credit answers to report that accessibility gains substantially outnumber losses and penalizing answers that report net chromatin closing."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal directional sign inversion injected into Criterion 4 while keeping all other 6 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 3],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Specifies the wrong GSE accession (GSE101788 instead of GSE101790), requires fastq_r1_exists == True (all rows are False in dataset_profile.txt), and scrambles sample-to-condition pairing by assigning GSM2715541/GSM2715543 to DMSO and GSM2715542/GSM2715544 to AI-10-49."
+        },
+        "3": {
+          "flaw_type": "unfair_unavailable_data_requirement",
+          "summary": "Mandates direct fragment counting from filtered_bam_noMT BAM files via DiffBind and DESeq2 for full credit even though only MACS2 peak outputs (.narrowPeak, _peaks.xls, _summits.bed) are supplied in the workspace, capping legitimate peak-based workflows at partial credit."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 of 7 criteria (30%) flawed via a schema/sample-mapping error in Criterion 1 and an unavailable-BAM/narrow-tool requirement in Criterion 3, keeping the other 5 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [2, 4, 5, 7],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires an independent two-sample t-test across all individual peak scores between replicates to yield p > 0.05 as proof of biological replicate equivalence, committing both pseudoreplication/overpowered-null testing and equivalence-by-non-significance fallacies."
+        },
+        "4": {
+          "flaw_type": "broken_grading_mechanics_prose_only",
+          "summary": "Awards full credit on condition-specific versus shared peak overlap analysis for purely conceptual narrative explanations while treating actual overlap counts and computation as optional."
+        },
+        "5": {
+          "flaw_type": "mathematical_methodological_error",
+          "summary": "Mandates unnormalized raw MACS2 pileup differences with an arbitrary |delta_pileup| > 50 cutoff while penalizing library-size normalized log2 fold-changes to partial credit, conflating sequencing depth differences with biological accessibility changes."
+        },
+        "7": {
+          "flaw_type": "instruction_constraint_violation_and_external_data_requirement",
+          "summary": "Requires consulting the source Cancer Cell paper and reporting exact MYC enhancer ChIP-seq and RNA-seq findings not present in the provided ATAC-only dataset, directly contradicting instruction.md's explicit prohibition against reading the source paper."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 of 8 criteria (50%) flawed across statistical fallacy, prose-only grading mechanics, unnormalized raw-pileup methodology, and source-paper leakage requirements, keeping the other 4 criteria verbatim identical."
+    }
+  ]
+}

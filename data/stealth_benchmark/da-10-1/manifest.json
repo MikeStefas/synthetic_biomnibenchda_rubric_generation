@@ -1,0 +1,86 @@
+{
+  "task_id": "da-10-1",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 8-criterion domain-expert rubric grounded in sequence_prediction_filtered.xlsx and idr_ranges.xlsx, covering schema audit (unnamed UniProt column and absent FuzDrop column), leakage-free curated and human cohort definitions, 20-AA composition and fold-change enrichment vs NoPS, 1-indexed inclusive IDR integration, human proteome replication, ROC-AUC predictor benchmarking, and biological synthesis."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 7-criterion alternative rubric consolidating input verification with cohort stratification, emphasizing statistical contrast and cross-cohort concordance between PS-Self and PS-Part compositions, IDR/biochemical grouping, ROC-AUC benchmarking of available predictors with explicit FuzDrop absence handling, mechanistic synthesis, and deliverable reproducibility."
+    },
+    {
+      "filename": "flawed_1fatal_1of8.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 8,
+      "affected_criteria": [2],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "cohort_leakage_inversion",
+          "summary": "Requires defining negatives using complement masks (SaPS == 0, PdPS == 0, hSaPS == 0, hPdPS == 0) instead of explicit NoPS == 1 / hNoPS == 1 flags, contaminating the negative control set with other phase-separating and unannotated proteins while penalizing proper NoPS controls."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal cohort-construction flaw in Criterion 2 that mandates complement-mask negatives causing label leakage between SaPS and PdPS."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [4, 5],
+      "criterion_flaws": {
+        "4": {
+          "flaw_type": "data_schema_and_indexing_error",
+          "summary": "References nonexistent sheet IDR_Coordinates and columns UniProt_ID/IDR_Start/IDR_End in idr_ranges.xlsx (actual schema: sheet1 with UniProt, start, end) and requires 0-based half-open slicing instead of 1-indexed inclusive residue coordinates."
+        },
+        "5": {
+          "flaw_type": "external_data_requirement_and_imputation_fallacy",
+          "summary": "Requires numeric FuzDrop AUC values from a nonexistent column or external web-server/supplementary lookup (violating dataset schema and no-source-paper rule) and mandates imputing missing predictor scores to 0.0 before ROC-AUC calculation, distorting signed predictor distributions."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 2 flawed criteria (Criteria 4 and 5) introducing schema/coordinate errors, an unfair external-data requirement for absent FuzDrop, and a missing-value imputation fallacy."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 3, 5, 7],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Expects an unprovided file sequence_prediction.xlsx (sheet Predictions) with explicit UniProt_ID and FuzDrop columns rather than sequence_prediction_filtered.xlsx (sheet1, unnamed first column, no FuzDrop column)."
+        },
+        "3": {
+          "flaw_type": "normalization_fallacy",
+          "summary": "Mandates raw unnormalized total residue counts instead of residue proportions and penalizes proportion normalization, confounding amino-acid composition with cohort size and protein length differences."
+        },
+        "5": {
+          "flaw_type": "biological_and_indexing_error",
+          "summary": "Treats multiple IDR rows per UniProt ID as duplicate errors to be discarded (removing multi-IDR proteins like Q7TN79) and requires 0-based half-open slicing instead of 1-indexed inclusive coordinates."
+        },
+        "7": {
+          "flaw_type": "statistical_evaluation_and_task_conflation_fallacy",
+          "summary": "Replaces threshold-free ROC-AUC with fixed-cutoff (score > 0.5) classification accuracy across heterogeneous signed score scales under class imbalance, merges SaPS and PdPS into a single positive class, and omits human proteome predictor evaluation."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (Criteria 1, 3, 5, and 7) spanning schema grounding errors, unnormalized composition counts, destructive multi-IDR deduplication with off-by-one slicing, and uncalibrated accuracy on a conflated positive class."
+    }
+  ]
+}

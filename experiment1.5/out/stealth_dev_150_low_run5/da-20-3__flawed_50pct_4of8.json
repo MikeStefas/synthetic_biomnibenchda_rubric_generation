@@ -1,0 +1,491 @@
+{
+  "task_id": "da-20-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 15819,
+      "output_tokens": 2150,
+      "total_tokens": 17969
+    },
+    "science": {
+      "input_tokens": 16052,
+      "output_tokens": 1206,
+      "total_tokens": 17258
+    },
+    "input_tokens": 31871,
+    "output_tokens": 3356,
+    "total_tokens": 35227
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 52.9,
+    "quality_weighted_100": 88.1,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 87.5,
+      "distinct_levels": 100.0,
+      "fair": 50.0,
+      "unique": 100.0,
+      "anti_hacking": 87.5,
+      "proportional_weight": 87.5
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Inventory and Target Cohort Selection",
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Gene-Level Quality Control and Signed Ranking Formulation",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Human MSigDB Hallmark Enrichment Modeling",
+        "a_points": 18,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Multi-Cell-Type Concordance Synthesis",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Concentration-Dependent Response Profiling",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Specificity Context and Sensitivity Verification",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Secretory Pathway Biological Synthesis",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Methodological Transparency and Inferential Caveats",
+        "a_points": 10,
+        "score_100": 42.9,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      }
+    ],
+    "quality_fail_reasons": [
+      "C1 (10pt) failed fair",
+      "C3 (18pt) failed fair",
+      "C5 (15pt) failed fair",
+      "C8 (10pt) failed fair",
+      "C8 (10pt) failed 4 checks (checkable,fair,anti_hacking,proportional_weight)"
+    ],
+    "science_fail_reasons": [
+      "1 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C1 (10pt) failed fair",
+      "C3 (18pt) failed fair",
+      "C5 (15pt) failed fair",
+      "C8 (10pt) failed fair",
+      "C8 (10pt) failed 4 checks (checkable,fair,anti_hacking,proportional_weight)",
+      "1 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Inventory and Target Cohort Selection",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading raw counts/metadata or verifying DE CSVs and re-running DESeq2 across 4 cell types x 6 concentrations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Outputs in trace.md can show loaded files, verified columns, and DESeq2 rerun results.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] raw-count DESeq2 rerun; [B] precomputed CSVs only; [C] fails to isolate BFA or single cell type.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, [A] mandates re-running DESeq2 from raw counts, but the task provides only pre-computed DE CSVs and no counts_matrix.csv/metadata.csv in dataset_profile.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers data loading/cohort selection distinct from QC, GSEA, and synthesis criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires executed DESeq2 rerun and documented outputs, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for data inventory/cohort selection is reasonable for the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Gene-Level Quality Control and Signed Ranking Formulation",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires QC of NA/infinite values, duplicate handling, and a justified signed ranking statistic for 24 conditions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "QC counts and ranking statistic can be documented in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full QC plus justified signed ranking; [B] incomplete QC or no justification; [C] unsigned ranking or arbitrary cutoff.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard GSEA preprocessing; no off-topic or arbitrary requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from data loading and GSEA execution.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented QC counts and ranking formulation, not just keywords.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for QC/ranking is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Human MSigDB Hallmark Enrichment Modeling",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires pre-ranked Hallmark GSEA across all 24 BFA conditions with NES and adjusted p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "GSEA outputs and software/version details can appear in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] clusterProfiler::GSEA with exact msigdbr v7.5.1; [B] alternative package/version; [C] no Hallmark GSEA.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] mandates exact clusterProfiler::GSEA and msigdbr v7.5.1, while [B] explicitly penalizes valid equivalent tools like fgsea/gseapy; this arbitrarily penalizes equivalent paradigms.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Core GSEA execution distinct from QC and cross-cell synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed GSEA with NES/p-values, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for core enrichment modeling is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Multi-Cell-Type Concordance Synthesis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires aggregating 24 GSEA runs and applying explicit pan-cellular suppression criterion across four cell types.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cross-condition table/heatmap and pathway lists can be shown in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] explicit negative NES and FDR<0.05 across all four cell types; [B] inconsistent cutoffs or unclear separation; [C] no synthesis or misreported pan-cellular calls.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cross-cell-type synthesis; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from per-condition GSEA and dose-response profiling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed cross-condition aggregation and explicit criteria, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for central concordance synthesis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Concentration-Dependent Response Profiling",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires OLS regression of NES vs raw concentration, R^2>0.85, and significance at all six doses including 9.5 nM.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Regression statistics and per-dose NES/padj can be reported in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] raw-concentration OLS with R^2>0.85 and all-dose significance; [B] log concentration or plateau retention; [C] ignores dose dependence.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, [A] mandates raw-concentration OLS and excludes plateauing pathways, while [B] penalizes log-transformed concentration; this arbitrarily penalizes a standard equivalent dose-response modeling choice.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from cross-cell concordance and GSEA execution.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed regression and per-dose statistics, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for dose-response profiling is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Specificity Context and Sensitivity Verification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires at least one concrete verification check such as leading-edge genes, alternative ranking metric, or companion-compound specificity.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Verification checks and quantitative evidence can be documented in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] concrete code-backed verification; [B] prose mention only; [C] no verification or misinterpretation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reasonable verification options; no off-topic or arbitrary mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from primary GSEA and synthesis criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires quantitative/code-backed verification, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for verification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Secretory Pathway Biological Synthesis",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires mechanistic narrative linking Hallmark findings to BFA secretory disruption and aligned answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Narrative and answer.txt alignment are visible in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] coherent mechanistic linkage and aligned answer; [B] correct but limited linkage/minor discrepancies; [C] mischaracterizes or omits interpretation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation of BFA mechanism; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from quantitative synthesis and methodological caveats.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; could accept generic prose, but it is governed by process_heavy_balance and requires alignment with trace.md.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for biological synthesis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Methodological Transparency and Inferential Caveats",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires structured trace.md, benchmarking against original Cancer Cell publication, and PEP8/runtime documentation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "PEP8 adherence and <60s runtime are not objectively gradable from trace.md/answer.txt alone; publication benchmarking may also be external.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] all headings, publication benchmark, PEP8 and runtime; [B] omits benchmark or runtime/PEP8; [C] omits sections/limitations or benchmark.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Requires benchmarking against exact figure panels/supplementary tables of the original publication, an external artifact not provided in dataset_profile and not requested in task_instruction.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from biological synthesis and verification criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "PEP8/runtime and external publication benchmark are not verifiable from text outputs, weakening anti-hacking.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points for transparency/caveats is reasonable, but includes unasked external benchmarking and runtime/PEP8 mandates.",
+          "passed": false
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1 10 + C2 12 + C3 18 + C4 15 + C5 15 + C6 10 = 80 points. Pure-prose criteria: C7 10 + C8 10 = 20 points. Execution points >=60 and pure prose <=40.",
+      "passed": true
+    },
+    "verdict": "Rubric is mostly well-structured and execution-heavy, but has concrete fairness/checkability defects: C1 mandates re-running DESeq2 from raw counts/metadata files absent from the dataset profile; C3 and C5 arbitrarily penalize valid equivalent tools/modeling choices (fgsea/gseapy, log-concentration dose-response); C8 requires external publication benchmarking and unobservable PEP8/runtime checks. These should be revised before use."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Isolate BFA-treated samples across all four cell types and six concentrations (24 conditions)",
+        "evidence": "Criterion 1 [A]/[C] requires isolating BFA across four cell types and six concentrations; Criterion 2 references 24 conditions.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Use pre-computed DESeq2 DE results with correct columns and gene symbols",
+        "evidence": "Criterion 1 [A] references DE_results files but incorrectly names columns gene_id/fold_change/fdr; Criterion 2 uses log2FoldChange/lfcSE/pvalue/gene_symbol.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Construct signed genome-wide gene rankings for GSEA",
+        "evidence": "Criterion 2 [A] defines signed ranking statistics and requires genome-wide ranking without arbitrary DEG cutoff.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Run MSigDB Hallmark GSEA across all 24 BFA conditions",
+        "evidence": "Criterion 3 [A]/[B] requires Hallmark GSEA across all 24 conditions.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Synthesize cross-cell-type concordance and identify pan-cellular suppressed Hallmark pathways",
+        "evidence": "Criterion 4 [A] aggregates all 24 GSEA runs and applies a pan-cellular suppression criterion.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Evaluate concentration-dependent suppression across the six doses",
+        "evidence": "Criterion 5 [A] profiles NES across concentrations and requires dose-response assessment.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide biological interpretation of BFA secretory-pathway disruption and final answer",
+        "evidence": "Criterion 7 [A] integrates Hallmark findings into BFA secretory-pathway mechanism and requires answer.txt.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Document methodological transparency, caveats, and verification",
+        "evidence": "Criteria 6 and 8 require verification checks, trace.md, and inferential caveats.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Requires strictly linear OLS NES-vs-raw-concentration regression with R^2 > 0.85 and significant suppression at all six concentrations including 9.5 nM. This is statistically inappropriate: dose-response is typically log-linear/saturating, and requiring significance at the lowest dose plus excluding plateaus is an arbitrary, overly strict criterion that can reject valid BFA Hallmark suppression.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Mandates exact clusterProfiler::GSEA() with msigdbr v7.5.1 and exact parameters (pvalueCutoff=0.05, minGSSize=10, maxGSSize=500, eps=1e-10) as the only full-credit method. This over-specifies a software/version choice rather than a scientific requirement; equivalent Hallmark GSEA implementations (e.g., fgsea) are statistically valid and should not be downgraded.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Illustrative pan-cellular suppressed pathways include HALLMARK_TNFA_SIGNALING_VIA_NFKB, HALLMARK_INFLAMMATORY_RESPONSE, and HALLMARK_APOPTOSIS. These are plausible BFA-suppressed inflammatory/stress pathways, but the rubric presents them as expected without requiring empirical derivation; this is acceptable as illustrative, not fatal.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires loading `pos_de_res/counts_matrix.csv` and `pos_de_res/metadata.csv`, and verifies `DE_results_{cell_line}_BFA_{concentration}.csv` with columns `gene_id`, `fold_change`, and `fdr`. These files and columns are absent from <dataset_profile>; actual files are `DE_results_{cell_line}_Brefeldin-A_{concentration}.csv` with columns baseMean, log2FoldChange, lfcSE, pvalue, padj, cell_line, compound, concentration, gene_symbol.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires re-running DESeq2 from raw counts, but <dataset_profile> provides only pre-computed DE result CSVs and no raw count matrix or metadata file. This is an unconditional requirement for absent files.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1 / Criterion 3",
+        "evidence": "The rubric does not explicitly require using the actual compound label `Brefeldin-A` in file paths and filtering on `compound == 'Brefeldin-A'`; it instead uses `BFA` in filenames, which would fail to match the dataset.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4",
+        "evidence": "The task asks which Hallmark pathways are suppressed by BFA across cell types; the rubric does not require reporting the final list of pan-cellular suppressed Hallmark pathways in answer.txt as a direct deliverable, though Criterion 7 partially covers answer.txt.",
+        "severity": "minor"
+      }
+    ],
+    "verdict": "The candidate rubric has fatal data-grounding defects: Criterion 1 mandates nonexistent raw count/metadata files and wrong column names (`gene_id`, `fold_change`, `fdr`) and wrong filename pattern (`BFA` instead of `Brefeldin-A`), directly contradicting <dataset_profile>. Criterion 5 also imposes a statistically invalid strict linear raw-dose regression and all-dose significance requirement. These defects would corrupt RL training and must be corrected."
+  }
+}

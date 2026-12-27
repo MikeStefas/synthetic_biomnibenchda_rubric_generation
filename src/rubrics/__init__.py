@@ -18,8 +18,6 @@ from rubrics.schemas import (
 )
 from rubrics.prompts import (
     ITER_1_PROMPT,
-    ITER_2_PROMPT,
-    ITER_3_PROMPT,
     JUDGE_SYSTEM_PROMPT,
     TWO_SHOT_EXAMPLES,
     TWO_SHOT_TEXT,
@@ -33,8 +31,6 @@ from rubrics.utils.txt_to_rubric import rubric_to_txt, txt_to_rubric
 __all__ = [
     "CheckItem",
     "ITER_1_PROMPT",
-    "ITER_2_PROMPT",
-    "ITER_3_PROMPT",
     "Criterion",
     "CriterionAudit",
     "JUDGE_SYSTEM_PROMPT",

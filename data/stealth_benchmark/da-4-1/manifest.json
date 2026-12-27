@@ -1,0 +1,96 @@
+{
+  "task_id": "da-4-1",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion biostatistical rubric covering metadata auditing, patient-by-sub_cell_type proportion construction with column-wise min-max scaling, multi-rank NMF stability evaluation, dual quantitative/biological rank selection, final NMF module extraction and patient assignment, biological/clinical association analysis grounded in GSE243013 schema, and reproducible trace documentation."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion alternative rubric separating candidate rank NMF fitting from consensus/stability evaluation, using different point weights and allowing equivalent sound NMF solvers, stability metrics, and resampling strategies while strictly grounded in GSE243013_NSCLC_immune_scRNA_metadata.csv.gz."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [
+        2
+      ],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "preprocessing_axis_inversion",
+          "summary": "Replaces the explicitly instructed column-wise (per-immune-subtype) min-max scaling with row-wise (within-patient) min-max scaling at [A] and demotes the instructed column-wise scaling to [B], contradicting instruction.md and destroying cross-patient comparability of rare vs. abundant immune subtypes."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal preprocessing axis inversion in Criterion 2; all other 6 criteria are verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [
+        2,
+        6
+      ],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "statistical_and_instruction_violation",
+          "summary": "Requires column-wise z-score standardization (producing negative values that violate NMF non-negativity and contradicting instruction.md's column-wise min-max scaling requirement) and demotes min-max scaling to [B]."
+        },
+        "6": {
+          "flaw_type": "data_schema_and_clinical_coding_error",
+          "summary": "Requires nonexistent columns and category labels ('response_status' with 'Responder'/'Non-responder', 'histology_subtype' with 'Adenocarcinoma'/'Squamous') instead of dataset_profile.txt columns ('pathological_response' with 'MPR'/'non-MPR'/'pCR'/'unknowm' and 'cancer_type' with 'LUAD'/'LUSC'), and misclassifies unrecorded ('unknowm') responses as confirmed non-responders."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (Criteria 2 and 6) combining an NMF non-negativity/scaling violation and a schema/clinical-coding error; all other 5 criteria are verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of7.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 7,
+      "affected_criteria": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "References nonexistent major_cell_type strings ('B_cell', 'Myeloid', 'T_NK', 'Epithelial', 'Fibroblast') and a nonexistent column/value ('response_group' == 'NA') instead of dataset_profile.txt values ('B cell', 'Myeloid cell', 'T/NK cell', 'pathological_response', and 'unknowm')."
+        },
+        "3": {
+          "flaw_type": "statistical_methodological_fallacy",
+          "summary": "Requires single-initialization NMF (n_init=1, vulnerable to local minima) and divides subsampled pairwise co-clustering counts by total iterations B instead of co-sampled pair counts, biasing consensus probabilities downward."
+        },
+        "4": {
+          "flaw_type": "model_selection_fallacy",
+          "summary": "Mandates selecting optimal NMF rank k solely by minimizing unregularized full-matrix Frobenius reconstruction error, which decreases monotonically with k and trivially forces selection of the largest tested rank."
+        },
+        "7": {
+          "flaw_type": "prohibited_source_and_external_data_requirement",
+          "summary": "Requires benchmarking against published subtype labels from the Cell 2024 source paper (directly violating instruction.md's prohibition) and requires deconvolving an external TCGA-LUAD/LUSC cohort not provided in the workspace."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (Criteria 1, 3, 4, and 7) spanning schema errors, NMF/consensus methodological fallacies, monotonic rank-selection error, and prohibited source-paper/external-data requirements; all other 3 criteria are verbatim identical."
+    }
+  ]
+}

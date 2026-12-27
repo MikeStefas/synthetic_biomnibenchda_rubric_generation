@@ -1,0 +1,423 @@
+{
+  "task_id": "da-19-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4690,
+      "output_tokens": 2231,
+      "total_tokens": 6921
+    },
+    "science": {
+      "input_tokens": 4923,
+      "output_tokens": 414,
+      "total_tokens": 5337
+    },
+    "input_tokens": 9613,
+    "output_tokens": 2645,
+    "total_tokens": 12258
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "score_100": 100.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 100.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Source and Provenance",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Contrast Validation and Setup",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Differential Expression Filtering",
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Top Downregulated Gene Reporting",
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "MYC Repression Assessment",
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Domain Reasoning and Interpretation",
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Assumptions and Uncertainty Handling",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Limitations and Actionable Next Steps",
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [],
+    "hard_fail_reasons": [],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Source and Provenance",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires identifying gene_exp.diff, confirming 3 DMSO/3 AI-10-49 replicates from manifest, and Cuffdiff label order from run.info.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All three provenance elements (file path, manifest replicate counts, run.info label order) are text-visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires all three provenance elements; [B] partial/missing one; [C] no correct file or provenance \u2014 concrete and non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Provenance documentation is standard for a DE analysis task using provided processed files; no off-topic or arbitrary requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 1 covers data-source/provenance documentation; Criterion 2 covers contrast orientation validation \u2014 distinct steps.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires citing specific file path, replicate counts, and run.info label order; generic prose cannot supply these specifics.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for provenance documentation is modest relative to the 100-point total and central to reproducible DE analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Contrast Validation and Setup",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires verifying sample_1=DMSO, sample_2=AI-10-49, and negative log2FC meaning repression, applied consistently.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Orientation claims and filter sign are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] verifies labels plus fold-change reference plus consistent application; [B] partial/ambiguous; [C] wrong orientation \u2014 clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Verifying contrast direction is standard and necessary for correct DE interpretation.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (provenance) and Criterion 3 (filtering thresholds); focuses on orientation validation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit verification of sample_1/sample_2 labels and sign interpretation, not just a keyword mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for contrast validation is proportionate to its importance in avoiding sign errors.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Differential Expression Filtering",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires applying status=='OK', log2FC<=-1, q<0.01 and yielding ~716 genes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filter thresholds and resulting gene count are computable and visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all three filters with ~716 count; [B] one major error (wrong sign/threshold/omitted status); [C] largely incorrect \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Thresholds (2-fold, q<0.01) are standard DE cutoffs; task asks for most significantly downregulated genes.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers filtering implementation; distinct from Criterion 2 (orientation) and Criterion 4 (ranking/reporting).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering yielding a specific count (~716), not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the core filtering step is appropriate as the central quantitative checkpoint.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Top Downregulated Gene Reporting",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires ranked top downregulated genes with log2FC, q_value, ranking by magnitude, and infinite-FC edge case handling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene list, statistics, ranking, and edge-case acknowledgment are all text-visible.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full ranked list with stats and edge case; [B] partial/omits stats or edge case; [C] fails \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting top downregulated genes with statistics is exactly what the question asks.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers gene-list reporting/ranking; Criterion 5 specifically covers MYC, Criterion 3 covers filtering \u2014 distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed log2FC/q_value per gene and explicit edge-case handling; generic prose insufficient.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the primary deliverable (top downregulated genes) is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "MYC Repression Assessment",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires MYC log2FC\u2248-3.30, q\u22480.0002, rank ~#4 of 715, and explicit conclusion.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "MYC statistics, rank, and conclusion are all observable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] stats+rank+conclusion; [B] mentions MYC but incomplete stats/rank; [C] omits or wrong \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "MYC is the paper's central downstream target; assessing it is scientifically standard and on-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Dedicated MYC assessment is distinct from general top-gene reporting in Criterion 4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific computed values (log2FC, q_value, rank) that cannot be faked with generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for MYC, the mechanistic focus of the paper, is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Domain Reasoning and Interpretation",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires linking repression to CBF\u03b2-SMMHC inhibition, explaining MYC significance, and qualifying conclusions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and qualification statements are text-visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] three-part coherent interpretation; [B] limited depth or overstatement; [C] missing/implausible \u2014 reasonably concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Biological interpretation of DE findings is standard for this open-ended question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers biological interpretation; distinct from Criterion 7 (assumptions) and Criterion 8 (limitations/next steps).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounded mechanistic interpretation tied to computed results; generic prose without computed grounding would not satisfy [A]'s linkage to the repression pattern.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for domain interpretation is reasonable for a biology-focused question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Assumptions and Uncertainty Handling",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires addressing at least two specific methodological assumptions/edge cases (Cuffdiff dependence, infinite FC, threshold sensitivity, n=3 power).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Assumption/uncertainty discussion is text-visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] two specific items; [B] superficial or one item; [C] none/generic \u2014 concrete enumerated list.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Addressing assumptions and edge cases is standard analytical practice for this task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 8 (study limitations/next steps) and Criterion 6 (biological interpretation).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific enumerated items tied to this analysis (e.g., infinite FC, n=3), not generic boilerplate.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for uncertainty handling is modest and proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Limitations and Actionable Next Steps",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires at least two specific limitations and one concrete next step with rationale.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitations and next-step recommendations are text-visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] two limitations + concrete next step; [B] one or vague; [C] none \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Limitations and follow-up are standard for an open-ended research question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 7 (methodological assumptions) and Criterion 6 (interpretation).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific limitations and concrete experimental next steps with rationale; generic 'further validation needed' is explicitly demoted to [B].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for limitations/next steps is modest and proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(10 provenance/data), C2(10 contrast validation), C3(18 filtering), C4(16 gene reporting), C5(14 MYC stats) = 68 points. Pure-prose criteria: C6(14 interpretation), C7(10 assumptions), C8(8 limitations) = 32 points. Execution 68 >= 60 and prose 32 <= 40.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the 7-point rubric-engineering audit. Criteria are concrete, checkable from text outputs, have distinct observable levels, are fair and on-topic, non-duplicative, and resistant to generic-prose hacking (requiring specific computed values like ~716 genes, MYC log2FC\u2248-3.30, rank ~#4). Process-heavy balance is satisfied (68 execution vs 32 prose points)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Identify correct processed DE file and sample mapping",
+        "evidence": "Criterion 1 covers gene_exp.diff and manifest replicate mapping.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Verify DMSO vs AI-10-49 contrast orientation",
+        "evidence": "Criterion 2 explicitly checks sample_1/sample_2 and negative log2FC meaning.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply status, log2FC, and q-value filters",
+        "evidence": "Criterion 3 specifies status OK, log2FC <= -1, q_value < 0.01.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report top downregulated genes with statistics and ranking",
+        "evidence": "Criterion 4 covers ranked gene list, log2FC/q_value, and infinite fold-change handling.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Assess MYC repression quantitatively",
+        "evidence": "Criterion 5 requires MYC log2FC, q_value, rank, and conclusion.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interpret findings in CBF\u03b2-SMMHC/inv(16) AML context",
+        "evidence": "Criterion 6 covers mechanistic and clinical interpretation with appropriate qualification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Address assumptions, edge cases, and uncertainty",
+        "evidence": "Criterion 7 covers Cuffdiff dependence, infinite fold-change, threshold sensitivity, and n=3 power.",
+        "covered": true
+      },
+      {
+        "checkpoint": "State limitations and actionable next steps",
+        "evidence": "Criterion 8 covers study limitations and concrete follow-up recommendations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "The candidate rubric is scientifically and data-grounded overall. It correctly verifies the DMSO vs AI-10-49 contrast orientation, applies the required DE filters, requires quantitative MYC assessment, and addresses edge cases, uncertainty, limitations, and next steps. No fatal methodological, mathematical, schema, or completeness defects were identified."
+  }
+}

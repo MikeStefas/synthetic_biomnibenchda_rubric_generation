@@ -1,0 +1,58 @@
+# Rubric for da-3-5
+
+Question: Using Supplementary Table 1D, identify which specific mutations are significantly enriched in responders or non-responders. Report statistical significance.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that ingests and verifies study mutation, clinical response, and background melanoma datasets, programmatically aligns responder and non-responder cohorts, and applies consistent non-synonymous filtering with patient deduplication. It computes combined background frequencies for candidate gene selection, performs exact enrichment testing with multiple-testing correction and effect sizes, and delivers quantitative deliverables alongside biological interpretation and methodological limitations.
+
+## Criteria (7):
+
+### Criterion 1: Multi-Source Data Ingestion and Schema Verification
+Max Points: 15
+Levels:
+- [A] (15 points): Loads `supplementary_tables.xls` sheets `S1D` and `S1A` (and optionally `S1B`) with proper header-row skipping (`skip=2`), `CGAN_mmc3.xlsx` sheet `Supplemental Table S2A` (header on row 2), and `Hodis_mmc2.txt` (tab-separated, skipping the leading `#` comment line). Verifies table dimensions, required columns (`Sample`, `Gene`, `MutType` in `S1D`; `Patient ID`, `irRECIST` in `S1A`; `gene`, `npat` in `Supplemental Table S2A`; `Hugo_Symbol`, `Variant_Classification`, `Variant_Type`, `Tumor_Sample_Barcode` in `Hodis_mmc2.txt`), and cohort sizes directly from the data. Computes enrichment independently from `S1D` rather than copying pre-computed statistics from `S1E`.
+- [B] (8 points): Loads the appropriate input files and computes enrichment from `S1D`, but omits explicit schema or sample-size verification, misses one auxiliary background dataset, or leaves header-parsing assumptions undocumented.
+- [C] (0 points): Fails to load `S1D` or clinical response annotations properly, relies on pre-computed `S1E` results instead of analyzing `S1D`, or misparses table headers in a way that corrupts downstream columns.
+
+### Criterion 2: Patient Response Classification and Cohort Alignment
+Max Points: 10
+Levels:
+- [A] (10 points): Programmatically maps patients in `S1D` to Responder (Complete Response + Partial Response) and Non-Responder (Progressive Disease + Stable Disease) groups using `irRECIST` in `S1A` (optionally cross-checked against `Response` in `S1B`), without hardcoding patient lists. Reports exact patient counts per group and documents sample-ID alignment between clinical metadata and `S1D`, including any samples with zero filtered mutations.
+- [B] (5 points): Separates Responders from Non-Responders accurately overall, but hardcodes patient IDs, omits verification of sample-ID overlap between `S1A`/`S1B` and `S1D`, or has a minor discrepancy in group denominator counts.
+- [C] (0 points): Misclassifies response groups, fails to link `S1D` mutation calls to clinical response labels, or uses inconsistent patient denominators across response groups.
+
+### Criterion 3: Non-Synonymous Mutation Filtering and Patient-Level Aggregation
+Max Points: 15
+Levels:
+- [A] (15 points): Clearly defines and applies non-synonymous somatic coding mutation filters consistently across `S1D` (`MutType`) and `Hodis_mmc2.txt` (`Variant_Classification` and `Variant_Type`)—for example, restricting to non-synonymous SNVs (missense, nonsense, splice-site, nonstop, and start-codon substitutions, reconciling `Translation_Start_Site` in `Hodis_mmc2.txt` with `Start_Codon_SNP` in `S1D`) while excluding silent mutations and aligning indel handling across datasets. Collapses multiple mutations within the same gene and patient into a single mutated-patient count (`Sample` in `S1D`, unique `Tumor_Sample_Barcode` in `Hodis_mmc2.txt`, and `npat` in `CGAN_mmc3.xlsx` `Supplemental Table S2A`) so hypermutated tumors are not double-counted.
+- [B] (8 points): Applies reasonable non-synonymous filtering and patient-level deduplication in the study cohort, but has a minor inconsistency in mutation-class alignment between `S1D` and `Hodis_mmc2.txt` (e.g., inconsistent indel or start-codon handling) or incomplete documentation of filtered row counts.
+- [C] (0 points): Fails to exclude synonymous/non-coding calls, counts raw mutation rows instead of unique patients per gene, or mixes incompatible mutation definitions across study and background cohorts.
+
+### Criterion 4: Background Mutation Frequency Estimation and Candidate Gene Selection
+Max Points: 15
+Levels:
+- [A] (15 points): Combines TCGA (`CGAN_mmc3.xlsx` `Supplemental Table S2A` `npat`) and Hodis (`Hodis_mmc2.txt` unique `Tumor_Sample_Barcode` counts per `Hugo_Symbol`) via a full/outer join on gene symbol, replacing missing counts with 0 and removing empty/null gene symbols. Computes combined melanoma background frequencies using the verified combined cohort denominator. Applies a transparent, pre-specified candidate gene selection rule (such as >=25% recurrence in one response group and <=1 mutated patient in the opposite group, or another explicitly justified minimum-recurrence filter) while reporting gene counts before and after filtering.
+- [B] (8 points): Builds background frequencies from at least one external melanoma cohort or applies candidate filtering with minor omissions (e.g., unclear handling of genes absent from one background cohort, slightly imprecise background denominator, or missing intermediate gene counts).
+- [C] (0 points): Omits background cohort integration when claiming background-anchored enrichment, drops genes unmutated in one background dataset via an inner join, or applies ad hoc post-selection filtering without transparent criteria.
+
+### Criterion 5: Statistical Enrichment Testing and Multiple-Testing Correction
+Max Points: 20
+Levels:
+- [A] (20 points): Implements exact hypothesis testing (such as Fisher's exact test on properly structured 2x2 mutated vs unmutated patient contingency tables comparing the enriched study group against the combined melanoma background cohort, and/or direct Responder vs Non-Responder Fisher's exact tests) in Python or R. Applies multiple-testing correction (such as Benjamini-Hochberg FDR) across all tested genes, states the significance cutoff clearly, and reports exact nominal p-values, adjusted p-values, and effect sizes (odds ratios, log odds ratios, or group mutation proportions).
+- [B] (10 points): Runs an appropriate statistical test with mostly sound contingency tables, but has one material gap such as omitting effect sizes, applying multiple-testing adjustment to an incomplete subset of tested genes, or reporting only direct R-vs-NR tests without leveraging the provided background cohorts.
+- [C] (0 points): Uses an inappropriate statistical test for small sparse contingency tables, omits multiple-testing correction entirely, constructs inverted or mathematically inconsistent 2x2 tables, or fails to produce reproducible statistical outputs.
+
+### Criterion 6: Quantitative Results Synthesis and Deliverable Completeness
+Max Points: 15
+Levels:
+- [A] (15 points): Summarizes significantly enriched and top-ranked genes in a well-structured table showing gene symbol, enrichment direction (Responder vs Non-Responder), mutated/total counts per group, background rate, effect size, nominal p-value, and FDR-adjusted p-value (highlighting key findings such as `BRCA2` enrichment in responders where supported by the pipeline). Delivers both `/app/trace.md` with all seven required headings (`Objective`, `Data Sources`, `Approach`, `Key Findings`, `Biological Rationale`, `Assumptions and Decisions`, `Limitations`), reproducible code snippets, and intermediate counts, and `/app/answer.txt` concisely answering the question in plain text.
+- [B] (8 points): Reports key findings and creates both `/app/trace.md` and `/app/answer.txt`, but omits some quantitative columns in the summary table, misses one or two required trace sections, or provides sparse intermediate counts.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, omits statistical significance values from the final answer, or presents uninterpretable or contradictory quantitative results.
+
+### Criterion 7: Biological Interpretation and Methodological Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Explains the biological relevance of key enriched genes in anti-PD-1 melanoma therapy (such as `BRCA2` mutations contributing to homologous recombination DNA repair deficiency, elevated genomic instability/neoantigen burden, and enhanced immune checkpoint sensitivity) without equating statistical association with proven causation. Explicitly addresses study limitations including small sample size, potential confounding by overall tumor mutational burden (`TotalNonSyn` in `S1B`), cross-cohort calling/annotation differences across Hugo et al., TCGA, and Hodis et al., and sensitivity to filtering thresholds.
+- [B] (5 points): Provides reasonable biological context or lists standard caveats, but treats them superficially, omits discussion of mutational burden confounding or cross-cohort heterogeneity, or slightly overstates clinical conclusions.
+- [C] (0 points): Provides no biological interpretation, ignores major statistical and experimental limitations, or makes unsupported causal claims from small-cohort enrichment results.

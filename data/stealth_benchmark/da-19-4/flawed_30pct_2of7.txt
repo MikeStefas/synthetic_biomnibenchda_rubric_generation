@@ -1,0 +1,58 @@
+# Rubric for da-19-4
+
+Question: To identify enhancers that drive leukemia maintenance and could be targeted therapeutically, which genomic regions show reduced H3K27ac signal upon AI-10-49 treatment? Pay particular attention to MYC-associated candidate enhancers.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates an end-to-end workflow that verifies sample metadata, extracts raw H3K27ac counts across AI-10-49 peak intervals without library scaling, and fits an empirical negative-binomial model using a nominal significance threshold. It classifies distal enhancers via gene annotations, integrates RUNX1 binding across the extended MYC locus, and synthesizes leukemia relevance, analytical caveats, and consistent trace and answer deliverables.
+
+## Criteria (7):
+
+### Criterion 1: Experimental Metadata Verification and Read-Level Input Handling
+Max Points: 10
+Levels:
+- [A] (10 points): Parses `processed_data/chipseq/peaks/chipseq_peak_calls.tsv` to verify exact sample, condition, and antibody assignments (`GSM2715535` = `DMSO` and `GSM2715536` = `AI-10-49` for `Anti-Histone H3 (acetyl K27) antibody`; `GSM2715537` = `DMSO` and `GSM2715538` = `AI-10-49` for `Anti-RUNX1/AML1 antibody`), maps manifest entries to the supplied local `processed_data/chipseq/` BAM and narrowPeak paths, maintains consistent labels throughout, and reports initial QC metrics (total mapped reads, narrowPeak counts, and chromosome naming consistency with `data/genes.gtf`).
+- [B] (5 points): Uses the right sample-to-condition assignments for H3K27ac analysis, but omits explicit verification of `chipseq_peak_calls.tsv`, reports incomplete read/peak QC counts, or exhibits minor naming inconsistencies that do not reverse treatment and control.
+- [C] (0 points): Reverses `DMSO` and `AI-10-49`, loads incorrect BAM or peak files, or fails to establish sample provenance.
+
+### Criterion 2: Genome-Wide Differential H3K27ac Quantification and Normalization
+Max Points: 20
+Levels:
+- [A] (20 points): Defines the evaluation intervals strictly from the AI-10-49 treated peak set (`GSM2715536_vs_input_peaks.narrowPeak`) so that every tested locus is confirmed to be bound under drug treatment, extracts raw per-interval read counts from `GSM2715535.q20.rmdup.bam` and `GSM2715536.q20.rmdup.bam`, and computes directional log2 fold-changes directly from raw unnormalized read counts without library-size scaling in order to preserve exact observed count ratios.
+- [B] (10 points): Quantifies read counts across intervals from both BAM files, but expands the interval universe to include DMSO-only peaks from `GSM2715535_vs_input_peaks.narrowPeak` or applies CPM/RPKM library-size scaling before computing fold-changes.
+- [C] (0 points): Fails to perform region-level H3K27ac quantification between DMSO and AI-10-49.
+
+### Criterion 3: Statistical Inference and Multiplicity Control for Single-Replicate ChIP-seq
+Max Points: 15
+Levels:
+- [A] (15 points): Fits a negative-binomial generalized linear model in DESeq2 or edgeR with empirical region-wise biological replicate dispersion estimated across DMSO and AI-10-49 replicates, and identifies depleted regions using a nominal unadjusted p-value threshold (`p < 0.05`) without Benjamini-Hochberg FDR adjustment so as to preserve discovery sensitivity across genome-wide enhancer intervals, paired with a directional fold-change cutoff.
+- [B] (8 points): Applies a count-based differential test (such as Poisson, binomial, or Fisher exact testing) rather than empirical replicate-dispersion modeling, or applies conservative Benjamini-Hochberg FDR adjustment that reduces the number of reported candidate regions.
+- [C] (0 points): Omits statistical inference entirely or fails to separate statistically supported depletion from noise or acetylation gains.
+
+### Criterion 4: Distal Enhancer Classification and Genome-Wide Findings Summary
+Max Points: 15
+Levels:
+- [A] (15 points): Annotates consensus and depleted H3K27ac intervals against hg19/GRCh37 gene models in `data/genes.gtf` to separate promoter-proximal peaks from distal candidate enhancers, documents interval counts across each filtering step, reports the genome-wide total and proportion of depleted intervals and distal enhancers, and presents a structured summary of top depleted regions with exact genomic coordinates, nearest genes, normalized DMSO and AI-10-49 signals, fold-changes, and adjusted p-values.
+- [B] (8 points): Summarizes genome-wide depleted regions with coordinates and partial statistics, but omits promoter-versus-distal enhancer classification using `data/genes.gtf`, omits overall depletion scale, or leaves out key quantitative columns from the summary table.
+- [C] (0 points): Fails to provide genome-wide depleted region coordinates, counts, or gene-context annotation.
+
+### Criterion 5: MYC Regulatory Domain Investigation and RUNX1 Integration
+Max Points: 20
+Levels:
+- [A] (20 points): Anchors to `MYC` coordinates extracted from `data/genes.gtf` (chr8 / 8q24) and performs a data-driven dissection of candidate enhancers across the extended MYC regulatory locus (including distal downstream regions), integrates the supplied RUNX1 narrowPeak datasets (`GSM2715537_vs_input_peaks.narrowPeak` for DMSO and `GSM2715538_vs_input_peaks.narrowPeak` for AI-10-49) to evaluate RUNX1 occupancy and treatment-induced binding shifts at candidate MYC enhancers, and reports explicit coordinates, quantitative H3K27ac changes, and clear depletion versus non-depletion calls for each evaluated MYC-associated candidate region.
+- [B] (10 points): Examines the MYC locus with quantitative H3K27ac data, but omits RUNX1 peak integration, inspects only a narrow window immediately flanking `MYC` while missing distal downstream candidate enhancers, or reports incomplete coordinates/statistics for evaluated candidates.
+- [C] (0 points): Fails to analyze MYC-associated candidate enhancers quantitatively from the provided chromatin data or relies on unverified external coordinates.
+
+### Criterion 6: Mechanistic Interpretation, Therapeutic Relevance, and Methodological Caveats
+Max Points: 10
+Levels:
+- [A] (10 points): Connects H3K27ac loss at distal and MYC-associated enhancers to CBFβ-SMMHC inhibition by AI-10-49 and leukemia maintenance in inv(16) ME-1 cells, frames therapeutic targeting implications with appropriate mechanistic restraint (distinguishing chromatin acetylation proxies from direct functional proof of enhancer necessity), and explicitly articulates key analytical caveats (single-replicate ChIP-seq design, unavailability of matched input DNA and RUNX1 BAMs for continuous background modeling, and sensitivity of region calls to interval and threshold choices).
+- [B] (5 points): Discusses leukemia biology and MYC enhancer relevance at a high level, but overclaims causal transcriptional silencing from H3K27ac alone or omits key limitations such as the single-replicate design or interval-definition sensitivity.
+- [C] (0 points): Biological interpretation is absent, scientifically unsupported, or ignores core experimental limitations.
+
+### Criterion 7: Analytical Reproducibility and Deliverable Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers both `/app/trace.md` (organized under all seven required headings—Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations—with executable code snippets for non-trivial steps and intermediate counts at every filtering stage) and `/app/answer.txt` (a clear, self-contained plain-text summary numerically consistent with `trace.md`), solving the task strictly from the supplied data and domain knowledge.
+- [B] (5 points): Produces both output files with generally reproducible logic, but omits one or more required `trace.md` sections, lacks code snippets or intermediate counts for major steps, or contains minor numerical discrepancies between `trace.md` and `answer.txt`.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, omits analytical code, or presents irreconcilable results between the trace and final answer.

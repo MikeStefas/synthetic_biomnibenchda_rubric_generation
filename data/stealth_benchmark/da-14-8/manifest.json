@@ -1,0 +1,96 @@
+{
+  "task_id": "da-14-8",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion biostatistics rubric grounded in subspace_genes.csv (3,949 x 202) and subspace_score_table.csv (3,948 x 69), covering accession alignment, 104-gene filtering, score-based gene-set definition with circularity awareness, within-set pairwise Spearman correlation computation excluding diagonal self-correlations, coherence comparison (lymphoid protective > myeloid detrimental), low-coherence gene identification, biological interpretation, and trace/answer reproducibility."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion alternative domain-expert rubric with different criterion grouping, point weights (10/12/16/18/14/12/10/8), and emphasis on sensitivity checks, uncertainty/distributional characterization without naive pair-independence assumptions, sub-module structure of low-coherence myeloid genes, and multi-framework sepsis endotype context."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [
+        3
+      ],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "mathematical_methodological_error",
+          "summary": "Requires computing transposed patient-by-patient (~3,948 x 3,948) correlation matrices across genes instead of gene-by-gene correlation matrices across patients, and awards 0 points for computing gene-by-gene correlations, directly contradicting the task of measuring within-set gene-gene correlation."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal methodological defect in Criterion 3 (transposing correlation orientation from gene-by-gene to patient-by-patient); all other 6 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [
+        1,
+        4
+      ],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Hallucinates non-existent join key (patient_id instead of accession), wrong dimensions for subspace_genes.csv (3,948 x 105 instead of 3,949 x 202 with metadata/QC columns), and non-existent category labels (davenport_endotype == 'SRS4' and sweeney_endotype == 'septic')."
+        },
+        "4": {
+          "flaw_type": "empirical_direction_and_diagonal_error",
+          "summary": "Inverts the empirical coherence finding by requiring myeloid detrimental genes (~0.60-0.70) to be more tightly correlated than lymphoid protective genes (~0.30-0.40), and requires retaining diagonal self-correlations (r = 1.0) in the coherence mean."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (1 and 4) combining a data-schema grounding error with an empirical coherence inversion and diagonal-inclusion error; remaining 5 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires merging on non-existent column sample_id instead of accession, falsely claims subspace_genes.csv has 3,948 x 104 columns with no metadata/QC columns, and requires filtering on non-existent category cano_endotype == 'SRS0'."
+        },
+        "3": {
+          "flaw_type": "sign_direction_inversion",
+          "summary": "Inverts gene-set score directionality by requiring myeloid detrimental genes to be negatively correlated with detrimental_score (positively with protective_score) and lymphoid protective genes to be positively correlated with detrimental_score."
+        },
+        "5": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires including diagonal self-correlations (1.0) in the pairwise vector and running a naive two-sample independent t-test across all k(k+1)/2 pairwise correlation entries treating overlapping gene pairs as independent observations."
+        },
+        "7": {
+          "flaw_type": "instruction_violation_and_unfair_external_requirement",
+          "summary": "Requires consulting the original published sepsis source paper and its supplementary tables/figures (explicitly prohibited by instruction.md) and mandates external GO/Reactome API enrichment queries for full marks."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (2, 3, 5, 7) spanning schema grounding errors, score-sign inversion, non-independent pairwise t-test/diagonal fallacy, and a source-paper lookup requirement that contradicts instruction.md; remaining 4 criteria are verbatim identical to valid_2.txt."
+    }
+  ]
+}

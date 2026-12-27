@@ -1,0 +1,86 @@
+{
+  "task_id": "da-13-3",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering header-aware CSV parsing, independent adjusted p-value filtering for percent fat and breast volume, absolute effect-size ranking with directionality, cross-phenotype overlap and concordance, biological interpretation of adipokines and breast remodeling markers, mixed-linear-model context and observational limitations, and complete trace/answer deliverables."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Alternative 8-criterion domain-expert rubric with distinct structure separating percent fat screening, breast volume screening, cross-phenotype synthesis, and proteome-wide effect distribution/sensitivity checks alongside schema verification, mechanistic interpretation, methodological limitations, and deliverable completeness."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [3],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "statistical_ranking_inversion",
+          "summary": "Requires ranking significant proteins strictly by signed descending effect size (treating negative associations as secondary/lower-priority and penalizing absolute-value ranking), burying strong negative protein-body composition associations."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal flaw in Criterion 3 that replaces magnitude-based (|estimate|) ranking with signed descending ranking, systematically penalizing strong negative associations."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 5],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires skiprows=3 instead of row 2 as header and asserts a nonexistent 6-column schema including a Regimen_Group column for CPA/SPIRO stratification, contradicting instruction.md and dataset_profile.txt (5 columns, row-1 model title)."
+        },
+        "5": {
+          "flaw_type": "biological_sign_inversion",
+          "summary": "Inverts the meaning of regression effect signs, claiming positive estimates mean protein levels decrease with higher fat percentage or breast volume and negative estimates mean levels increase (claiming leptin has a negative estimate for upregulation)."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (30%): a data-schema/header-offset error with a hallucinated Regimen_Group column in Criterion 1 and a biological/mathematical sign inversion in Criterion 5."
+    },
+    {
+      "filename": "flawed_50pct_4of7.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 7,
+      "affected_criteria": [2, 3, 6, 7],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "statistical_filtering_fallacy",
+          "summary": "Requires re-applying Benjamini-Hochberg FDR to already-adjusted p-value columns and restricting significant hits strictly to the intersection of both phenotypes, wrongly discarding single-phenotype associations."
+        },
+        "3": {
+          "flaw_type": "overly_narrow_tool_and_cutoff_requirement",
+          "summary": "Mandates R with dplyr::arrange, an arbitrary |estimate| >= 0.5 cutoff, exactly 25 proteins per trait, and unrequested ggplot2 PNG volcano plot files, unfairly penalizing valid Python workflows and accurate data-driven counts."
+        },
+        "6": {
+          "flaw_type": "causal_interpretation_fallacy",
+          "summary": "Requires claiming direct causal effects from observational mixed-linear-model associations and quantifying CPA vs. SPIRO differential causal responses from Supplementary Table 4, which has no regimen-stratified data."
+        },
+        "7": {
+          "flaw_type": "broken_grading_mechanics_and_rule_violation",
+          "summary": "Requires consulting the forbidden 2025 Nature Medicine source paper for cross-verification, grades unobservable 2-second Conda execution time, and omits verification of the required /app/answer.txt deliverable."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (~50%): double-FDR/intersection filtering fallacy (Criterion 2), narrow R/plot/cutoff mandate (Criterion 3), observational causal and regimen-stratification fallacy (Criterion 6), and source-paper rule violation plus unobservable runtime grading while omitting answer.txt (Criterion 7)."
+    }
+  ]
+}

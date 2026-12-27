@@ -1,0 +1,65 @@
+# Rubric for da-13-3
+
+Question: Which proteins correlate with changes in body composition (fat percentage and breast volume) following feminizing GAHT?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a reproducible computational workflow that parses the 5,280 Olink protein associations with schema verification, then independently screens percent body fat and breast volume hits by adjusted significance, directionality, and absolute magnitude. It compares shared and trait-specific proteins alongside proteome-wide distributions and sensitivity checks, then interprets physiological mechanisms and mixed-model limitations in a structured trace and plain-text response.
+
+## Criteria (8):
+
+### Criterion 1: Supplementary Table Parsing and Schema Verification
+Max Points: 12
+Levels:
+- [A] (12 points): Correctly reads `41591_2025_4023_MOESM2_ESM(Supplementary Table 4).csv` using row 2 as the column header (skipping the row-1 title `*Model: Percentage Fat or Breast Volume associated Olink proteins`), verifies the 5-column layout and 5,280 protein data rows, enforces floating-point conversion for effect estimates and adjusted p-values, and documents checks for missingness, non-finite values, and duplicate protein IDs with reproducible code.
+- [B] (6 points): Parses the CSV with the proper header row and recovers the association columns for most proteins, but omits one or more quality checks (e.g., missingness or duplicate checks) or leaves minor parsing artifacts that do not compromise downstream rankings.
+- [C] (0 points): Misreads the header row, loads an incorrect file, fails to parse numeric fields properly, or omits verifiable data-loading steps.
+
+### Criterion 2: Percent Body Fat Association Screening and Top-Hit Characterization
+Max Points: 15
+Levels:
+- [A] (15 points): Filters percent body fat associations using the corresponding adjusted p-value column (e.g., `adj. p < 0.05`), reports the exact count of significant proteins alongside the number of positively versus negatively associated proteins, and ranks leading percent-fat hits by absolute effect magnitude (`|estimate|`) with exact protein names, signed estimates, and adjusted p-values reported clearly.
+- [B] (8 points): Identifies significant percent-fat proteins using adjusted p-values, but omits the directional breakdown, ranks only by signed estimate (missing strong negative hits), or reports incomplete statistics for top proteins.
+- [C] (0 points): Fails to screen percent-fat associations appropriately, omits statistical significance filtering, or misidentifies leading percent-fat proteins.
+
+### Criterion 3: Breast Volume Association Screening and Top-Hit Characterization
+Max Points: 15
+Levels:
+- [A] (15 points): Independently filters breast volume associations using the breast volume adjusted p-value column (e.g., `adj. p < 0.05`), reports the exact count of significant proteins and directional balance (positive versus negative associations), and ranks top breast-volume hits by absolute effect size (`|estimate|`), providing exact protein identifiers, signed effect estimates, and adjusted p-values.
+- [B] (8 points): Applies adjusted p-value filtering to breast volume associations, but omits directional counts, fails to rank by absolute magnitude, or provides incomplete quantitative details for leading proteins.
+- [C] (0 points): Omits independent breast volume filtering, conflates breast volume results with percent fat results, or reports non-significant proteins as top associations.
+
+### Criterion 4: Comparative Synthesis of Shared and Phenotype-Specific Proteins
+Max Points: 12
+Levels:
+- [A] (12 points): Systematically compares the significant percent-fat and breast-volume protein sets, reporting exact counts and key examples of shared proteins as well as percent-fat-specific and breast-volume-specific proteins, and evaluates directional concordance (sign agreement) for overlapping hits or genome-wide/proteome-wide correlation between the two traits' effect sizes.
+- [B] (6 points): Mentions overlap between the two traits and names a subset of shared proteins, but omits exact set counts, fails to characterize trait-specific associations, or does not check directional concordance.
+- [C] (0 points): Treats both phenotypes in complete isolation with no cross-phenotype comparison or reports erroneous overlap statistics.
+
+### Criterion 5: Quantitative Summary of Effect Distributions and Sensitivity Checks
+Max Points: 8
+Levels:
+- [A] (8 points): Characterizes the broader statistical landscape of the 5,280 tested proteins—such as the proportion of the assayed proteome associated with each trait, the range or quantiles of significant effect sizes, or a sensitivity check at a stricter significance threshold (e.g., `adj. p < 0.01` or `0.001`) confirming stability of leading hits.
+- [B] (4 points): Provides brief summary statistics (such as min/max estimates or overall significance percentages) for one phenotype or without examining robustness across thresholds.
+- [C] (0 points): Provides no summary of effect-size distributions, proteome-wide hit rates, or threshold sensitivity beyond listing a handful of proteins.
+
+### Criterion 6: Mechanistic and Physiological Interpretation of Key Proteins
+Max Points: 16
+Levels:
+- [A] (16 points): Accurately explains the directional meaning of positive versus negative regression estimates in physiological terms, interprets leading proteins across both traits—emphasizing canonical adipokines such as leptin (LEP) reflecting adipose expansion alongside metabolic, immune, and tissue-remodeling markers—and explains why certain proteins associate with both fat percentage and breast volume (adipose tissue deposition during breast development under feminizing GAHT) while others are specific to breast volume remodeling.
+- [B] (8 points): Offers plausible biological commentary on a few top proteins (such as leptin), but gives limited explanation of negative associations, overlooks trait-specific versus shared biological mechanisms, or leaves directional interpretation implicit.
+- [C] (0 points): Omits biological interpretation, misinterprets the direction of positive versus negative estimates, or advances biological claims contradicted by the data.
+
+### Criterion 7: Methodological Context, Confounding, and Causal Limitations
+Max Points: 12
+Levels:
+- [A] (12 points): Places results in the context of the 6-month feminizing GAHT mixed-linear-model design (participant random intercept, adjusted for age and baseline BMI), explains how body composition changes contribute to systemic proteomic remodeling alongside direct endocrine effects, and clearly articulates limitations: observational associations cannot establish causality, pre-computed summary tables prevent evaluating CPA versus SPIRO regimen differences or alternative model specifications, and plasma Olink abundances do not directly localize tissue of origin.
+- [B] (6 points): Acknowledges the study context and notes general observational limitations, but omits specific mixed-model covariates/structure, does not discuss inability to separate direct hormone effects from body composition mediation, or overlooks regimen-stratification constraints.
+- [C] (0 points): Fails to discuss methodological context or limitations, misstates the statistical model, or treats observational associations as proof of direct causation.
+
+### Criterion 8: Structured Trace Completeness and Actionable Plain-Text Answer
+Max Points: 10
+Levels:
+- [A] (10 points): Produces a complete `/app/trace.md` adhering to all seven required headings (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) with reproducible code snippets and intermediate counts at every step, together with a concise, plain-text `/app/answer.txt` that directly answers the question from the provided data without consulting the source paper.
+- [B] (5 points): Delivers both required output files, but omits one or two trace headings, lacks code snippets for key steps, or provides an `/app/answer.txt` missing concrete protein names or quantitative support.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, omits core trace documentation, or incorporates results taken from the external source paper rather than the provided table.

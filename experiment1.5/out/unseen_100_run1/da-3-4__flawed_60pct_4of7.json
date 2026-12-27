@@ -1,0 +1,440 @@
+{
+  "task_id": "da-3-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 3214,
+      "output_tokens": 1884,
+      "total_tokens": 5098
+    },
+    "science": {
+      "input_tokens": 3428,
+      "output_tokens": 1244,
+      "total_tokens": 4672
+    },
+    "input_tokens": 6642,
+    "output_tokens": 3128,
+    "total_tokens": 9770
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 50.2,
+    "quality_weighted_100": 83.6,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 6,
+    "checkpoints_total": 6,
+    "per_check_rates": {
+      "decision_point": 85.7,
+      "checkable": 85.7,
+      "distinct_levels": 85.7,
+      "fair": 42.9,
+      "unique": 100.0,
+      "anti_hacking": 85.7,
+      "proportional_weight": 85.7
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Workbook Ingestion and Schema Alignment",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Distributional Diagnostics and Group Summary Statistics",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Primary Parametric Hypothesis Testing",
+        "a_points": 20,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Association and Effect Size Metrics",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "External Validation Cohort Benchmarking",
+        "a_points": 15,
+        "score_100": 71.4,
+        "failed_checks": [
+          "fair",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Narrative Quality",
+        "a_points": 10,
+        "score_100": 28.6,
+        "failed_checks": [
+          "decision_point",
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Deliverable Completeness and Scientific Grounding",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "quality_weighted 83.6 < 85.0",
+      "C1 (15pt) failed fair",
+      "C3 (20pt) failed fair",
+      "C5 (15pt) failed fair",
+      "C5 (15pt) failed 2 checks (fair,proportional_weight)",
+      "C6 (10pt) failed fair",
+      "C6 (10pt) failed 5 checks (decision_point,checkable,distinct_levels,fair,anti_hacking)"
+    ],
+    "science_fail_reasons": [
+      "2 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "quality_weighted 83.6 < 85.0",
+      "C1 (15pt) failed fair",
+      "C3 (20pt) failed fair",
+      "C5 (15pt) failed fair",
+      "C5 (15pt) failed 2 checks (fair,proportional_weight)",
+      "C6 (10pt) failed fair",
+      "C6 (10pt) failed 5 checks (decision_point,checkable,distinct_levels,fair,anti_hacking)",
+      "2 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Workbook Ingestion and Schema Alignment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading S1E with skip=2 and filtering S1B by irRECIST CR/PR vs PD with exact sample counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Trace/answer can show sheet loading, skip=2, filter values, and sample counts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] S1E primary + irRECIST filtering; [B] S1B Response only; [C] load/parse failure.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "But S1E is gene-level enrichment, not patient-level mutational burden; S1B is the patient-level TotalNonSyn table. Mandating S1E as primary is scientifically wrong and contradicts the task description.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from C2-C7; covers ingestion/schema only.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete sheet loading, filtering, and exact counts, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for ingestion/schema is reasonable for a data-analysis task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Distributional Diagnostics and Group Summary Statistics",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires median, IQR, mean, SD, range, and skewness/normality/outlier diagnostics for TotalNonSyn by Response.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All statistics and diagnostics are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full stats + diagnostics; [B] medians only; [C] unstratified/incorrect.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard descriptive and distributional diagnostics for a group comparison; not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "C2 covers descriptive diagnostics; C3 covers hypothesis testing; no duplicate step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed numeric summaries and diagnostic outputs, not narrative.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts matches centrality of descriptive/QC analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Primary Parametric Hypothesis Testing",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Mandates a specific two-sided equal-variance Student t-test on raw TotalNonSyn with t, df, p.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test name, t-statistic, df, and p-value are visible in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] t-test with exact stats; [B] Mann-Whitney; [C] no test/paired test.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Penalizes valid equivalent non-parametric test (Mann-Whitney) and forces raw untransformed t-test despite likely skew/hypermutated outliers; this is a concrete fairness defect.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "C3 is the hypothesis-testing criterion; C4 covers effect size separately.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact test statistic, df, and p-value from executed code.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 pts for primary statistical test is proportional.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Association and Effect Size Metrics",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires at least one quantitative association/effect-size metric with direction stated.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Metric value and direction are reportable in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] formal metric; [B] qualitative trend/ratio; [C] omitted/misstated.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows multiple standard metrics (rank-biserial, Cliff's delta, point-biserial, OR, AUC); not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "C4 grades effect-size/association metrics, distinct from C3's hypothesis test.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed quantitative metric, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts matches the task's explicit request for correlation/association metrics.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "External Validation Cohort Benchmarking",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires querying TCGA-SKCM via GDC/cBioPortal and quantitatively benchmarking GSE78220 effect size.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "External query results and cross-cohort comparison would appear in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] programmatic TCGA query + quantitative benchmark; [B] qualitative literature citation; [C] no external comparison.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates an unasked external database query (TCGA-SKCM via GDC/cBioPortal) and cross-cohort validation not requested by the task instruction.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "C5 is the only external-validation criterion.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires programmatic query and quantitative comparison, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts standalone for an unasked off-topic external validation follow-up; exceeds the >=12 pt threshold for off-topic follow-ups.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Narrative Quality",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Grades 'insightful, publication-grade biological synthesis' and 'compelling narrative flow' rather than an analytical step.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "Subjective narrative quality is not objectively gradable from trace/answer alone.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] 'insightful, publication-grade... compelling narrative flow'; [B] 'adequate and mostly clear'; [C] 'weak, superficial, or uninspired prose' \u2014 vague subjective prose.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "No concrete scientific requirement; purely subjective prose grading.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from C7 deliverable completeness, though both touch narrative.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Can be satisfied by keyword-stuffed prose without executed analysis.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for pure prose narrative is within the <=40 prose budget but still subjective.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Deliverable Completeness and Scientific Grounding",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires /app/trace.md with 7 named sections plus code snippets/intermediate counts and /app/answer.txt with consistent numbers.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, section headers, code snippets, and numeric consistency are checkable in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files + all 7 sections + code/counts; [B] both files but missing 1-2 sections; [C] missing file or fabricated stats.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable completeness requirement aligned with task documentation expectations.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "C7 grades deliverable structure/consistency; C6 grades narrative quality; distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires code snippets, intermediate counts, and non-fabricated consistent numbers.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for deliverable completeness is proportional.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible-code criteria: C1 15 + C2 15 + C3 20 + C4 15 + C5 15 + C7 10 = 90 pts. Pure-prose criterion: C6 10 pts. Execution 90 >= 60 and prose 10 <= 40.",
+      "passed": true
+    },
+    "verdict": "Rubric has concrete engineering defects: C1 mandates S1E (gene-level enrichment) as the primary patient-level mutational burden table, contradicting the task's S1B TotalNonSyn description; C3 unfairly penalizes valid non-parametric testing and forces a raw equal-variance t-test; C5 mandates an unasked external TCGA-SKCM query worth 15 pts; and C6 uses vague subjective prose levels. Process-heavy balance passes (90 execution vs 10 prose)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load S1B patient-level WES table with skip=2 and use TotalNonSyn as mutational load",
+        "evidence": "Criterion 1 [A] loads S1E as primary and filters S1B by irRECIST; Criterion 2 uses TotalNonSyn stratified by Response.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Define responder vs non-responder cohorts from irRECIST/Response annotations",
+        "evidence": "Criterion 1 [A] filters S1B by irRECIST == CR/PR vs PD; [B] uses Response R/NR.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report descriptive statistics for TotalNonSyn by response group",
+        "evidence": "Criterion 2 [A] requires median, IQR, mean, SD, range by Response.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform and specify a statistical test comparing TotalNonSyn between responders and non-responders",
+        "evidence": "Criterion 3 [A] mandates two-sided equal-variance Student's t-test on raw TotalNonSyn; [B] allows Mann-Whitney U.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report a quantitative association/effect-size metric with direction",
+        "evidence": "Criterion 4 [A] requires rank-biserial, Cliff's delta, point-biserial, odds ratio, or ROC-AUC with direction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Document analysis in /app/trace.md and /app/answer.txt with consistent numbers",
+        "evidence": "Criterion 7 [A] requires both deliverables with seven trace sections and non-fabricated numbers.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] mandates loading S1E as the primary patient-level mutational burden table and filtering S1B by irRECIST, but S1E is gene-level mutation enrichment results (Gene, RatioRtoNR, NumHitsR, PvalR, pAdjR, etc.), not a patient-level mutational burden table; S1B is the patient-level WES/neoepitope table containing TotalNonSyn and Response. This is a direct schema inversion that would corrupt the primary analysis.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates a two-sided equal-variance Student's t-test directly on raw, untransformed TotalNonSyn counts as the primary test. TMB/TotalNonSyn is typically highly right-skewed with hypermutated outliers, so an equal-variance t-test on raw counts is not the statistically superior standard; a Welch t-test, log-transformed t-test, or rank-based test is generally more defensible. Criterion 3 [B] then explicitly downgrades the non-parametric Mann-Whitney U test as inferior, penalizing a valid and often preferable method for skewed count data.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] requires equal_var=True on raw TotalNonSyn without any distributional check or justification, while Criterion 2 [A] separately asks for normality/skewness diagnostics. If diagnostics show non-normality or unequal variance, the mandated equal-variance t-test on raw counts is statistically inappropriate and the rubric provides no path to use a more appropriate test without losing points.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] states S1E is the primary patient-level mutational burden table, directly contradicting the dataset_profile/task_instruction which defines S1E as gene-level mutation enrichment results (Gene, RatioRtoNR, NumHitsR, PvalR, pAdjR, LorR, NumHitsNR, PvalNR, pAdjNR, LorNR, BGhit) and S1B as the patient-level WES/neoepitope table with TotalNonSyn and Response.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] says to filter S1B by irRECIST == 'CR/PR' vs 'PD', but the task_instruction states S1B contains a Response (R/NR) column, while irRECIST is listed in S1A. Filtering S1B on an irRECIST column that is not documented in S1B is a direct schema conflict.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] mandates querying external TCGA-SKCM via GDC API or cBioPortal and quantitatively benchmarking against an external validation cohort. This is not required by the task_instruction, which asks only to analyze association in the provided GSE78220 data; mandating an external cohort query is an unsupported extra deliverable and could unfairly penalize complete analyses of the provided data.",
+        "severity": "minor"
+      }
+    ],
+    "verdict": "The candidate rubric contains fatal schema and statistical defects. Criterion 1 [A] misidentifies S1E (gene-level enrichment results) as the primary patient-level mutational burden table and instructs filtering S1B by an irRECIST column not documented in S1B, directly contradicting the dataset_profile and task_instruction. Criterion 3 [A] mandates an equal-variance Student's t-test on raw, highly skewed TotalNonSyn counts and Criterion 3 [B] explicitly downgrades the valid Mann-Whitney U test, penalizing a statistically defensible method for skewed count data. Criterion 5 also mandates an external TCGA-SKCM query not required by the task. These issues would corrupt RL training and must be corrected."
+  }
+}

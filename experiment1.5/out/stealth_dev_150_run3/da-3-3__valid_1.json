@@ -1,0 +1,378 @@
+{
+  "task_id": "da-3-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4401,
+      "output_tokens": 1876,
+      "total_tokens": 6277
+    },
+    "science": {
+      "input_tokens": 4634,
+      "output_tokens": 586,
+      "total_tokens": 5220
+    },
+    "input_tokens": 9035,
+    "output_tokens": 2462,
+    "total_tokens": 11497
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "score_100": 100.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 100.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Expression Matrix and Clinical Metadata Ingestion",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Cohort Alignment, Timepoint Filtering, and Duplicate Biopsy Handling",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Expression Preprocessing and Pathway or Gene-Level Quantification",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Statistical Association Testing and Multiple-Testing Control",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Identification of Transcriptomic Resistance Mechanisms",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Therapeutic Context",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducibility, Trace Completeness, and Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [],
+    "hard_fail_reasons": [],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Expression Matrix and Clinical Metadata Ingestion",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading FPKM matrix and S1A clinical sheet, verifying dimensions, missing values, duplicate genes, and FPKM scale with exact counts in trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (sheet names, skip=2, counts, QC checks) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full ingestion plus QC counts; [B] correct load but omitted QC; [C] wrong sheet/unparsed headers or data loss. Clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading and QC steps directly required by the provided files and task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/QC only; cohort alignment and preprocessing are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact reported counts and QC checks from the actual files, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data ingestion and QC is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Cohort Alignment, Timepoint Filtering, and Duplicate Biopsy Handling",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires mapping 28 sample headers to S1A Patient ID, defining CR/PR vs PD/SD, handling Pt16.OnTx and Pt27A/B, and documenting counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Sample mappings, group definitions, edge-case handling, and counts are all reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] handles both edge cases with justification and counts; [B] misses one edge case or minor count discrepancies; [C] misaligns IDs or misdefines groups.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly addresses real dataset quirks (OnTx biopsy, duplicate Pt27 baselines) and standard response grouping.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion QC and downstream preprocessing/statistics.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete sample-to-response mapping and documented counts, not generic statements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for cohort alignment and edge-case handling is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Expression Preprocessing and Pathway or Gene-Level Quantification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires FPKM filtering, log2 transformation, z-score standardization, and pathway scoring or gene-level DE statistics with gene-set coverage documentation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Preprocessing choices, pathway scores/DE statistics, and gene-set overlap counts are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] sound preprocessing plus calibrated pathway/DE quantification and coverage; [B] reasonable method but skips filtering/log or omits coverage; [C] inappropriate normalization or no quantification.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows multiple standard methods (mean z-score, ssGSEA, GSVA, DE) without mandating one paradigm.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers preprocessing and quantification, distinct from ingestion and statistical testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed pathway scores or DE statistics and documented gene-set coverage, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core preprocessing/quantification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Statistical Association Testing and Multiple-Testing Control",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires formal testing of non-responder vs responder differences with effect sizes, raw p-values, and FDR/q-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test statistics, effect sizes, p-values, and FDR values are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] appropriate test with effect sizes, p-values, FDR, and calibrated thresholds; [B] defensible test but omits FDR/effect sizes; [C] no formal test or miscoded outcome.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Lists multiple acceptable statistical frameworks and does not force a single method.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical testing is distinct from preprocessing and mechanism identification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual computed test statistics and adjusted p-values, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central statistical association analysis is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Identification of Transcriptomic Resistance Mechanisms",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires identifying EMT and angiogenesis as non-responder-enriched mechanisms with quantitative statistics and representative genes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pathway identities, direction, statistics, and marker genes are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] EMT plus angiogenesis and concordant programs with stats and markers; [B] at least one major pathway with stats but misses others or markers; [C] fails or inverts direction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Matches the known Hugo et al. IPRES findings and allows additional concordant programs.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Mechanism identification is distinct from statistical testing and biological interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires dataset-backed statistics and representative genes, not generic pathway names.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core biological finding is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Therapeutic Context",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires mechanistic explanation linking EMT/angiogenesis to innate anti-PD-1 resistance and combination therapy implications.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Mechanistic narrative and therapeutic implications are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] coherent IPRES-linked mechanism and therapy implications; [B] superficial connection; [C] no interpretation or mischaracterization.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation directly tied to the identified signatures.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation is distinct from mechanism identification and reproducibility.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; governed by process_heavy_balance, and requires grounding in identified signatures.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducibility, Trace Completeness, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven sections, executable code snippets, counts, self-contained answer.txt, and cohort-specific limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Deliverable presence, sections, code snippets, counts, and limitations are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both deliverables with all sections, code, counts, and specific limitations; [B] missing sections or generic limitations; [C] missing deliverables or no reproducible code.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and limitations requirements for a data-driven analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers deliverable completeness and limitations, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executable code snippets and intermediate counts in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility and limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 15 + C3 15 + C4 20 + C5 15 = 80 points. Pure-prose criteria: C6 10 + C7 10 = 20 points. Execution points (80) >= 60 and prose points (20) <= 40.",
+      "passed": true
+    },
+    "verdict": "All seven criteria pass the rubric-engineering and fairness audit. The rubric is grounded in the provided GSE78220 files, uses concrete observable boundaries, allows multiple valid analytical methods, requires computed statistics and reproducible code, and maintains a healthy 80/20 execution-to-prose point balance."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct ingestion of FPKM matrix and S1A clinical metadata with header offset",
+        "evidence": "Criterion 1 [A] specifies sheet FPKM, 25,269x29, S1A skip=2, dimension/missing/duplicate checks.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Sample-to-response mapping and handling of Pt16.OnTx and Pt27A/B duplicate biopsies",
+        "evidence": "Criterion 2 [A] explicitly maps 28 headers to S1A Patient ID, defines CR/PR vs PD/SD, identifies Pt16.OnTx and Pt27A/B and requires justified handling.",
+        "covered": true
+      },
+      {
+        "checkpoint": "FPKM preprocessing (filtering, log2 transform, standardization) and pathway/gene-level quantification",
+        "evidence": "Criterion 3 [A] requires filtering, log2(FPKM+pseudocount), z-score standardization, and pathway scoring or gene-level DE.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Statistical testing with explicit non-responder vs responder contrast, effect sizes, and multiple-testing correction",
+        "evidence": "Criterion 4 [A] requires appropriate tests, contrast directionality, effect sizes, raw p and BH FDR calibrated to small cohort.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Identification of EMT and angiogenesis as non-responder-enriched resistance mechanisms with supporting statistics and marker genes",
+        "evidence": "Criterion 5 [A] names EMT and angiogenesis, requires non-responder upregulation, statistics, and representative genes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mechanistic interpretation linking signatures to innate anti-PD-1 resistance and therapeutic implications",
+        "evidence": "Criterion 6 [A] requires IPRES-consistent explanation of EMT/angiogenesis immune evasion and combination therapy rationale.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace.md with required sections and answer.txt plus cohort limitations",
+        "evidence": "Criterion 7 [A] requires both deliverables, seven trace sections, code snippets, counts, and limitations including small n, purity, prior MAPKi.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "Candidate rubric is scientifically sound and data-grounded. It correctly ingests the 25,269x29 FPKM matrix and S1A with skip=2, handles the Pt16.OnTx and Pt27A/B edge cases, applies appropriate FPKM preprocessing and pathway/gene-level quantification, mandates explicit non-responder-vs-responder contrast with effect sizes and BH FDR, identifies EMT/angiogenesis as non-responder-enriched mechanisms with marker genes, and requires mechanistic IPRES interpretation plus reproducible deliverables and limitations. No fatal mathematical, statistical, schema, or completeness defects found."
+  }
+}

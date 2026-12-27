@@ -1,0 +1,446 @@
+{
+  "task_id": "da-11-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 10746,
+      "output_tokens": 1998,
+      "total_tokens": 12744
+    },
+    "science": {
+      "input_tokens": 10979,
+      "output_tokens": 1396,
+      "total_tokens": 12375
+    },
+    "input_tokens": 21725,
+    "output_tokens": 3394,
+    "total_tokens": 25119
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 57.1,
+    "quality_weighted_100": 95.1,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 71.4,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Parsing, Cohort Separation, and Cell/Gene Quality Control",
+        "a_points": 14,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Preprocessing, Multi-Donor Integration, and Lymphocyte Clustering",
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Annotation and Verification of KIR+CD8+ and Activated Gliadin-Reactive CD4+ Subsets",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cell-Cell Communication Modeling and MHC-I Exclusion",
+        "a_points": 20,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Comparative Specificity and Donor-Level Robustness",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Pathway Ranking and Functional Attribution (Suppression vs. Cytotoxicity)",
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Mechanistic Synthesis, Caveats, and Deliverable Completeness",
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C1 (14pt) failed fair",
+      "C4 (20pt) failed fair"
+    ],
+    "science_fail_reasons": [
+      "2 fatal method/math issue(s)",
+      "3 fatal data-grounding issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "C1 (14pt) failed fair",
+      "C4 (20pt) failed fair",
+      "2 fatal method/math issue(s)",
+      "3 fatal data-grounding issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Parsing, Cohort Separation, and Cell/Gene Quality Control",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires loading count matrices, merging metadata for cohort separation, QC filtering on UMIs/genes/mito, and logging pre/post counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps and logged counts are inspectable in trace.md/answer.txt; no hidden runtime state required.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full metadata merge + thorough QC + logged counts; [B] filename-based separation or incomplete QC; [C] no loading/QC. Concrete and non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scRNA-seq parsing/QC; metadata file is referenced in rubric but not listed in dataset_profile\u2014potential external dependency concern.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers data loading, cohort separation, and QC; distinct from preprocessing/clustering in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed loading, filtering, and exact pre/post counts in trace, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for foundational data ingestion/QC is proportionate to task centrality.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Preprocessing, Multi-Donor Integration, and Lymphocyte Clustering",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires normalization, HVG selection, PCA, donor batch assessment, graph clustering, and T-cell subsetting with CD4/CD8 markers.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Workflow steps, embeddings, and marker-based subsetting are documented in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full workflow incl. batch assessment and clean T-cell subsetting; [B] missing batch mitigation/HVG or mixed non-T cells; [C] omits normalization/DR or fails lineage resolution.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scRNA-seq preprocessing and clustering; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 QC and Criterion 3 target annotation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed preprocessing/clustering outputs and marker-based subsetting, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for core preprocessing/clustering is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Annotation and Verification of KIR+CD8+ and Activated Gliadin-Reactive CD4+ Subsets",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires annotating KIR+CD8+ and activated gliadin-reactive CD4+ subsets with multi-gene signatures, thresholds, counts, and donor representation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Marker definitions, thresholds, cell counts, and donor representation are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] multi-gene KIR + cytotoxic corroboration and multi-marker CD4 activation signature with counts/donors; [B] minimal markers or unverified cutoffs; [C] fails to identify populations.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses standard transcriptional proxies and explicitly acknowledges absence of tetramer/TCR labels; scientifically standard for open-ended task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Target subset annotation is distinct from clustering (C2) and communication modeling (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete marker-based annotation, thresholds, and reported counts/donor representation, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for identifying the two central cell populations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cell-Cell Communication Modeling and MHC-I Exclusion",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires directional LR communication analysis, significance testing, and explicit MHC-I exclusion for top pathways.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tool usage, directionality, significance thresholds, and MHC-I exclusion are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] CellChat v2 with distance.use/contact.range, directional modeling, permutation p<0.05, MHC-I exclusion; [B] alternative tools or omitted spatial weighting/directionality; [C] no principled LR workflow or MHC-I retained.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates CellChat v2 specifically and penalizes valid alternatives like LIANA/CellPhoneDB in [B], despite open-ended task not requiring a specific tool.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Communication modeling and MHC-I exclusion are distinct from pathway ranking in C6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed LR modeling with significance testing and explicit MHC-I removal, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core communication analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Comparative Specificity and Donor-Level Robustness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires at least one quantitative specificity/robustness check across donors, KIR-CD8+ controls, or CeD vs HC.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Concrete metrics from donor/control comparisons are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative robustness/specificity check with metrics; [B] qualitative mention or cell-count-only check; [C] no robustness/control check.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard robustness checks appropriate to multi-donor scRNA-seq; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C4 communication modeling and C6 pathway ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete quantitative metrics confirming robustness, not qualitative claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for robustness/specificity is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Pathway Ranking and Functional Attribution (Suppression vs. Cytotoxicity)",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires aggregating significant non-MHC-I LR pairs to pathways with explicit ranking criteria and functional mapping.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranked pathway table with LR pairs and quantitative metrics is inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] explicit quantitative ranking and clear suppressive vs cytotoxic separation with table; [B] unclear ranking or incomplete separation; [C] no pathway aggregation/ranking.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard pathway-level synthesis directly answering the task question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Pathway aggregation/ranking is distinct from C4 LR modeling and C7 mechanistic synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative ranking metrics and structured table, not generic pathway names.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for pathway ranking and functional attribution is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Mechanistic Synthesis, Caveats, and Deliverable Completeness",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires mechanistic synthesis tied to CeD, methodological caveats, and both trace.md and answer.txt deliverables.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Synthesis, caveats, and deliverable presence are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] grounded synthesis + key caveats + complete trace/answer; [B] generic summary or missing caveats/sections; [C] missing deliverables or inaccurate interpretation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard synthesis and caveat reporting appropriate to open-ended analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis/caveats/deliverables are distinct from C6 pathway ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis is grounded in computed results and caveats; however, [A] could be partially satisfied by generic prose if trace sections are loosely checked.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for synthesis and deliverable completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(14)+C2(14)+C3(20)+C4(20)+C5(10)+C6(14)=92; pure-prose/synthesis: C7(8). Execution points 92 >= 60 and prose 8 <= 40.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-engineered and execution-heavy (92/100 quantitative/reproducible), with concrete, checkable levels. Two fairness defects: Criterion 1 references GSE193442_metadata.csv absent from dataset_profile, and Criterion 4 mandates CellChat v2 while penalizing valid equivalent tools (LIANA/CellPhoneDB) in [B]."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load gzipped gene\u00d7cell count matrices and orient as cells\u00d7genes",
+        "evidence": "Criterion 1 [A] requires loading cells-by-genes matrices from GSE193442_RAW/; [C] penalizes failure to load gzipped matrices in cells-by-genes orientation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Separate active CeD biopsies from healthy controls using sample metadata/filenames",
+        "evidence": "Criterion 1 [A] uses DiseaseStatus (Celiac vs Control) and TetramerPositive from GSE193442_metadata.csv; [B] allows filename-prefix separation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform scRNA-seq QC filtering (UMIs, detected genes, mitochondrial percentage, gene prevalence)",
+        "evidence": "Criterion 1 [A] explicitly requires QC on total UMIs, detected genes, mitochondrial percentage, and minimum gene prevalence.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Normalize, select HVGs, reduce dimensions, integrate donors, and cluster T-cell subsets",
+        "evidence": "Criterion 2 [A] requires normalization, HVG selection, PCA, donor batch assessment/correction, clustering, and T-cell subsetting.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Annotate KIR+CD8+ T cells and activated gliadin-reactive CD4+ T cells",
+        "evidence": "Criterion 3 [A] defines KIR+CD8+ via multi-gene KIR and cytotoxic markers and pathogenic CD4+ via activated/Th1/Tfh markers, acknowledging absence of tetramer/TCR labels.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Model directional ligand-receptor communication and exclude MHC-I interactions",
+        "evidence": "Criterion 4 [A] requires directional CellChat v2 analysis, KIR+CD8+ -> pathogenic CD4+ signaling, and explicit MHC-I exclusion.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Assess donor-level robustness and CeD/control or subset specificity",
+        "evidence": "Criterion 5 [A] requires donor consistency, KIR-CD8+ or activated/resting CD4+ contrast, or CeD-vs-HC comparison.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Rank non-MHC-I pathways and distinguish suppressive vs cytotoxic mechanisms",
+        "evidence": "Criterion 6 [A] requires pathway-level aggregation, quantitative ranking, and functional separation of suppressive and cytotoxic pathways.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric requires merging with `GSE193442_metadata.csv` and using `DiseaseStatus` and `TetramerPositive` columns, but `<dataset_profile>` lists only the 10 count-matrix files and does not document any metadata file or those columns. This is a direct data-grounding conflict, not merely an optional convention.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric states the matrices are '33,562 cell rows per sample by ~6,000\u20138,800 gene columns,' but `<dataset_profile>` reports 33,562 data rows \u00d7 6,266\u20138,843 columns with gene rows and cell-barcode columns. The orientation is inverted in the rubric text, which could induce transposed parsing and corrupt downstream QC/clustering.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "The rubric mandates `CellChat` v2 with `distance.use = TRUE` and `contact.range = 100` spatial-distance weighting. The input is dissociated scRNA-seq count matrices with no spatial coordinates; `distance.use = TRUE` is not a valid spatial-distance requirement for this dataset and may be inapplicable or misleading.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "The rubric requires defining pathogenic gliadin-specific CD4+ T cells from activation/Th1/Tfh markers while acknowledging no tetramer/TCR labels. This is a reasonable transcriptional proxy, but the rubric should not imply that antigen specificity is directly identifiable from these count files.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "`GSE193442_metadata.csv` and its `DiseaseStatus`/`TetramerPositive` columns are not present in `<dataset_profile>`, which lists only the 10 gzipped count matrices. Requiring this file/columns is an unconditional dependency on absent data.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric describes the matrices as '33,562 cell rows per sample by ~6,000\u20138,800 gene columns,' directly contradicting `<dataset_profile>`: 33,562 data rows are genes and 6,266\u20138,843 columns are cell barcodes.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [B]",
+        "evidence": "The rubric treats filename-prefix cohort separation as inferior to metadata-based separation, but `<dataset_profile>` provides only filename prefixes (`MS*` vs `HC11`\u2013`HC14`) and no metadata file, so filename-based separation is the only documented option.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1 / Criterion 4",
+        "evidence": "The task asks for analysis of inflamed tissues from celiac disease patients, but the rubric does not explicitly require restricting the primary communication analysis to active CeD samples (`MS*`) rather than pooling healthy controls into the sender-receiver inference. Criterion 5 mentions CeD-vs-HC comparison, but the primary cohort restriction is not clearly mandated.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 4 / Criterion 6",
+        "evidence": "The rubric does not explicitly require reporting the established MHC-I interaction as a positive control/benchmark before excluding it from top non-MHC-I pathways. The task frames MHC-I as established, so documenting its recovery would strengthen validation.",
+        "severity": "minor"
+      }
+    ],
+    "verdict": "The candidate rubric is scientifically strong in its overall workflow and pathway-level interpretation, but it contains fatal data-grounding defects: it requires an undocumented `GSE193442_metadata.csv` with `DiseaseStatus`/`TetramerPositive` columns, and it inverts the documented matrix orientation by calling 33,562 genes 'cell rows' and the cell barcodes 'gene columns.' These errors would directly corrupt parsing, cohort separation, and downstream communication analysis. The CellChat spatial-distance requirement is also questionable for non-spatial scRNA-seq data."
+  }
+}

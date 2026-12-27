@@ -1,0 +1,86 @@
+{
+  "task_id": "da-6-2",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "High-quality independent 8-criterion domain-expert rubric covering SKM-VL transcriptomics ingestion and comment-row handling, feature-level QC and 4-timepoint completeness, timepoint-resolved expression dynamics per sex, temporal trajectory encoding/grouping, mutually exclusive shared vs sex-specific classification, predominant pattern ranking with gene-level evidence, grounded muscle physiology interpretation, and trace/answer reproducibility with sensitivity and limitations."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 7-criterion alternative domain-expert rubric reorganizing the evaluation around workbook parsing, longitudinal feature integrity, quantitative 8-week trajectory profiling, a 20-point combined cross-sex concordance and partitioning criterion, dominant pattern quantification with exemplar features, mechanistic exercise physiology synthesis, and reproducibility with sensitivity verification."
+    },
+    {
+      "filename": "flawed_1fatal_1of8.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 8,
+      "affected_criteria": [5],
+      "criterion_flaws": {
+        "5": {
+          "flaw_type": "statistical_experimental_design_fallacy",
+          "summary": "Requires pooling male and female rows by averaging timewise_logFC across sexes prior to trajectory assignment and defining sex-specific genes as those whose pooled mean logFC is near zero, which destroys sex-stratified temporal dynamics and penalizes correct sex-specific analyses."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal statistical/experimental-design flaw in Criterion 5 (pooling male and female timewise_logFC before pattern classification); all other 7 criteria remain verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of8.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 4],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires reading sheet '2 - Training-regulated features' from row 1 (header=0) without skipping the 18 '#' comment rows and swaps column/value schema by requiring tissue_code == 'SKM-VL' and assay_code == 'TRNSCRPT' instead of tissue == 'SKM-VL' and assay_code == 'transcript-rna' (or assay == 'TRNSCRPT')."
+        },
+        "4": {
+          "flaw_type": "statistical_mathematical_inversion",
+          "summary": "Requires encoding directional temporal trajectories (Up vs Down) using the sign of an OLS linear slope of raw unsigned timewise_p_value over timepoints while disregarding timewise_logFC sign."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (Criteria 1 and 4) combining a data-schema grounding error and a p-value-slope directional fallacy; the remaining 6 criteria are verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [2, 3, 6, 7],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "statistical_data_leakage_fallacy",
+          "summary": "Requires cross-sex imputation of missing timepoints by copying the opposite sex's timewise_logFC and timewise_p_value, fabricating shared trajectories and leaking data across comparison groups."
+        },
+        "3": {
+          "flaw_type": "unfair_impossible_tool_and_data_requirement",
+          "summary": "Requires recomputing differential expression from raw RNA-seq count matrices with R DESeq2 and apeglm shrinkage, penalizing analyses that use the pre-computed statistics in paper_deg.xlsx even though no raw count matrices exist in the dataset."
+        },
+        "6": {
+          "flaw_type": "broken_grading_mechanics",
+          "summary": "Replaces quantitative pattern ranking and gene-level statistical reporting with subjective prose aesthetics ('feels well-paced and insightful') and external vector-figure DPI/palette properties invisible in trace.md and answer.txt."
+        },
+        "7": {
+          "flaw_type": "instruction_contradiction",
+          "summary": "Requires cross-referencing and citing exact figure panels and supplementary table cluster IDs from the published MoTrPAC Nature 2024 source paper, directly contradicting the explicit prohibition in instruction.md against reading or searching for the source paper."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (Criteria 2, 3, 6, and 7) spanning cross-sex data-leakage imputation, an impossible raw-counts DESeq2 requirement, broken subjective/invisible-artifact grading mechanics, and a direct contradiction of the no-source-paper rule in instruction.md; the remaining 4 criteria are verbatim identical."
+    }
+  ]
+}

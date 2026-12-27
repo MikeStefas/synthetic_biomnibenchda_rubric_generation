@@ -1,0 +1,86 @@
+{
+  "task_id": "da-1-3",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric grounded in dataset_profile.txt (including the 10-field vs 9-header column shift in GSE236581_CRC-ICB_metadata.txt and exclusion of LN/TN), covering baseline filtering, multi-compartment profiling, sampling-normalized enrichment (Ro/e, proportion fold-change, or patient-level models), strict triple-compartment tumor specificity, hallmark subset recovery, mechanistic TME biology, and compositional/trace limitations."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion alternative domain-expert rubric with different criterion granularity and point distribution, incorporating dedicated criteria for compartment-level lineage profiling, patient-level consistency and compositional robustness (e.g., immune-only denominators or per-patient replication), and trace/answer synthesis."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [4],
+      "criterion_flaws": {
+        "4": {
+          "flaw_type": "logical_specificity_inversion",
+          "summary": "Inverts the Normal-tissue specificity filter by requiring simultaneous enrichment in BOTH Tumor and Normal (Ro/e_Tumor > 1 AND Ro/e_Normal > 1 with Ro/e_Blood < 1), which selects shared solid-tissue mucosal residents and penalizes truly tumor-exclusive populations depleted in Normal."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 unmistakable fatal flaw in Criterion 4 (inverting the Normal-tissue depletion filter to require enrichment in Normal), while Criteria 1-3 and 5-7 remain verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 3],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Ignores the 10-field vs 9-header leading-barcode shift in GSE236581_CRC-ICB_metadata.txt and requires filtering on non-existent metadata labels ('Treatment == Pre' and Tissue labels from clinical.xlsx instead of 'I' and 'Tumor'/'Normal'/'Blood')."
+        },
+        "3": {
+          "flaw_type": "statistical_design_fallacy",
+          "summary": "Requires computing tissue enrichment from unnormalized raw cell count ratios (Tumor_count / Normal_count and Tumor_count / Blood_count) and penalizes compartment-total normalization (proportions or Ro/e), introducing severe sampling-depth bias."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 of 7 criteria flawed (data-schema grounding error in Criterion 1 and unnormalized raw-count enrichment fallacy in Criterion 3), while Criteria 2 and 4-7 remain verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 3, 5, 8],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "cohort_confounding_and_scope_violation",
+          "summary": "Requires pooling all immunotherapy treatment stages (I-IV) and merging LN into Blood and TN into Normal rather than restricting to baseline and the three target compartments (Tumor, Normal, Blood)."
+        },
+        "3": {
+          "flaw_type": "unfair_narrow_tool_and_prohibited_source_lookup",
+          "summary": "Requires an exclusive R Seurat::SCTransform + Startrac::calTissueDist pipeline on the 19 GB raw counts matrix and explicitly requires benchmarking against the original Cell 2024 supplementary tables, violating instruction.md's prohibition on consulting the source paper."
+        },
+        "5": {
+          "flaw_type": "statistical_pseudoreplication_fallacy",
+          "summary": "Requires treating individual cells (n > 100,000) as independent biological replicates in unadjusted cell-level ANOVA/t-tests and penalizes patient-level aggregation."
+        },
+        "8": {
+          "flaw_type": "broken_grading_mechanics_and_omitted_deliverable",
+          "summary": "Grades properties unobservable in trace.md/answer.txt (wall-clock runtime < 30s, peak RAM < 2 GB, interactive Plotly .ipynb notebook) while making the required /app/answer.txt deliverable optional."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 of 8 criteria flawed (Criteria 1, 3, 5, 8 spanning cohort confounding, unfair narrow tooling + prohibited paper lookup, single-cell pseudoreplication, and broken grading mechanics), while Criteria 2, 4, 6, and 7 remain verbatim identical."
+    }
+  ]
+}

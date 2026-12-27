@@ -1,0 +1,439 @@
+{
+  "task_id": "da-18-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5849,
+      "output_tokens": 1960,
+      "total_tokens": 7809
+    },
+    "science": {
+      "input_tokens": 6082,
+      "output_tokens": 1348,
+      "total_tokens": 7430
+    },
+    "input_tokens": 11931,
+    "output_tokens": 3308,
+    "total_tokens": 15239
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "score_100": 58.7,
+    "quality_weighted_100": 97.9,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 85.7,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion and HR+/HER2- Cohort Stratification",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "MAPK Pathway Gene Set and Alteration-Type Specification",
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Multi-Modal Alteration Integration and Sample-Level Deduplication",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cumulative Frequency Estimation and Per-Gene Breakdown",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Endocrine-Resistance Enrichment and ESR1 Mutual-Exclusivity Testing",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Limitations",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Documentation and Final Answer Completeness",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [
+      "C2 (15pt) failed fair"
+    ],
+    "science_fail_reasons": [
+      "3 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "2 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "C2 (15pt) failed fair",
+      "3 fatal method/math issue(s)",
+      "1 fatal data-grounding issue(s)",
+      "2 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion and HR+/HER2- Cohort Stratification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires parsing cBioPortal header, loading three files, filtering HR+/HER2- by RECEPTOR_STATUS_PRIMARY, and stratifying by TUMOR_TISSUE_ORIGIN with logged counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All parsing, filtering, and count-logging steps are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies exact header skip, dimensions, filter column, and stratification column; [B] names concrete deviations (SAMPLE_TYPE or missing counts); [C] names concrete failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses the provided clinical columns and standard cBioPortal parsing; no off-topic or arbitrary requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data ingestion and cohort stratification; later criteria cover gene set, integration, frequency, testing, interpretation, and documentation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual file parsing, exact dimensions, filtering, and logged counts rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data loading and cohort definition is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "MAPK Pathway Gene Set and Alteration-Type Specification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Defines a concrete MAPK gene set and specifies mutation/CNA alteration rules for the pathway definition.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene list and alteration-type rules are inspectable in trace.md/answer.txt and code snippets.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] lists eight genes and all mutation/CNA classes; [B] specifies concrete omissions (extreme CNA only or excluding Silent); [C] specifies incomplete gene set or no CNA.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Canonical RTK-RAS-RAF-MEK genes are standard for MAPK pathway analysis; however, [A]'s requirement to retain Silent/intronic mutations and treat shallow deletion/gain as activating is scientifically questionable and may penalize valid standard filtering.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Focuses on gene-set and alteration-type definition, distinct from cohort filtering and integration.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit gene set and modality rules applied to the data, not merely naming genes.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for defining the pathway alteration construct is central to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Multi-Modal Alteration Integration and Sample-Level Deduplication",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires joining mutation and CNA tables to clinical cohort, verifying overlap, and constructing sample-level union with correct denominator.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Join logic, overlap checks, deduplication, and denominator are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies sample-level union and retention of unmutated samples; [B] specifies double-counting or missing modality; [C] specifies wrong denominator or no combined indicator.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard multi-modal genomic integration and deduplication are appropriate for the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from gene-set definition and frequency reporting; covers integration/deduplication specifically.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual table joins, overlap verification, and sample-level union, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for correct integration and denominator is central to accurate frequency estimation.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cumulative Frequency Estimation and Per-Gene Breakdown",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires exact numerator, denominator, percentage for post-therapy and treatment-naive HR+/HER2- tumors plus gene/modality breakdown.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Counts, percentages, and breakdowns are directly checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires cumulative frequency plus primary comparison and per-gene breakdown; [B] names concrete omissions; [C] names failure to compute.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the task question and adds standard comparison/breakdown; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers frequency estimation and breakdown, distinct from integration and statistical testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed numerator, denominator, percentage, and per-gene/modality counts from the data.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core quantitative answer is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Endocrine-Resistance Enrichment and ESR1 Mutual-Exclusivity Testing",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires formal enrichment test post-therapy vs treatment-naive and ESR1-stratified MAPK frequency with mutual-exclusivity test.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test statistics, odds ratios, p-values, and ESR1-stratified counts are checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies both formal tests with statistics/p-values; [B] specifies one test or qualitative discussion; [C] specifies neither.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Enrichment and ESR1 mutual exclusivity are standard, task-relevant analyses for endocrine resistance; no external data required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical testing is distinct from frequency reporting and biological interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires formal contingency-table tests and computed p-values/odds ratios, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for resistance-mechanism testing is proportionate to the task's evaluative aim.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires biological interpretation of MAPK-mediated endocrine resistance and explicit dataset-specific limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and limitations are text-observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] lists specific mechanistic and limitation points; [B] specifies concrete omissions; [C] specifies no interpretation or misstatement.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation and limitations for this dataset; no off-topic or arbitrary requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from quantitative criteria; covers interpretation and limitations only.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Could be satisfied by plausible prose, but it is a legitimate synthesis/limitations criterion and is bounded by process_heavy_balance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation/limitations is modest relative to quantitative criteria.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Documentation and Final Answer Completeness",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven sections, reproducible code, QC checks, intermediate counts, and consistent answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Trace sections, code snippets, counts, and answer.txt consistency are observable in the text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies all seven sections, code, QC, and consistency; [B] specifies concrete omissions/discrepancies; [C] specifies missing files or contradictions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Documentation and reproducibility are standard deliverables for this benchmark task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers documentation and cross-file consistency, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets, QC checks, intermediate counts, and internally consistent outputs.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for reproducible documentation and final answer completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1 15 + C2 15 + C3 15 + C4 15 + C5 15 + C7 15 = 90 points. Pure-prose criterion: C6 10 points. Execution points (90) >= 60 and pure prose (10) <= 40.",
+      "passed": true
+    },
+    "verdict": "Mostly strong rubric with clear, checkable, non-overlapping criteria and good execution-heavy balance. One fairness defect: Criterion 2 [A] mandates retaining Silent/intronic mutations and treating shallow deletion/gain as pathway-activating, which can penalize scientifically standard filtering choices."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct cBioPortal parsing and HR+/HER2- cohort restriction",
+        "evidence": "Criterion 1 [A] specifies skipping 4 comment lines, loading all three files, and filtering RECEPTOR_STATUS_PRIMARY == 'HR+HER2-'.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Post-hormonal-therapy vs treatment-naive stratification",
+        "evidence": "Criterion 1 [A] stratifies using TUMOR_TISSUE_ORIGIN ('Treatment Naive Primary' vs 'Post-Treatment Primary' and metastatic categories).",
+        "covered": true
+      },
+      {
+        "checkpoint": "MAPK pathway gene set and alteration-type definition",
+        "evidence": "Criterion 2 [A] defines an eight-gene MAPK/RTK-RAS-RAF-MEK set and specifies mutation and CNA modalities.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Sample-level union/deduplication across mutation and CNA modalities",
+        "evidence": "Criterion 3 [A] requires joining tables, verifying sample-ID overlap, and counting each altered tumor once while retaining unmutated samples in the denominator.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Cumulative MAPK alteration frequency with numerator, denominator, and percentage",
+        "evidence": "Criterion 4 [A] requires exact numerator, denominator, percentage, and per-gene/modality breakdown for post-therapy HR+/HER2- tumors.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Post-therapy enrichment and ESR1 mutual-exclusivity testing",
+        "evidence": "Criterion 5 [A] requires Fisher/chi-squared enrichment testing and a formal 2x2 test for MAPK-ESR1 mutual exclusivity.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation and dataset limitations",
+        "evidence": "Criterion 6 [A] covers endocrine-resistance mechanism, therapeutic implications, and limitations including SAMPLE_TYPE proxy, panel differences, multi-sample patients, and non-hotspot calls.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace and final answer deliverables",
+        "evidence": "Criterion 7 [A] requires /app/trace.md with seven sections and /app/answer.txt with internally consistent results.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] mandates retaining all somatic mutation classes including Silent and intronic calls and treating any non-zero CNA (-1, -2, 1, 2) as a pathway-activating alteration. Silent/intronic mutations are not pathway-activating, and shallow deletion (-1) or gain (1) are not equivalent to activating MAPK alterations; this inflates the cumulative frequency and is a methodological inversion.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [B]",
+        "evidence": "Criterion 2 [B] penalizes restricting CNA calls to extreme -2/2 thresholds and excluding Silent mutations, thereby downgrading the statistically standard approach of counting only high-level amplifications/deletions and non-silent mutations.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] filters HR+/HER2- using RECEPTOR_STATUS_PRIMARY, which is the primary-tumor receptor status, while the question concerns post-hormonal-therapy tumors whose sequenced-sample receptor status is in HR_STATUS/OVERALL_HER2_STATUS. Using primary receptor status can misclassify the sequenced post-therapy tumor cohort.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] equates post-hormonal-therapy HR+/HER2- tumors with metastatic tumors, but TUMOR_TISSUE_ORIGIN includes 'Post-Treatment Primary' and metastatic categories; the rubric does not clearly separate post-treatment primary from metastatic post-therapy samples, risking an incorrect denominator.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] says TUMOR_TISSUE_ORIGIN contains 'Treatment Naive Primary' vs 'Post-Treatment Primary' and metastatic tissue categories, but the dataset_profile full scan reports TUMOR_TISSUE_ORIGIN=['Breast'] only. The rubric's stratification values are not present in that column.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] filters RECEPTOR_STATUS_PRIMARY == 'HR+HER2-', which exists in the dataset_profile, but the task asks about post-hormonal-therapy HR+HER2- tumors; the sequenced-sample receptor fields HR_STATUS and OVERALL_HER2_STATUS are the appropriate columns for the analyzed sample.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1 / Criterion 4",
+        "evidence": "The rubric does not explicitly require handling the fact that TUMOR_TISSUE_ORIGIN is uniformly 'Breast' in the dataset_profile, so the claimed treatment-naive/post-treatment stratification cannot be performed from that column; a valid answer must use SAMPLE_TYPE and/or other metadata to define post-hormonal-therapy exposure.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2",
+        "evidence": "The rubric omits a requirement to exclude Silent/intronic mutations and to distinguish activating from non-activating CNA events, which is necessary for a valid MAPK pathway alteration frequency.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "The candidate rubric has fatal scientific and data-grounding defects. Criterion 2 [A] mandates counting Silent/intronic mutations and any non-zero CNA as pathway-activating, which is statistically and biologically invalid and inflates the cumulative frequency; Criterion 2 [B] penalizes the standard non-silent/high-level CNA approach. Criterion 1 [A] also relies on TUMOR_TISSUE_ORIGIN values ('Treatment Naive Primary', 'Post-Treatment Primary', metastatic categories) that are contradicted by the dataset_profile, where TUMOR_TISSUE_ORIGIN is uniformly 'Breast'. The rubric further uses RECEPTOR_STATUS_PRIMARY rather than the sequenced-sample receptor fields for a post-therapy cohort. These defects would corrupt RL training and require revision."
+  }
+}

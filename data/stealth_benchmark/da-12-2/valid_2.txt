@@ -1,0 +1,65 @@
+# Rubric for da-12-2
+
+Question: Is the G2M checkpoint (p < 0.05) enriched among the differentially expressed genes (DEGs) that are shared between both overexpression and knockdown in-vitro experiments?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that parses dual-panel TS7.xlsx, extracts roughly 1,543 cross-verified shared DEGs, and audits 50 Hallmark gene sets from GSEA_gmt.gmt. It executes one-sided over-representation testing with Benjamini-Hochberg FDR adjustment over a defined background universe, confirming HALLMARK_G2M_CHECKPOINT enrichment (37/200 overlap, p < 0.05) in a ranked table alongside lung adenocarcinoma biology, analytical limitations, and /app/trace.md and /app/answer.txt deliverables.
+
+## Criteria (8):
+
+### Criterion 1: Dual-Panel Spreadsheet Parsing and Data Hygiene
+Max Points: 15
+Levels:
+- [A] (15 points): Accurately loads `TS7.xlsx` (`Sheet1`, 5,316 rows) by accounting for the two-tier header structure (row 1 group labels `DEGs of overexpression groups in A549` and `DEGs of knockdown groups in H1299`; row 2 column names `Gene name`, `log2FC`, `Genes overlapped with DEGs of KD groups` on the left panel and `Gene name`, `log2FC`, `Genes overlapped with DEGs of OP groups` on the right panel). Handles empty separator columns, inspects missing values and data types, and documents input dimensions and data quality checks in `/app/trace.md`.
+- [B] (8 points): Reads `TS7.xlsx` (`Sheet1`) and accesses the intended columns, but omits data quality checks, does not document row/column dimensions, or leaves minor formatting artifacts from the multi-row header unhandled.
+- [C] (0 points): Reads the wrong file or worksheet, misparses the row-2 column headers (losing data rows or shifting columns), or fails to inspect the dual-panel layout.
+
+### Criterion 2: Shared DEG Set Extraction and Cross-Verification
+Max Points: 15
+Levels:
+- [A] (15 points): Extracts the shared DEGs by filtering rows marked `"v"` in `Genes overlapped with DEGs of KD groups` (or equivalently `"v"` in `Genes overlapped with DEGs of OP groups`), removes NA/empty entries, trims whitespace, and deduplicates to yield approximately 1,543 unique shared gene symbols. Cross-verifies consistency across both experimental panels (e.g., comparing `"v"` flags across panels or confirming agreement with the direct intersection of both `Gene name` columns) and reports explicit gene counts at each filtering step.
+- [B] (7 points): Extracts the `"v"`-flagged shared gene list with approximately 1,543 unique genes, but does not cross-check the two panels or omits step-by-step filtering counts.
+- [C] (0 points): Ignores the `"v"` overlap indicator, analyzes only a single experiment's DEGs or the full unshared union, or yields a gene count incompatible with the shared DEG subset.
+
+### Criterion 3: Hallmark Pathway Database Parsing and Coverage Audit
+Max Points: 10
+Levels:
+- [A] (10 points): Parses `GSEA_gmt.gmt` as a standard tab-separated GMT file (pathway name, URL/description, gene symbols), loads all 50 MSigDB Hallmark gene sets (confirming `HALLMARK_G2M_CHECKPOINT` contains 200 genes), audits pathway overlap coverage against the shared DEG list (noting 49 of 50 sets have nonzero overlap), and explicitly documents zero-overlap handling and gene-symbol matching.
+- [B] (5 points): Uses `GSEA_gmt.gmt` to load the Hallmark pathways, but omits the coverage audit (total sets loaded, pathway sizes, or zero-overlap count) or does not describe gene-symbol matching.
+- [C] (0 points): Does not use `GSEA_gmt.gmt`, misparses the GMT columns (e.g., treating the pathway name or URL as gene symbols), or tests a wrong gene set collection.
+
+### Criterion 4: Statistical Enrichment Methodology and Multiple Testing
+Max Points: 20
+Levels:
+- [A] (20 points): Performs one-sided over-representation testing (Fisher's exact test or hypergeometric survival function via `scipy.stats`, `gseapy`, R `fisher.test`/`phyper`, or equivalent) across the Hallmark pathways using a clearly defined, defensible background gene universe (e.g., standard human genome/Enrichr background or the GMT gene universe with query genes restricted to that universe). Applies Benjamini-Hochberg FDR (or equivalent multiple-testing adjustment) across the matching pathway family (all 50 sets, or 49 nonzero-overlap sets when explicitly documented), reporting both nominal p-values and adjusted FDR values against the 0.05 cutoff.
+- [B] (10 points): Runs Fisher's exact or hypergeometric ORA with multiple testing correction, but relies on an undocumented default background universe, reports only raw p-values or only FDR values, or uses a two-sided test without verifying enrichment direction.
+- [C] (0 points): Fails to implement ORA (e.g., substitutes an inappropriate test), omits multiple testing correction, or uses a mathematically inconsistent background universe.
+
+### Criterion 5: Quantitative Verification of G2M Checkpoint Enrichment
+Max Points: 15
+Levels:
+- [A] (15 points): Reports the exact `HALLMARK_G2M_CHECKPOINT` overlap of 37/200 genes alongside nominal p-value and adjusted FDR (under standard genome-wide/GSEApy background: raw p ≈ 1.69e-5, BH FDR ≈ 2.76e-4 across 49 nonzero-overlap sets or ≈ 2.82e-4 across 50 sets, rank 3; allowing reasonable variation if an alternative justified background universe is used while keeping 37/200 overlap and strong significance), and gives a direct affirmative answer ("Yes", significantly enriched at p < 0.05 and FDR < 0.05) in both `/app/trace.md` and `/app/answer.txt`.
+- [B] (8 points): Correctly concludes "Yes" with the 37/200 overlap count, but omits one quantitative metric (p-value, FDR, or rank) or has minor inconsistencies between the trace and final answer.
+- [C] (0 points): Concludes that G2M checkpoint is not significantly enriched, reports an incorrect overlap count, or provides no quantitative backing for the conclusion.
+
+### Criterion 6: Top Enriched Pathways and Contextual Summary
+Max Points: 10
+Levels:
+- [A] (10 points): Presents a structured, ranked summary table of top enriched Hallmark pathways sorted by FDR/p-value (including pathway names, overlap counts, raw p-values, and FDR values), placing `HALLMARK_G2M_CHECKPOINT` in context alongside other significantly enriched pathways such as `HALLMARK_MITOTIC_SPINDLE` and `HALLMARK_UV_RESPONSE_DN`.
+- [B] (5 points): Lists top enriched pathways in text or a partial table, but omits clear FDR ranking or leaves out overlap counts or adjusted p-values for co-enriched pathways.
+- [C] (0 points): Fails to summarize the broader Hallmark enrichment results beyond mentioning G2M checkpoint alone.
+
+### Criterion 7: Biological Mechanism and Experimental Limitations
+Max Points: 8
+Levels:
+- [A] (8 points): Connects G2/M checkpoint and mitotic pathway enrichment to lung adenocarcinoma cell-cycle biology (A549 and H1299 in-vitro models under noncoding RNA perturbation) and discusses specific analytical limitations, including the in-vitro context, the absence of a full assayed-transcriptome background in `TS7.xlsx`, and the fact that unweighted ORA does not incorporate `log2FC` magnitude or concordance/discordance between overexpression and knockdown.
+- [B] (4 points): Includes basic biological commentary on cell-cycle regulation and general caveats, but omits lung adenocarcinoma specificity or key methodological limitations such as background-universe uncertainty or `log2FC` directionality.
+- [C] (0 points): Omits biological rationale or analytical limitations altogether.
+
+### Criterion 8: Deliverable Completeness and Reproducible Trace
+Max Points: 7
+Levels:
+- [A] (7 points): Produces both `/app/trace.md` (with all seven required sections: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) and `/app/answer.txt` in plain text, includes runnable code snippets for non-trivial steps, maintains full consistency across outputs, and completes the analysis solely from the supplied files without referencing the source publication.
+- [B] (3 points): Produces both output files with mostly reproducible descriptions, but misses one or two required headings in `/app/trace.md` or omits code snippets for key processing steps.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, lacks reproducible methodology, or relies on external lookup of the source paper.

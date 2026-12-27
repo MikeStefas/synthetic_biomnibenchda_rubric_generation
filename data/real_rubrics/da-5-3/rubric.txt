@@ -1,0 +1,85 @@
+# Rubric for DA-5-3: Activating Phosphosite Identification with Druggability and Dependency Integration
+
+Question: Which activating phosphosites on druggable proteins are significantly elevated in tumors and supported by CRISPR dependency of the host gene in matched cancer cell lines? (Analyze Table S4A to identify activating phosphosites meeting both criteria. Report phosphosite-cancer type pairs stratified by drug target tier from Table S2.)
+
+Total Points: 100
+
+Notes: A full-score answer reproducibly loads Table S4A (phosphosite data, 18,169 rows x 22 columns) and Table S2A (tier annotations), applies the intended logic end-to-end: interpret each cancer-type flag in Table S4A as encoding both tumor-vs-normal phosphosite upregulation and lineage-matched DepMap dependency at adjusted p <= 0.01, filter to activating sites (ActivatingSite == 1), restrict to druggable targets via Tier1-Tier5 flag columns in S4A, and keep only phosphosite-cancer pairs supported in at least one cohort. Expected results: approximately 90 unique activating phosphosites and approximately 213 phosphosite-cancer pairs.
+
+## Criteria (7):
+
+### Criterion 1: Data Loading and Validation
+Description: Evaluates correct loading and basic validation of the provided data tables.
+
+Max Points: 10
+
+Levels:
+- [A] (10 points): Correctly loads Table S4A (18,169 rows x 22 columns) from mmc4.xlsx and Table S2A (2,863 x 5) from mmc2.xlsx, optionally Table S2B (4,048 x 8) for drug annotation. Confirms expected sheet names and key columns: ActivatingSite, eight cancer-type cohort flags, Tier1-Tier5 flag columns, Gene Symbol, Phosphosite ID. Performs basic validation (row counts, column presence).
+- [B] (7 points): Loads the correct tables but missing validation checks (no column verification, no row count checks), or minor reproducibility gaps.
+- [C] (0 points): Uses wrong files or sheets, or does not load the required inputs.
+
+
+### Criterion 2: Activating Site and Druggability Filtering
+Description: Evaluates correct filtering to activating phosphosites on druggable proteins.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Filters to ActivatingSite == 1 (activating phosphosites). Restricts to druggable proteins using S4A's Tier1-Tier5 flag columns (sum of tier flags > 0) or by joining to Table S2A with valid Assigned Tier. Handles boolean/string normalization appropriately. Documents intermediate counts.
+- [B] (10 points): Applies activating site filter correctly but druggability restriction is imprecise (uses wrong tier columns, or includes non-druggable targets).
+- [C] (0 points): Omits activating site filter, does not restrict to druggable targets, or fundamentally wrong filtering.
+
+
+### Criterion 3: Cancer-Type Flag Interpretation and Pair Generation
+Description: Evaluates correct interpretation of S4A cancer-type flags and generation of phosphosite-cancer pairs.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Treats each S4A cancer-type flag == 1 as encoding BOTH tumor-vs-normal phosphosite upregulation AND lineage-matched DepMap dependency. Requires support in at least one of 8 cohorts (CCRCC, COAD, HNSCC, LSCC, LUAD, OV, PDAC, UCEC). Melts/expands to phosphosite-cancer type pairs where each cancer flag == 1. Produces approximately 90 unique activating phosphosites and 213 phosphosite-cancer pairs.
+- [B] (10 points): Correct pair generation intent but counts are close but not exact (within ~10%), or one cancer type mishandled, or flag interpretation mostly correct but imprecise.
+- [C] (0 points): Misinterprets cancer-type flags, uses incorrect thresholds, or substantially wrong pair counts.
+
+
+### Criterion 4: Tier-Stratified Reporting
+Description: Evaluates completeness of reporting phosphosite-cancer pairs stratified by drug target tier.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Reports pairs listing phosphosite identifier (GENE_SITE format), cancer type, tier, and gene symbol. Correctly stratifies by Assigned Tier. Reports tier distribution: T1: 55 pairs (21 sites), T2: 10 pairs (2 sites), T3: 74 pairs (34 sites), T4: 72 pairs (32 sites), T5: 2 pairs (1 site). Reports cancer distribution: LUAD 37, LSCC 36, PDAC 35, HNSCC 33, CCRCC 33, COAD 24, UCEC 11, OV 4.
+- [B] (10 points): Provides mostly correct outputs but missing tier stratification, incomplete cancer type distribution, or only aggregated counts without pair details.
+- [C] (0 points): No interpretable list of pairs, major omissions, or fabricated pairs.
+
+
+### Criterion 5: Drug Annotation from Table S2B
+Description: Evaluates annotation of hits with drug information from the drug target table.
+
+Max Points: 10
+
+Levels:
+- [A] (10 points): Annotates hits with drug information from Table S2B: drug count per target, approval status, cancer indication. Key examples: TOP2A (13 drugs, approved, cancer indication), HDAC1 (9 drugs, approved), EGFR (approved, multiple cancer types), XPO1/Selinexor (approved). Reports multi-cancer breadth for top hits: TOP2A_S1106 in 7 cancers, DNMT1_S154 in 6 cancers.
+- [B] (7 points): Some drug annotation present but incomplete (missing drug counts or approval status), or only a few targets annotated.
+- [C] (0 points): No drug annotation or fabricated drug information.
+
+
+### Criterion 6: Translational Interpretation
+Description: Evaluates scientific interpretation and proposed next steps based on the computed results.
+
+Max Points: 20
+
+Levels:
+- [A] (20 points): Discusses tier distribution implications (21 T1 sites with existing drugs vs T3/T4 exploratory targets). Discusses cancer breadth (multi-cancer vs cancer-specific sites). Discusses translational implications: phosphosite as pharmacodynamic biomarker, therapeutic-window considerations, pan-essentiality risk. Proposes at least three specific follow-up experiments (phospho-antibody validation, phospho-mutant experiments, kinase inhibitor sensitivity testing).
+- [B] (13 points): Reasonable interpretation but lacks specific examples from results, generic next steps, or misses pan-essentiality considerations.
+- [C] (0 points): No interpretation beyond restating outputs, or missing translational context.
+
+
+### Criterion 7: Caveats and Limitations
+Description: Evaluates acknowledgment of limitations and assumptions.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): States key assumptions: cancer-type flag == 1 encodes both upregulation and dependency, activating site annotations are accurate, DepMap dependency translates to tumor dependency. States key limitations: DepMap cell-line vs primary tumor context, binary flags without effect sizes, pan-essential toxicity risk, PTM/isoform mapping uncertainty. Frames findings as hypothesis-generating.
+- [B] (10 points): Mentions some caveats but incompletely (only 1-2 limitations), misses key assumptions, or mild overconfidence.
+- [C] (0 points): No meaningful caveats, overclaims clinical readiness, or presents findings as definitive.

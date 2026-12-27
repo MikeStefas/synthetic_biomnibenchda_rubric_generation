@@ -1,0 +1,86 @@
+{
+  "task_id": "da-3-5",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "High-quality 7-criterion domain-expert rubric covering schema-grounded ingestion of supplementary_tables.xls (S1A/S1B/S1D), CGAN_mmc3.xlsx (Supplemental Table S2A), and Hodis_mmc2.txt, programmatic irRECIST response mapping, consistent non-synonymous filtering and patient-level deduplication, outer-join melanoma background construction, exact enrichment testing with FDR correction, deliverable completeness (/app/trace.md and /app/answer.txt), and biological/methodological interpretation."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric with different criterion groupings and point allocations, separating background reference construction, direct vs background-anchored exact testing, multiple-testing control and effect sizes, explicit TMB/threshold confounding checks, biological caveats, and reproducible trace/answer deliverables."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [3],
+      "criterion_flaws": {
+        "3": {
+          "flaw_type": "unit_of_analysis_pseudoreplication",
+          "summary": "Requires retaining all individual somatic mutation rows per gene without patient-level deduplication (and using total mutation counts `n` instead of unique patient counts `npat` in TCGA), violating independence in patient-level contingency tables and allowing hypermutated melanomas to distort gene enrichment."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal unit-of-analysis flaw in Criterion 3 requiring raw mutation-row counting instead of unique patient-level deduplication per gene; all other 6 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_30pct_2of8.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 8,
+      "affected_criteria": [2, 5],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "cohort_definition_inversion",
+          "summary": "Misclassifies Stable Disease (SD) patients as Responders alongside CR and PR (leaving only PD as Non-Responders), contradicting standard irRECIST responder definitions and S1B Response (R/NR) annotations."
+        },
+        "5": {
+          "flaw_type": "statistical_fallacy_omitted_fdr",
+          "summary": "Requires reporting unadjusted nominal p-values only and declaring significance at nominal p < 0.05 while penalizing Benjamini-Hochberg or Bonferroni multiple-testing adjustment."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 2 flawed criteria (30% tier): Criterion 2 misclassifies Stable Disease into Responders and Criterion 5 forbids multiple-testing correction; all other 6 criteria are verbatim identical to valid_2.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of7.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 4, 5, 6],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Mandates skip=0 on S1D/S1A, no comment-line skipping on Hodis_mmc2.txt, and using CGAN_mmc3.xlsx Supplemental Table S2B (42 pre-filtered SMGs) instead of Supplemental Table S2A (17,982 genes) as the genome-wide TCGA background."
+        },
+        "4": {
+          "flaw_type": "background_inner_join_selection_bias",
+          "summary": "Requires an inner join between TCGA and Hodis background cohorts, discarding genes unmutated in either cohort and systematically eliminating low-background genes most likely to show true enrichment."
+        },
+        "5": {
+          "flaw_type": "wrong_statistical_test_and_narrow_tool_requirement",
+          "summary": "Mandates Pearson's chi-square test without continuity correction specifically in R (`chisq.test(..., correct = FALSE)`) for sparse small-sample 2x2 tables and penalizes Fisher's exact test and Python implementations."
+        },
+        "6": {
+          "flaw_type": "prohibited_external_paper_lookup_and_unrequested_deliverable",
+          "summary": "Requires benchmarking against the published Hugo et al. (2016) source paper (violating instruction.md's explicit prohibition) and exporting an unrequested color-coded Excel file while omitting /app/answer.txt."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (50% tier) spanning data-schema errors, inner-join background selection bias, inappropriate chi-square/R-only testing, and prohibited source-paper lookup plus unrequested deliverables; all other 3 criteria are verbatim identical to valid_1.txt."
+    }
+  ]
+}

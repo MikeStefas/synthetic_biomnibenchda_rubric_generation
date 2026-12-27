@@ -1,0 +1,58 @@
+# Rubric for da-17-3
+
+Question: To understand the molecular drivers of monocyte dysfunction in SLE and identify potential therapeutic targets, which genes are differentially expressed in classical monocytes from SLE patients?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that isolates classical monocytes as individual cells from `adata.X`, filters lowly expressed genes, and applies count-based differential expression modeling with Benjamini-Hochberg FDR and fold-change cutoffs. It reports bidirectional DEG counts and statistics, aligns the type-I ISG signature for formal enrichment testing, and delivers reproducible trace documentation alongside SLE therapeutic targets and limitations.
+
+## Criteria (7):
+
+### Criterion 1: Cell-Type Filtering and Raw-Count Pseudobulk Construction
+Max Points: 18
+Levels:
+- [A] (18 points): Loads `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad`, isolates classical monocytes (e.g., `author_cell_type == 'cM'` or equivalent classical monocyte annotation in `adata.obs`), retains individual classical monocyte cells as independent observations rather than collapsing counts by donor (preserving single-cell statistical power and variance across the cohort), and extracts the pre-normalized expression matrix `adata.X` directly for downstream differential expression modeling.
+- [B] (9 points): Isolates classical monocytes properly, but aggregates cells into donor-level pseudobulk sums (reducing effective sample size to 261 donors) or pulls unnormalized counts from `adata.raw.X` instead of `adata.X`.
+- [C] (0 points): Filters the wrong cell population, fails to separate SLE cases from healthy controls, or performs no recognizable classical monocyte expression extraction.
+
+### Criterion 2: Gene Filtering and Count-Based Differential Expression Modeling
+Max Points: 17
+Levels:
+- [A] (17 points): Filters lowly expressed genes prior to testing and fits an appropriate donor-level count-based differential expression model (such as PyDESeq2, DESeq2, edgeR, or limma-voom on pseudobulk counts) contrasting SLE against healthy controls (clearly specifying the reference level so positive log2FC denotes higher expression in SLE), applying Benjamini-Hochberg FDR multiple-testing correction and defending statistical and effect-size cutoffs (e.g., FDR < 0.05 and |log2FC| > 0.5 or 1.0).
+- [B] (8 points): Applies appropriate multiple-testing correction on donor-level pseudobulk data, but uses a suboptimal non-count test (e.g., donor-level Wilcoxon rank-sum test or t-test on log-normalized pseudobulk values) or omits a minimum fold-change threshold or low-expression gene filter.
+- [C] (0 points): Omits multiple-testing correction, uses a statistically inappropriate test without justification, or fails to run a formal differential expression comparison.
+
+### Criterion 3: Bidirectional Differential Expression Reporting and Quantitative Accuracy
+Max Points: 18
+Levels:
+- [A] (18 points): Reports exact DEG counts in both directions (upregulated and downregulated in SLE classical monocytes) along with summary tables containing gene symbols, log2 fold changes, and adjusted p-values for top hits in both directions. Results are internally consistent with the code output and capture the strong type-I interferon upregulation (e.g., EPSTI1, IFI27, IFI6, IFI44L, SIGLEC1, ISG15, RSAD2, MX1) alongside downregulated transcripts (e.g., CHD1-DT, CAMK4, BLK, TC2N, SH3D19).
+- [B] (9 points): Reports genuine DE genes from the analysis, but only presents one direction (e.g., upregulated genes only), omits either log2FC or adjusted p-values for key genes, or provides incomplete summary counts.
+- [C] (0 points): Reports no concrete DE gene statistics, confuses directionality between SLE and controls, or presents fabricated gene lists or metrics unsupported by the analysis.
+
+### Criterion 4: Type-I ISG Signature Parsing and Gene-Set Alignment
+Max Points: 10
+Levels:
+- [A] (10 points): Properly parses `type1_isg_signature.txt` as a headerless single-column file while skipping the 4 leading `#` comment lines to obtain the 25 canonical type-I ISG symbols (including ISG15, IFI6, IFI44L, IFI27, EPSTI1, SIGLEC1, RSAD2, MX1), reconciles gene identifiers against the h5ad feature namespace (handling Ensembl IDs versus HGNC symbols if needed), and reports exact overlap with the expressed gene universe.
+- [B] (5 points): Uses the provided ISG file or an established external ISG list, but fails to document comment-line handling or gene-symbol matching against the tested background, leaving minor ambiguity in the exact gene count evaluated.
+- [C] (0 points): Fails to load or define an ISG signature, includes `#` comment lines as gene names, or tests an unrelated gene set.
+
+### Criterion 5: Formal ISG Enrichment and Pathway Analysis
+Max Points: 15
+Levels:
+- [A] (15 points): Conducts a formal statistical enrichment test (such as one-sided Fisher's exact test, hypergeometric over-representation test, or ranked GSEA) evaluating whether the 25-gene type-I ISG signature is enriched among SLE-upregulated genes relative to the tested expressed gene background, reporting the contingency counts (e.g., 25/25 or nearly all mapped ISGs upregulated), odds ratio or enrichment score, and exact p-value (highly significant, e.g., p < 1e-20).
+- [B] (7 points): Notes that many ISGs appear among the upregulated genes and reports their overlap count, but does not run a formal statistical enrichment test or uses an imprecise background gene universe.
+- [C] (0 points): Performs no ISG enrichment evaluation, uses a mathematically broken contingency table, or concludes that ISGs are not enriched.
+
+### Criterion 6: Biological Interpretation, Therapeutic Targets, and Study Limitations
+Max Points: 12
+Levels:
+- [A] (12 points): Connects the transcriptional profile to SLE monocyte pathology, explaining that strong type-I IFN-stimulated gene induction aligns with systemic interferon signaling in SLE, identifies plausible therapeutic targets or pathways grounded in the results (e.g., IFNAR1 blockade, JAK/STAT or TYK2 inhibition, SIGLEC1 or IFN-axis modulation), distinguishes systemic IFN exposure from cell-intrinsic monocyte reprogramming, and discusses concrete limitations (cross-sectional sampling, medication or immunosuppressant confounding, disease activity heterogeneity, and need for independent cohort replication or functional follow-up).
+- [B] (6 points): Accurately summarizes the interferon signature in SLE monocytes and mentions general therapeutic relevance, but offers superficial mechanistic context or minimal discussion of clinical and analytical limitations.
+- [C] (0 points): Offers no biological interpretation, makes unsupported therapeutic claims contradicting the DE results, or omits limitations entirely.
+
+### Criterion 7: Reproducible Analysis Trace and Required Deliverables
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both `/app/trace.md` (with all seven required headings: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) and `/app/answer.txt`, documenting file dimensions, intermediate cell/donor/gene counts at every filtering step, data quality checks, and reproducible code snippets for all non-trivial steps, without relying on external lookup of the source publication.
+- [B] (5 points): Produces both required files with mostly reproducible code and results, but omits 1-2 required trace headings, skips intermediate filtering counts, or leaves key analytical choices undocumented.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, lacks executable analysis code, or relies on external paper lookup instead of data-driven computation.

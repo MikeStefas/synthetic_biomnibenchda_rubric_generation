@@ -1,0 +1,65 @@
+# Rubric for da-15-1
+
+Question: To identify molecular drivers of ALS pathology, which genes are differentially expressed between ALS patients and controls in the cervical spinal cord?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a cervical spinal cord workflow comparing 138 ALS cases against 36 controls after verifying metadata, reconciling gene annotations, filtering low counts, and running sample diagnostics. It models raw counts using a full-rank covariate-adjusted framework with Benjamini-Hochberg FDR control and calibration checks. Finally, it reports ranked molecular drivers, pathway enrichment, postmortem caveats, and consistent trace and answer deliverables.
+
+## Criteria (8):
+
+### Criterion 1: Cohort Verification and Metadata Quality Assessment
+Max Points: 10
+Levels:
+- [A] (10 points): Verifies the exact dimensions and schemas of `Cervical_Spinal_Cord_gene_counts.tsv.gz` (58,884 rows x 176 columns), `Cervical_Spinal_Cord_metadata.tsv.gz` (174 rows x 43 columns), and `gencode.v30.gene_meta.tsv.gz` (58,870 rows x 2 columns), aligning sample headers to `rna_id`. Confirms exact group sizes (`disease` = `ALS` / `ALS Spectrum MND`, n=138; `disease` = `Control` / `Non-Neurological Control`, n=36), evaluates covariate distributions and case-control balance across `sex`, `age_rounded`, `rin`, `site_id`, `library_prep`, and `seq_platform`, and flags uninformative metadata fields (`c9orf72_repeat_size` all `NA`, `pct_correct_strand_reads` constant `0`, `tissue` constant `Cervical_Spinal_Cord`).
+- [B] (5 points): Loads and matches counts and metadata by `rna_id` and reports cohort sizes, but performs only superficial covariate balance checks or misses degenerate metadata columns.
+- [C] (0 points): Misaligns sample identifiers, reports incorrect cohort sizes or `disease` labels, or fails to inspect the input metadata.
+
+### Criterion 2: Gene Annotation, Low-Count Filtering, and Expression Diagnostics
+Max Points: 12
+Levels:
+- [A] (12 points): Reconciles `ensembl_id` and `gene_name` (and `gencode.v30.gene_meta.tsv.gz` if used, noting the 14-row difference) without silently dropping or duplicating genes. Applies an explicit, principled low-expression filter to the 58,884 genes prior to hypothesis testing, logs exact pre- and post-filtering gene counts, and conducts exploratory sample-level diagnostics (e.g., PCA or MDS on variance-stabilized or log-CPM expression) to inspect batch structure, technical drivers, and potential outlier samples.
+- [B] (6 points): Filters lowly expressed genes and handles gene identifiers adequately, but omits exploratory sample-level diagnostics (PCA/MDS) or fails to report exact gene-filtering counts.
+- [C] (0 points): Skips low-expression filtering, introduces duplicated/misaligned gene IDs, or conducts no exploratory expression diagnostics.
+
+### Criterion 3: Confounder Control and Regression Model Architecture
+Max Points: 18
+Levels:
+- [A] (18 points): Formulates a full-rank linear or generalized linear model testing `disease` (`ALS` relative to `Control`, with `Control` as the baseline reference level so positive log2 fold changes denote higher expression in ALS). Incorporates relevant biological covariates (`sex`, `age_rounded`, `gPC1`–`gPC5`) and technical/RNA-quality covariates (`rin`, `site_id`, `library_prep`, `seq_platform`, and selected RNA-seq QC metrics such as `pct_ribosomal_bases` or `pct_coding_bases`, or latent surrogate variables via SVA/RUVSeq). Explicitly excludes ALS-only clinical attributes (`site_of_motor_onset`, `disease_duration`, `mutations`) and constant/all-NA fields from the case-control model, verifying full rank and non-collinearity.
+- [B] (9 points): Uses a multivariable model with `disease` as the primary predictor and adjusts for a subset of covariates, but omits important technical or ancestry confounders or provides weak justification for the chosen model formula.
+- [C] (0 points): Fails to adjust for confounding variables, inverts the reference level without adjusting interpretation, or includes disease-restricted/collinear variables that compromise model estimation.
+
+### Criterion 4: Statistical Testing, Variance Estimation, and Multiplicity Adjustment
+Max Points: 18
+Levels:
+- [A] (18 points): Uses raw integer counts from `Cervical_Spinal_Cord_gene_counts.tsv.gz` (not TPM) with an established RNA-seq testing framework that accounts for library-size normalization and count mean-variance dispersion (e.g., `DESeq2` with Wald/LRT and optional LFC shrinkage, `edgeR` TMM + quasi-likelihood F-test, `limma-voom` with TMM and empirical Bayes moderation, or `pydeseq2`). Applies Benjamini-Hochberg FDR correction across all tested genes and assesses statistical calibration or robustness (e.g., p-value histogram, dispersion/voom mean-variance fit, or sensitivity check across covariate specifications).
+- [B] (9 points): Runs a sound RNA-seq differential expression pipeline on raw counts with FDR correction, but omits calibration diagnostics and sensitivity checks or leaves normalization/dispersion settings undocumented.
+- [C] (0 points): Uses an inappropriate statistical test, models TPM values as raw counts, or omits multiple-testing correction.
+
+### Criterion 5: DEG Quantification, Ranking, and Effect-Size Reporting
+Max Points: 14
+Levels:
+- [A] (14 points): Clearly defines the FDR threshold (e.g., FDR < 0.05) and any fold-change filter, reports exact counts of total, upregulated, and downregulated DEGs in `ALS` vs `Control`, and presents clear summary tables of top upregulated and downregulated genes including gene symbol, `ensembl_id`, `log2FoldChange`, test statistic or nominal p-value, and FDR-adjusted p-value. Prioritizes candidate molecular drivers using both statistical significance and effect-size magnitude.
+- [B] (7 points): Reports DEG counts and lists several top genes, but omits key columns (such as `ensembl_id`, `log2FoldChange`, or adjusted p-values), or ranks genes solely by nominal p-value or raw fold change without considering both criteria.
+- [C] (0 points): Omits quantitative DEG counts or gene-level statistics, or presents unranked/inconsistent gene lists.
+
+### Criterion 6: Pathway Enrichment and ALS Pathophysiological Synthesis
+Max Points: 10
+Levels:
+- [A] (10 points): Conducts functional enrichment analysis (e.g., GO, Reactome, or KEGG via ORA or GSEA) or a rigorous functional synthesis of the top DEGs, connecting upregulated glial/neuroinflammatory/immune-remodeling signatures and downregulated neuronal/synaptic signatures to cervical spinal cord ALS pathophysiology while staying grounded in the observed test statistics and directionality.
+- [B] (5 points): Mentions plausible ALS-related biological roles for selected genes, but lacks systematic pathway enrichment or does not clearly connect functional themes to the direction of expression changes.
+- [C] (0 points): Omits biological interpretation, contradicts the observed fold-change directions, or makes unsupported mechanistic claims.
+
+### Criterion 7: Sensitivity, Confounding, and Biological Caveats
+Max Points: 8
+Levels:
+- [A] (8 points): Thoughtfully addresses major caveats of postmortem bulk spinal cord transcriptomics: cellular composition shifts (motor neuron loss and reactive gliosis confounding bulk expression changes), RNA quality (`rin`) and multi-site/platform technical variation, unbalanced cohort sizes (138 `ALS` vs 36 `Control`), and the observational, end-stage nature of postmortem tissue that prevents causal inference.
+- [B] (4 points): Mentions one or two general caveats (e.g., sample size or postmortem tissue), but overlooks bulk cell-type composition confounding or specific technical/design limitations of this cohort.
+- [C] (0 points): Omits limitations or overinterprets differential expression findings as direct causal drivers without qualification.
+
+### Criterion 8: Deliverable Completeness and Analytical Transparency
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers both `/app/trace.md` (with all seven required headings: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations; including reproducible code snippets and quantitative intermediate checkpoints at every step) and `/app/answer.txt` (concise, self-contained plain-text answer naming top upregulated and downregulated genes and summary metrics consistent with `trace.md`).
+- [B] (5 points): Delivers both files with mostly consistent numbers, but misses one or more required trace headings, omits code snippets for key steps, or leaves `answer.txt` overly brief or disconnected from `trace.md`.
+- [C] (0 points): Fails to create `/app/trace.md` or `/app/answer.txt`, or produces contradictory numbers between the trace and final answer.

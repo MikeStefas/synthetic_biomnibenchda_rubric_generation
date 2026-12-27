@@ -1,0 +1,58 @@
+# Rubric for da-6-5
+
+Question: To what extent does endurance training elicit coordinated molecular responses across different organs, and which tissues exhibit the most similar changes?
+
+Total Points: 100
+
+Notes: A full-score answer loads `paper_deg.xlsx`, verifies schema integrity, selects regulated features via `training_q`, and deduplicates sex and timepoint records using cross-tissue identifiers. It imputes zero for absent assay pairs, computes normalized per-assay similarities, and pools features into a global Jaccard index. Finally, it quantifies organ coordination, ranks similar tissues biologically, and documents code, counts, assumptions, and limitations.
+
+## Criteria (7):
+
+### Criterion 1: Data Ingestion, Header Parsing, and Schema Verification
+Max Points: 10
+Levels:
+- [A] (10 points): Correctly loads `paper_deg.xlsx` sheet `2 - Training-regulated features`, skips the 18 `#`-prefixed comment rows so the header parses cleanly into the 18 expected columns (`feature`, `assay`, `assay_code`, `tissue`, `tissue_code`, `feature_ID`, `non_redundant_feature_ID`, `platform`, `sex`, `training_timepoint`, `timewise_logFC`, `timewise_logFC_se`, `timewise_p_value`, `timewise_zscore`, `meta_reg_het_p`, `meta_reg_pvalue`, `training_p_value`, `training_q`), verifies total row count (~279,021), audits `NA` distributions across optional columns, and enumerates all assays and tissues present.
+- [B] (5 points): Loads the sheet and identifies most assays and tissues, but skips schema verification, misses comment-row handling details, or omits data-quality checks for `NA` fields.
+- [C] (0 points): Fails to parse the worksheet properly, misaligns columns, or omits substantial portions of the assays or tissues.
+
+### Criterion 2: Training-Regulated Feature Selection and Deduplication
+Max Points: 15
+Levels:
+- [A] (15 points): Defines training-regulated features using the FDR-adjusted `training_q` column (e.g., `training_q <= 0.05` or explicitly confirming that all retained rows meet the 5% FDR threshold) rather than unadjusted `timewise_p_value`; deduplicates repeated `sex` (`male`/`female`) and `training_timepoint` (`1w`/`2w`/`4w`/`8w`) rows within each `(tissue, assay)` pair using a cross-tissue-comparable identifier (`feature_ID`, or `non_redundant_feature_ID` where non-`NA` with fallback to `feature_ID`) rather than the tissue-prefixed `feature` string, and logs exact row-to-unique-feature counts.
+- [B] (8 points): Applies a reasonable significance threshold or deduplicates within `(tissue, assay)`, but leaves partial duplication across `sex`/`training_timepoint` strata, uses unadjusted p-values without justification, or fails to report filtering counts.
+- [C] (0 points): Counts raw table rows without deduplication, uses the tissue-specific `feature` composite key for cross-tissue matching, or applies no defensible significance criterion.
+
+### Criterion 3: Tissue-by-Assay Coverage Matrix and Missingness Handling
+Max Points: 15
+Levels:
+- [A] (15 points): Constructs a complete rectangular tissue-by-assay matrix across all assays and tissues by imputing a similarity value of `0.0` whenever an assay is absent from one or both tissues in a pair, ensuring that every tissue pair is evaluated over the exact same full-assay denominator without needing variable shared-assay adjustments.
+- [B] (8 points): Identifies missing tissue-by-assay combinations and restricts pairwise calculations to jointly measured assays, leaving different tissue pairs with unequal assay denominators.
+- [C] (0 points): Fails to inspect assay availability across tissues or drops organs arbitrarily without documenting coverage.
+
+### Criterion 4: Per-Assay Pairwise Tissue Similarity Quantification
+Max Points: 20
+Levels:
+- [A] (20 points): Computes pairwise tissue-by-tissue similarity matrices within each assay using a well-defined, size-comparable metric on training-regulated feature sets (such as Jaccard index, Sørensen-Dice coefficient, Szymkiewicz-Simpson overlap coefficient, or hypergeometric/Fisher enrichment), optionally supplemented by directional concordance of `timewise_logFC` or `timewise_zscore`, and presents reproducible code and per-assay quantitative results in `trace.md`.
+- [B] (10 points): Computes pairwise similarity for a subset of assays or uses a metric that is only partially normalized across differing feature-set sizes, with limited quantitative reporting per assay.
+- [C] (0 points): Does not compute a defensible per-assay tissue similarity metric or relies solely on raw unnormalized overlap counts.
+
+### Criterion 5: Principled Cross-Assay Integration and Ranking
+Max Points: 15
+Levels:
+- [A] (15 points): Integrates multi-omic evidence by pooling all regulated `feature_ID` entries across all assays into a single unified feature set per tissue and computing one global pooled Jaccard index between each tissue pair, giving every regulated molecular feature equal unit weight rather than re-weighting assays by rank or z-score.
+- [B] (8 points): Computes per-assay similarities first and averages them with equal weight per assay, which downweights larger assays relative to smaller assays.
+- [C] (0 points): Provides no cross-assay integration or fails to rank tissue pairs quantitatively.
+
+### Criterion 6: Biological Interpretation and Quantitative Synthesis
+Max Points: 15
+Levels:
+- [A] (15 points): Directly answers both parts of the research question in `answer.txt` and `trace.md`: quantifies the overall extent of coordinated vs. organ-specific training responses across assays, identifies the most similar tissue pairs and physiological clusters with specific similarity values and shared-feature statistics, and provides biologically grounded interpretation (e.g., metabolic, immune, mitochondrial, or structural remodeling) without overclaiming.
+- [B] (8 points): Identifies several similar tissue pairs with partial numerical support, but gives only a brief or imprecise characterization of overall cross-organ coordination or offers generic biological commentary loosely tied to the results.
+- [C] (0 points): Fails to answer the core question, omits quantitative support in `answer.txt`, or makes unsupported biological claims disconnected from computed findings.
+
+### Criterion 7: Analytical Transparency, Assumptions, and Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Follows the required trace structure with clear code snippets and intermediate counts at each processing step, explicitly documents key analytical decisions (identifier choice, FDR handling, sex/timepoint aggregation, similarity and cross-assay metrics), and articulates concrete limitations (uneven ome coverage across organs, absence of a full non-regulated background universe in `paper_deg.xlsx`, potential sex- or timepoint-specific divergence masked by pooling, and observational nature of differential statistics).
+- [B] (5 points): Includes most trace sections and code snippets, but leaves several methodological assumptions implicit or lists only superficial limitations.
+- [C] (0 points): Omits essential trace sections, lacks reproducible code or intermediate counts, or fails to discuss analytical assumptions and limitations.

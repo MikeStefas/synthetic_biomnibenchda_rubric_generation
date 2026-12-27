@@ -1,0 +1,53 @@
+# Rubric for DA-20-4
+
+Question: Does dabrafenib show consistent or divergent transcriptional responses across the four primary cell types, particularly in KRAS signaling, epithelial–mesenchymal transition, and myogenesis?
+
+Total Points: 100
+
+Notes: The key to a full-score answer is demonstrating: (1) correct implementation of an appropriate differential expression pipeline with DMSO-volume-matched controls and method-appropriate effect estimation, (2) ranked GSEA using Hallmark gene sets through a valid implementation across all cell-type x concentration combinations, (3) accurate interpretation of NES values for KRAS signaling, EMT, and myogenesis pathways across four cell types, and (4) identification of melanocytes as displaying the clearest BRAF-inhibition signature with concurrent suppression of all three pathways at high doses. Answers that correctly identify that dabrafenib's transcriptional effects are divergent across cell types, with cell-type-specific KRAS suppression and a distinct melanocyte quiescent-phenotype signature, should receive full credit.
+
+Method-equivalence clarification (takes precedence over software-specific requirements and numerical NES examples below): Accept scientifically appropriate alternative differential expression methods and ranked GSEA implementations. Do not deduct points solely for not using DESeq2, apeglm, or clusterProfiler; assess experimental design, controls, statistical handling, and support for the conclusions. Numerical NES examples are reference values, not exact cross-method acceptance targets. Require the computed NES and statistical evidence for the chosen valid method, and evidence-based explanation of material discrepancies. This clarification does not waive condition coverage, the three target Hallmark pathways, biological interpretation, or the requirement for ranked GSEA.
+
+Criteria (6):
+
+  Criterion 1: Correct Scope and Framing (10 points)
+    Description: Evaluates whether the response correctly identifies the compound, cell types, target pathways, and research question framing.
+    Levels:
+      [A] (10 points): Identifies dabrafenib as the compound, names all four cell types (human aortic smooth muscle cells/AoSMCs, human skeletal muscle myoblasts/SkMMs, human dermal fibroblasts, human epithelial melanocytes), covers the three Hallmark pathways (KRAS_SIGNALING_UP, EPITHELIAL_MESENCHYMAL_TRANSITION, MYOGENESIS), and frames the question as comparing transcriptional responses across cell types for tissue-specific safety and efficacy assessment. Broader analyses receive the same credit when these three pathways are covered.
+      [B] (5 points): Identifies dabrafenib and at least three cell types but omits or misnames one or more target pathways, or frames the question too narrowly (e.g., only asks about one pathway).
+      [C] (0 points): Fails to identify dabrafenib as the compound, names fewer than three cell types, omits the target pathways entirely, or fundamentally misframes the research question.
+
+  Criterion 2: Differential Expression Pipeline (25 points)
+    Description: Evaluates correct implementation of differential expression analysis with appropriate preprocessing, controls, experimental design, and effect estimation.
+    Levels:
+      [A] (25 points): Uses appropriate preprocessing, including low-count gene filtering, normalization, and outlier assessment, and a statistically appropriate differential expression model for each of the 24 cell-type x concentration combinations (4 cell types x 6 concentrations: 9.5, 28.5, 95, 300, 900, 3000 nM) versus DMSO controls matched by percent_volume_dmso. Accounts for the experimental design and produces per-condition DE result tables containing log2FoldChange or an equivalent signed effect estimate, pvalue, and padj. DESeq2 with apeglm is a reference implementation; justified alternatives such as edgeR or limma-voom are acceptable. Assess preprocessing and effect estimation for the chosen method rather than requiring identical helper-function filters or apeglm shrinkage.
+      [B] (10 points): Performs differential expression analysis but inadequately handles preprocessing or the experimental design, uses pooled DMSO instead of volume-matched controls, or only analyzes a subset of the 24 conditions. Do not downgrade solely for using a justified alternative model, preprocessing procedure, or effect-estimation method instead of DESeq2/apeglm.
+      [C] (0 points): Does not perform differential expression analysis, uses a fundamentally incorrect method (e.g., t-tests on raw counts), or applies DE to the wrong compound.
+
+  Criterion 3: GSEA Implementation (15 points)
+    Description: Evaluates correct execution of ranked GSEA using a justified signed ranking statistic and Hallmark gene sets.
+    Levels:
+      [A] (15 points): Ranks genes using a justified signed statistic, such as shrunken log2FoldChange or a moderated t-statistic, and runs ranked GSEA with human MSigDB Hallmark gene sets for all cell-type x concentration combinations using clusterProfiler, fgsea, or an equivalent implementation. Handles missing ranking values and gene identifiers before ranking, and extracts NES and adjusted p-values for the three target pathways (HALLMARK_KRAS_SIGNALING_UP, HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION, HALLMARK_MYOGENESIS).
+      [B] (8 points): Runs GSEA but uses an inappropriate ranking metric (e.g., unsigned p-values or unsigned fold change), uses the wrong gene set collection (e.g., GO instead of Hallmark), or only analyzes a subset of conditions. Do not downgrade solely for a justified signed ranking statistic or equivalent GSEA implementation.
+      [C] (0 points): Does not perform GSEA, substitutes a fundamentally different method (e.g., simple overlap-based ORA without ranking), or applies enrichment to wrong gene sets.
+
+  Criterion 4: KRAS Signaling Interpretation (20 points)
+    Description: Evaluates whether the response correctly identifies that KRAS signaling suppression is cell-type-specific and not uniformly shared.
+    Levels:
+      [A] (20 points): Correctly identifies that KRAS signaling (HALLMARK_KRAS_SIGNALING_UP) suppression is NOT shared across all cell types: melanocytes show negative NES at high doses (approximately -1.51 at 900 nM and -1.99 at 3000 nM), AoSMCs show suppression only at the highest dose (approximately -1.66 at 3000 nM), while fibroblasts (NES consistently positive, approximately 1.08-2.18) and myoblasts (NES consistently positive, approximately 1.75-2.27) show paradoxical KRAS activation rather than suppression.
+      [B] (10 points): Correctly states that KRAS suppression is not uniform across cell types but provides incomplete characterization (e.g., identifies melanocyte suppression but omits fibroblast/myoblast paradoxical activation, or does not note the dose threshold in AoSMCs).
+      [C] (0 points): Claims KRAS suppression is shared across all cell types, reports NES directions opposite to the data, or does not interpret KRAS signaling results.
+
+  Criterion 5: EMT Pathway Interpretation (20 points)
+    Description: Evaluates whether the response correctly characterizes the broader but dose-dependent EMT suppression pattern.
+    Levels:
+      [A] (20 points): Correctly identifies that EMT suppression (HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION) is broader than KRAS suppression but still dose-dependent: fibroblasts and melanocytes show more consistent negative NES at moderate-to-high doses (fibroblasts negative from 95-3000 nM, melanocytes negative from 300-3000 nM), AoSMCs show EMT suppression at higher doses (300-3000 nM), and myoblasts show predominantly positive or mixed NES (positive at 28.5-900 nM, weakly negative at 9.5 and 3000 nM).
+      [B] (10 points): Identifies dose-dependent EMT pattern but mischaracterizes one or more cell types, or correctly identifies the trend for two cell types but omits the others.
+      [C] (0 points): Claims EMT suppression is uniform across all cell types and doses, reports wrong NES directions, or does not interpret EMT results.
+
+  Criterion 6: Melanocyte BRAF-Inhibition Signature (10 points)
+    Description: Evaluates whether the response identifies melanocytes as showing the clearest BRAF-inhibition transcriptional signature and provides mechanistic rationale.
+    Levels:
+      [A] (10 points): Identifies melanocytes as displaying the clearest BRAF-inhibition signature, evidenced by concurrent negative NES for all three pathways at high doses (at 3000 nM: KRAS approximately -1.99, EMT approximately -1.91, myogenesis approximately -1.83; at 900 nM: KRAS approximately -1.51, EMT approximately -1.95, myogenesis approximately -1.42), and connects this to dabrafenib's mechanism as a BRAF kinase inhibitor targeting the MAPK/ERK pathway, explaining that melanocytes depend on BRAF/MAPK signaling for proliferation so inhibition produces a quiescent phenotype with coordinated pathway suppression.
+      [B] (5 points): Identifies melanocytes as showing a distinct response but fails to connect all three pathways concurrently, does not cite specific NES values, or does not link the signature to BRAF kinase inhibition mechanism.
+      [C] (0 points): Does not identify the melanocyte-specific signature, attributes the clearest BRAF signature to a different cell type, or provides no mechanistic interpretation.

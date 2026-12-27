@@ -1,0 +1,65 @@
+# Rubric for da-19-3
+
+Question: To map RUNX1 genomic targets that mediate AI-10-49 therapeutic effects, how does RUNX1 chromatin occupancy change upon CBFβ-SMMHC inhibition?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow verifying metadata, narrowPeak, and GTF inputs to quantify RUNX1 peak burden and enrichment under CBFβ-SMMHC inhibition. It builds a symmetric consensus catalog partitioning gained, lost, and unchanged loci, applies hierarchical feature annotation and uniform chi-square testing, links local targets or H3K27ac context to AML mechanism, and documents single-replicate caveats in reproducible outputs.
+
+## Criteria (8):
+
+### Criterion 1: Experimental Metadata Verification and Input File Resolution
+Max Points: 10
+Levels:
+- [A] (10 points): Parses `processed_data/chipseq/peaks/chipseq_peak_calls.tsv`, correctly filters on `target_protein == 'RUNX1'` and `treatment_group` values `'Vehicle'` and `'AI1049'`, resolves the RUNX1 peak files `GSM2715535_vs_input_peaks.narrowPeak` (control) and `GSM2715536_vs_input_peaks.narrowPeak` (inhibitor-treated) while excluding `GSM2715537`/`GSM2715538`, and verifies schema integrity of both the 10-column MACS2 narrowPeak files and `data/genes.gtf`.
+- [B] (5 points): Loads `GSM2715535_vs_input_peaks.narrowPeak` and `GSM2715536_vs_input_peaks.narrowPeak` along with `data/genes.gtf`, but skips programmatic filtering on `target_protein` and `treatment_group`, or omits narrowPeak schema checks.
+- [C] (0 points): Loads `GSM2715537`/`GSM2715538` instead of `GSM2715535`/`GSM2715536`, swaps control and treated labels, or fails to resolve the local input files.
+
+### Criterion 2: Global RUNX1 Peak Burden and Signal Profile Comparison
+Max Points: 12
+Levels:
+- [A] (12 points): Accurately quantifies raw condition-level RUNX1 peak totals (`DMSO` `GSM2715537` ≈ 1,329 peaks vs. `AI-10-49` `GSM2715538` ≈ 9,169 peaks, an ~6.9-fold increase) and inspects quantitative peak attributes present in the narrowPeak files (such as peak width, `signalValue` fold-enrichment, or `-log10(qValue)` distributions) to verify that the expanded AI-10-49 peak set reflects robust enrichment rather than solely marginal low-confidence calls.
+- [B] (6 points): Reports accurate raw peak counts for `DMSO` and `AI-10-49` and notes the ~6.9-fold increase, but omits any inspection of peak quality, width, or enrichment-score distributions across conditions.
+- [C] (0 points): Fails to report condition-level peak totals or reports raw counts incompatible with the local RUNX1 narrowPeak files.
+
+### Criterion 3: Consensus Interval Construction and Differential Categorization
+Max Points: 18
+Levels:
+- [A] (18 points): Builds a symmetric consensus RUNX1 peak catalog from `DMSO` and `AI-10-49` narrowPeak intervals (e.g., via `bedtools merge` on labeled union intervals, `GenomicRanges`, `pyranges`, or a custom interval-sweep algorithm) that avoids asymmetric one-to-many overlap double-counting. Partitions all consensus loci into mutually exclusive gained (`AI-10-49` only), lost (`DMSO` only), and unchanged (both conditions) sets, yielding accurate, internally consistent local counts (gained ≈ 7,950, lost ≈ 97, unchanged ≈ 1,219; total ≈ 9,266, with minor tolerance only for explicitly documented merging or filtering choices).
+- [B] (9 points): Produces gained, lost, and unchanged RUNX1 peak sets with the correct direction of change, but uses an asymmetric pairwise intersection approach leading to minor count inconsistencies, omits one category count, or does not verify that the three mutually exclusive categories sum to the consensus total.
+- [C] (0 points): Applies no sound interval-comparison procedure, produces logically contradictory set definitions, or reports consensus counts incompatible with the local data.
+
+### Criterion 4: Reference Transcriptome Processing and Peak-to-Feature Mapping
+Max Points: 15
+Levels:
+- [A] (15 points): Parses `data/genes.gtf` (hg19/GRCh37) programmatically to derive strand-aware TSS coordinates, exonic intervals, and gene bodies (documenting gene/transcript handling), and assigns consensus RUNX1 loci (at minimum gained and unchanged clusters) to four mutually exclusive genomic feature classes—promoter (e.g., ±2 kb around TSS or a well-justified comparable window), exon, intron, and intergenic—using an explicit priority rule (promoter > exon > intron > intergenic) with zero double-counting.
+- [B] (7 points): Maps peaks to `data/genes.gtf` features but omits one of the four classes, neglects strand orientation for TSS calculation, allows multi-class double-counting without precedence, or annotates only gained peaks without annotating unchanged peaks.
+- [C] (0 points): Fails to perform GTF-based genomic feature annotation or reports fabricated or methodologically broken feature counts.
+
+### Criterion 5: Formal Enrichment Testing of Gained vs. Unchanged Genomic Distributions
+Max Points: 15
+Levels:
+- [A] (15 points): Evaluates genomic feature enrichment of gained RUNX1 clusters by applying a one-sample chi-square goodness-of-fit test against a uniform 25% expected proportion across the four feature classes (promoter, exon, intron, intergenic) and confirming that intronic and intergenic regions are the most significantly enriched classes because they contain the largest raw fractions of gained peaks. Reports raw proportions and goodness-of-fit p-values for all four classes.
+- [B] (7 points): Reports raw genomic feature proportions for gained peaks and highlights intronic and intergenic predominance, but omits the one-sample goodness-of-fit p-value against the uniform 25% expectation or tests against unchanged peaks instead of the uniform baseline.
+- [C] (0 points): Performs no goodness-of-fit test on gained peak feature proportions, or concludes that promoters rather than intronic/intergenic regions represent the dominant enriched category.
+
+### Criterion 6: Target-Gene and Chromatin-Context Exploration
+Max Points: 10
+Levels:
+- [A] (10 points): Extends the peak-level analysis to concrete genomic targets or chromatin context using strictly the provided local files—for example, mapping gained promoter RUNX1 peaks to specific target genes from `data/genes.gtf` (highlighting representative top-ranked or leukemia-relevant targets) OR quantifying co-occupancy of gained/unchanged RUNX1 peaks with the provided H3K27ac narrowPeak profiles (`GSM2715535` `DMSO` and `GSM2715536` `AI-10-49`) to assess active regulatory context—supported by reproducible code and exact counts.
+- [B] (5 points): Briefly mentions candidate target genes or chromatin-state context (such as H3K27ac or MYC) qualitatively, or provides only partial unquantified overlap/gene-mapping summaries without full supporting code or counts.
+- [C] (0 points): Omits any connection from RUNX1 peaks to concrete genomic targets or local chromatin context, or imports target-gene lists from external literature rather than local data.
+
+### Criterion 7: Mechanistic Synthesis in inv(16) AML Biology
+Max Points: 10
+Levels:
+- [A] (10 points): Connects the dominant gain of RUNX1 binding (~7,950 gained vs. ~97 lost) and selective promoter enrichment to the mechanism of AI-10-49 in ME-1 inv(16) AML cells: inhibiting CBFβ-SMMHC releases RUNX1 from fusion-protein sequestration/deregulation, enabling widespread de novo promoter-proximal chromatin engagement that drives transcriptional reprogramming and apoptosis. All biological claims align accurately with the local quantitative findings.
+- [B] (5 points): Presents a generally accurate biological summary of CBFβ-SMMHC inhibition and RUNX1 function, but gives a generic interpretation that is only loosely tied to the specific gain-vs-loss magnitude or promoter-enrichment statistics.
+- [C] (0 points): Omits biological interpretation or states mechanistic conclusions that contradict the computed occupancy and enrichment results.
+
+### Criterion 8: Reproducible Reporting, Analytical Caveats, and Output Structure
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers complete `/app/trace.md` (with all seven required sections: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations, showing code snippets and intermediate counts at each step) and a clear `/app/answer.txt`. Explicitly discusses key experimental and methodological caveats: single-replicate ChIP-seq per condition (`n = 1`, precluding replicate-based differential binding inference), unavailability of BAM/bigWig files for read-depth normalization, sensitivity of binary peak comparisons to MACS2 thresholds, and the need for expression data to confirm downstream transcriptional effects.
+- [B] (5 points): Produces both output files with mostly reproducible steps, but omits one or two required `trace.md` sections, leaves out intermediate filtering counts, or gives only superficial limitations without addressing the `n = 1` design or lack of read-level signal normalization.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, lacks reproducible code, or relies on external paper results in violation of task instructions.

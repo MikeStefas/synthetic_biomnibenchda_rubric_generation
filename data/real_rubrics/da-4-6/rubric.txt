@@ -1,0 +1,73 @@
+Total Points: 100
+
+Notes: A full-score answer must reproduce the requested survival stratification and comparisons using the provided paper-derived data tables. This includes correctly extracting RFS time/event and MPR status, converting and using the Texp.in.Tex.relevant*10 metric to stratify non-MPR patients by the within-non-MPR median into high/low subgroups, generating Kaplan–Meier curves for the three groups, performing an overall multi-group log-rank test plus key pairwise comparisons, estimating hazard ratios with 95% confidence intervals via a Cox proportional hazards model, quantifying the percentage of non-MPR patients with MPR-like outcomes, and providing a scientifically grounded interpretation with clear assumptions, uncertainty, limitations, and actionable clinical implications.
+
+Criteria (7):
+
+Criterion 1: Loading and Validating the Supplied Patient Table
+Description: Evaluate construction of analysis-ready patient records from mmc5.csv.
+Max Points: 10
+Levels:
+[A] (10 points): Loads mmc5.csv directly; verifies SampleID uniqueness, cohort size, pathological response, RFS time/event and Texp fields; checks coding, missingness and exclusions; retains one appropriate record per patient. No additional table or merge is required when these fields are present.
+[B] (5 points): Uses the supplied table but key-field verification, patient uniqueness or preprocessing documentation is incomplete or has a localized error.
+[C] (0 points): Fails to load the supplied data, uses unrelated data, or produces invalid patient-level records.
+
+Criterion 2: Cohort Definition and Endpoint Handling
+    Description: Evaluates correct definition of analysis cohort and correct handling of the RFS endpoint including time and censoring.
+    Max Points: 10
+    Levels:
+      [A] (10 points): Correctly defines the cohort and endpoint by: (1) using `RFS_months_new` as time, (2) using `RFS_status_new` as event indicator with explicit interpretation of event versus censoring, and (3) filtering out rows with missing time or event while reporting exclusions.
+
+      [B] (5 points): Partially correct but: (1) misinterprets censoring or event coding, (2) fails to filter missing values consistently, OR (3) omits reporting of exclusions.
+
+      [C] (0 points): Uses the wrong endpoint variables or produces invalid survival inputs such as missing time or event.
+
+Criterion 3: Texp Metric Processing and Median Stratification
+    Description: Evaluates correct processing of the Texp metric and correct median-based stratification of non-MPR patients.
+    Max Points: 15
+    Levels:
+      [A] (15 points): Correctly stratifies non-MPR patients by: (1) extracting `Texp.in.Tex.relevant*10` and converting to a fraction by dividing by 10 or clearly stating the scale used, (2) computing the median within the non-MPR cohort only, and (3) assigning high-Texp and low-Texp non-MPR groups based on the median with explicit tie-handling and reporting of missing Texp exclusions.
+
+      [B] (7 points): Performs stratification but: (1) uses an incorrect median computed on all patients rather than non-MPR only, (2) uses an incorrect thresholding rule such as quartiles without request, OR (3) ignores missing Texp handling.
+
+      [C] (0 points): Does not stratify non-MPR by the median Texp metric or uses an unrelated metric.
+
+Criterion 4: Kaplan–Meier Estimation and Log-rank Testing
+    Description: Evaluates correct Kaplan–Meier estimation for the three groups and correct implementation and reporting of log-rank tests for group comparisons.
+    Max Points: 22
+    Levels:
+      [A] (22 points): Correctly produces Kaplan–Meier estimates for MPR, high-Texp non-MPR, and low-Texp non-MPR with reporting of group sizes, events, and interpretable summary quantities (median RFS or fixed-time RFS); performs an overall 3-group log-rank test plus key pairwise log-rank comparisons (high vs MPR, low vs MPR, high vs low); reports test statistics and p-values with correct interpretation.
+
+      [B] (11 points): KM estimation and/or log-rank testing partially correct but: (1) omits one required group or comparison, (2) lacks quantitative survival summaries, OR (3) reports p-values without clear interpretation.
+
+      [C] (0 points): Does not produce Kaplan–Meier estimates or valid log-rank testing, or uses incorrect methods.
+
+Criterion 5: Cox Model and Hazard Ratios with 95% CI
+    Description: Evaluates correct estimation of hazard ratios with 95% confidence intervals for the requested group comparisons.
+    Max Points: 23
+    Levels:
+      [A] (23 points): Correctly estimates HRs by: (1) fitting a Cox proportional hazards model with MPR as reference, (2) reporting HRs with 95% CIs and p-values for high-Texp non-MPR versus MPR and low-Texp non-MPR versus MPR, and (3) providing the within-non-MPR high versus low HR either via releveling or a valid contrast.
+
+      [B] (11 points): Fits a Cox model but: (1) fails to report 95% CIs, (2) uses an incorrect reference group, OR (3) omits the within-non-MPR high versus low comparison.
+
+      [C] (0 points): No Cox or HR analysis or HRs are computed or reported incorrectly.
+
+Criterion 6: Quantification of MPR-like Non-MPR Proportion
+    Description: Evaluates correct calculation of the proportion of non-MPR patients with high Texp and explicit criteria for comparable to MPR outcomes.
+    Max Points: 10
+    Levels:
+      [A] (10 points): Correctly quantifies the proportion by: (1) reporting counts of non-MPR patients overall and classifiable and the high-Texp subset, (2) calculating the percentage high-Texp among non-MPR with a clear denominator choice and handling of missing Texp, and (3) defining and applying a reproducible comparable to MPR criterion such as log-rank p greater than 0.05 and HR CI includes 1 to justify the claim.
+
+      [B] (5 points): Reports a proportion but: (1) uses an unclear or incorrect denominator, (2) lacks a clear comparability criterion, OR (3) omits missingness considerations.
+
+      [C] (0 points): Does not quantify the proportion or provides an unsupported claim about comparability.
+
+Criterion 7: Interpretation, Assumptions, Limitations, and Clinical Implications
+    Description: Evaluates the scientific interpretation, uncertainty handling, and actionable clinical conclusions drawn from the survival analysis.
+    Max Points: 10
+    Levels:
+      [A] (10 points): Provides a high-quality interpretation by: (1) explaining what the survival differences imply biologically or clinically for non-MPR heterogeneity, (2) stating key assumptions and uncertainty drivers such as small event counts, median split, unadjusted confounding, or missing data, and (3) proposing actionable clinical management implications such as risk-adapted surveillance or adjuvant strategies consistent with the results.
+
+      [B] (5 points): Interpretation is present but: (1) is generic or not tied to computed results, (2) lacks assumptions or limitations, OR (3) lacks actionable clinical implications.
+
+      [C] (0 points): No meaningful interpretation or conclusions are scientifically inconsistent with the analysis.

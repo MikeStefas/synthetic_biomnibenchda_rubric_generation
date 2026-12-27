@@ -1,0 +1,58 @@
+# Rubric for da-5-1
+
+Question: To prioritize druggable targets for pancreatic cancer (PDAC), which proteins are promising as drug targets by considering both significant overexpression in tumors compared to normal tissue AND dependency in cancer cell lines based on CRISPR knockout screens?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a reproducible computational workflow that inspects `mmc2.xlsx` and `mmc3.xlsx`, reconciles identifiers and tiers across the proteomics and drug tables, and filters PDAC candidates showing both tumor overexpression and CRISPR dependency. It combines pan-essentiality selectivity, druggability tiers, cross-cancer recurrence, and drug mappings into a ranked shortlist with mechanistic rationale, while examining methodological limitations and ensuring consistent `trace.md` and `answer.txt` deliverables.
+
+## Criteria (7):
+
+### Criterion 1: Workbook Inspection and Multi-Table Data Preparation
+Max Points: 15
+Levels:
+- [A] (15 points): Inspects `mmc2.xlsx` and `mmc3.xlsx` (including their `Information` sheets to confirm column definitions), accurately loading `Table S3A` (5,262 genes, 19 columns), `Table S2A` (2,863 genes, 5 populated columns), and `Table S2B` (4,052 drug-target mappings), plus optionally `Table S2C`/`Table S2D` or `Table S3B`-`Table S3D`. Performs data-hygiene checks (handling trailing blank Excel columns, checking `Ensembl Gene ID` uniqueness and join cardinality, reconciling `Table S3A` `Tier`/`Tier1`-`Tier5` with `Table S2A` `Assigned Tier` `T1`-`T5` and `Table S2B` `Target Gene ID`) and documents code and dimensions in `trace.md`.
+- [B] (9 points): Loads `Table S3A` and `Table S2A` (or `Table S2B`) and merges them on `Ensembl Gene ID`, but omits workbook metadata inspection, duplicate/cardinality checks, or explicit reconciliation of tier naming conventions.
+- [C] (0 points): Uses wrong sheets or merge keys, misreads table structure, or fails to show how the workbooks were loaded and prepared.
+
+### Criterion 2: Dual-Evidence Identification and Selectivity Filtering
+Max Points: 20
+Levels:
+- [A] (20 points): Extracts PDAC dual-evidence candidates using `PDAC == 1` in `Table S3A` (simultaneous significant tumor-versus-normal protein overexpression at adj. p <= 0.01 and CRISPR knockout dependency) and quantifies the attrition funnel at each step in `trace.md` with supporting code. Incorporates `EssentialGenes` (`0` vs `1`) to distinguish cancer-selective dependencies from DepMap pan-cancer essential genes, reporting exact counts and proportions and clearly justifying how pan-essentiality is handled to protect the therapeutic window.
+- [B] (12 points): Correctly applies `PDAC == 1` and evaluates `EssentialGenes`, but omits some intermediate funnel counts, lacks clear proportions, or gives an incomplete justification for therapeutic-window filtering.
+- [C] (0 points): Does not use `PDAC == 1` for dual-evidence filtering, misinterprets `EssentialGenes`, or fails to separate cancer-selective targets from pan-essential genes.
+
+### Criterion 3: Druggability Tier Classification and Modality Mapping
+Max Points: 15
+Levels:
+- [A] (15 points): Classifies PDAC dual-evidence targets across druggability tiers (`T1`-`T5` / `Tier1`-`Tier5`) and reports the full tier distribution alongside protein family (`Pharos Protein Family` / `Family`) or modality annotations (`Table S2C` DGIdb categories, `Table S2D` surfaceome labels). Maps high-tier candidates (`T1`-`T3`) to concrete compounds in `Table S2B` (`Drug Name`, `Approved`, `Cancer Indication`, `Database`), distinguishing immediate oncology or non-oncology repurposing candidates from earlier-stage discovery targets.
+- [B] (9 points): Reports the tier distribution and explains tier levels accurately, but provides only partial mapping to drugs in `Table S2B` or omits protein-family and modality context.
+- [C] (0 points): Omits druggability tier classification, fundamentally misinterprets tier ordering, or fails to distinguish clinically tractable targets from untiered genes.
+
+### Criterion 4: Quantitative Target Prioritization Framework
+Max Points: 20
+Levels:
+- [A] (20 points): Synthesizes druggability tier, `EssentialGenes == 0`, `CancerTypeCount` (cross-cancer recurrence across the 8 CPTAC cohorts, or an explicit comparison of pan-cancer versus PDAC-enriched hits), and drug-availability evidence into a structured, reproducible prioritization framework. Delivers a concrete ranked shortlist of promising PDAC protein targets (naming gene symbols along with tier, essentiality status, `CancerTypeCount`, and linked drugs where available), and if referencing `Table S3B`-`Table S3D`, accurately treats them as supplemental mutation/CNV cis-driver evidence rather than tumor-versus-normal overexpression.
+- [B] (12 points): Presents a reasonable shortlisted set of PDAC targets meeting the core criteria, but uses an ad hoc ranking approach, omits key supporting metrics, or includes minor classification errors.
+- [C] (0 points): Fails to produce a specific ranked list of PDAC protein targets, includes numerous targets that violate the filtering rules, or conflates mutation/CNV tables with primary tumor-versus-normal screening.
+
+### Criterion 5: Mechanistic and Translational PDAC Rationale
+Max Points: 15
+Levels:
+- [A] (15 points): Provides grounded biological explanations linking prioritized proteins to core PDAC hallmarks (such as KRAS-driven MAPK/RTK signaling, nucleotide and metabolic dependencies, inflammatory/NF-kB pathways, or membrane/surfaceome accessibility for biologics and antibody-drug conjugates). Evaluates translational feasibility, including drug-repurposing paths (`Approved == "Yes"` in `Table S2B`, oncology versus non-oncology indications) and target-class tractability.
+- [B] (9 points): Discusses biological pathways for most shortlisted targets, but provides limited PDAC-specific translational or repurposing analysis.
+- [C] (0 points): Provides no mechanistic rationale or makes inaccurate biological or pharmacological claims.
+
+### Criterion 6: Methodological Assumptions and Critical Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Explicitly enumerates key analytical choices (such as tier thresholds, handling of pan-essential genes, and ranking criteria) with clear justifications. Thoroughly examines limitations of integrating CPTAC proteomics with CRISPR screens (binary `PDAC` indicator omitting continuous fold-change and dependency magnitudes, 2D cell-line versus in vivo PDAC tumor-microenvironment differences, genetic knockout versus pharmacological inhibition discordance, and potential exclusion of useful targets under strict pan-essentiality filtering) and outlines concrete follow-up studies.
+- [B] (6 points): Lists some assumptions and limitations, but coverage is high-level or omits concrete experimental follow-up steps.
+- [C] (0 points): Does not address analytical assumptions or limitations.
+
+### Criterion 7: Trace Structure, Code Transparency, and Final Answer Synthesis
+Max Points: 5
+Levels:
+- [A] (5 points): Produces both `/app/trace.md` (with all seven required headings: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations, including runnable code snippets and quantitative intermediate results) and `/app/answer.txt` (clear, self-contained plain-text recommendation). Maintains full numerical and gene-level agreement between `trace.md` and `answer.txt`, solving solely from the provided data and domain knowledge.
+- [B] (3 points): Produces both deliverables with mostly consistent findings, but omits one or two required trace sections or leaves minor discrepancies between `trace.md` and `answer.txt`.
+- [C] (0 points): Missing `/app/trace.md` or `/app/answer.txt`, omits core trace sections, or contains major contradictions between code results and final recommendations.

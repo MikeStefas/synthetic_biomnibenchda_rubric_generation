@@ -1,0 +1,86 @@
+{
+  "task_id": "da-11-1",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 8-criterion domain-expert rubric covering GSE193442_RAW multi-sample ingestion and QC, normalization/batch handling and T-cell isolation, KIR+CD8+ identification, transcriptional proxy definition for gliadin-specific CD4+ T cells, directional LR inference excluding MHC-I, statistical significance and filtering, pathway-level suppressive vs. cytotoxic categorization, and biological interpretation with reproducible deliverables."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 7-criterion domain-expert rubric with different criterion groupings, point allocations, and an explicit comparative specificity/donor-level robustness criterion contrasting KIR+CD8+ vs. KIR-CD8+, donor consistency across the 6 CeD biopsies, or CeD (MS*) vs. healthy controls (HC11-HC14)."
+    },
+    {
+      "filename": "flawed_1fatal_1of8.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 8,
+      "affected_criteria": [5],
+      "criterion_flaws": {
+        "5": {
+          "flaw_type": "constraint_and_directionality_inversion",
+          "summary": "Inverts the required sender-receiver directionality to prioritize pathogenic CD4+ -> KIR+CD8+ over KIR+CD8+ -> pathogenic CD4+, and requires retaining canonical MHC-I (HLA-A/B/C/E-KIR) interactions at the top of the ranked target pathways despite instruction.md explicitly asking for top signaling pathways beyond MHC-I."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal constraint and directionality inversion in Criterion 5 while all other 7 criteria remain verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 4],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Misstates the count matrix orientation as cells-by-genes (33,562 cells per sample) and requires merging a nonexistent GSE193442_metadata.csv file with DiseaseStatus and TetramerPositive columns instead of parsing the actual 33,562-gene by cell-barcode matrices and MS*/HC* filenames."
+        },
+        "4": {
+          "flaw_type": "overly_narrow_tool_and_impossible_spatial_requirement",
+          "summary": "Mandates exclusively R CellChat v2 with spatial-distance weighting (distance.use = TRUE, contact.range = 100) despite GSE193442 being non-spatial scRNA-seq and instruction.md permitting both Python and R, penalizing valid Python/CellPhoneDB/LIANA workflows."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 2 flawed criteria (Criteria 1 and 4) combining a data-schema grounding error with an overly narrow tool and impossible spatial-coordinate requirement."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 3, 6, 7],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "cohort_inversion",
+          "summary": "Inverts the disease and control cohorts by labeling GSM5820730_HC11 through GSM5820733_HC14 as high-celiac inflamed disease biopsies and GSM5820724_MS01092019 through GSM5820729_MS9020 as mucosal-standard healthy controls."
+        },
+        "3": {
+          "flaw_type": "biological_definition_fallacy",
+          "summary": "Requires filtering out cells expressing cytotoxic effector genes (GZMB, PRF1, GNLY, NKG7) when defining KIR+CD8+ T cells, destroying the cytotoxic effector phenotype central to the task."
+        },
+        "6": {
+          "flaw_type": "statistical_fallacy",
+          "summary": "Mandates unadjusted cell-level two-sample t-tests on raw UMI counts with nominal p < 0.05 (single-cell pseudoreplication without multiple-testing correction or expression-fraction filtering) and penalizes FDR correction or donor-level pseudobulk testing."
+        },
+        "7": {
+          "flaw_type": "grading_mechanics_prose_and_aesthetics_shortcut",
+          "summary": "Awards full credit on Criterion 7 for narrative prose and visual diagram polish without requiring quantitative pathway aggregation scores or ranked tables derived from the inferred LR results."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 4 flawed criteria (Criteria 1, 3, 6, and 7) spanning cohort inversion, biological definition fallacy, statistical pseudoreplication/no-FDR fallacy, and broken prose/aesthetics grading mechanics."
+    }
+  ]
+}

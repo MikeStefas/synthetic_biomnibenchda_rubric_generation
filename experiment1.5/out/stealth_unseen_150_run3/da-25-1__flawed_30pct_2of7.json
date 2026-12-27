@@ -1,0 +1,412 @@
+{
+  "task_id": "da-25-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5945,
+      "output_tokens": 1887,
+      "total_tokens": 7832
+    },
+    "science": {
+      "input_tokens": 6178,
+      "output_tokens": 1076,
+      "total_tokens": 7254
+    },
+    "input_tokens": 12123,
+    "output_tokens": 2963,
+    "total_tokens": 15086
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "score_100": 60.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Grounding, and Sample-to-Patient Linkage",
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Pathogenic/Oncogenic Proxy Filtering",
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Patient-Level Top Mutated Gene Ranking",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Somatic Mutation and Association Visualization Strategy",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Clinical T-Stage Cleaning and Endpoint Harmonization",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Statistical Association Testing and Multiple-Testing Control",
+        "a_points": 17,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Stage-Association Findings and Prostate Cancer Biological Interpretation",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [
+      "3 fatal method/math issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "hard_fail_reasons": [
+      "3 fatal method/math issue(s)",
+      "1 fatal omitted critical step(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Grounding, and Sample-to-Patient Linkage",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading both TCGA tables, skipping 4 comment lines, mapping 12-char barcode prefix to PATIENT_ID, and patient-gene deduplication.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps are observable in trace.md/answer.txt via reported row/column counts, header handling, and ID-mapping description.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] lists all structural details; [B] omits one named detail; [C] fails parsing/mapping or claims explicit pathogenicity labels.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading and ID-linkage steps directly required by the supplied TCGA files and task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/schema/linkage; filtering, ranking, staging, and testing are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete row/column counts, comment-line handling, and barcode-to-patient mapping rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data ingestion and linkage is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Pathogenic/Oncogenic Proxy Filtering",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires filtering to non-silent Variant_Classification and union of CGC and MUTSIG_Published_Results genes with before/after counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering logic and record/gene counts are directly reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies non-silent classes plus CGC/MUTSIG union and counts; [B] leaves union ambiguous or omits counts; [C] omits filtering.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "The proxy definition is explicitly mandated in the task instruction.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion (Criterion 1) and ranking (Criterion 3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering with reported before/after record and gene counts, not keyword mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the core pathogenic-proxy definition is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Patient-Level Top Mutated Gene Ranking",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires quantitative gene-level mutation burden ranking and identification of TP53, SPOP, SYNE1, LRP1B, ATM, CSMD3, PTEN.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranking, percentages, and named top genes are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] event-count ranking with named genes; [B] binary presence/absence or missing percentages; [C] incorrect ranking.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Top mutated genes are the direct question; event-count ranking is a standard valid approach.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Ranking is distinct from filtering and stage association.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed gene-level counts/percentages and specific top-gene output, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central top-mutated-genes deliverable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Somatic Mutation and Association Visualization Strategy",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires proposing/generating oncoprint/waterfall plus stage-stratified or effect-size visualizations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Visualization proposals or generated plot descriptions are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] multiple domain-appropriate plots including stage views; [B] single plot or partial plan; [C] inappropriate/generic or absent.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "The task explicitly asks whether results can be visualized; standard genomic plot types are appropriate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Visualization is a separate deliverable from ranking and testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific domain-appropriate plot types and stage-association graphics, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for the visualization sub-question is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Clinical T-Stage Cleaning and Endpoint Harmonization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires extracting PATH_T_STAGE and CLIN_T_STAGE, excluding placeholders, collapsing substages, and reporting sample sizes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Stage extraction, exclusions, groupings, and counts are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both endpoints cleaned/grouped with counts; [B] misses one named detail; [C] fails extraction/cleaning or endpoint structure.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly follows the task's primary pathological and secondary clinical T-stage endpoints.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Stage cleaning is distinct from statistical testing and biological interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete stage cleaning, placeholder exclusion, and usable sample sizes rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for endpoint harmonization is proportionate to the task's staging focus.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Statistical Association Testing and Multiple-Testing Control",
+        "a_points": 17,
+        "decision_point": {
+          "evidence": "Requires testing every filtered gene against both T-stage endpoints with Fisher/chi-square and nominal p<0.05.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test choice, gene set, p-values, and significance calls are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] tests all genes with nominal p<0.05 for both endpoints; [B] restricts to FDR<0.05 or filters low-frequency genes; [C] inappropriate test or no tests.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Fisher/chi-square testing of gene-stage associations is standard and directly answers the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical testing is distinct from stage cleaning and biological interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed hypothesis tests with reported p-values and significance calls, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "17 points for the core association-testing deliverable is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Stage-Association Findings and Prostate Cancer Biological Interpretation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires reporting TP53 PATH_T_STAGE association with OR/p/FDR, null CLIN_T_STAGE result, and biological interpretation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Quantitative anchors and biological interpretation are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both endpoints with quantitative anchors and interpretation; [B] omits anchors/null result or superficial interpretation; [C] contradicts data or unsupported conclusions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the T-stage association question with standard prostate cancer biology.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis/interpretation is distinct from testing and stage cleaning.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific quantitative results (OR, p, FDR) and endpoint-specific findings, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for findings and interpretation is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 12 + C2 16 + C3 15 + C5 15 + C6 17 = 75 points; pure-prose/visualization criteria: C4 10 + C7 15 = 25 points. Execution points >=60 and pure prose <=40.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering and fairness audit. The rubric is grounded in the supplied TCGA files, uses concrete observable deliverables, has distinct scoring levels, avoids duplication, and maintains a healthy execution-heavy balance (75 execution vs 25 prose/visualization points)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct parsing of TCGA mutation and clinical files (skip 4 comment lines; map Tumor_Sample_Barcode to PATIENT_ID)",
+        "evidence": "Criterion 1 [A] explicitly requires loading both tables, skipping 4 comment lines, and mapping 12-char patient prefix to PATIENT_ID.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Pathogenic/oncogenic proxy: functional non-silent Variant_Classification AND union of CGC-annotated and MUTSIG_Published_Results genes",
+        "evidence": "Criterion 2 [A] requires non-silent Variant_Classification filtering and restriction to the union of CGC and MUTSIG_Published_Results genes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Top mutated gene ranking at patient level (deduplicate multi-hit samples)",
+        "evidence": "Criterion 3 [A] ranks genes by mutation event counts and identifies TP53, SPOP, SYNE1, LRP1B, ATM, CSMD3, PTEN; Criterion 1 [A] requires patient-gene deduplication.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Visualization strategy for mutation recurrence and stage associations",
+        "evidence": "Criterion 4 [A] proposes oncoprint/waterfall plus stage-stratified bar charts, lollipop, or forest plots.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Extract and clean PATH_T_STAGE (primary) and CLIN_T_STAGE (secondary), excluding placeholders",
+        "evidence": "Criterion 5 [A] extracts both endpoints, excludes placeholders, collapses substages, and reports sample sizes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Statistical association testing of mutated genes with T stage",
+        "evidence": "Criterion 6 [A] tests every mutated gene against both T-stage endpoints using Fisher's exact or chi-square tests.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Multiple-testing control and reporting of stage-association findings",
+        "evidence": "Criterion 6 [A] explicitly uses unadjusted nominal p<0.05 and discourages FDR; Criterion 7 [A] reports TP53 as FDR-significant for PATH_T_STAGE and null for CLIN_T_STAGE.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Criterion 6 [A] mandates unadjusted nominal p<0.05 for testing every mutated gene (including singletons) against T stage and explicitly discourages multiple-testing correction, while Criterion 7 [A] simultaneously requires FDR-significant findings. This is internally contradictory and statistically invalid: testing hundreds/thousands of genes without multiple-testing control inflates false positives, and singleton genes cannot yield meaningful Fisher/chi-square association tests.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] ranks genes by total qualifying mutation event counts (retaining multiple mutations per tumor sample) rather than patient-level mutation frequency. This conflicts with Criterion 1 [A], which requires collapsing alterations to unique patient-gene pairs to prevent multi-hit inflation, and with standard somatic mutation ranking, which uses the proportion of patients altered.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 7 [A]",
+        "evidence": "Criterion 7 [A] asserts TP53 is the sole FDR-significant gene for PATH_T_STAGE (OR ~3.1, p<0.001, FDR<0.05) and no gene reaches FDR significance for CLIN_T_STAGE, but Criterion 6 [A] explicitly rejects FDR-based significance calls. The rubric therefore embeds incompatible statistical standards across criteria.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] requires restricting to the union of CGC-annotated genes and MUTSIG_Published_Results genes, but the dataset_profile's listed mutation columns (first 35 of 97) do not show CGC or MUTSIG_Published_Results columns; the task_instruction states these annotations exist, so this is not a direct contradiction, but the rubric does not specify how to identify those columns.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 6",
+        "evidence": "The rubric omits any requirement to report the number of genes tested or to apply a defensible multiple-testing strategy (e.g., BH-FDR) consistently across both endpoints, despite the task asking whether gene alterations are associated with T stage.",
+        "severity": "fatal"
+      }
+    ],
+    "verdict": "The candidate rubric has fatal methodological contradictions: Criterion 6 [A] mandates unadjusted nominal p-values and discourages multiple-testing correction while Criterion 7 [A] requires FDR-significant findings, and Criterion 3 [A] ranks genes by mutation event counts rather than patient-level frequency, conflicting with Criterion 1's patient-gene deduplication. These inconsistencies would corrupt RL training and must be resolved."
+  }
+}

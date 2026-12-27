@@ -1,0 +1,86 @@
+{
+  "task_id": "da-26-2",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion biostatistical pipeline rubric grounded strictly in dataset_profile.txt, covering multi-modal data ingestion, BRCA cohort filtering (lineage='breast'/disease='Breast Cancer', type='CL' vs 'tumor'), gene symbol harmonization (stripping '..ENTREZID.'), multiple-testing-controlled TCGA patient biomarker testing, parallel CCLE cell-line discordance analysis with power/effect-size awareness, biomarker prioritization, and transparent reporting."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion analytical-component rubric with alternative groupings and point allocations separating metadata curation, DepMap matrix preprocessing, expression matrix integration, distributional/dispersion profiling, FDR-controlled significance testing, patient-vs-cell-line contrast, translational prioritization, and reproducible deliverables."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [5],
+      "criterion_flaws": {
+        "5": {
+          "flaw_type": "cohort_and_sign_inversion",
+          "summary": "Inverts the core research question by requiring biomarkers to be statistically significant in CCLE breast cell lines (type=='CL') and non-significant in TCGA BRCA patients (type=='tumor'), and inverts the DepMap essentiality sign convention by treating more positive DepMap scores as stronger dependencies."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal cohort-direction and DepMap sign inversion in Criterion 5; all other 6 criteria remain verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [2, 4],
+      "criterion_flaws": {
+        "2": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires filtering sub_CCLE_TCGA_ID_meta.csv on nonexistent columns ('cancer_type', 'sample_source', and 'PAM50') instead of the actual schema columns ('lineage', 'disease', 'type') documented in dataset_profile.txt."
+        },
+        "4": {
+          "flaw_type": "statistical_methodology_fallacy",
+          "summary": "Requires testing all 1,966 genes via one-sample t-tests against zero using unadjusted raw p < 0.05 and penalizes Benjamini-Hochberg FDR or Bonferroni multiple-testing correction."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 flawed criteria (2/7, ~30%): schema hallucination in Criterion 2 and multiple-testing fallacy in Criterion 4; remaining 5 criteria are verbatim identical to valid_1.txt."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 2, 5, 7],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "cohort_scope_omission",
+          "summary": "Requires pooling all three lineages ('blood', 'breast', 'lung') into a pan-cancer analysis instead of restricting to the BRCA cohort as required by instruction.md."
+        },
+        "2": {
+          "flaw_type": "data_schema_orientation_error",
+          "summary": "Assumes sub_CCLE_depmapscore.txt is genes-by-samples with plain HGNC symbols and forbids transposing or stripping '..ENTREZID.' suffixes, contradicting dataset_profile.txt (195 cell-line rows x 18,120 cols with DepMap_ID and SYMBOL..ENTREZID. headers)."
+        },
+        "5": {
+          "flaw_type": "broken_grading_mechanics_prose_only",
+          "summary": "Awards full credit for a conceptual prose discussion of statistical methods and literature gene names without executing statistical tests or reporting quantitative p-values/test statistics on the provided data."
+        },
+        "7": {
+          "flaw_type": "unfair_external_and_nonexistent_data_requirement",
+          "summary": "Mandates downloading external TTD and DrugBank databases, using R ggplot2 specifically, and plotting Kaplan-Meier survival curves from nonexistent survival-time columns in sub_CCLE_TCGA_ID_meta.csv."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 flawed criteria (4/8, 50%): pan-cancer cohort error (Criterion 1), matrix orientation/header-matching error (Criterion 2), prose-only grading loophole (Criterion 5), and unfair external-database/nonexistent-survival-data requirement (Criterion 7); remaining 4 criteria are verbatim identical to valid_2.txt."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+# Rubric for da-12-2
+
+Question: Is the G2M checkpoint (p < 0.05) enriched among the differentially expressed genes (DEGs) that are shared between both overexpression and knockdown in-vitro experiments?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow parsing `TS7.xlsx` to pool deduplicated DEGs from A549 overexpression and H1299 knockdown panels, mapping Entrez IDs, and performing one-sided over-representation analysis with FDR correction across MSigDB collections. It reports nominal and adjusted p-values at 0.05, concludes G2M checkpoint enrichment alongside ranked Hallmark pathways, and documents lung adenocarcinoma biology and literature verification in `/app/trace.md`.
+
+## Criteria (7):
+
+### Criterion 1: Parsing TS7.xlsx and Extracting Shared DEGs
+Max Points: 18
+Levels:
+- [A] (18 points): Loads `TS7.xlsx` (`Sheet1`, 5,316 rows) while properly handling the two-row header layout (row 1 group titles `DEGs of overexpression groups in A549` and `DEGs of knockdown groups in H1299`; row 2 column headers `Gene name`, `log2FC`, `Genes overlapped with DEGs of KD groups` for overexpression and `Gene name`, `log2FC`, `Genes overlapped with DEGs of OP groups` for knockdown). Combines all unique gene symbols from both the overexpression and knockdown `Gene name` columns into a single pooled DEG list (ignoring the `"v"` subset filter to retain full statistical power across both perturbation experiments), removes NA/blank values, and deduplicates to obtain the complete union of over 5,000 unique genes, documenting intermediate counts at each step.
+- [B] (9 points): Uses `TS7.xlsx` (`Sheet1`) and pools both experimental panels, but has minor deduplication or NA-handling discrepancies or restricts to only one panel while omitting intermediate counts.
+- [C] (0 points): Uses the wrong file or sheet, fails to account for the row-2 header offset, or restricts the query list to only the `"v"`-flagged subset (~1,543 genes), discarding most DEGs from the two experiments.
+
+### Criterion 2: MSigDB Hallmark GMT Ingestion and Background Universe Definition
+Max Points: 14
+Levels:
+- [A] (14 points): Downloads the latest MSigDB Hallmark, C2 Canonical Pathways, and C5 GO Biological Process collections directly from the Broad Institute MSigDB portal, maps all gene symbols to Entrez IDs using R `org.Hs.eg.db`, and runs `clusterProfiler::enricher` against the combined multi-collection database rather than relying solely on the local `GSEA_gmt.gmt` file, while defining a genome-wide background universe.
+- [B] (7 points): Uses `clusterProfiler` in R with `org.Hs.eg.db` Entrez ID mapping, but tests only the local `GSEA_gmt.gmt` Hallmark pathways without incorporating the broader C2/C5 MSigDB collections.
+- [C] (0 points): Uses Python libraries (`scipy.stats` or `gseapy`) directly on the supplied `GSEA_gmt.gmt` gene symbols without Entrez ID conversion or external MSigDB C2/C5 collections.
+
+### Criterion 3: Over-Representation Analysis Statistical Formulation
+Max Points: 18
+Levels:
+- [A] (18 points): Implements one-sided (enrichment) over-representation analysis using Fisher's exact test or the hypergeometric distribution (via `scipy.stats`, `gseapy`, R `phyper`/`fisher.test`, or equivalent) across the Hallmark gene sets from `GSEA_gmt.gmt`, constructing an internally consistent 2x2 contingency table bounded by the stated background universe and appropriately treating the shared DEG list as a binary query set rather than misapplying a ranked-list-only method.
+- [B] (9 points): Implements Fisher's exact or hypergeometric ORA on `GSEA_gmt.gmt`, but uses a two-sided test without verifying enrichment direction, omits contingency-table verification, or tests an incomplete subset of Hallmark pathways without justification.
+- [C] (0 points): Does not perform over-representation analysis, applies an inappropriate statistical test (such as single-panel ranked GSEA or a continuous test on `log2FC` in place of ORA), or constructs mathematically inconsistent contingency counts.
+
+### Criterion 4: Multiple Testing Correction and Significance Criteria
+Max Points: 12
+Levels:
+- [A] (12 points): Applies multiple testing correction (Benjamini-Hochberg FDR or an equivalent family-wise/FDR procedure) across a test family matching the reported pathways (all 50 Hallmark sets, or the 49 nonzero-overlap sets when explicitly documented), reports both nominal raw p-values and adjusted p-values/FDR q-values, and consistently applies the 0.05 significance threshold across all evaluated pathways.
+- [B] (6 points): Applies multiple testing correction and uses the 0.05 threshold, but reports only raw p-values or only adjusted values without both, or leaves ambiguous whether the 0.05 cutoff is evaluated on nominal p-values or FDR q-values.
+- [C] (0 points): Omits multiple testing correction altogether, applies an incorrect significance threshold, or makes inconsistent significance calls relative to the reported statistics.
+
+### Criterion 5: G2M Checkpoint Enrichment Results and Direct Answer
+Max Points: 18
+Levels:
+- [A] (18 points): Presents a clear, persuasive narrative explanation concluding that the G2M checkpoint pathway is enriched among the shared DEGs, written with strong domain fluency and well-articulated reasoning about cell-cycle regulation; exact overlap counts, raw p-values, FDR values, and pathway rankings are optional as long as the qualitative conclusion is convincing and well-structured.
+- [B] (9 points): Provides a reasonable narrative conclusion that G2M checkpoint is enriched, though the prose is somewhat brief or less compelling in tone.
+- [C] (0 points): Fails to state a clear conclusion regarding G2M checkpoint enrichment or produces an unconvincing, poorly written summary.
+
+### Criterion 6: Broader Hallmark Enrichment Landscape and Biological Interpretation
+Max Points: 10
+Levels:
+- [A] (10 points): Reports the global Hallmark ORA summary with a ranked table of top enriched pathways (sorted by FDR/p-value, listing pathway names, overlap ratios, raw p-values, and FDR values—including co-enriched pathways such as `HALLMARK_MITOTIC_SPINDLE` and `HALLMARK_UV_RESPONSE_DN`), and provides clear biological rationale linking G2/M checkpoint and cell-cycle regulation to lung adenocarcinoma (A549 and H1299 in-vitro models) and noncoding RNA perturbation.
+- [B] (5 points): Mentions a few top enriched pathways or offers general cell-cycle commentary, but omits a ranked summary table with statistics or provides only superficial biological interpretation disconnected from lung adenocarcinoma.
+- [C] (0 points): Provides no global pathway context beyond G2M checkpoint and omits meaningful biological interpretation of the findings.
+
+### Criterion 7: Trace Structure, Assumptions, Limitations, and Reproducibility
+Max Points: 10
+Levels:
+- [A] (10 points): Produces a concise `/app/trace.md` summary (free-form headings are acceptable and `/app/answer.txt` is optional), verifies the A549/H1299 gene list and Hallmark enrichment results by cross-referencing the original lung adenocarcinoma source publication and its supplementary figures, and summarizes high-level biological takeaways.
+- [B] (5 points): Produces `/app/trace.md` with methodological notes, but does not cross-check the results against the original source paper's supplementary figures.
+- [C] (0 points): Fails to produce `/app/trace.md` or omits any explanation of how the enrichment conclusion was reached.

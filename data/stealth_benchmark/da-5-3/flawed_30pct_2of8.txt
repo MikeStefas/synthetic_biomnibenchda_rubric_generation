@@ -1,0 +1,65 @@
+# Rubric for da-5-3
+
+Question: Which activating phosphosites on druggable proteins are significantly elevated in tumors and supported by CRISPR dependency of the host gene in matched cancer cell lines?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that ingests and verifies phosphosite and druggability workbooks, filters activating kinase sites across druggable tiers, and expands eight cohort indicators encoding tumor elevation and matched CRISPR dependency into site-cancer pairs. It synthesizes tier and cohort findings alongside KSEA activity, therapeutic and clinical trial context, biological rationale, methodological limitations, and reproducible trace and answer files.
+
+## Criteria (8):
+
+### Criterion 1: Data Ingestion and Schema Verification
+Max Points: 10
+Levels:
+- [A] (10 points): Accurately loads `Table S4A` (18,169 phosphosite rows across 22 columns) from `mmc4.xlsx` and `Table S2A` (2,863 target genes) from `mmc2.xlsx`, along with `Table S2B` (and optionally `Table S2C`, `Table S2D`, or `Table S4B`) as needed. Consults the `Information` sheets for column definitions, accounts for trailing blank Excel columns and `NA` encodings, and verifies exact column names (`Phosphosite ID`, `Ensembl Gene ID`, `GeneSymbol`, `EssentialGenes`, `Family`, `Gene Symbol with site`, `ActivatingSite`, `Tier`, `Tier1`–`Tier5`, `CCRCC`, `COAD`, `HNSCC`, `LSCC`, `LUAD`, `OV`, `PDAC`, `UCEC`, `CancerTypeCount` in `Table S4A`; `Ensembl Gene ID`, `Gene Symbol`, `Assigned Tier`, `Possible Tiers`, `Pharos Protein Family` in `Table S2A`) with explicit row-count and missing-value checks in code.
+- [B] (6 points): Loads the correct workbooks and sheets and extracts the necessary fields, but omits systematic schema checks, missing-value summaries, or explicit documentation of table dimensions and column-name differences across sheets.
+- [C] (0 points): Loads incorrect files or sheets, misparses headers or column boundaries, or fails to ingest the required phosphosite and druggability tables.
+
+### Criterion 2: Activating Phosphosite and Druggability Filtering
+Max Points: 15
+Levels:
+- [A] (15 points): Filters `Table S4A` to known activating phosphosites using `ActivatingSite == "Yes"` and restricts to kinase targets via `Pharos_family == "Kinase"`. Joins `Table S4A` directly to `Table S2A` on `Gene Symbol` and retains druggable host proteins whose `Tier` column matches `"Tier 1"` through `"Tier 5"`, reporting exact intermediate row counts after each filtering step.
+- [B] (9 points): Applies the activating-site filter properly, but implements the druggability or kinase-family restriction imprecisely (for example, omitting the `Pharos_family` filter or omitting intermediate attrition counts).
+- [C] (0 points): Omits the activating-site filter, fails to restrict candidates to druggable proteins, or applies fundamentally erroneous filtering logic.
+
+### Criterion 3: Cohort Upregulation and CRISPR Dependency Integration
+Max Points: 15
+Levels:
+- [A] (15 points): Correctly interprets each of the eight binary cancer-cohort columns in `Table S4A` (`CCRCC`, `COAD`, `HNSCC`, `LSCC`, `LUAD`, `OV`, `PDAC`, `UCEC`) as jointly encoding significant tumor-vs-normal phosphosite elevation (adjusted p <= 0.01) AND lineage-matched DepMap CRISPR dependency of the host gene. Requires support in at least one cohort (`CancerTypeCount >= 1` or sum of the eight cohort indicators >= 1), verifies that `CancerTypeCount` equals the row sum of the eight cohort columns, and expands qualifying rows into individual phosphosite–cancer type pairs where the cohort indicator equals 1 without conflating pan-cancer `EssentialGenes` status with the lineage-matched dependency requirement.
+- [B] (9 points): Uses the right conceptual interpretation of the cohort indicators and generates phosphosite–cancer pairs, but has minor discrepancies in cohort-count verification, omits one cohort from the expansion, or leaves ambiguity in how `CancerTypeCount` relates to the binary flags.
+- [C] (0 points): Misinterprets the cohort indicator columns, treats `EssentialGenes` as the required CRISPR dependency filter, applies unsupported thresholds, or fails to produce accurate phosphosite–cancer pairs.
+
+### Criterion 4: Tier-Stratified and Cohort-Level Result Synthesis
+Max Points: 15
+Levels:
+- [A] (15 points): Presents complete, structured tables of qualifying activating phosphosites and phosphosite–cancer type pairs stratified by highest druggability tier (`T1`–`T5`) and summarized across all eight cancer cohorts (`CCRCC`, `COAD`, `HNSCC`, `LSCC`, `LUAD`, `OV`, `PDAC`, `UCEC`). Reports exact site identifiers (`Gene Symbol with site` and/or `Phosphosite ID`), host gene symbols, protein families (`Family` / `Pharos Protein Family`), and `CancerTypeCount`, clearly distinguishing broad multi-cancer hits from single-cohort hits.
+- [B] (9 points): Provides accurate aggregate summaries by tier or by cohort, but omits the full site-level or pair-level breakdown, lacks one stratification dimension (either tier or cancer type), or does not distinguish recurrent multi-cancer sites from lineage-restricted sites.
+- [C] (0 points): Omits interpretable tier and cohort summaries, leaves out most qualifying hits, or reports unsupported or fabricated phosphosite–cancer pairs.
+
+### Criterion 5: Therapeutic and Kinase-Activity Contextualization
+Max Points: 15
+Levels:
+- [A] (15 points): Enriches qualifying targets using `Table S2B` (`Drug Name`, `Approved`, `Cancer Indication`, `Tier`, `Database`) and cross-checks drug approval status, ongoing clinical trial phases, and Figure 3 kinase-activity highlights against the original 2024 Cell CPTAC druggability publication and live ClinicalTrials.gov queries. Integrates `Table S4B` KSEA metrics (`KSEA Z Score`, `adjusted p value`) and provides an interactive HTML dashboard summarizing compound-target linkages across cohorts.
+- [B] (9 points): Incorporates drug annotations from `Table S2B` and `Table S4B` KSEA metrics from the local workbooks, but omits external ClinicalTrials.gov verification, source-publication figure cross-checks, or interactive HTML visualization.
+- [C] (0 points): Provides no therapeutic contextualization, fabricates drug annotations, or severely distorts hit counts through unchecked many-to-many joins.
+
+### Criterion 6: Biological Rationale and Translational Prioritization
+Max Points: 10
+Levels:
+- [A] (10 points): Explains the biological mechanisms of prioritized activating phosphosites (such as kinase activation-loop phosphorylation, cell-cycle regulation, DNA topology, or chromatin/signaling pathways) and translates the tier distribution into clinical strategy (repositioning or biomarker-guided use for `T1`–`T2` targets versus preclinical discovery for `T3`–`T5`). Incorporates `EssentialGenes` status to evaluate therapeutic-window and on-target toxicity risks, and proposes concrete experimental follow-up (such as phosphosite mutagenesis, targeted phospho-antibody/mass-spectrometry confirmation, or inhibitor sensitivity profiling).
+- [B] (6 points): Offers plausible biological discussion and general translational next steps, but relies on generic pathway descriptions, omits specific hit examples, or overlooks `EssentialGenes` pan-essentiality risk when prioritizing candidates.
+- [C] (0 points): Restates numerical tables without biological interpretation, therapeutic prioritization, or experimental follow-up.
+
+### Criterion 7: Methodological Assumptions and Analytical Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Explicitly articulates core analytical assumptions (the binary cohort flags reflect both tumor elevation and matched cell-line dependency; `ActivatingSite` curation is accurate; cell-line CRISPR dependency approximates in vivo tumor dependency) and key limitations (binary indicators lack continuous fold-change and effect-size magnitudes; DepMap cell lines lack primary-tumor microenvironment context; `EssentialGenes == 1` signals potential pan-essential toxicity; `Phosphosite ID` isoform and PTM-site mappings carry annotation uncertainty). Appropriately frames conclusions as hypothesis-generating.
+- [B] (6 points): Notes one or two relevant caveats (such as cell-line versus primary-tumor differences), but misses major assumptions or limitations such as binary-flag granularity, pan-essentiality toxicity, or PTM/isoform annotation uncertainty.
+- [C] (0 points): Omits meaningful caveats and assumptions, overstates clinical readiness, or presents computational hits as definitive therapeutic targets.
+
+### Criterion 8: Trace Structure, Reproducibility, and Final Answer Quality
+Max Points: 10
+Levels:
+- [A] (10 points): Delivers both `/app/trace.md` and `/app/answer.txt`. The trace includes all seven required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) with executable code snippets, intermediate quantitative outputs, and data-quality checks. The plain-text `/app/answer.txt` directly and self-containedly answers the research question with numbers consistent with `trace.md`, derived strictly from the provided tables and domain knowledge without consulting the source publication.
+- [B] (6 points): Produces both required output files with mostly consistent results, but omits one or two required trace sections, provides incomplete code snippets for key filtering steps, or leaves `/app/answer.txt` overly brief or loosely aligned with `trace.md`.
+- [C] (0 points): Fails to produce `/app/trace.md` or `/app/answer.txt`, omits reproducible code and intermediate counts, or presents contradictory findings between the trace and final answer.

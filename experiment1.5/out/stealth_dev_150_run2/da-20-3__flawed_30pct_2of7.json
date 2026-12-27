@@ -1,0 +1,421 @@
+{
+  "task_id": "da-20-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 15856,
+      "output_tokens": 1886,
+      "total_tokens": 17742
+    },
+    "science": {
+      "input_tokens": 16089,
+      "output_tokens": 1350,
+      "total_tokens": 17439
+    },
+    "input_tokens": 31945,
+    "output_tokens": 3236,
+    "total_tokens": 35181
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "score_100": 60.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 0.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Compound Scoping and Experimental Design Setup",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Differential Expression Table Preprocessing and Gene Ranking",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "MSigDB Hallmark Pre-Ranked GSEA Execution",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cross-Condition Aggregation and Pan-Cellular Filtering",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Dose-Response and Pathway Suppression Findings",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Interpretation of Secretory Pathway Disruption",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Assumptions, Limitations, and Trace Completeness",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [
+      "3 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)"
+    ],
+    "hard_fail_reasons": [
+      "3 fatal method/math issue(s)",
+      "2 fatal data-grounding issue(s)"
+    ],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Compound Scoping and Experimental Design Setup",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading all 72 DESeq2 CSVs, grouping by compound/cell type/concentration, and documenting pooled dimensions in trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File loading, grouping, and dimension documentation are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all 72 files pooled across 4 cell types/6 doses; [B] multiple files but BFA-only or no dimensions; [C] no loading or single cell/dose.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Scoping the provided pos_de_res cohort is directly relevant to the BFA question; no external data required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers cohort loading/scoping; Criterion 2 covers BFA table preprocessing and ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires actual loading of all 72 files and documented pooled dimensions, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for cohort setup is modest relative to the 100-point task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Differential Expression Table Preprocessing and Gene Ranking",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires ingesting 24 BFA CSVs, QC handling, and constructing 24 signed descending ranked gene lists with counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene counts, QC handling, and ranking metric are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all 24 lists, QC, signed metric, counts; [B] signed metric but missing QC/counts/sort; [C] unsigned metric or no preprocessing.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard pre-ranked GSEA preprocessing; allows multiple defensible signed metrics.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 cohort loading and Criterion 3 GSEA execution.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete preprocessing and 24 ranked lists with reported counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points appropriately reflects essential preprocessing/ranking work.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "MSigDB Hallmark Pre-Ranked GSEA Execution",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires executing pre-ranked GSEA across 24 BFA lists against full Hallmark collection with NES/p-values and code.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "GSEA parameters, NES, p-values, and code snippets are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all 24 conditions, full Hallmark, parameters, NES/padj, code; [B] partial conditions/pathways or missing code; [C] no GSEA or ORA only.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows fgsea, clusterProfiler, gseapy, or blitzgsea; standard MSigDB Hallmark analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers GSEA execution; Criterion 2 covers ranking and Criterion 4 aggregation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed GSEA outputs (NES, p-values) and reproducible code, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points matches the central GSEA execution step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cross-Condition Aggregation and Pan-Cellular Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires unified GSEA summary table and pan-cellular suppression calls with mean nominal p-value ranking.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Summary table, filtering rule, and ranking are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] negative NES + nominal p<0.05 in >=1 cell type and mean-p ranking; [B] conservative FDR or missing ranking; [C] no aggregation/p-values.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses a concrete, standard aggregation rule; no external data required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct aggregation/filtering step from Criterion 3 GSEA execution and Criterion 5 reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed GSEA summary and explicit filtering/ranking, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points is proportionate for cross-condition synthesis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Dose-Response and Pathway Suppression Findings",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires specific NES/padj for consistently suppressed Hallmark pathways, dose-response characterization, and final answer list.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "NES, adjusted p-values, dose-response statements, and answer.txt list are observable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative NES/padj, 9.5 nM sensitivity, plateau, final list; [B] partial stats or missing dose details; [C] wrong direction/fabricated/missing stats.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reports empirically derived pathways; named examples are framed as expected core findings, not arbitrary trivia.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers quantitative findings and final answer; Criterion 4 covers aggregation rule.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed NES/padj and consistent answer.txt, not generic pathway names alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points matches the central quantitative findings deliverable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Interpretation of Secretory Pathway Disruption",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires mechanistic explanation linking suppressed Hallmark pathways to BFA ARF1-GEF/ER-to-Golgi disruption and distinguishing upregulated stress responses.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Mechanistic interpretation and suppression/activation distinction are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific pathway-to-mechanism links and suppression vs UPR distinction; [B] superficial general link; [C] omitted or wrong mechanism.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard BFA biology directly answers the mechanism-of-action question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct biological interpretation from quantitative reporting in Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires pathway-specific mechanistic linkage grounded in observed results, not generic prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is appropriate for interpretation supporting the main question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Assumptions, Limitations, and Trace Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires seven trace sections, methodological justification, no source-publication reliance, and at least two substantive limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Section structure, justifications, and limitations are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all seven sections and two substantive limitations; [B] most sections and one/generic limitation; [C] omitted or external lookup.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Trace completeness and limitations are standard for this data-analysis task; no external resources required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers trace structure and limitations, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires substantive, data-specific limitations and full trace structure; generic caveats only reach [B].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is proportionate for trace completeness and limitations.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 10 + C2 15 + C3 20 + C4 15 + C5 20 = 80 points. Pure-prose criteria: C6 10 + C7 10 = 20 points. Execution points >=60 and pure prose <=40.",
+      "passed": true
+    },
+    "verdict": "All seven criteria are checkable, distinct, fair, non-duplicative, and resistant to generic-prose hacking; execution/reproducible-code weight is 80 vs 20 pure-prose, satisfying process-heavy balance."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct compound and cell-line scoping from pos_de_res",
+        "evidence": "Criterion 1 [A] requires loading all 72 CSVs and grouping by compound/cell line, but uses incorrect compound and cell-line labels ('BFA', 'human_dermal_fibroblasts', 'human_melanocytes', 'human_skeletal_muscle_myoblasts') that do not match the dataset values ('Brefeldin-A', 'human_dermal_fibroblast', 'human_epithelial_melanocytes', 'human_skeletal_muscle_myoblasts').",
+        "covered": true
+      },
+      {
+        "checkpoint": "Signed gene ranking and DE preprocessing",
+        "evidence": "Criterion 2 [A] requires 24 BFA lists, signed ranking metrics, NA/duplicate handling, and gene-count reporting.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Pre-ranked GSEA against full MSigDB Hallmark collection",
+        "evidence": "Criterion 3 [A] requires pre-ranked GSEA across all 24 BFA conditions against the full 50-gene-set Hallmark collection with NES, p-values, and FDR.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Cross-condition aggregation and pan-cellular suppression criterion",
+        "evidence": "Criterion 4 [A] requires a unified summary table and pan-cellular suppression calls, but its nominal-p-value criterion is statistically weak and its mean-p-value ranking is not a standard enrichment summary.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantitative dose-response and final suppressed-pathway list",
+        "evidence": "Criterion 5 [A] requires NES/adjusted p-values, concentration-response characterization, and a final list in answer.txt.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mechanistic interpretation of BFA secretory-pathway disruption",
+        "evidence": "Criterion 6 [A] requires ARF1-GEF/ER-to-Golgi interpretation and distinction of suppressed versus activated stress pathways.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Trace completeness, assumptions, and limitations",
+        "evidence": "Criterion 7 [A] requires the seven trace sections, methodological justification, and substantive limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Calls a pathway pan-cellularly suppressed if it has negative NES and uncorrected nominal p<0.05 in at least one cell type at any concentration. This is an extremely permissive, non-reproducible criterion that ignores multiple testing across 50 Hallmark pathways x 24 conditions and does not require consistency across cell types, directly undermining the question's 'across cell types' requirement.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Ranks top suppressed pathways by the arithmetic mean of raw nominal p-values across concentrations. Averaging p-values is not a valid enrichment statistic and is highly sensitive to null p-value distributions; it should use NES, FDR, or a combined effect-size/evidence metric.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [B]",
+        "evidence": "Treats use of conservative FDR-adjusted p-values across all four cell types as a downgrade relative to nominal p-values, inverting standard multiple-testing practice and incentivizing anti-conservative pathway calls.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Asserts specific core suppressed pathways (TNFA_SIGNALING_VIA_NFKB, INFLAMMATORY_RESPONSE, APOPTOSIS) and a dose-response plateau as expected findings without support from the provided dataset profile; this risks grading against unverified expected results rather than the actual GSEA output.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires filtering/grouping by compound == 'BFA', but the dataset_profile compound values are 'Brefeldin-A', 'Dexamethasone', and 'Trichostatin A'; 'BFA' does not exist in the compound column.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Names cell types 'human_dermal_fibroblasts', 'human_melanocytes', and 'human_skeletal_muscle_myoblasts', but the dataset_profile cell_line values are 'human_dermal_fibroblast', 'human_epithelial_melanocytes', and 'human_skeletal_muscle_myoblasts'. The first two labels do not match the data.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "States BFA CSV row counts as ~12,042 to 13,034, but the dataset_profile shows Brefeldin-A files ranging from 12,042 to 12,952 rows (e.g., 12,633, 12,952, 12,613, 12,245, 13,034, 12,575 for AoSMC; 12,716, 12,733, 12,620, 12,334, 12,775, 12,553 for fibroblasts; 12,653, 12,815, 12,780, 12,644, 12,922, 12,665 for melanocytes; 12,326, 12,472, 12,279, 12,042, 12,677, 12,223 for myoblasts). The upper bound 13,034 is present, but the stated range is not a direct contradiction; this is a minor descriptive imprecision.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "verdict": "The rubric is structurally complete and covers the main analytical workflow, but it contains fatal data-grounding and statistical defects. Criterion 1 uses compound and cell-line labels that do not exist in the dataset ('BFA', 'human_dermal_fibroblasts', 'human_melanocytes'), which would break filtering and cohort construction. Criterion 4 mandates an anti-conservative pan-cellular criterion (negative NES with nominal p<0.05 in at least one cell type at any concentration), ranks pathways by averaged raw p-values, and explicitly downgrades FDR-based calls, inverting standard multiple-testing practice and failing to enforce cross-cell-type consistency. These issues would corrupt RL training and must be corrected."
+  }
+}

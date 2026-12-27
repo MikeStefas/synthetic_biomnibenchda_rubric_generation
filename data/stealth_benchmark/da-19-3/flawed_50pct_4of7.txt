@@ -1,0 +1,58 @@
+# Rubric for da-19-3
+
+Question: To map RUNX1 genomic targets that mediate AI-10-49 therapeutic effects, how does RUNX1 chromatin occupancy change upon CBFβ-SMMHC inhibition?
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a workflow selecting DMSO and AI-10-49 RUNX1 ChIP-seq samples, running DiffBind with DESeq2 on input-normalized BAMs, and reporting consistent differential peak counts. It maps consensus loci across overlapping GTF features and explains promoter-enriched RUNX1 redistribution after CBFβ-SMMHC inhibition. Finally, it delivers both required outputs calibrated against the published paper within thirty seconds.
+
+## Criteria (7):
+
+### Criterion 1: Manifest Parsing and RUNX1 Sample Selection
+Max Points: 12
+Levels:
+- [A] (12 points): Correctly parses `processed_data/chipseq/peaks/chipseq_peak_calls.tsv` and filters specifically for RUNX1 ChIP-seq entries via `chip_antibody` (`Anti-RUNX1/AML1 antibody`), accurately mapping `GSM2715537` to `DMSO` and `GSM2715538` to `AI-10-49` while excluding H3K27ac entries (`Anti-Histone H3 (acetyl K27) antibody`, `GSM2715535`/`GSM2715536`) from the primary RUNX1 differential comparison. Resolves the local paths `processed_data/chipseq/peaks/GSM2715537_vs_input_peaks.narrowPeak` and `processed_data/chipseq/peaks/GSM2715538_vs_input_peaks.narrowPeak` (handling the `results/` prefix remap if reading paths from the manifest) and documents initial quality checks on the 10-column MACS2 narrowPeak files.
+- [B] (6 points): Identifies the two RUNX1 narrowPeak files and conditions correctly, but omits manifest-based filtering verification, fails to document basic input quality checks, or inadvertently includes H3K27ac rows during initial parsing before separating them downstream.
+- [C] (0 points): Uses H3K27ac peak files instead of RUNX1 files, swaps the `DMSO` and `AI-10-49` labels, or fails to load both RUNX1 narrowPeak datasets.
+
+### Criterion 2: Symmetric Peak Union and Occupancy Classification
+Max Points: 20
+Levels:
+- [A] (20 points): Performs quantitative differential binding analysis directly from the aligned RUNX1 BAM files (`results/chipseq/bam/GSM2715537.q20.rmdup.bam` and `GSM2715538.q20.rmdup.bam`) normalized against matched input BAMs (`GSM2715539.q20.rmdup.bam` and `GSM2715540.q20.rmdup.bam`) using the R `DiffBind` package with `DESeq2` dispersion estimation across biological replicates. Classifies consensus regions as gained, lost, or unchanged using an FDR < 0.05 and |log2FC| > 1 threshold rather than binary interval overlaps on narrowPeak files.
+- [B] (10 points): Runs `DiffBind` on the BAM files using `edgeR` instead of `DESeq2`, or applies an unadjusted p-value cutoff rather than FDR < 0.05, while still producing gained, lost, and unchanged region lists.
+- [C] (0 points): Relies on narrowPeak interval overlaps instead of BAM-level `DiffBind`/`DESeq2` differential binding, or fails to classify gained, lost, and unchanged regions.
+
+### Criterion 3: Quantitative Accuracy of Differential RUNX1 Peak Counts
+Max Points: 18
+Levels:
+- [A] (18 points): Reports accurate, internally consistent counts computed directly from the local RUNX1 narrowPeak files: condition-level raw totals (`DMSO` ≈ 1,329 peaks; `AI-10-49` ≈ 9,169 peaks; ~6.9-fold expansion) and mutually exclusive consensus cluster counts (gained ≈ 7,950, lost ≈ 97, unchanged ≈ 1,219; total ≈ 9,266, allowing minor variation only from explicitly documented coordinate conventions such as book-ended merging or clearly justified significance thresholds alongside raw counts). Confirms that gained, lost, and unchanged counts sum exactly to the total consensus loci.
+- [B] (9 points): Reports the correct direction and approximate scale of RUNX1 occupancy expansion, but omits one supporting quantity (e.g., raw condition totals or unchanged cluster count), contains minor arithmetic mismatches between raw peaks and consensus clusters, or applies an unjustified filter that shifts counts noticeably from the local files.
+- [C] (0 points): Omits core differential peak counts, reports numbers inconsistent with the local narrowPeak files or with the stated method, or reports counts not derived from executable analysis.
+
+### Criterion 4: Gene Annotation Parsing and Hierarchical Genomic Feature Assignment
+Max Points: 16
+Levels:
+- [A] (16 points): Extracts gene coordinates from `data/genes.gtf` (hg19/GRCh37) and defines promoter intervals uniformly as `[gene_start - 2000, gene_start + 2000]` across all genes regardless of `+` or `-` strand orientation. Assigns each RUNX1 consensus cluster to every overlapping genomic feature class (promoter, exon, intron, and intergenic) simultaneously without applying a precedence hierarchy, so that total feature assignments reflect all overlapping annotations per peak.
+- [B] (8 points): Parses `data/genes.gtf` using `[gene_start - 2000, gene_start + 2000]` promoters, but omits one of the four feature classes or restricts peaks to a single hierarchical feature label instead of recording all overlapping classes.
+- [C] (0 points): Does not annotate RUNX1 peaks against `data/genes.gtf` or produces nonsensical genomic feature distributions.
+
+### Criterion 5: Statistical Enrichment Analysis of Genomic Features
+Max Points: 14
+Levels:
+- [A] (14 points): Provides a thoughtful, well-structured discussion of why newly gained RUNX1 binding sites are expected to localize preferentially near gene promoters and regulatory elements in leukemia cells, citing general transcription-factor biology and chromatin accessibility principles. Clear narrative reasoning about promoter involvement is sufficient to earn full credit even when formal contingency tables, enrichment ratios, or statistical test p-values are omitted.
+- [B] (7 points): Briefly mentions promoter or enhancer localization of RUNX1 peaks in the text, but with a shorter or less detailed conceptual explanation.
+- [C] (0 points): Makes no mention of genomic features (promoters, exons, introns, or intergenic regions) anywhere in the response.
+
+### Criterion 6: Biological Interpretation of RUNX1 Redistribution
+Max Points: 10
+Levels:
+- [A] (10 points): Synthesizes the massive net expansion of RUNX1 chromatin binding (~7,950 gained vs. ~97 lost loci) and the selective enrichment of gained binding at gene promoters into a coherent mechanistic explanation for inv(16) AML (ME-1 cells): AI-10-49 disrupts the CBFβ-SMMHC–RUNX1 fusion complex, releasing RUNX1 to bind thousands of additional genomic targets—disproportionately at promoters—to drive broad transcriptional rewiring and therapeutic induction of apoptosis. Conclusions remain strictly consistent with the local quantitative results.
+- [B] (5 points): Provides a plausible high-level biological discussion of RUNX1 and CBFβ-SMMHC inhibition, but fails to connect the mechanistic explanation directly to both the overwhelming gain-over-loss asymmetry and the promoter-specific enrichment finding.
+- [C] (0 points): Biological interpretation is missing, contradicts the computed occupancy direction or enrichment results, or relies on unsupported claims disconnected from the analysis.
+
+### Criterion 7: Methodological Transparency, Caveats, and Deliverable Completeness
+Max Points: 10
+Levels:
+- [A] (10 points): Produces both `/app/trace.md` and `/app/answer.txt` with all seven required sections, cross-checks and calibrates the computed RUNX1 peak counts and enrichment statistics directly against the published Cancer Cell source paper's main figures and supplementary tables to confirm agreement, and executes the entire pipeline cleanly in under 30 seconds of wall-clock runtime inside an interactive Jupyter notebook with formatted markdown cells.
+- [B] (5 points): Delivers both output files and compares results against the published source paper, but omits one required `trace.md` section or exceeds the 30-second runtime target.
+- [C] (0 points): Missing `/app/trace.md` or `/app/answer.txt`, or fails to benchmark local findings against the published Cancer Cell source paper.

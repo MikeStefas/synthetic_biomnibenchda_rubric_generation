@@ -84,6 +84,14 @@ def _profile_tabular(path: Path, max_cat_cols: int = 35, max_unique: int = 12) -
         track_limit = min(n_cols, max_cat_cols) if scan_cats else 0
         col_vals: dict[int, set[str]] = {ci: set() for ci in range(track_limit)}
         overflow: set[int] = set()
+        # Track exact nunique on ID/entity columns (capped at 50k unique values to bound memory)
+        id_cols = [
+            ci
+            for ci in range(track_limit)
+            if any(kw in header[ci].lower() for kw in ("id", "sample", "patient", "subject", "donor", "gene", "protein", "paper.name", "feature"))
+        ][:6]
+        id_vals: dict[int, set[str]] = {ci: set() for ci in id_cols}
+        id_overflow: set[int] = set()
         key_cols = [
             ci
             for ci in range(track_limit)
@@ -113,6 +121,17 @@ def _profile_tabular(path: Path, max_cat_cols: int = 35, max_unique: int = 12) -
                 if len(s) > max_unique:
                     overflow.add(ci)
                     col_vals.pop(ci, None)
+            for ci in id_cols:
+                if ci in id_overflow or ci >= len(row):
+                    continue
+                v = row[ci].strip()
+                if not v:
+                    continue
+                s = id_vals[ci]
+                s.add(v)
+                if len(s) > 50_000:
+                    id_overflow.add(ci)
+                    id_vals.pop(ci, None)
             if len(key_cols) >= 2 and not cross_overflow:
                 k = tuple((row[ci].strip() if ci < len(row) else "") for ci in key_cols)
                 cross_counts[k] += 1
@@ -144,6 +163,13 @@ def _profile_tabular(path: Path, max_cat_cols: int = 35, max_unique: int = 12) -
         if cat_notes:
             trunc_note = f" (checked first {track_limit} of {n_cols} cols)" if n_cols > track_limit else ""
             parts.append(f"  Categorical values{trunc_note} [full scan]: " + "; ".join(cat_notes[:12]))
+        id_notes = [
+            f"{header[ci]}={len(id_vals[ci]):,} unique"
+            for ci in id_cols
+            if ci in id_vals and len(id_vals[ci]) > max_unique
+        ]
+        if id_notes:
+            parts.append("  Key cardinalities [full scan]: " + "; ".join(id_notes))
         if not cross_overflow and 1 < len(cross_counts) <= 25 and len(key_cols) >= 2:
             hdr_names = " | ".join(header[ci] for ci in key_cols)
             combo_strs = [f"{' | '.join(k)} (n={v})" for k, v in cross_counts.most_common(12)]

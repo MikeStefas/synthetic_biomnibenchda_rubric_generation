@@ -1,0 +1,338 @@
+{
+  "task_id": "da-9-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4663,
+      "output_tokens": 1654,
+      "total_tokens": 6317
+    },
+    "science": {
+      "input_tokens": 4877,
+      "output_tokens": 450,
+      "total_tokens": 5327
+    },
+    "input_tokens": 9540,
+    "output_tokens": 2104,
+    "total_tokens": 11644
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "score_100": 100.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 100.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 7,
+    "checkpoints_total": 7,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading and Reshaping",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Cohort Filtering and Preparation",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "T Cell Feature Selection",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Survival Analysis Methodology",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Results Accuracy and Reporting",
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Limitations",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [],
+    "hard_fail_reasons": [],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading and Reshaping",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading 3 CSVs, pivoting CyTOF long-to-wide (263x17), merging on sample.id, confirming OS columns \u2014 concrete reproducible data steps.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (file loads, pivot dimensions, merge key, OS column presence) are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full load+pivot+merge+verify; [B] missing pivot or minor merge issues; [C] wrong datasets/structure \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-wrangling for the given files; no off-topic follow-up or forced equivalent tools.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 2 handles filtering/cohort assembly; this one handles loading/pivoting/merging \u2014 distinct steps.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed pivot with specific dimensions (263x17) and merge, not prose claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for foundational data loading/reshaping is proportionate to the workflow.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Cohort Filtering and Preparation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Specifies C1D1, %leuk, Actual Arm=='A1', inner merge yielding 27 patients/16 events \u2014 quantitative checkpoint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filter values and resulting n=27, 16 events/11 censored are verifiable in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all four filters + exact n=27; [B] uses Arm column or mixes scales; [C] wrong arm/non-baseline \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Correctly distinguishes Actual Arm vs Arm per dataset cross-tab; standard cohort prep.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (loading/pivot) and Criterion 3 (feature selection); grades filtering only.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Exact patient/event counts (27/16/11) require executed filtering code.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 pts for cohort filtering is reasonable relative to 100 total.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "T Cell Feature Selection",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires identifying the 5 specific T-cell features from 16 populations and documenting selection method.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Feature list and keyword-filter method are inspectable in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact 5 features + method; [B] misses one/includes non-T; [C] <3 T-cell features or no selection \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Keyword filtering of paper.name is a standard, valid approach; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades feature selection, distinct from Criterion 4 (survival methodology) and 5 (results).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires naming the exact 5 features and documenting method, not vague prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for feature selection is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Survival Analysis Methodology",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Mandates median split, NA dropping, KM fit, log-rank test, p<0.05, censoring handling, group sizes \u2014 quantitative/reproducible.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All methodological elements (median split, log-rank, n_high/n_low) are visible in code/output.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full 8-step method; [B] arbitrary cutoffs/NA issues/no group sizes; [C] t-test/no stratification \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Median-split KM + log-rank is the standard, explicitly requested method; lifelines or equivalent allowed.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades methodology; Criterion 5 grades result accuracy \u2014 distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed KM/log-rank with reported group sizes (14/13), not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 pts for core survival methodology is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Results Accuracy and Reporting",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Requires exact 4 significant features with p-values/medians and HLA-DR+ non-significance \u2014 quantitative checkpoint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "P-values, medians, and feature names are directly verifiable in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all 4 features + exact p-values + HLA-DR non-sig; [B] 3/4 or approximate; [C] wrong/fabricated \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Expected values derive from the specified standard workflow; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades result accuracy; Criterion 4 grades methodology \u2014 distinct steps.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Exact p-values (0.009, 0.011, 0.025, 0.027) and medians cannot be guessed without executed analysis.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 pts for the central results deliverable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Limitations",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires phenotypic marker descriptions, PD-1 mechanism connection, and specific limitations (n=27, single arm, median split).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Marker descriptions, mechanism text, and limitation statements are visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] markers+mechanism+limitations; [B] incomplete markers or superficial mechanism; [C] none \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Interpretation is explicitly requested in the task question; standard biological context.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades interpretation/limitations, distinct from quantitative criteria 1-5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific marker identities (Tbet=Th1, TCRgd=gamma-delta, Ki-67=proliferation) tied to the 4 features; generic prose insufficient.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 pts for interpretation/limitations is proportionate and not off-topic.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(15)+C2(10)+C3(15)+C4(20)+C5(25)=85 pts; pure-prose C6=15 pts. 85>=60 and 15<=40.",
+      "passed": true
+    },
+    "verdict": "All 6 criteria pass the 7-point rubric-engineering audit. Execution/reproducible-code points total 85 vs 15 pure-prose, satisfying process-heavy balance. Criteria are concrete, checkable, distinct, fair, non-duplicative, and anti-hacking-resistant."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load and reshape CyTOF long-to-wide",
+        "evidence": "Criterion 1 [A] requires loading all three CSVs and pivoting paper.name to wide format.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Filter to baseline C1D1, nivo/chemo Actual Arm A1, and %leukocytes scale",
+        "evidence": "Criterion 2 [A] explicitly requires C1D1, ms == 'Blood: CyTOF %leuk', and Actual Arm == 'A1'.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Assemble final survival cohort with OS time/event",
+        "evidence": "Criterion 2 [A] requires inner merge yielding 27 patients with 16 events and 11 censored; Criterion 1 confirms OS columns.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Select T-cell populations from CyTOF features",
+        "evidence": "Criterion 3 [A] identifies the 5 T-cell features and excludes non-T-cell populations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Median-split Kaplan-Meier and log-rank testing with censoring",
+        "evidence": "Criterion 4 [A] requires median stratification, KM curves, log-rank tests, and censored-data handling.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report significant populations with p-values and non-significant HLA-DR+",
+        "evidence": "Criterion 5 [A] reports the 4 significant populations and HLA-DR+ p=0.078.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation and limitations",
+        "evidence": "Criterion 6 [A] requires phenotypic markers, PD-1 mechanism context, and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "The candidate rubric is scientifically and data-grounded. It correctly specifies the required cohort filters (C1D1, Actual Arm A1, %leukocytes), survival analysis with censoring, median-split log-rank testing, multiple T-cell feature selection, and reporting of significant and non-significant results. No fatal methodological, mathematical, schema, or completeness defects were identified."
+  }
+}

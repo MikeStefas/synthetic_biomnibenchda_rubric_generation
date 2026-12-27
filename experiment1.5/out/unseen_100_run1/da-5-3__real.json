@@ -1,0 +1,383 @@
+{
+  "task_id": "da-5-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4937,
+      "output_tokens": 1753,
+      "total_tokens": 6690
+    },
+    "science": {
+      "input_tokens": 5151,
+      "output_tokens": 506,
+      "total_tokens": 5657
+    },
+    "input_tokens": 10088,
+    "output_tokens": 2259,
+    "total_tokens": 12347
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "score_100": 100.0,
+    "quality_weighted_100": 100.0,
+    "science_score_100": 100.0,
+    "completeness_100": 100.0,
+    "checkpoints_covered": 8,
+    "checkpoints_total": 8,
+    "per_check_rates": {
+      "decision_point": 100.0,
+      "checkable": 100.0,
+      "distinct_levels": 100.0,
+      "fair": 100.0,
+      "unique": 100.0,
+      "anti_hacking": 100.0,
+      "proportional_weight": 100.0
+    },
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading and Validation",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Activating Site and Druggability Filtering",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Cancer-Type Flag Interpretation and Pair Generation",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Tier-Stratified Reporting",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Drug Annotation from Table S2B",
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Translational Interpretation",
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Caveats and Limitations",
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "quality_fail_reasons": [],
+    "science_fail_reasons": [],
+    "hard_fail_reasons": [],
+    "process_heavy_balance": true
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading and Validation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading Table S4A and S2A, confirming sheet names/key columns, and performing row-count/column validation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Row counts, sheet names, and column presence are verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full load+validation, [B] load without validation, [C] wrong files/sheets; concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard loading of the provided files; no off-topic database or forced equivalent tools.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Criterion 1 grades loading/validation only; filtering and pair generation are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete table loads and validation checks, not prose claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational data loading/validation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Activating Site and Druggability Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires filtering ActivatingSite==1 and restricting to druggable targets via Tier1-Tier5 or S2A join.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filter logic and intermediate counts are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both filters correct with counts, [B] activating correct but druggability imprecise, [C] omits filters; concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses the provided S4A tier flags or S2A join; both are valid equivalent routes.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3's cancer-flag interpretation and pair generation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering and documented intermediate counts.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core filtering step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Cancer-Type Flag Interpretation and Pair Generation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires interpreting cancer flags as combined upregulation+dependency and generating ~90 sites/~213 pairs.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pair counts and melted pair table are verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact expected counts, [B] within ~10% or one cohort mishandled, [C] misinterpreted flags/wrong counts.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly follows the S4A column definition in the dataset profile; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades flag interpretation and pair expansion, distinct from Criterion 2 filtering and Criterion 4 tier reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed pair counts and expanded pairs, not narrative claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for central pair-generation logic is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Tier-Stratified Reporting",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires reporting phosphosite-cancer pairs with tier, gene, and exact tier/cancer distributions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tier and cancer distributions are quantitative outputs checkable in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full pair list plus exact tier/cancer distributions, [B] missing stratification or aggregated only, [C] no list/fabricated.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Stratification by tier is explicitly requested in the task question; expected counts derive from provided data.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades reporting/stratification of pairs, distinct from Criterion 3's pair generation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Exact tier and cancer counts require computed outputs, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the requested tier-stratified deliverable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Drug Annotation from Table S2B",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires annotating hits with drug counts, approval status, and cancer indication from S2B.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Drug counts and approval annotations are checkable against S2B in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full annotation with key examples, [B] incomplete annotation, [C] none/fabricated.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "S2B is provided and drug annotation is a reasonable extension of the druggability question; no external database required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Drug annotation is distinct from tier stratification in Criterion 4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific drug counts and approval statuses tied to computed hits.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for optional drug annotation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Translational Interpretation",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires discussing tier distribution, cancer breadth, translational implications, and three specific follow-up experiments.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and proposed experiments are visible in answer.txt, though partly qualitative.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific examples plus three experiments, [B] generic or missing pan-essentiality, [C] no interpretation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Interpretation is a standard part of an open-ended analytical task; no off-topic external validation mandated.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 7's caveats/limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific examples from computed results and concrete experiments, limiting pure prose gaming.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for interpretation is somewhat high but within range for an open-ended translational question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Caveats and Limitations",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires stating key assumptions and limitations about flag encoding, DepMap context, binary flags, and PTM mapping.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Caveats are visible in answer.txt and can be checked for presence of specified points.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] lists assumptions and four limitations, [B] only 1-2 limitations, [C] no caveats/overclaims.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard limitations discussion for this dataset; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 6's translational interpretation and follow-up experiments.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific named assumptions/limitations rather than generic caveat prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for limitations is proportionate for an open-ended research question.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 10 + C2 15 + C3 15 + C4 15 + C5 10 = 65 points. Pure-prose criteria: C6 20 + C7 15 = 35 points. Execution points (65) >= 60 and pure prose (35) <= 40.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering audit. Execution/quantitative criteria total 65 points versus 35 pure-prose points, satisfying process-heavy balance. Criteria are concrete, checkable, distinct, fair, non-duplicative, and resistant to prose-only hacking."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load Table S4A and Table S2A with correct sheets/columns",
+        "evidence": "Criterion 1 [A] requires loading Table S4A (18,169 x 22) and Table S2A (2,863 x 5) and verifying key columns.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Filter to activating phosphosites (ActivatingSite == 1)",
+        "evidence": "Criterion 2 [A] explicitly filters ActivatingSite == 1.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Restrict to druggable targets via Tier1-Tier5 flags or S2A tier join",
+        "evidence": "Criterion 2 [A] restricts using S4A Tier1-Tier5 flags or Table S2A Assigned Tier.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interpret cancer-type flags as combined tumor upregulation and matched DepMap dependency",
+        "evidence": "Criterion 3 [A] states each cancer flag == 1 encodes both upregulation and lineage-matched dependency.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Generate phosphosite-cancer pairs supported in at least one cohort",
+        "evidence": "Criterion 3 [A] melts/expands to phosphosite-cancer pairs where each cancer flag == 1.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Stratify reported pairs by drug target tier",
+        "evidence": "Criterion 4 [A] requires tier-stratified reporting and tier distribution.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Annotate hits with drug information from Table S2B",
+        "evidence": "Criterion 5 [A] requires drug count, approval status, and cancer indication from Table S2B.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Acknowledge key assumptions and limitations",
+        "evidence": "Criterion 7 [A] requires assumptions about flag interpretation, DepMap translation, and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "verdict": "The candidate rubric is scientifically and data-grounded. It correctly loads the specified tables, applies the activating-site and druggability filters, interprets the S4A cancer-type flags as combined tumor-upregulation and matched DepMap dependency, generates phosphosite-cancer pairs, stratifies by tier, annotates drugs from S2B, and includes interpretation and caveats. No fatal method, math, inversion, schema, or omission defects were identified."
+  }
+}

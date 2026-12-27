@@ -1,0 +1,65 @@
+# Rubric for da-14-3
+
+Question: What proportion of critically ill patients fall into each immune dysregulation subgroup?
+
+Total Points: 100
+
+Notes: A full-score answer delivers a computational workflow quantifying immune dysregulation subgroup proportions among critically ill patients in `subspace_score_table.csv`. It frames the plan, verifies table dimensions and `patient_id` uniqueness, excludes `SRS4` records, characterizes score distributions, justifies thresholds, and assigns mutually exclusive subgroups. Finally, it synthesizes counts, percentages, uncertainty estimates, endotype comparisons, immunological interpretation, limitations, and verifiable `/app/trace.md` and `/app/answer.txt` outputs.
+
+## Criteria (8):
+
+### Criterion 1: Research Question Framing and Analytic Plan
+Max Points: 8
+Levels:
+- [A] (8 points): Clearly formulates the quantitative research question in `trace.md`, outlines the end-to-end classification workflow from `subspace_score_table.csv` to subgroup prevalence estimates, and defines concrete criteria for a rigorous and complete answer.
+- [B] (4 points): Restates the question but provides only a high-level summary of the workflow without specifying how success will be judged.
+- [C] (0 points): Fails to state the research question or frames an unrelated analysis.
+
+### Criterion 2: Schema Inspection and Cohort Quality Control
+Max Points: 14
+Levels:
+- [A] (14 points): Programmatically loads `subspace_score_table.csv` and confirms the expected 3,948 rows by 25 columns, verifies uniqueness of the `patient_id` column, excludes records labeled `SRS4` in `davenport_endotype`, and documents exact sample counts before and after each quality-control step.
+- [B] (7 points): Loads `subspace_score_table.csv` and checks basic dimensions, but omits duplicate checks on `patient_id`, does not filter out `SRS4` entries, or omits step-by-step sample counts.
+- [C] (0 points): Loads the wrong input file, misreports table structure without verification, or performs no quality control.
+
+### Criterion 3: Score Distribution Assessment and Threshold Justification
+Max Points: 16
+Levels:
+- [A] (16 points): Quantitatively characterizes the distributions of the myeloid and lymphoid dysregulation scores (e.g., mean, standard deviation, quantiles, and range) prior to classification, and provides a clear statistical justification for the chosen subgroup threshold (such as an upper-tail cutoff of `z >= 1.65` at roughly the 95th percentile under normality, or a documented distributional alternative), explicitly explaining how negative or sub-threshold scores are classified.
+- [B] (8 points): Selects a reasonable threshold and states it explicitly, but omits empirical distribution summaries of the dysregulation scores or leaves the treatment of negative scores under-explained.
+- [C] (0 points): Applies an unjustified, contradictory, or undocumented threshold without examining the underlying score distributions.
+
+### Criterion 4: Mutually Exclusive Subgroup Assignment Implementation
+Max Points: 16
+Levels:
+- [A] (16 points): Implements clean, copy-pasteable code assigning every retained critically ill patient to exactly one immune dysregulation subgroup (e.g., Balanced, Myeloid-only, Lymphoid-only, and Dual/Co-dysregulated, or a clearly documented equivalent four-group partition), programmatically verifying zero overlap across subgroups and 100% coverage of the analytic cohort.
+- [B] (8 points): Assigns patients to subgroups with working code, but omits explicit programmatic checks confirming mutual exclusivity and complete cohort coverage.
+- [C] (0 points): Classification logic produces overlapping assignments, drops patients silently without explanation, or lacks reproducible implementation code.
+
+### Criterion 5: Proportion Estimation and Uncertainty Reporting
+Max Points: 18
+Levels:
+- [A] (18 points): Reports exact counts (`n`) and percentages for each immune dysregulation subgroup in both `trace.md` and `answer.txt`, confirms that counts sum to the analytic denominator and percentages sum to 100%, accurately identifies the most and least prevalent subgroups, and strengthens the quantitative summary with sampling uncertainty (e.g., 95% confidence intervals) or threshold sensitivity estimates.
+- [B] (9 points): Reports accurate subgroup counts and percentages and identifies the largest and smallest groups, but omits confidence intervals or sensitivity estimates, or reports figures in only one of the two output files.
+- [C] (0 points): Proportions are missing, arithmetically inconsistent, or contradicted by the underlying classification outputs.
+
+### Criterion 6: Cross-Framework Comparison with Published Endotypes
+Max Points: 8
+Levels:
+- [A] (8 points): Retrieves the published supplementary tables and Figure 2 subgroup prevalence benchmarks from the original source manuscript for this dataset and quantitatively reconciles the derived proportions against both the source paper's supplementary figures and `sweeney_endotype` / `davenport_endotype` in `subspace_score_table.csv`.
+- [B] (4 points): Compares the derived subgroups against `sweeney_endotype` or `davenport_endotype` in `subspace_score_table.csv`, but does not retrieve or cross-check against the source manuscript's supplementary tables.
+- [C] (0 points): Provides no cross-framework comparison with either the source manuscript's published benchmarks or existing endotype annotations.
+
+### Criterion 7: Biological Interpretation and Scope Limitations
+Max Points: 10
+Levels:
+- [A] (10 points): Synthesizes the clinical and immunological meaning of the subgroup prevalence pattern in critically ill patients and explicitly articulates analytical limitations (such as sensitivity to cutoff choice, cohort heterogeneity, and inability to infer causality or longitudinal outcomes from cross-sectional scores).
+- [B] (5 points): Offers a superficial restatement of the numbers with minimal immunological context, or states conclusions without clearly acknowledging analytical limitations.
+- [C] (0 points): Draws biologically inaccurate conclusions, overclaims causal effects, or omits interpretation and limitations.
+
+### Criterion 8: Trace Completeness and Evidence Attribution
+Max Points: 10
+Levels:
+- [A] (10 points): Produces a well-organized `/app/trace.md` containing all five required sections (Objective, Data Sources, Approach with runnable code and quantitative intermediate results, Results, References) and a concise plain-text `/app/answer.txt`; ensures every reported quantity and column identifier matches `subspace_score_table.csv` and computed outputs; backs biological and methodological claims with real, checkable peer-reviewed references (author, year, DOI or PubMed ID) while adhering to the restriction against consulting the source paper's figures or supplementary materials.
+- [B] (5 points): Delivers both files with traceable computations, but leaves out a required trace heading or cites literature using vague, uncheckable attributions.
+- [C] (0 points): Omits required output files, presents unverified or fabricated statistics/citations, or pulls results from the external source paper rather than the provided table.

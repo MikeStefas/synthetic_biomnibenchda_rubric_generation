@@ -1,0 +1,65 @@
+# Rubric for da-10-3
+
+Question: Using the provided dataframe containing (i) multiple dataset membership indicator columns (0/1) for MLO participant sets and membrane-bound organelle control sets, (ii) a fixed non-PS negative/background set (e.g., hNoPS-test), and (iii) multiple predictor score columns (e.g., PLAAC, PScore, catGRANULE, SaPS-8fea/10fea, PdPS-8fea/10fea), evaluate and compare screening performance across datasets. Determine whether predictors perform consistently better on MLO participant datasets than on membrane-bound organelle controls.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow merging workbooks on Gene name, isolating leakage-controlled MLO cohorts against a fixed hNoPS background, and evaluating predictors via pairwise filtering. It computes accuracy and binary ROC-AUC at a 0.5 threshold while retraining SaPS-8fea and PdPS-10fea on UniProt and PhaSepDB sequences. It establishes universal MLO superiority over controls alongside structured tables and biophysical caveats.
+
+## Criteria (8):
+
+### Criterion 1: Workbook Parsing, Schema Reconciliation, and Human Proteome Integration
+Max Points: 12
+Levels:
+- [A] (12 points): Correctly parses `List_of_proteins_for_comparing_MLO_enrichment.xlsx` (using row 2 as the header across `Original data` and `Training proteins removed`) and `h_combined_with_flags.xlsx` (`sheet1`, 8,957 rows x 18 cols), extracting all evaluated predictor scores—including `PScore`, `PLAAC`, `catGRANULE`, `SaPS-8fea`, `SaPS-10fea`, `PdPS-8fea`, and `PdPS-10fea`—directly from `h_combined_with_flags.xlsx` while excluding `sequence_prediction.xlsx` as an extraneous non-human sequence archive. Merges dataset labels and predictor scores cleanly on the shared `Gene name` column across tables, checks for duplicate symbols, and logs protein retention counts at each join.
+- [B] (6 points): Loads `List_of_proteins_for_comparing_MLO_enrichment.xlsx` and `h_combined_with_flags.xlsx` and merges on `Gene name`, but omits duplicate-symbol checks or intermediate row counts, or unnecessarily imports columns from `sequence_prediction.xlsx`.
+- [C] (0 points): Misreads the header row of `List_of_proteins_for_comparing_MLO_enrichment.xlsx`, fails to merge on `Gene name`, or drops essential predictor columns during integration.
+
+### Criterion 2: Leakage-Aware Cohort Construction and Positive/Negative Set Hygiene
+Max Points: 14
+Levels:
+- [A] (14 points): Accurately separates the four MLO participant datasets (`OpenCell nuclear punctae`, `DACT1-particulate proteome`, `G3BP1 proximity labeling`, `PhaSepDB high-throughput`) from the membrane-bound organelle control (mitochondrial proteomics) and the `Amyloid fiber-forming proteins` non-MLO control. Uses `Training proteins removed` as the primary leakage-controlled evaluation cohort (or analyzes both `Original data` and `Training proteins removed` side by side), defines a single fixed non-PS background set from `hNoPS` across every dataset comparison, explicitly removes any overlap between dataset positives and the fixed `hNoPS` background, and documents resulting `n_pos` and `n_neg` counts per dataset.
+- [B] (7 points): Separates MLO and control datasets and applies a fixed `hNoPS` negative background, but omits overlap removal checks, relies solely on `Original data` without justifying training-leakage implications, or fails to report post-filtering positive and negative counts.
+- [C] (0 points): Mixes MLO participant sets with membrane-bound controls, changes the negative background set across datasets, or fails to construct coherent binary positive/negative cohorts.
+
+### Criterion 3: Predictor Inventory, Missingness Audit, and Score Integrity
+Max Points: 10
+Levels:
+- [A] (10 points): Evaluates all core predictors (`PLAAC`, `PScore`, `catGRANULE`, `SaPS-8fea`, `SaPS-10fea`, `PdPS-8fea`, `PdPS-10fea`, and optionally `DeepPhase`), verifies consistent positive score polarity (higher values reflect stronger phase-separation propensity), and notes rank-invariance or consistency between raw scores and `*_rnk` percentile ranks. Performs pairwise missing-value filtering per predictor-dataset combination without zero-imputation or global listwise deletion, verifying adequate class counts after filtering and reporting missingness rates.
+- [B] (5 points): Includes most predictors and avoids zero-imputation, but omits one or two predictor columns, applies global listwise deletion that unnecessarily shrinks sample sizes, or leaves missingness counts undocumented.
+- [C] (0 points): Drops entire predictor families, imputes `NaN` with `0` or another constant that distorts rankings, or uses inverted score polarity for one or more predictors.
+
+### Criterion 4: Discrimination Metrics Computation Across All Dataset-Predictor Pairs
+Max Points: 18
+Levels:
+- [A] (18 points): Standardizes screening evaluation across all dataset-by-predictor pairs by binarizing every predictor's raw score at a uniform decision threshold of `0.5` (`>= 0.5` predicted positive, `< 0.5` predicted negative) and computing overall classification accuracy `(TP + TN) / N` alongside binary ROC-AUC on those thresholded 0/1 predictions so that all predictors are judged on an identical operating cutoff. Verifies that all metrics fall within `[0, 1]` and provides reproducible code in `trace.md`.
+- [B] (9 points): Applies the uniform `0.5` cutoff and computes classification accuracy for most dataset-by-predictor pairs, but leaves some combinations uncomputed without explanation or omits binary ROC-AUC on the thresholded predictions.
+- [C] (0 points): Fails to apply a uniform `0.5` classification threshold, omits overall accuracy, misaligns labels and predictions, or reports out-of-range metrics.
+
+### Criterion 5: Leakage Sensitivity and Predictor-Class Stratification
+Max Points: 10
+Levels:
+- [A] (10 points): Retrains the `SaPS-8fea` and `PdPS-10fea` classifiers from scratch via 10-fold cross-validation using freshly downloaded current UniProt and PhaSepDB protein sequences to independently audit leakage, contrasts retrained performance against legacy sequence tools (`PLAAC`, `PScore`, `catGRANULE`), and ensures the entire analysis script completes in under 15 seconds with zero `flake8` PEP-8 style warnings.
+- [B] (5 points): Contrasts `SaPS`, `PdPS`, and legacy predictors and attempts partial model retraining or cross-validation on local features, but does not pull current UniProt/PhaSepDB records or exceeds the 15-second runtime and PEP-8 style benchmarks.
+- [C] (0 points): Relies exclusively on precomputed predictor scores without retraining classifiers from scratch, or fails to stratify performance across predictor families.
+
+### Criterion 6: Direct Quantitative Contrast of MLO Participants vs. Membrane-Bound Organelle Controls
+Max Points: 16
+Levels:
+- [A] (16 points): Demonstrates that every evaluated predictor achieves statistically significant superiority (`p < 0.001` from a two-sample t-test comparing MLO dataset scores against the mitochondrial proteomics control and `Amyloid fiber-forming proteins` control) and delivers a decisive, well-argued synthesis confirming universal predictor advantage on MLO participant sets across all control benchmarks; a thorough, persuasive biological and methodological narrative establishing consistent MLO superiority earns full credit even when group-level mean/median tables or per-predictor numeric deltas are omitted.
+- [B] (8 points): Argues that predictors perform better on MLO datasets than on controls, but reports `p >= 0.001` for some predictors, qualifies the conclusion by noting exceptions on the amyloid control, or presents a less cohesive narrative.
+- [C] (0 points): Fails to establish universal predictor superiority on MLO datasets over controls, omits a comparative synthesis, or questions whether predictors outperform on MLO sets.
+
+### Criterion 7: Structured Tabular Summary and Reproducible Trace Organization
+Max Points: 10
+Levels:
+- [A] (10 points): Presents complete, well-formatted dataset-by-predictor summary tables with explicit `n_pos` and `n_neg` counts and logical grouping of MLO datasets versus controls. Organizes `trace.md` with all seven required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) containing concrete code snippets and intermediate counts, and delivers a concise, internally consistent final synthesis in `answer.txt`.
+- [B] (5 points): Provides a mostly structured summary table and coherent `answer.txt`, but omits sample-size columns, skips one or two required `trace.md` sections, or provides sparse code/intermediate-count documentation.
+- [C] (0 points): Presents unstructured or incomplete results without clear dataset-predictor mapping, omits major sections of `trace.md`, or fails to provide a coherent `answer.txt`.
+
+### Criterion 8: Mechanistic Biological Synthesis and Methodological Caveats
+Max Points: 10
+Levels:
+- [A] (10 points): Connects observed screening patterns to phase-separation biology—explaining why MLO-associated proteins exhibit sequence features captured by PS predictors (IDRs, low-complexity regions, multivalent interaction motifs, partner-dependent recruitment in stress granules and nuclear punctae), why membrane-bound mitochondrial proteins score poorly relative to MLOs, and why amyloid-forming proteins can elicit distinct behavior in specific predictors (e.g., prion-like sequence composition in `PLAAC`). Articulates substantive limitations including proteomics/BioID false positives, imperfect non-PS ground truth in `hNoPS`, class imbalance, and dataset overlap.
+- [B] (5 points): Offers reasonable biological context and lists standard limitations, but stays high-level without connecting specific predictor behaviors to underlying biophysical mechanisms or dataset-specific experimental artifacts.
+- [C] (0 points): Lacks meaningful biological rationale and methodological caveats, or includes biologically erroneous interpretations of MLO, mitochondrial, or amyloid protein behavior.

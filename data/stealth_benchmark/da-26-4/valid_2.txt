@@ -1,0 +1,65 @@
+# Rubric for da-26-4
+
+Question: Using the provided BRCA cell-line multi-omics and dependency data, predict and rank candidate synthetic lethalities associated with loss-of-function events using lasso regression, and discuss their potential relevance to patients using the provided patient-level predicted dependency scores.
+
+Total Points: 100
+
+Notes: A full-score answer demonstrates a computational workflow that isolates breast cancer cell lines and tumors, harmonizes matrix orientations and gene symbols, and deduplicates damaging mutations into filtered loss-of-function features. It fits Lasso regression with cross-validation, enforces negative essentiality directionality, and applies statistical refinement and biological prioritization to rank synthetic lethal pairs. Finally, it quantifies TCGA patient predicted dependencies alongside caveats and consistent deliverables.
+
+## Criteria (8):
+
+### Criterion 1: Breast Cancer Cell-Line and Tumor Cohort Selection
+Max Points: 12
+Levels:
+- [A] (12 points): Accurately uses `sub_CCLE_TCGA_ID_meta.csv` to isolate breast cancer cell lines (`lineage == 'breast'` or `disease == 'Breast Cancer'` with `type == 'CL'`) for discovery and breast cancer tumors (`type == 'tumor'`) for translational evaluation, verifying overlap with `sub_CCLE_depmapscore.txt`, `BRCA_damaging_mut.csv`, and `sub_TCGA_depmapscore.txt` and reporting exact sample counts at each step.
+- [B] (6 points): Isolates breast cancer cell lines for modeling, but either omits BRCA tumor filtering in `sub_TCGA_depmapscore.txt` or fails to document exact sample overlap counts.
+- [C] (0 points): Pools non-breast lineages (`blood`, `lung`) into the BRCA discovery analysis or fails to link metadata sample identifiers to the omics files.
+
+### Criterion 2: Multi-Omics Matrix Orientation and Gene Symbol Harmonization
+Max Points: 12
+Levels:
+- [A] (12 points): Correctly parses the orientation and structure of each input file—including `sub_CCLE_depmapscore.txt` (195 cell-line rows indexed by `DepMap_ID` and gene columns formatted as `SYMBOL..ENTREZ.`), `BRCA_damaging_mut.csv` (gene columns formatted as `SYMBOL (ENTREZ_ID)`), `sub_CCLE_exp.Rdata`, `sub_TCGA_depmapscore.txt` (genes x TCGA patient barcodes), and `sub_TCGA_exp.txt` (`Gene` x sample columns)—and cleanly maps gene identifiers across tables without silent mismatches.
+- [B] (6 points): Parses the primary mutation and dependency matrices accurately, but leaves minor gene-ID mapping losses unexamined or omits loading `sub_CCLE_exp.Rdata`.
+- [C] (0 points): Misinterprets matrix orientation (e.g., fails to match `DepMap_ID` rows) or fails to harmonize gene identifiers across files, resulting in empty or corrupted joins.
+
+### Criterion 3: Damaging Mutation Deduplication and Feature Filtering
+Max Points: 12
+Levels:
+- [A] (12 points): Deduplicates `BRCA_damaging_mut.csv` appropriately across repeated sequencing/condition records per cell line (using `IsDefaultEntryForModel == 'Yes'` or an explicit per-`ModelID` aggregation rule), constructs well-defined binary or multi-omics loss-of-function features (optionally incorporating low expression from `sub_CCLE_exp.Rdata`), and filters out ultra-rare or constant features with a clearly stated minimum mutation-count threshold.
+- [B] (6 points): Builds a loss-of-function feature matrix with a recurrence filter, but does not address duplicate `ModelID` entries in `BRCA_damaging_mut.csv` or omits justification for the filtering threshold.
+- [C] (0 points): Retains duplicate cell-line entries or uninformative zero-variance mutation columns without cleaning, compromising downstream regression.
+
+### Criterion 4: Lasso Regression Setup and Regularization Parameter Selection
+Max Points: 18
+Levels:
+- [A] (18 points): Formulates and executes L1-regularized (Lasso) regression (in R or Python) linking loss-of-function events (and optional expression covariates) to CRISPR gene dependency scores across BRCA cell lines, selects the penalty parameter via cross-validation (e.g., k-fold CV with `lambda.min` or `lambda.1se`, or equivalent `LassoCV`), and documents predictor standardization, missing-value handling, and CV configuration.
+- [B] (9 points): Runs Lasso regression across candidate target genes, but fixes the penalty parameter arbitrarily without cross-validation or omits documentation of preprocessing and tuning choices.
+- [C] (0 points): Does not use Lasso regression or implements a mathematically unsound modeling setup that cannot estimate sparse LOF-to-dependency associations.
+
+### Criterion 5: Identification of Negative Dependency Associations and Statistical Refinement
+Max Points: 14
+Levels:
+- [A] (14 points): Enforces the DepMap biological sign convention (more negative scores indicate stronger essentiality) so that synthetic lethal candidates exhibit negative LOF-to-dependency coefficients, and validates Lasso-selected associations with quantitative refinement (such as effect-size cutoffs, Wilcoxon/t-test or regression p-values with FDR correction, bootstrap/CV selection stability, or mutual-exclusivity checks) with all thresholds explicitly stated.
+- [B] (7 points): Uses the correct negative-dependency directionality, but relies solely on raw non-zero Lasso coefficients without secondary statistical testing, multiple-testing adjustment, or stability checks.
+- [C] (0 points): Treats positive dependency coefficients as synthetic lethality or performs no quantitative refinement of candidate pairs.
+
+### Criterion 6: Ranked Candidate Pairs and Domain-Informed Prioritization
+Max Points: 12
+Levels:
+- [A] (12 points): Presents a clearly ranked table or list of top candidate synthetic lethal pairs (LOF driver gene -> target dependency gene) backed by reproducible quantitative statistics, removes trivial cis/self-dependencies, and adds meaningful biological prioritization (such as known DNA-repair/cell-cycle pathways, paralog relationships, mutation frequency in BRCA, or selectivity across cell lines).
+- [B] (6 points): Reports ranked candidate pairs with basic statistics, but lacks clear prioritization criteria or fails to filter out self-dependency artifacts.
+- [C] (0 points): Omits a clear ranking of candidate pairs or reports candidates unsupported by the quantitative analysis in `trace.md`.
+
+### Criterion 7: Patient-Level Evaluation with TCGA Predicted Dependency Scores
+Max Points: 12
+Levels:
+- [A] (12 points): Maps top candidate target dependencies into the BRCA tumor subset of `sub_TCGA_depmapscore.txt`, quantifies patient-level predicted vulnerability (e.g., median/quantile predicted dependency scores, proportion of BRCA patients below an essentiality threshold, or correlation with TCGA expression profiles in `sub_TCGA_exp.txt` to approximate LOF states), and discusses clinical/translational relevance alongside dataset coverage limits.
+- [B] (6 points): References `sub_TCGA_depmapscore.txt` for a subset of candidates, but provides minimal quantitative patient-level metrics or omits discussion of how cell-line LOF states relate to TCGA tumors.
+- [C] (0 points): Does not use `sub_TCGA_depmapscore.txt` quantitatively to assess patient-level relevance.
+
+### Criterion 8: Methodological Transparency, Caveats, and Deliverable Completeness
+Max Points: 8
+Levels:
+- [A] (8 points): Produces both `/app/trace.md` and `/app/answer.txt` with internally consistent quantitative results, clearly articulates key statistical and biological caveats (small BRCA cell-line sample size, high-dimensional predictor space, predicted rather than experimentally measured TCGA dependencies, and lack of TCGA somatic mutation data in the provided files), and derives all findings independently without consulting the source paper.
+- [B] (4 points): Produces both files with generally consistent findings, but gives only cursory treatment of statistical limitations or translational caveats.
+- [C] (0 points): Fails to produce both required deliverables, shows major inconsistencies between trace and answer, or relies on external paper results rather than the provided data.

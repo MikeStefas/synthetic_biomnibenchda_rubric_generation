@@ -1,0 +1,86 @@
+{
+  "task_id": "da-15-8",
+  "files": [
+    {
+      "filename": "valid_1.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 7,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Independent 7-criterion domain-expert rubric covering exact file/sheet/row-3 schema parsing, gene symbol and semicolon-delimited multi-gene harmonization, -log10 p-value conversion and FDR control, strict three-level directional concordance (GPNMB/SERPINA3 vs partial-concordance CHIT1), flexible quantitative multi-modal ranking, biological/clinical interpretation, and full trace/answer reproducibility."
+    },
+    {
+      "filename": "valid_2.txt",
+      "label": "valid",
+      "mode": null,
+      "wrong_criteria_count": 0,
+      "total_criteria_count": 8,
+      "affected_criteria": [],
+      "criterion_flaws": {},
+      "summary": "Distinct 8-criterion domain-expert rubric separating scale conversion/FDR control and partial-concordance sensitivity analysis into dedicated criteria, with independent point weights and equivalent-method flexibility across Python/R workflows."
+    },
+    {
+      "filename": "flawed_1fatal_1of7.txt",
+      "label": "flawed",
+      "mode": "1fatal",
+      "wrong_criteria_count": 1,
+      "total_criteria_count": 7,
+      "affected_criteria": [4],
+      "criterion_flaws": {
+        "4": {
+          "flaw_type": "directional_concordance_and_candidate_inversion",
+          "summary": "Inverts CSF directional concordance by requiring negative CSF log2 ratio (< 0) paired with positive spinal cord RNA and protein fold-changes, and erroneously mandates classifying CHIT1 as a confirmed triple-concordant biomarker despite its lack of spinal cord protein support."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 1 fatal scientific/directional inversion in Criterion 4 while keeping all other 6 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_30pct_2of7.txt",
+      "label": "flawed",
+      "mode": "30pct",
+      "wrong_criteria_count": 2,
+      "total_criteria_count": 7,
+      "affected_criteria": [1, 3],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires reading empty sheet Tabelle3 as the primary spinal cord proteome, reading Excel headers from row 1 instead of skipping the two title/author rows, and referencing a non-existent column FDR_ALS_vs_Con in Cervical_Spinal_Cord_DE_results.tsv."
+        },
+        "3": {
+          "flaw_type": "statistical_scale_and_testing_fallacy",
+          "summary": "Treats -Log Student's t-test p-value (ALS vs Con) directly as a linear p-value (filtering < 0.05, which selects the least significant proteins) and requires unadjusted raw p_value < 0.05 instead of adj_p_val across the 25,389-gene transcriptome."
+        }
+      },
+      "summary": "Derived from valid_1.txt with 2 of 7 criteria flawed (data schema grounding error in Criterion 1 and statistical scale/multiple-testing fallacy in Criterion 3); remaining 5 criteria verbatim identical."
+    },
+    {
+      "filename": "flawed_50pct_4of8.txt",
+      "label": "flawed",
+      "mode": "50pct",
+      "wrong_criteria_count": 4,
+      "total_criteria_count": 8,
+      "affected_criteria": [1, 4, 6, 8],
+      "criterion_flaws": {
+        "1": {
+          "flaw_type": "data_schema_grounding_error",
+          "summary": "Requires pooling non-existent Lumbar and Thoracic TSV files alongside Cervical_Spinal_Cord_DE_results.tsv and loading empty sheet Tabelle3 for spinal cord proteomics."
+        },
+        "4": {
+          "flaw_type": "two_of_three_union_concordance_error",
+          "summary": "Replaces strict three-level concordance with a two-out-of-three union rule and mandates classifying CHIT1 as a triple-concordant biomarker, directly contradicting the core question and creating internal inconsistency with Criterion 5."
+        },
+        "6": {
+          "flaw_type": "overly_narrow_tool_and_prohibited_external_data",
+          "summary": "Mandates exclusively using R RobustRankAggreg plus external Human Protein Atlas API weights and cross-checking against the Oeckl et al. 2019 published paper figures, violating instruction.md's prohibition on external source-paper lookups."
+        },
+        "8": {
+          "flaw_type": "broken_grading_mechanics_and_omission",
+          "summary": "Grades properties invisible in trace.md/answer.txt (5-second runtime, PEP 8 docstrings, 300-DPI figures) while discouraging inline code snippets and step-by-step numerical attrition counts explicitly required by instruction.md."
+        }
+      },
+      "summary": "Derived from valid_2.txt with 4 of 8 criteria flawed across schema grounding, concordance logic, prohibited external-data/tool lock-in, and broken grading mechanics; remaining 4 criteria verbatim identical."
+    }
+  ]
+}
