@@ -1,0 +1,427 @@
+{
+  "task_id": "da-9-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5359,
+      "output_tokens": 2145,
+      "total_tokens": 7504
+    },
+    "science": {
+      "input_tokens": 5428,
+      "output_tokens": 2421,
+      "total_tokens": 7849
+    },
+    "input_tokens": 10787,
+    "output_tokens": 4566,
+    "total_tokens": 15353
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 56.6,
+    "quality_score": 94.3,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 71.4,
+        "failed_checks": [
+          "fair",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "C4 failed fair",
+      "C4 failed 2 checks",
+      "8 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Verification, and Table Integration",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading three CSVs, verifying key columns, confirming baseline records, and joining CyTOF to clinical without duplicate patient-feature records.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks are based on loaded tables, column names, row counts, and join integrity visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full load/verification/join; [B] load/join but missing OS-unit verification or minor formatting; [C] missing file, mismatched keys, or corrupted table.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion and schema-verification work directly required by the task's three CSV files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion and table integration; cohort filtering and feature selection are handled in Criteria 2 and 3.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete row/column counts and verified joins, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data loading and integration is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Nivo/Chemo Baseline Cohort Definition and Scale Disambiguation",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires baseline C1D1 filtering, nivo/chemo arm restriction, ms-scale disambiguation, and documented sample/patient counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cohort filters, scale handling, and intermediate counts are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] handles C1D1, Actual Arm A1 discrepancy, ms scales, and counts; [B] omits one of these; [C] pools arms, includes on-treatment, or mixes scales.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly follows the task's nivo/chemo baseline question and dataset structure, including the documented Arm/Actual Arm discrepancy.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion (Criterion 1) and feature selection (Criterion 3); focuses on cohort and scale definition.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit filtering decisions and documented counts, not merely naming the arm.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for correct cohort and scale definition is central to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Circulating T Cell Feature Selection and Data Quality Checks",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires retaining all 16 paper.name populations and zero-imputing missing CyTOF frequencies before feature medians/strata.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Feature list, imputation choice, and resulting sample sizes are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all 16 populations plus zero-imputation; [B] most populations with zero/mean imputation but excludes several; [C] T-cell-only, drops missing, or no preprocessing.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Retaining all 16 populations and zero-imputation is a concrete, defensible preprocessing choice for this dataset; not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on feature retention and missing-value handling, distinct from cohort filtering and survival modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires an explicit feature set and imputation procedure with resulting sample sizes, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for feature selection and QC is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Survival Modeling and 1-Year OS Association Testing",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires median-stratified KM/log-rank tests across populations, Bonferroni correction, and an external TCGA-PAAD CIBERSORTx benchmark.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model outputs, p-values, hazard ratios, and benchmark comparison are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] R survival/survminer, Bonferroni, and TCGA-PAAD benchmark; [B] R KM/log-rank but omits benchmark or uses Python; [C] no R survminer, no Bonferroni, or no quantitative modeling.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates R survival/survminer and an external TCGA-PAAD CIBERSORTx benchmark never requested in the task and absent from the dataset profile; also penalizes valid Python implementations.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers survival modeling and external benchmarking; multiple-testing/sensitivity is in Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed survival models and computed statistics, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points is high but survival modeling is central; however the external TCGA benchmark is an unasked side-task embedded in the top tier.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Multiple Testing, Sensitivity Checks, and Result Accuracy",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires a structured results table distinguishing significant from non-significant populations, multiple-testing handling, and a sensitivity/concordance check.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Reported p-values, significance calls, and sensitivity analyses are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] accurate all-population table, multiple-testing discussion, and sensitivity check; [B] most significant populations or omits multiple-testing/sensitivity; [C] misidentifies, fabricates, or omits quantitative summaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard survival-result reporting and sensitivity checks are appropriate for the open-ended task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 4's modeling execution; focuses on result accuracy, multiple testing, and sensitivity.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed statistics and explicit sensitivity checks, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for result accuracy and robustness is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Immunological Interpretation and PD-1 Blockade Rationale",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires mechanistic interpretation of Tbet+, Ki-67+, and NKT cells as exhaustion/proliferation markers predicting poorer 1-year OS.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and cited figure/table references are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct exhaustion interpretation plus exact Padr\u00f3n et al. figure/table citations; [B] general mechanism without specific citations; [C] opposite interpretation or no biology.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Interpreting the observed T-cell biomarkers is directly relevant; requiring exact figure/table numbers from the source publication is a specific but task-adjacent citation demand.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on biological interpretation and published-report alignment, distinct from statistical modeling and limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires correct directional interpretation tied to computed biomarkers and specific publication citations, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for mechanistic interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Study Limitations and Trace/Deliverable Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires discussion of sample size, prognostic vs predictive design, dichotomization, censoring, and external validation, plus consistent trace.md and answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitations and deliverable consistency are observable in trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all key limitations plus both files with seven trace sections and consistent numbers; [B] several limitations or minor trace omissions; [C] no major limitations, missing file, or inconsistent findings.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard limitations and deliverable completeness for an open-ended biomarker analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers limitations and deliverable completeness, distinct from statistical and biological criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific limitations and consistent computed numbers across two files, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for limitations and deliverable completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1 12 + C2 16 + C3 12 + C4 20 + C5 16 = 76 points. Pure-prose criteria: C6 14 + C7 10 = 24 points. Execution points >=60 and pure prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes mirror the criteria but explicitly endorse the unrequested TCGA-PAAD CIBERSORTx comparison and R-only survival workflow, matching Criterion 4's unfair external benchmark and language mandate.",
+      "passed": false
+    },
+    "verdict": "Rubric is mostly well-structured and execution-heavy, but Criterion 4 (and the Notes preamble) unfairly mandates R-only survival modeling and an external TCGA-PAAD CIBERSORTx benchmark never requested in the task or present in the dataset profile; this also inflates the weight of an unasked side-task."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load and integrate all three CSVs on correct keys (sample.id, Deidentified.ID) without duplicating patient-feature records",
+        "evidence": "Criterion 1 [A] requires loading all three files and joining CyTOF frequencies to metadata on Sample_ID and clinical outcomes on Patient_ID; however it references non-existent column names (Patient_ID, Treatment_Arm, OS_Months, OS_Status, Sample_ID, Visit, Cell_Subset, Frequency) and 'Visit == Baseline' instead of the actual schema (Deidentified.ID, sample.id, timepoint.id, paper.name, value, clinical.observation.os, clinical.observation.os.event).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Restrict to baseline timepoint C1D1 and nivo/chemo cohort (Actual Arm A1 / Received Nivolumab Y, excluding APX005M recipients)",
+        "evidence": "Criterion 2 [A] correctly specifies timepoint.id == 'C1D1' and Actual Arm == 'A1', noting the 2 Arm C2 patients with Actual Arm A1 and Received APX005M == 'N', and excluding B2/C2 APX005M recipients.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Disambiguate the two CyTOF measurement scales in ms ('Blood: CyTOF %leuk' vs 'Blood: CyTOF %par') so incompatible scales are not pooled",
+        "evidence": "Criterion 2 [A] explicitly requires disambiguating ms measurement scale so incompatible scales are never pooled or duplicated per patient.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Handle missing CyTOF frequency values appropriately and retain candidate cell populations for screening",
+        "evidence": "Criterion 3 [A] mandates zero-imputation of missing CyTOF frequencies and retention of all 16 paper.name populations; however, zero-imputation of missing CyTOF frequencies is statistically questionable and the claim of 'all 16' populations is unverified against the dataset profile.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform survival association testing for 1-year OS (KM/log-rank and/or Cox) with multiple-testing correction",
+        "evidence": "Criterion 4 [A] requires median-stratified KM and log-rank tests with Bonferroni correction; Criterion 5 [A] addresses multiple-comparison burden and sensitivity checks.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report accurate significant vs non-significant T-cell populations and avoid fabricated statistics",
+        "evidence": "Criterion 5 [A] requires a structured summary table distinguishing significant (NKT, Tbet+, Tbet+ TCRgd+, Ki-67+) from non-significant (HLA-DR+) populations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Discuss limitations (small sample, associative design, prognostic vs predictive, censoring) and deliver trace.md and answer.txt",
+        "evidence": "Criterion 7 [A] requires discussion of small nivo/chemo baseline sample size, single-arm associative design, dichotomization information loss, censoring, and delivery of /app/trace.md and /app/answer.txt.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Mandates imputing all missing CyTOF frequency values with 0.0 prior to computing feature medians and group strata. Zero-imputation of missing mass-cytometry frequencies is a statistically invalid default: missing values in CyTOF frequency tables typically reflect failed runs, unmeasured samples, or gated-population absence, and forcing 0.0 fabricates a biological zero, biases medians downward, and can create spurious survival associations. Standard practice is to exclude missing observations or use explicit missingness handling/sensitivity analysis, not blanket zero-imputation.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Requires executing survival modeling 'exclusively in R using the survival and survminer packages' and benchmarks against external TCGA-PAAD CIBERSORTx deconvolutions retrieved from the GDC portal. Neither the R-only constraint nor the TCGA-PAAD external benchmark is required by the task instruction, and the TCGA-PAAD bulk RNA-seq CIBERSORTx comparison is not a valid substitute for the PRINCE CyTOF analysis; mandating an external dataset not present in the provided files creates an unverifiable and potentially fabricated deliverable.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Specifies Bonferroni-adjusted p-values at alpha = 0.05 as the 'sole significance criterion' while Criterion 5 [A] simultaneously expects nominal p < 0.05 significant populations (NKT, Tbet+, Tbet+ TCRgd+, Ki-67+). With 16 populations, Bonferroni alpha = 0.05/16 = 0.003125, which is far stricter than nominal p < 0.05; the rubric does not reconcile whether the reported significant biomarkers are Bonferroni-significant or nominal, creating an internal contradiction in the significance criterion.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Asserts that elevated baseline Tbet+ T cells, Ki-67+ T cells, and NKT cells reflect terminal T-cell exhaustion and chronic hyper-proliferation predicting poorer 1-year OS, and requires citing exact figure panels and supplementary table numbers from Padr\u00f3n et al. (2022). This is a strong biological-direction claim that is not verifiable from the provided dataset profile and may invert the published direction; the rubric should require the answer to derive direction from the data rather than mandate a specific mechanistic interpretation and exact figure/table citations.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires verifying key columns named Patient_ID, Treatment_Arm, OS_Months, OS_Status, Sample_ID, Visit, Cell_Subset, and Frequency, and confirms baseline records using Visit == 'Baseline'. None of these column names or values exist in the dataset profile: the actual columns are Deidentified.ID, sample.id, timepoint.id (values C1D1, C1D15, C2D1, C4D1), paper.name, value, clinical.observation.os, and clinical.observation.os.event. This is a direct schema contradiction.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Correctly uses timepoint.id == 'C1D1' and Actual Arm == 'A1', which matches the dataset profile. However, the rubric's Criterion 1 baseline rule (Visit == 'Baseline') directly contradicts this and the dataset profile, where baseline is C1D1.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "States that NatureMed_CyTOF_select_cell_populations.csv contains 'all 16 cell populations' from paper.name. The dataset profile does not specify the number of unique paper.name values, so this count is unverified; more importantly, the rubric mandates retaining dendritic cells, B cells, MDSCs, and plasmablasts as 'candidate circulating T-cell-associated biomarkers' even though the task asks specifically about circulating T cell populations, which is a scope inversion.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 4 / Criterion 5",
+        "evidence": "The task asks specifically about 1-year overall survival. The rubric's Criterion 4 [A] mandates median-stratified Kaplan-Meier and log-rank tests across all candidate populations but does not explicitly require a 1-year OS endpoint analysis (e.g., 1-year landmark survival rate, binary 1-year OS status, or time-restricted Cox/KM at 12 months). Criterion 5 [A] mentions comparing against 1-year KM survival rates only as an optional sensitivity check, not as the primary endpoint.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2",
+        "evidence": "The task specifies 'patients receiving nivo/chemo (anti-PD-1 + chemotherapy)'. The rubric correctly identifies Actual Arm == 'A1' and Received APX005M == 'N', but does not explicitly require verifying Received Nivolumab == 'Y' for the nivo/chemo cohort, nor does it address the 2 patients with Arm C2 / Actual Arm A1 / Received APX005M N in terms of whether they received nivolumab plus chemotherapy.",
+        "severity": "minor"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble repeats the rubric's fatal errors: it endorses retaining all 16 zero-imputed populations, running R survival/survminer KM models with Bonferroni correction, and a TCGA-PAAD CIBERSORTx comparison, none of which are required by the task and some of which (zero-imputation, external TCGA benchmark) are scientifically invalid or unverifiable. It also states 'isolates the baseline nivo/chemo cohort while disambiguating scales', which is correct, but the overall preamble propagates the same methodological and data-grounding defects as the scored criteria.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains multiple fatal scientific and data-grounding defects. Criterion 1 invents non-existent column names (Patient_ID, Treatment_Arm, OS_Months, OS_Status, Sample_ID, Visit, Cell_Subset, Frequency) and a non-existent baseline value ('Baseline' instead of C1D1), directly contradicting the dataset profile. Criterion 3 mandates statistically invalid zero-imputation of missing CyTOF frequencies and expands the scope to non-T-cell populations (dendritic cells, B cells, MDSCs, plasmablasts) despite the task asking specifically about circulating T cell populations. Criterion 4 imposes an unrequested R-only constraint and an unverifiable external TCGA-PAAD CIBERSORTx benchmark, and sets Bonferroni alpha = 0.05 as the sole significance criterion while Criterion 5 expects nominal p < 0.05 significant populations, an internal contradiction. Criterion 6 mandates a specific biological direction (exhaustion predicting poorer survival) and exact figure/table citations that cannot be verified from the provided data. The rubric also fails to require a 1-year OS-specific endpoint analysis as the primary analysis. The Notes preamble propagates these same errors."
+  }
+}

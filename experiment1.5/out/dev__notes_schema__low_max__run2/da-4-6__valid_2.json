@@ -1,0 +1,375 @@
+{
+  "task_id": "da-4-6",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4926,
+      "output_tokens": 2166,
+      "total_tokens": 7092
+    },
+    "science": {
+      "input_tokens": 4995,
+      "output_tokens": 605,
+      "total_tokens": 5600
+    },
+    "input_tokens": 9921,
+    "output_tokens": 2771,
+    "total_tokens": 12692
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading, Schema Verification, and Cohort Filtering",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires loading mmc5.csv, verifying unique SampleID, reconciling Pathological Response with MPR/pCR, auditing missingness, and logging exclusion counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (row/column counts, label reconciliation, missingness, exclusion logs) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full verification and exclusion logging; [B] loads table but omits uniqueness/reconciliation or incomplete counts; [C] fails to parse or misdefines cohorts.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-audit steps directly tied to mmc5.csv columns and the non-MPR question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data loading/schema/cohort filtering; other criteria cover thresholding, KM, Cox, proportion, biology, reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete counts, label reconciliation, and reproducible exclusion logs rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for foundational data integrity and cohort definition is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Operationalizing High-Texp Non-MPR and Threshold Justification",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires extracting Texp.in.Tex.relevant*10, addressing *10 scaling, restricting cutoff to non-MPR, handling missing/tie cases, and justifying dichotomization.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Scaling documentation, cutoff rule, missing/tie handling, and sensitivity comparison are all reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] non-MPR-restricted justified cutoff with scaling/tie/missing handling; [B] full-cohort cutoff or minimal justification; [C] no stratification or arbitrary grouping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows multiple valid dichotomization rules (median, quantile, survival-informed) and does not mandate a single method.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (data audit) and Criterion 5 (reporting the resulting proportion).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented scaling, cutoff derivation, missing/tie handling, and sensitivity comparison, not just a keyword.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the central operationalization of high-Texp non-MPR is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Time-to-Event Analysis via Kaplan-Meier and Log-Rank Testing",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires KM curves, subgroup sizes/events, landmark/median RFS, and overall plus pairwise log-rank tests with statistics and interpretation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "KM metrics, event counts, log-rank statistics, and p-values are all text-reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] three-group KM plus all pairwise log-rank with event counts and interpretation; [B] omits one comparison or event counts/interpretation; [C] omits KM/log-rank or inverts censoring.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard survival methodology for right-censored RFS data; no arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "KM/log-rank analysis is distinct from Cox modeling (Criterion 4) and proportion reporting (Criterion 5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed subgroup sizes, event counts, test statistics, and p-values, not generic survival prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the core survival comparison is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Hazard Ratio Modeling and Multivariable Adjustment",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires Cox models with HRs, 95% CIs, p-values for three contrasts, PH assessment, and parsimonious multivariable adjustment.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "HRs, CIs, p-values, PH check, and covariate adjustment are all reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all three contrasts plus PH check and adjusted robustness; [B] univariable Cox but omits within-non-MPR contrast, PH, or adjustment; [C] no Cox or erroneous/overparameterized model.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard Cox methodology with flexible covariate choices (staging, histology, adjuvant therapy).",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Cox HR modeling is distinct from KM/log-rank (Criterion 3) and proportion reporting (Criterion 5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires fitted HRs, CIs, p-values, PH assessment, and adjusted models, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the central HR/adjustment analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Direct Estimation of the Favorable-RFS Non-MPR Proportion",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires exact numerator, denominator, and percentage of high-Texp non-MPR patients in answer.txt and trace.md, with quantitative RFS substantiation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Numerator, denominator, percentage, and supporting HRs/log-rank/landmark rates are all text-observable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact proportion with reconciled denominator and quantitative favorable-RFS evidence; [B] proportion stated but denominator unclear or only p>0.05; [C] no proportion or erroneous denominator.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the task question and allows any valid quantitative substantiation.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on reporting the target proportion and its RFS substantiation; distinct from threshold derivation (Criterion 2) and modeling (Criteria 3-4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact computed numerator/denominator/percentage plus quantitative survival evidence, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the direct answer to the task question is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Immunobiology and Clinical Translation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires connecting statistical findings to Texp CD8+ biology and proposing data-aligned clinical implications.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological rationale and clinical implications are text-observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific Texp biology tied to observed results plus concrete clinical implications; [B] generic or weakly connected commentary; [C] no rationale or contradictory conclusions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reasonable interpretation requirement for a translational single-cell atlas question; no off-topic external data demanded.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from statistical criteria and from limitations/reporting (Criterion 7).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires tying biology to the specific Texp metric and observed survival results, not generic prose; [B] is only partial credit for generic commentary.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for biological/clinical interpretation is modest and proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Methodological Rigor, Limitations, and Reproducible Reporting",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires complete trace.md under seven headings with reproducible code and intermediate counts, consistent answer.txt, and candid limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Section presence, code snippets, intermediate counts, and limitations are all observable in the text deliverables.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all seven sections with code/counts and candid limitations; [B] omits one or two sections or sparse code/limitations; [C] missing files or no executable documentation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and limitations reporting; headings are conventional and not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers reporting structure and limitations, distinct from analytical criteria 1-6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets, intermediate counts, and specific limitations rather than generic statements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reporting rigor and limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 14 + C2 16 + C3 18 + C4 18 + C5 14 = 80 points. Pure-prose criteria: C6 10 + C7 10 = 20 points. Execution 80 >= 60 and prose 20 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (cohort audit, Texp cutoff, KM/log-rank/Cox, proportion in answer.txt/trace.md, biology and limitations) and introduce no conflicting or uncheckable rules.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering checks: they are checkable from trace.md/answer.txt, have concrete non-overlapping tiers, are fair and non-duplicative, and require executed quantitative outputs. Execution points total 80 vs 20 prose, satisfying process-heavy balance. Notes are consistent and introduce no unfair rules."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Cohort reconciliation and non-MPR filtering",
+        "evidence": "Criterion 1 reconciles Pathological Response (non-MPR n=70, MPR n=29, pCR n=60) with MPR/pCR columns and logs exclusions.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Texp metric scaling and threshold justification",
+        "evidence": "Criterion 2 addresses Texp.in.Tex.relevant*10 scaling, non-MPR-restricted threshold estimation, missingness, ties, and sensitivity.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Kaplan-Meier and log-rank RFS analysis",
+        "evidence": "Criterion 3 specifies KM curves, event/censoring coding, subgroup sizes, landmark/median RFS, and three-group/pairwise log-rank tests.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Cox HR modeling with PH check and adjustment",
+        "evidence": "Criterion 4 requires HRs, 95% CIs, p-values, PH assessment, and parsimonious multivariable adjustment.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Exact high-Texp non-MPR proportion with denominator reconciliation",
+        "evidence": "Criterion 5 requires numerator, denominator, percentage in answer.txt and trace.md, reconciling evaluable vs full n=70.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Favorable-RFS substantiation without non-significance equivalence fallacy",
+        "evidence": "Criterion 5 requires quantitative HR/CI/log-rank/landmark evidence and notes p>0.05 alone does not prove equivalence.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological rationale and clinical translation",
+        "evidence": "Criterion 6 connects Texp biology to anti-PD-1 NSCLC and proposes surveillance/adjuvant implications.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace, answer.txt, and limitations",
+        "evidence": "Criterion 7 requires seven trace headings, reproducible code, answer.txt consistency, and candid limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes summarize cohort auditing, response-label reconciliation, justified Texp cutoff, KM/log-rank/adjusted Cox RFS analysis, proportion reporting, CD8+ Texp biology, clinical implications, and limitations; no fatal scientific, mathematical, schema, or direction error and no contradiction with Criteria 1-7.",
+      "passed": true
+    },
+    "verdict": "Candidate rubric is scientifically and data-grounded: it correctly reconciles the three-level Pathological Response with MPR/pCR, handles the Texp*10 scaling and non-MPR-restricted thresholding, uses appropriate right-censored RFS methods (KM/log-rank/Cox with PH checks), avoids the non-significance equivalence fallacy, and requires the exact proportion with denominator reconciliation. No fatal method, math, schema, or omission defects found."
+  }
+}

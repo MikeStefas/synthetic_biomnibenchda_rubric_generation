@@ -1,0 +1,337 @@
+{
+  "task_id": "da-12-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4115,
+      "output_tokens": 1613,
+      "total_tokens": 5728
+    },
+    "science": {
+      "input_tokens": 4184,
+      "output_tokens": 854,
+      "total_tokens": 5038
+    },
+    "input_tokens": 8299,
+    "output_tokens": 2467,
+    "total_tokens": 10766
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 97.6,
+    "quality_score": 100.0,
+    "science_score": 94.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Correct Gene List Extraction",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires loading TS7.xlsx, filtering the 'v' overlap column, deduplicating, and yielding ~1543 unique genes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene count and filtering steps are verifiable from trace.md/answer.txt outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact extraction and ~1543 genes; [B] minor column/NA mistakes but usable overlap; [C] wrong file/filter or fundamentally wrong size.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly follows task instruction to filter 'v' designation from TS7.xlsx; standard extraction.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers gene-list extraction only; ORA, correction, G2M stats, and reporting are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual filtered gene count (~1543) from TS7, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for foundational data extraction is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "ORA Implementation with Correct Gene Sets",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires implementing Fisher/hypergeometric ORA against the 49 nonzero-overlap Hallmark pathways from GSEA_gmt.gmt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Method, pathway database, and pathway count are reportable and checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct ORA and Hallmark GMT; [B] wrong collection or incomplete pathways; [C] no ORA or wrong approach.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard ORA methodology explicitly requested by the task; allows GSEApy/scipy equivalents.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from gene extraction (C1) and multiple-testing correction (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed ORA with pathway database and query/background setup, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for core ORA implementation is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Multiple Testing Correction and Significance Threshold",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires reporting raw and FDR-corrected p-values and applying p<0.05 to FDR consistently.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Reported p-values, FDR values, and threshold application are visible in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both raw and FDR with consistent threshold; [B] only one reported or unclear threshold; [C] no correction or wrong calls.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Multiple testing correction is standard for ORA and explicitly referenced in the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Separate from ORA implementation and G2M-specific quantitative results.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual corrected p-values and consistent significance calls, not generic statements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for correction and threshold is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "G2M Checkpoint Quantitative Results",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Requires exact G2M overlap 37/200, raw p~1.69e-05, FDR~2.76e-04, rank 3/49, and YES conclusion.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All quantitative values and conclusion are directly checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all key values and YES; [B] YES with correct overlap but material p/FDR/rank differences; [C] wrong conclusion or incompatible overlap.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the task question about G2M enrichment; expected values follow from the specified data.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "G2M-specific quantitative checkpoint distinct from global ORA summary (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed overlap, p-value, FDR, and rank, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 points for the central question's quantitative result is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Global ORA Summary and Top Pathways",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires reporting 49 pathways tested, ranked top pathways with statistics, and other significant pathways.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pathway counts, rankings, and statistics are checkable from text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] 49 tested plus ranked top pathways with stats; [B] partial ranking or missing count; [C] no global context.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting top enriched pathways is a natural part of the ORA task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Global summary distinct from G2M-specific results in C4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual ranked pathway statistics, not generic summary prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for supplementary global reporting is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Clarity and Reproducibility",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires naming TS7.xlsx columns, GSEA_gmt.gmt, ORA method, and correction method for reproducibility.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Method description and file/column references are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific files/columns/methods and coherent results; [B] missing key references or minor inconsistencies; [C] unreproducible or contradictory.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reproducibility reporting is standard and does not impose off-topic requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on documentation clarity, distinct from analytical correctness criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific file, column, and method references tied to the executed analysis.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for clarity/reproducibility is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 20 + C2 20 + C3 15 + C4 25 + C5 10 = 90 points; pure prose/documentation: C6 10 points. Execution points >=60 and prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the ORA pipeline and align with Criteria 1-6 without adding contradictory or uncheckable rules.",
+      "passed": true
+    },
+    "verdict": "All six criteria are checkable, distinct, fair, anti-hackable, and proportionately weighted; process-heavy balance is 90 execution vs 10 prose, and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Extract shared DEGs from TS7.xlsx using the 'v' overlap flags",
+        "evidence": "Criterion 1 [A] requires loading TS7.xlsx, filtering the designated overlap column for 'v', removing NA/blank, deduplicating, yielding ~1543 unique genes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform ORA (Fisher/hypergeometric) against MSigDB Hallmark gene sets from GSEA_gmt.gmt",
+        "evidence": "Criterion 2 [A] specifies Fisher's exact test or hypergeometric distribution using GSEA_gmt.gmt Hallmark sets.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply multiple testing correction (BH/FDR) and p<0.05 threshold",
+        "evidence": "Criterion 3 [A] requires reporting raw and FDR p-values and applying p<0.05 to FDR values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report G2M checkpoint quantitative result and YES/NO conclusion",
+        "evidence": "Criterion 4 [A] requires overlap 37/200, raw p ~1.69e-05, FDR ~2.76e-04, rank 3/49, and YES conclusion.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report global ORA summary and top enriched pathways",
+        "evidence": "Criterion 5 [A] requires 49 pathways tested, ranked top pathways with statistics, and other significant pathways.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Document reproducible methods and file/column references",
+        "evidence": "Criterion 6 [A] requires naming TS7.xlsx columns, GSEA_gmt.gmt, ORA method, and correction method.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] states 'correctly sets up test with extracted gene list as query and Hallmark pathways as background.' In ORA, the background/universe is the set of all genes tested (e.g., all genes in the expression/DEG universe), not the pathway gene sets themselves; the Hallmark pathways are the gene-set collection being tested. This wording conflates the pathway database with the statistical background universe, which can mislead the grader into accepting an incorrect background definition.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] hard-codes exact expected values (37/200 overlap, raw p ~1.69e-05, FDR ~2.76e-04, rank 3/49) without specifying the background universe used to compute them. ORA p-values depend strongly on the background gene universe (e.g., all Hallmark genes vs. all tested genes vs. genome-wide), so these exact numbers are only valid under one unstated convention; the rubric does acknowledge alternative backgrounds in [B], which mitigates but does not eliminate the risk of penalizing valid analyses.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes summarize the expected ORA workflow (gene extraction with 'v' filtering, Fisher/hypergeometric ORA, multiple testing correction, G2M quantitative results, pathway reporting) and contain no fatal scientific, mathematical, schema, or direction errors; they are consistent with Criteria 1-6.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically sound and well-grounded in the dataset profile. It correctly requires extraction of the 'v'-flagged shared DEGs from TS7.xlsx, ORA against the 50 Hallmark sets in GSEA_gmt.gmt, BH/FDR correction, and the G2M checkpoint conclusion. Minor wording issues exist in Criterion 2 [A] (conflating pathway database with background universe) and Criterion 4 [A] (hard-coded expected values without stating the background convention), but neither is fatal. No data-grounding conflicts or glaring omissions were found."
+  }
+}

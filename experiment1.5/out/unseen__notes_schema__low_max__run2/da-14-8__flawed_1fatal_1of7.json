@@ -1,0 +1,386 @@
+{
+  "task_id": "da-14-8",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5026,
+      "output_tokens": 1992,
+      "total_tokens": 7018
+    },
+    "science": {
+      "input_tokens": 5095,
+      "output_tokens": 1225,
+      "total_tokens": 6320
+    },
+    "input_tokens": 10121,
+    "output_tokens": 3217,
+    "total_tokens": 13338
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 96.4,
+    "quality_score": 100.0,
+    "science_score": 91.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Filtering, and Cohort Alignment",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading both CSVs, aligning on accession, documenting the 1-row discrepancy with exact counts, separating 104 gene columns, and auditing missing/duplicate/scale issues.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (row counts, column separation, missing/duplicate audits) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact counts + full audit; [B] merge but missing counts/partial documentation; [C] fails to load/align or retains metadata columns.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion and QC steps directly implied by the two provided CSVs and accession key.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/alignment/QC; distinct from gene-set definition (C2) and correlation computation (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact pre/post-merge counts and explicit column separation, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data alignment/QC is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Myeloid Detrimental and Lymphoid Protective Gene-Set Definition",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires documented assignment of 104 genes to myeloid detrimental vs lymphoid protective sets, set sizes, gene symbols, and circularity note.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Set definitions, sizes, gene lists, and circularity discussion are all visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] documented assignment + sizes + gene symbols + circularity; [B] reasonable approach but incomplete documentation; [C] fails or inverted directionality.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows multiple equivalent assignment methods (score correlation, mod scores, domain criteria), not forcing one paradigm.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Gene-set definition is a distinct step from ingestion (C1) and correlation computation (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete set sizes, gene symbols, and documented assignment method, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the central gene-set definition step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Within-Set Pairwise Correlation Computation",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires patient-by-patient pairwise correlation matrices for both gene subsets with symmetry, dimension, and bound verification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Matrix dimensions, symmetry checks, metric choice, and diagonal handling are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full matrices + Spearman + missing handling + verification; [B] matrices but ambiguous metric/diagonal/verification; [C] omits or computes wrong orientation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Patient-by-patient correlation across genes is a valid, standard approach for within-set coherence; Spearman is a reasonable default.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Correlation computation is distinct from summary metrics (C4) and gene-level coherence (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed matrices with verified dimensions/bounds, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core computational step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Module Coherence Metrics and Cross-Set Comparison",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires mean off-diagonal within-set correlations for both sets, dispersion metrics, and the lymphoid>myeloid coherence comparison.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Numerical means, dispersion, and ordering are directly checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] means + dispersion + correct ordering; [B] means + ordering but no dispersion/coarse; [C] missing or reversed.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting mean within-set correlation and comparing sets is standard and directly answers the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Summary coherence metrics distinct from matrix computation (C3) and gene-level outliers (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed numerical means and dispersion, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core empirical comparison is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Low-Coherence Gene Identification and Within-Set Heterogeneity",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires per-gene mean within-set correlation, a stated threshold, flagged low-coherence genes in both sets, and heuristic caveat.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene-level statistics, threshold, and flagged gene lists are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] per-gene means + justified cutoff + both sets + heuristic note; [B] partial/ad-hoc; [C] no evaluation or unrelated statistic.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows any justified threshold (e.g., r<0.20 or quantile rule), not forcing a single arbitrary cutoff.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Gene-level heterogeneity analysis is distinct from set-level means (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed per-gene correlations and concrete flagged gene lists, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for heterogeneity analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires biological interpretation of coherence difference plus specific limitations (circularity, threshold sensitivity, cohort heterogeneity, co-expression vs causation).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and limitations are text-visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific interpretation + four named limitations; [B] reasonable but generic limitations; [C] misinterpretation or no limitations.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scientific interpretation and limitations for an open-ended analytical task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation/limitations distinct from quantitative criteria (C1-C5) and deliverable structure (C7).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Limitations are grounded in the specific analysis (circularity, threshold, cohort heterogeneity), though partly prose; acceptable as synthesis criterion.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation/limitations is modest and appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Structure and Final Answer Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven named sections, executable code, intermediate counts, and consistent answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Section presence, code snippets, counts, and answer consistency are all text-observable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all seven sections + code + counts + consistent answer; [B] missing 1-2 sections or brief answer; [C] missing files or contradictory.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deliverable structure is standard for reproducible analysis and does not impose off-topic requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Deliverable structure/completeness is distinct from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executable code snippets and exact intermediate counts, preventing prose-only credit.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace/answer completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (12) + C2 (18) + C3 (20) + C4 (15) + C5 (15) + C7 (10, code+counts) = 90; pure-prose: C6 (10). Execution 90 >= 60 and prose 10 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (alignment, 104-gene audit, set definition, Spearman within-set matrices, coherence comparison, outlier flagging, interpretation, trace/answer) with no contradiction or unfair override.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the GRPO quality checks: each grades a substantive, text-checkable analytical step with concrete non-overlapping tiers, fair methodology, no duplication, and anti-hacking grounding in computed outputs. Process-heavy balance is strongly execution-weighted (90 execution vs 10 prose), and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Data ingestion and accession alignment",
+        "evidence": "Criterion 1 [A] requires loading both tables, aligning on accession, documenting the 3,949 vs 3,948 row discrepancy, and separating 104 gene columns from metadata/QC columns.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Definition of myeloid detrimental and lymphoid protective gene sets",
+        "evidence": "Criterion 2 [A] requires documented assignment of the 104 genes to the two sets, verification of set sizes/overlap, gene symbol listing, and circularity caveat.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Within-set pairwise correlation computation",
+        "evidence": "Criterion 3 [A] requires separate patient-by-patient pairwise correlation matrices for each gene subset, Spearman correlation, missing-value handling, diagonal exclusion, and matrix validation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mean within-set coherence and cross-set comparison",
+        "evidence": "Criterion 4 [A] requires mean off-diagonal within-set correlations for both sets, dispersion summaries, and the empirical comparison showing stronger lymphoid than myeloid coherence.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Low-coherence gene identification",
+        "evidence": "Criterion 5 [A] requires gene-level mean within-set correlations, a stated heuristic threshold, and identification of low-coherence genes in both sets.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation and limitations",
+        "evidence": "Criterion 6 [A] requires interpretation of lymphoid vs myeloid coherence and discussion of circularity, threshold sensitivity, cohort heterogeneity, and co-expression vs causation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace and final answer deliverables",
+        "evidence": "Criterion 7 [A] requires /app/trace.md with seven sections and /app/answer.txt with a consistent quantitative answer.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "The task asks whether myeloid detrimental genes and lymphoid protective genes are correlated within each gene set. Criterion 3 [A] mandates patient-by-patient pairwise correlation matrices (correlating patient expression rows across selected genes), yielding ~3,948 x 3,948 patient similarity matrices. This is a defensible interpretation of 'within each gene set' as patient-level co-expression coherence, but it is not the only standard interpretation; gene-by-gene correlation across patients is also a natural reading. Criterion 3 [C] explicitly penalizes gene-by-gene correlations across patients as 0 points. This creates a potentially fatal methodological inversion if the intended question is gene-level correlation within each set. However, the rubric's patient-by-patient interpretation is internally consistent with Criteria 4 and 5, which compute mean off-diagonal within-set pairwise correlations and gene-level mean correlations. The question wording 'Are the myeloid detrimental genes and lymphoid protective genes correlated within each gene set?' is ambiguous, but the rubric's chosen interpretation is scientifically valid and explicitly documented. This is not a clear fatal error, but the 0-point penalty for the alternative gene-by-gene interpretation may be overly strict. Severity: minor.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] states expected empirical values: lymphoid protective mean pairwise correlation 'typically ~0.55\u20130.65' and myeloid detrimental 'typically ~0.30\u20130.40'. These are illustrative expected benchmark results and are not directly contradicted by the dataset profile. Per guardrail 2, expected benchmark results in [A] are normal and should not be flagged as defects unless they directly contradict the dataset profile or task instruction. No fatal issue.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] uses a heuristic threshold of mean within-set r < 0.20 to flag low-coherence genes. This is a reasonable heuristic and the rubric explicitly acknowledges it is heuristic rather than an absolute biological boundary. No fatal issue.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes the expected workflow: aligning the two tables on accession, auditing the 104 immune genes, defining myeloid detrimental and lymphoid protective sets, computing within-set Spearman correlation matrices, confirming positive coherence stronger in lymphoid than myeloid genes, flagging low-coherence outliers, and delivering biological interpretation, limitations, and consistent trace/answer files. This is consistent with Criteria 1\u20137 and contains no fatal scientific, mathematical, schema, or direction error.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically sound and data-grounded. It correctly requires loading and aligning the two tables on accession, documenting the 3,949 vs 3,948 row discrepancy, separating the 104 gene columns from metadata/QC columns, defining the myeloid detrimental and lymphoid protective gene sets with circularity caveats, computing within-set pairwise correlation matrices, reporting mean coherence and dispersion, identifying low-coherence genes, and providing biological interpretation and limitations. No fatal methodological, mathematical, schema, or omission defects were found. Minor notes concern the strict 0-point penalty for the alternative gene-by-gene correlation interpretation and illustrative expected correlation ranges, but these do not rise to fatal errors."
+  }
+}

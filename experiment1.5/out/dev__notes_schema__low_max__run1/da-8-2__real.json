@@ -1,0 +1,332 @@
+{
+  "task_id": "da-8-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4453,
+      "output_tokens": 1405,
+      "total_tokens": 5858
+    },
+    "science": {
+      "input_tokens": 4522,
+      "output_tokens": 1607,
+      "total_tokens": 6129
+    },
+    "input_tokens": 8975,
+    "output_tokens": 3012,
+    "total_tokens": 11987
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": true,
+    "score_100": 64.8,
+    "quality_score": 100.0,
+    "science_score": 12.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "2 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Baseline Insulin Resistance Status Classification",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires classifying each subject's baseline IR status via DI/SSPG median split and identifying 6 High IR / 13 Low IR subjects.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Classification counts and marker choice are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies DI primary, median split, SSPG fallback, 19 subjects (6/13); [B] lists concrete errors; [C] no classification.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "DI/SSPG are standard IR indices present in data_meta.csv; median split is a standard moderation approach.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers only IR-status classification; peak calculation and ANOVA are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed subject-level classification and exact counts (6 High/13 Low), not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for a core moderator-classification step central to the interaction question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Peak Glucose Calculation",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Requires filtering protein vs fiber rice, baseline mean \u22640, peak max \u22650, replicate averaging, 19 complete subjects.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Time windows, aggregation choices, and subject counts are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] gives concrete windows/aggregation and 19 subjects; [B] enumerates specific errors; [C] wrong methodology.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard CGM peak/baseline computation on the provided data_cgm.csv.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from reduction calculation (Criterion 3) and IR classification (Criterion 1).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering and numeric peak values per subject/condition, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 points for the core quantitative peak-extraction step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Peak Glucose Reduction Calculation",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires per-subject Fiber\u2212Protein reduction and group means (+11.53 Low IR, \u22125.37 High IR).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Formula direction and group means are verifiable from answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies formula, sign interpretation, and exact means; [B] lists concrete formula/direction errors; [C] no calculation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Fiber\u2212Protein reduction is a standard, valid contrast for the stated question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades the reduction contrast, distinct from peak extraction and ANOVA.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Exact numeric group means required; generic prose cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central reduction magnitude computation.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Interaction Effect Analysis and Statistical Testing",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Requires two-way ANOVA with condition*IR interaction, F\u22480.2840, p\u22480.5976, difference-of-differences \u221216.90.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model specification, F/p values, and interaction contrast are reported in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] gives concrete model, statistics, and interpretation; [B] enumerates missing interaction term or wrong model; [C] no interaction analysis.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Two-way ANOVA with interaction is the standard test for moderation by a categorical IR status.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical testing distinct from effect-size computation in Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed F, p, and difference-of-differences values, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 points for the core interaction test answering the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Interaction Effect Size Calculation and Interpretation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires partial eta-squared (0.0083), optional Cohen's f, and clinical interpretation of the \u221216.90 pattern.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "\u03b7\u00b2p value and interpretation are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies \u03b7\u00b2p=0.0083 and negligible categorization; [B] lists formula/categorization errors; [C] no effect size.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Partial eta-squared is a standard effect-size metric for ANOVA interaction.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Effect-size metric and clinical interpretation distinct from the ANOVA test criterion.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed \u03b7\u00b2p and grounded clinical interpretation tied to the \u221216.90 contrast.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points appropriately reflects the secondary effect-size/interpretation step.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 20 + C2 25 + C3 20 + C4 25 + C5 10 = 100 points, all requiring computed classification, peak values, reductions, ANOVA statistics, and effect size; pure-prose points = 0.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same five-step workflow (DI/SSPG classification, peak glucose, Fiber\u2212Protein reduction, two-way ANOVA, partial eta-squared) and match Criteria 1\u20135 without contradiction or off-topic overrides.",
+      "passed": true
+    },
+    "verdict": "All five criteria are substantive, checkable, distinctly tiered, fair, non-duplicative, and anti-hacking; execution/quantitative points total 100 with zero pure-prose weight, and the Notes preamble is consistent with the scored criteria."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Baseline IR status classification using DI/SSPG with median split",
+        "evidence": "Criterion 1 [A] requires DI as primary marker with lower=higher IR, median split, SSPG fallback for missing DI, and categorical moderator framing.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Peak glucose calculation for protein- and fiber-preloaded rice conditions",
+        "evidence": "Criterion 2 [A] requires filtering protein vs fiber rice, baseline \u22640 mean, peak \u22650 maximum, replicate averaging per subject/condition.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Per-subject peak glucose reduction (Fiber - Protein) and direction interpretation",
+        "evidence": "Criterion 3 [A] specifies Fiber - Protein formula, positive=protein beneficial, negative=protein less effective, and per-subject calculation before aggregation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Two-way ANOVA with condition \u00d7 IR_status interaction term",
+        "evidence": "Criterion 4 [A] requires two-way ANOVA with interaction term, tests interaction specifically, reports F and p, and interprets non-significance.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interaction effect size (partial eta-squared) and clinical interpretation",
+        "evidence": "Criterion 5 [A] requires partial eta-squared, negligible interpretation, optional Cohen's f, and clinical pattern interpretation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Difference-of-differences interaction magnitude",
+        "evidence": "Criterion 4 [A] and Criterion 5 [A] require reporting the interaction magnitude as -16.90 mg/dL.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric hard-codes '19 subjects with complete data (6 High IR and 13 Low IR)' and Criterion 2 [A] repeats '19 subjects with complete data for both conditions.' The dataset profile shows 74 participants in data_meta and 23,520 CGM rows across 9 foods, 3 mitigators, and 5 replicates; the profile does not establish that only 19 subjects have complete protein/fiber rice data. This is an unverified, likely incorrect sample-size claim that could cause graders to reject valid analyses using the full available cohort.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric mandates DI as the primary IR marker and SSPG only for missing DI, but the task asks for 'baseline insulin resistance status' without specifying DI as primary. DI is a disposition index (beta-cell function/insulin sensitivity composite), whereas SSPG is the direct insulin-sensitivity measure; treating DI as the primary IR marker and SSPG as fallback is a defensible but not uniquely required convention. More importantly, the rubric does not specify how the median split is computed (across all 74 vs. complete-case subset), which can change group assignment and the reported 6/13 split.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "The rubric reports F \u2248 0.2840 and p \u2248 0.5976 for the interaction and a difference-of-differences of -16.90 mg/dL. These are internally plausible for a 2\u00d72 ANOVA with n\u224819, but the rubric does not specify whether the ANOVA is on subject-level condition means (correct, paired/repeated-measures structure) or on replicate-level observations (pseudoreplication). If implemented on replicate-level rows, the F and p values would be invalid. The rubric should explicitly require subject-level aggregation before ANOVA.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Partial eta-squared = 0.0083 with F \u2248 0.284 and df error \u2248 15 is mathematically consistent (\u03b7\u00b2p = F\u00b7df1/(F\u00b7df1+df2) \u2248 0.284/(0.284+15) \u2248 0.0186, not 0.0083; with df2\u224834 it is \u22480.0083). The rubric does not state the denominator degrees of freedom or whether the ANOVA is subject-level (df2\u224815) or replicate-level (df2\u224834), so the reported \u03b7\u00b2p may be inconsistent with the reported F depending on the analysis unit.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric requires '19 subjects with complete data (6 High IR and 13 Low IR)' and Criterion 2 [A] requires '19 subjects with complete data for both conditions.' The dataset profile reports 74 participants in data_meta and 23,520 CGM rows, with no indication that only 19 subjects have complete protein/fiber rice data. This is a direct, unverified sample-size constraint that conflicts with the available cohort size and could invalidate correct analyses using more subjects.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric says 'uses DI as primary marker with correct interpretation (lower = higher IR)' and 'uses SSPG appropriately for missing DI data.' The dataset profile lists both DI and SSPG columns, but does not state that DI is the primary IR marker or that SSPG is only a fallback. This is a methodological preference, not a schema contradiction, but the rubric presents it as the only correct approach.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "The rubric does not explicitly require handling of the `foods` column versus the `food` column in data_cgm.csv. The dataset profile has both `foods` and `food`; the task refers to 'rice experiments,' and the rubric says 'filters and separates protein vs fiber rice conditions' without specifying which column identifies rice. If `foods` is the condition label and `food` is the food item (or vice versa), this ambiguity could cause incorrect filtering.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "The rubric does not explicitly require checking or reporting the assumption checks for two-way ANOVA (normality, homogeneity of variance) or using a nonparametric/robust alternative if assumptions fail. For a small n\u224819 interaction test, this is a meaningful omission, though not necessarily fatal.",
+        "severity": "minor"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble correctly summarizes the workflow: classify IR status using DI or SSPG, calculate peak glucose for protein- and fiber-preloaded rice, compute Fiber peak - Protein peak reduction, run two-way ANOVA with interaction, and calculate partial eta-squared. It states protein preload benefits Low IR more than High IR with interaction -16.90 mg/dL, consistent with Criterion 3/4/5. No fatal scientific, mathematical, schema, or direction error is present in the Notes themselves.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is largely well-structured and covers the core analytical workflow, but it contains a fatal data-grounding/sample-size defect: it hard-codes '19 subjects with complete data (6 High IR and 13 Low IR)' despite the dataset profile showing 74 participants and no evidence that only 19 have complete protein/fiber rice data. This could cause graders to reject valid full-cohort analyses. There are also minor methodological ambiguities around DI vs. SSPG as the primary IR marker, median-split computation, subject-level vs. replicate-level ANOVA, and the consistency of the reported partial eta-squared with the reported F statistic. The Notes preamble is scientifically sound and passes."
+  }
+}

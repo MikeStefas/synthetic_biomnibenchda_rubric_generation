@@ -1,4 +1,2 @@
- da-24-3 and da-16-1 were left out for the 2 shot prompt. They were chosen because they were unanimously passed by the
- rubric llm judge and a single paper produces them (other tasks produced by papers who have 1+ corresponding tasks would throw away more of our dataset). One is a large and one is a small task.  
 
   da-1-3, da-1-4, da-17-1, da-17-3, da-17-5, da-19-1, da-19-3, da-19-4, da-19-6	 were specifically chosen for the "synthetic pipenile fitting" experiments as a "dev/train" split because i do not have  the space needed. The are the only tasks with >10gb files each. i would need ~ 70gb free for them as the test requires a clean install in each folder

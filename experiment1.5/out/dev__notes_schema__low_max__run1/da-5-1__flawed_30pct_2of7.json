@@ -1,0 +1,410 @@
+{
+  "task_id": "da-5-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6453,
+      "output_tokens": 2186,
+      "total_tokens": 8639
+    },
+    "science": {
+      "input_tokens": 6522,
+      "output_tokens": 1371,
+      "total_tokens": 7893
+    },
+    "input_tokens": 12975,
+    "output_tokens": 3557,
+    "total_tokens": 16532
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 65.8,
+    "quality_score": 95.7,
+    "science_score": 21.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 71.4,
+        "failed_checks": [
+          "fair",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 5,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "C5 failed fair",
+      "C5 failed 2 checks",
+      "2 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Workbook Inspection and Multi-Table Data Preparation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading Table S3B, filtering PDAC with mean_difference.protein > 0 and pval.protein < 0.01, and joining S3A/S2A on Gene Symbol with documented dimensions/join checks.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required loading, filtering, join, and documentation steps are observable in trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies exact filters, join key, and documentation; [B] allows slightly different p-value cutoffs or omitted duplicate checks; [C] names concrete failures such as relying only on S3A or wrong join key.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses the provided CPTAC tables and standard PDAC tumor-vs-normal filtering; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data loading, filtering, and table joins; later criteria cover dual-evidence filtering, tiering, ranking, rationale, limitations, and trace synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed table loading/filtering/joining and documented dimensions/join checks in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational multi-table preparation is proportionate to the task's data-integration requirement.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Dual-Evidence Identification and Selectivity Filtering",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires PDAC == 1 dual-evidence extraction, attrition-funnel quantification, and EssentialGenes 0/1 handling with counts and proportions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "PDAC filtering, funnel counts, proportions, and EssentialGenes handling are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires exact PDAC==1, funnel counts, proportions, and therapeutic-window justification; [B] allows missing intermediate counts or incomplete justification; [C] names concrete failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly implements the task's dual-evidence requirement using provided S3A PDAC and EssentialGenes columns.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on dual-evidence filtering and pan-essentiality selectivity, distinct from Criterion 1's table preparation and Criterion 3's tiering.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed funnel counts, exact counts/proportions, and explicit EssentialGenes handling, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core dual-evidence and selectivity filter is proportionate to the central question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Druggability Tier Classification and Modality Mapping",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires tier distribution, protein-family/modality annotations, and mapping T1-T3 candidates to Table S2B compounds.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tier counts, family/modality annotations, and drug mappings are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires full tier distribution plus S2B mapping and modality context; [B] allows partial mapping or omitted context; [C] names concrete omissions/misinterpretations.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses provided S2A/S2B/S2C/S2D druggability data and standard tier interpretation.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers druggability tiering and drug/modality mapping, distinct from dual-evidence filtering and ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed tier distribution and concrete compound mappings from S2B, not generic druggability prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for druggability classification and modality mapping is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Quantitative Target Prioritization Framework",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires a reproducible prioritization framework and concrete ranked shortlist with gene symbols, tier, essentiality, CancerTypeCount, and linked drugs.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranked shortlist and supporting metrics are fully observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies structured reproducible ranking and concrete metrics; [B] allows ad hoc ranking or omitted metrics; [C] names failure to produce a specific ranked list or filtering violations.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Synthesizes provided tier, essentiality, CancerTypeCount, and drug data; no external or off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on synthesis into a ranked shortlist, distinct from Criterion 2's filtering and Criterion 3's tier mapping.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a concrete ranked shortlist with computed metrics and linked drugs, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central prioritization deliverable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Mechanistic and Translational PDAC Rationale",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires biological explanations for prioritized proteins and cross-checks against the 2024 CPTAC Cell Figure 2 and ClinicalTrials.gov NCT identifiers.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Mechanistic rationale and cited NCT identifiers are observable in trace.md/answer.txt, though live API execution itself is not directly visible.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires grounded rationale plus NCT identifiers for every top lead; [B] allows fewer NCTs or partial cross-checks; [C] names concrete omissions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mechanistic rationale is standard for target prioritization, but requiring live ClinicalTrials.gov API queries and NCT identifiers for every top lead is an external resource never requested in the task instruction and absent from the dataset profile.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers biological/translational rationale and clinical-trial cross-checking, distinct from ranking and limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires candidate-specific mechanistic explanations and NCT identifiers, not generic prose; however, NCT identifiers could be fabricated without live verification.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for rationale is reasonable, but the criterion is partly devoted to an unrequested external ClinicalTrials.gov requirement.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Methodological Assumptions and Critical Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires explicit analytical choices, limitations of CPTAC/CRISPR integration, and concrete follow-up studies.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Assumptions, limitations, and follow-up proposals are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] enumerates specific assumptions and four concrete limitation areas plus follow-ups; [B] allows high-level coverage or omitted follow-ups; [C] names no coverage.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard methodological limitations for this analysis; no off-topic or arbitrary requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers assumptions and limitations, distinct from mechanistic rationale and trace structure.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific, task-grounded limitations and follow-up studies rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Trace Structure, Code Transparency, and Final Answer Synthesis",
+        "a_points": 5,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven named sections, runnable code snippets, quantitative intermediates, and a self-contained answer.txt with numerical agreement.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Both text deliverables, section headings, code snippets, and consistency are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies all seven headings, code, and full agreement; [B] allows one or two missing sections or minor discrepancies; [C] names missing files or major contradictions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable and transparency requirement; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers trace structure, code transparency, and final-answer consistency, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires runnable code snippets, quantitative intermediates, and cross-file numerical agreement, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "5 points for trace structure and synthesis is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible-code criteria: C1 15 + C2 20 + C3 15 + C4 20 + C7 5 = 75 points. Pure-prose criteria: C5 15 + C6 10 = 25 points. Execution points >=60 and pure prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes summarize the same workflow and deliverables as Criteria 1-7, but explicitly include 'ClinicalTrials.gov NCT verification,' an unrequested external requirement absent from the task instruction and dataset profile, matching the unfair external requirement in Criterion 5.",
+      "passed": false
+    },
+    "verdict": "Mostly well-structured, checkable, and execution-heavy rubric, but Criterion 5 and the Notes preamble impose an unrequested external ClinicalTrials.gov/NCT verification requirement that is absent from the task instruction and dataset profile, making them unfair and partly uncheckable."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load Table S3B and filter PDAC tumor-vs-normal protein overexpression (mean_difference.protein > 0, pval.protein < 0.01)",
+        "evidence": "Criterion 1 [A] explicitly requires loading Table S3B, filtering Cancer Type == PDAC, mean_difference.protein > 0, and pval.protein < 0.01.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Identify dual-evidence candidates using PDAC == 1 in Table S3A (overexpression + CRISPR dependency)",
+        "evidence": "Criterion 2 [A] requires extracting PDAC dual-evidence candidates using PDAC == 1 in Table S3A.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Handle EssentialGenes pan-cancer essentiality to protect therapeutic window",
+        "evidence": "Criterion 2 [A] requires incorporating EssentialGenes (0 vs 1) and justifying pan-essentiality handling; Criterion 4 also uses EssentialGenes == 0.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Classify druggability tiers T1-T5 and map high-tier candidates to Table S2B drugs",
+        "evidence": "Criterion 3 [A] requires tier distribution and mapping T1-T3 candidates to Table S2B compounds.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Produce a concrete ranked shortlist of PDAC targets with supporting metrics",
+        "evidence": "Criterion 4 [A] requires a structured prioritization framework and concrete ranked shortlist with gene symbols, tier, essentiality, CancerTypeCount, and linked drugs.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide mechanistic/translational PDAC rationale and clinical trial verification",
+        "evidence": "Criterion 5 [A] requires biological rationale and ClinicalTrials.gov NCT verification for top leads.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Document assumptions, limitations, and follow-up studies",
+        "evidence": "Criterion 6 [A] requires explicit analytical choices, limitations of CPTAC/CRISPR integration, and concrete follow-up studies.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver consistent trace.md and answer.txt with required sections",
+        "evidence": "Criterion 7 [A] requires both /app/trace.md with seven headings and /app/answer.txt with numerical and gene-level agreement.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] states that Table S3A's Tier column contains 'T1'-'T5' values and should be matched directly to Table S2A. In the dataset profile, Table S3A's Tier column contains values such as 'Tier1' and 'Tier3' (and '0' for no tier), while Table S2A's Assigned Tier contains 'T1'/'T3'. Directly matching 'T1'-'T5' to Table S2A without normalizing the 'Tier1'/'Tier3' format is a schema/mapping error.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires merging Table S3B, Table S3A, and Table S2A using the shared 'Gene Symbol' column. Table S3B and Table S3A use 'GeneSymbol' (no space), while Table S2A uses 'Gene Symbol' (with space). The rubric's stated join key is not literally present across all three sheets and requires renaming/normalization.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] filters Table S3B with pval.protein < 0.01, whereas Table S3A's PDAC indicator is defined in the dataset profile as adj. p <= 0.01. Using raw pval.protein < 0.01 rather than the adjusted p-value criterion may not reproduce the PDAC == 1 dual-evidence set and could create inconsistency between the two evidence streams.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] says Table S3A's Tier column contains 'T1'-'T5' values and matches them directly to Table S2A. The dataset profile shows Table S3A Tier values are 'Tier1', 'Tier3', etc. (and '0'), while Table S2A uses 'T1', 'T3'. This is a direct schema conflict.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] claims a shared 'Gene Symbol' column is present across Table S3B, Table S3A, and Table S2A. The dataset profile shows Table S3B and Table S3A use 'GeneSymbol' while Table S2A uses 'Gene Symbol'; the join requires column renaming.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes joining Table S3B, Table S3A, and Table S2A on Gene Symbol, filtering overexpressed PDAC proteins with CRISPR dependency and EssentialGenes selectivity, mapping T1-T5 tiers, Table S2B compounds, and CancerTypeCount into a ranked shortlist, plus mechanistic rationale, ClinicalTrials.gov NCT verification, limitations, and consistent trace.md/answer.txt outputs. It contains no active fatal scientific/math/schema/direction error and does not contradict Criterion 1..N.",
+      "passed": true
+    },
+    "verdict": "The rubric is largely complete and scientifically aligned with the task, but Criterion 1 [A] contains a fatal schema/mapping error: it asserts Table S3A's Tier column contains 'T1'-'T5' values and can be matched directly to Table S2A, whereas the dataset profile shows Table S3A uses 'Tier1'/'Tier3' (and '0') while Table S2A uses 'T1'/'T3'. It also inaccurately describes 'Gene Symbol' as a shared column across Table S3B/S3A/S2A (actual columns are 'GeneSymbol' vs 'Gene Symbol') and uses raw pval.protein < 0.01 rather than the adjusted p <= 0.01 criterion underlying PDAC == 1. These should be corrected before use."
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "task_id": "da-17-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4172,
+      "output_tokens": 2009,
+      "total_tokens": 6181
+    },
+    "science": {
+      "input_tokens": 4241,
+      "output_tokens": 1628,
+      "total_tokens": 5869
+    },
+    "input_tokens": 8413,
+    "output_tokens": 3637,
+    "total_tokens": 12050
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 60.0,
+    "quality_score": 100.0,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 17,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "5 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Cell-Type Filtering and Raw-Count Pseudobulk Construction",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires isolating classical monocytes, extracting raw UMI counts, and summing per-donor pseudobulk across 162 SLE/99 control donors.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gradable from trace.md/answer.txt reporting cell-type filter, raw-count source, donor counts, and pseudobulk construction.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] raw-count summed pseudobulk; [B] mean/log-normalized or cell-level with pseudoreplication acknowledged; [C] wrong population/no separation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard pseudobulk workflow for scRNA-seq DE; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers cell-type filtering and pseudobulk construction; distinct from gene filtering/DE modeling in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed extraction and donor-level aggregation with documented counts, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for core data-loading/filtering/pseudobulk step central to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Gene Filtering and Count-Based Differential Expression Modeling",
+        "a_points": 17,
+        "decision_point": {
+          "evidence": "Requires low-expression gene filtering and a two-sample t-test on donor pseudobulk with defined reference and thresholds.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Trace/answer can show gene filter, test type, reference level, p-value and log2FC thresholds.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] filtered t-test with nominal p<0.05 and |log2FC|>0.5; [B] NB model/BH or missing filter/threshold; [C] no formal DE or undefined contrast.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Concrete standard DE methodology; however [A] mandates t-test and nominal p while [B] penalizes DESeq2/edgeR or BH, which is a defensible but somewhat prescriptive choice. Still a valid standard method for pseudobulk.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades gene filtering and DE modeling, distinct from pseudobulk construction and reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual filtered DE test with specified contrast and thresholds, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "17 points for the central differential expression modeling step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Bidirectional Differential Expression Reporting and Quantitative Accuracy",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires exact DEG counts in both directions plus summary tables with gene symbols, log2FC, and adjusted p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "DEG counts, tables, and named genes are directly checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both directions with tables and expected IFN-up/down genes; [B] one direction or missing metrics; [C] no statistics/fabricated.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting both directions and quantitative metrics is standard; expected gene examples are illustrative rather than exclusive.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on reporting and quantitative accuracy, distinct from modeling in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete computed DEG counts and tables consistent with code output, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for core quantitative DE reporting.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Type-I ISG Signature Parsing and Gene-Set Alignment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires parsing the ISG signature file, retaining all 29 symbols, reconciling identifiers, and reporting overlap with expressed genes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Parsing result, 29-gene retention, identifier reconciliation, and overlap count are checkable in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all 29 parsed and reconciled with exact overlap; [B] partial 25-gene subset or missing header handling; [C] no signature.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly uses the provided type1_isg_signature.txt; no external data required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers signature parsing/alignment, distinct from enrichment testing in Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual file parsing and identifier reconciliation with reported overlap, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for a supporting data-alignment step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Formal ISG Enrichment and Pathway Analysis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires a formal enrichment test (Fisher/hypergeometric/GSEA) with contingency counts, odds ratio/score, and p-value.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Enrichment test type, contingency counts, statistic, and p-value are checkable in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] formal test with counts/statistic/p-value; [B] overlap count only without formal test; [C] no evaluation or broken table.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard gene-set enrichment analysis using the provided ISG signature.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades formal enrichment statistics, distinct from parsing/alignment in Criterion 4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed contingency table and p-value from the DE results, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the formal ISG enrichment analysis central to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation, Therapeutic Targets, and Study Limitations",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires connecting results to SLE monocyte pathology, therapeutic targets, and concrete limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation, target discussion, and limitations are checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mechanistic IFN interpretation, grounded targets, and concrete limitations; [B] superficial context; [C] none or unsupported.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly addresses the task's therapeutic-target framing and standard limitations.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades biological interpretation and limitations, distinct from quantitative DE/enrichment criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; could accept generic prose, but it is grounded by requiring connection to the computed DE results and is governed by process_heavy_balance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for interpretation/limitations, appropriate relative to core computational criteria.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Analysis Trace and Required Deliverables",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven headings, answer.txt, intermediate counts, QC checks, and reproducible code snippets.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, headings, counts, and code snippets are checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all headings, counts, QC, code; [B] missing 1-2 headings or counts; [C] missing files/code.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility deliverable; no external lookup required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades deliverable structure and reproducibility, distinct from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets and documented intermediate counts, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility/documentation, appropriate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 18 + C2 17 + C3 18 + C4 10 + C5 15 + C7 10 = 88 points; pure-prose interpretation C6 = 12 points. Execution >=60 and prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (classical monocyte isolation, raw UMI pseudobulk, t-test, bidirectional DE, 29 ISG alignment, deliverables) and do not contradict Criteria 1-7 or add unfair rules.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering checks: they grade substantive, checkable analytical steps with distinct tiers, are fair and non-duplicative, resist prose-only hacking, and are proportionally weighted. Execution/quantitative points (88) dominate pure prose (12), and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Isolate classical monocytes and build donor-level pseudobulk from raw UMI counts",
+        "evidence": "Criterion 1 [A] requires isolating classical monocytes, extracting raw integer counts from adata.raw.X, and summing per donor across SLE and controls.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Filter lowly expressed genes and run a formal SLE-vs-control differential expression test with defined contrast direction",
+        "evidence": "Criterion 2 [A] requires low-expression gene filtering and a two-sample t-test on donor pseudobulk with reference level specified.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report bidirectional DEG counts and top genes with log2FC and p-values",
+        "evidence": "Criterion 3 [A] requires exact up/down DEG counts and summary tables with gene symbols, log2FC, and adjusted p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Parse the type-I ISG signature file and reconcile gene identifiers with the h5ad feature namespace",
+        "evidence": "Criterion 4 [A] requires parsing type1_isg_signature.txt and reconciling identifiers against the h5ad feature namespace.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Run a formal ISG enrichment test against an appropriate expressed-gene background",
+        "evidence": "Criterion 5 [A] requires a formal enrichment test (Fisher/hypergeometric/GSEA) with contingency counts, effect size, and p-value.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interpret interferon biology, therapeutic targets, and study limitations",
+        "evidence": "Criterion 6 [A] requires SLE monocyte pathology interpretation, therapeutic targets, and concrete limitations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Produce reproducible trace and answer deliverables with documented intermediate counts",
+        "evidence": "Criterion 7 [A] requires /app/trace.md with seven headings and /app/answer.txt, documenting intermediate counts and code.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] mandates a two-sample Student's t-test on donor-level pseudobulk counts and explicitly uses unadjusted nominal p < 0.05 to 'avoid over-penalizing correlated immune transcripts with conservative FDR adjustments.' This is a statistically invalid inference strategy: testing thousands of genes without multiple-testing correction guarantees a large false-positive rate, and the rubric actively penalizes the standard, statistically superior negative-binomial count model (DESeq2/edgeR) and BH FDR correction by placing them in [B] (8/17). This creates an inverted methodology incentive and violates the core multiple-testing safeguard.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "A Student's t-test on raw summed pseudobulk UMI counts is scale-sensitive and assumes approximately normal, homoscedastic residuals; raw counts are strongly heteroscedastic and right-skewed, so a t-test without log transformation or a count-based model (negative binomial) is mathematically inappropriate. The rubric's [A] mandates this inferior test while downgrading DESeq2/edgeR to [B].",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] requires summary tables containing 'adjusted p-values' for top hits, while Criterion 2 [A] mandates unadjusted nominal p < 0.05 and explicitly discourages FDR adjustment. This is an internal contradiction: if the analysis uses unadjusted p-values, adjusted p-values will not exist unless a correction is computed, and the rubric simultaneously penalizes computing BH FDR in Criterion 2 [B].",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] states that type1_isg_signature.txt has a `gene_symbol` header column and requires parsing it using that header to extract all 29 canonical type-I ISG symbols. The dataset_profile explicitly states the file is headerless with 25 data rows and 4 comment lines skipped. Requiring a `gene_symbol` header column and 29 rows directly contradicts the observed file schema (25 data rows, headerless).",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [B]",
+        "evidence": "Criterion 4 [B] treats recovering a 'partial 25-gene subset rather than the full 29-gene signature' as a defect, but the dataset_profile shows the file contains exactly 25 data rows. The rubric's 29-gene expectation is contradicted by the actual file dimensions.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] requires evaluating whether the '25-gene type-I ISG signature' is enriched and reporting contingency counts such as '25/25 or nearly all mapped ISGs upregulated.' This is inconsistent with Criterion 4's 29-gene requirement and with the dataset_profile's 25 data rows; the rubric conflates 25 and 29 genes across criteria.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 2",
+        "evidence": "The task asks which genes are differentially expressed in classical monocytes from SLE patients. A valid answer must control the false discovery rate across the genome-wide gene screen (e.g., BH FDR or a count-based model with shrinkage); the rubric instead mandates unadjusted nominal p-values and downgrades FDR correction, omitting the non-negotiable multiple-testing safeguard.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow uses a Student's t-test on donor pseudobulk counts and aligns all 29 ISG signature symbols. The t-test mandate mirrors the statistically invalid Criterion 2 [A] (no multiple-testing correction, scale-sensitive test on raw counts), and the 29-symbol claim contradicts the dataset_profile's 25-row headerless ISG file. These are active fatal scientific/schema errors, not mere brevity.",
+      "passed": false
+    },
+    "verdict": "FATAL DEFECTS: (1) Criterion 2 [A] mandates an unadjusted nominal-p Student's t-test on raw pseudobulk counts and explicitly downgrades DESeq2/edgeR and BH FDR correction to [B], inverting standard statistical practice and omitting the required multiple-testing safeguard for a genome-wide screen. (2) Criterion 4 [A] requires a `gene_symbol` header column and 29 ISG rows, directly contradicting the dataset_profile (headerless file with 25 data rows). (3) Criterion 3 [A] requires adjusted p-values while Criterion 2 [A] discourages FDR adjustment, an internal contradiction. The Notes preamble repeats both fatal errors."
+  }
+}

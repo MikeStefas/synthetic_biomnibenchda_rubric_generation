@@ -1,0 +1,383 @@
+{
+  "task_id": "da-19-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6410,
+      "output_tokens": 1834,
+      "total_tokens": 8244
+    },
+    "science": {
+      "input_tokens": 6479,
+      "output_tokens": 1178,
+      "total_tokens": 7657
+    },
+    "input_tokens": 12889,
+    "output_tokens": 3012,
+    "total_tokens": 15901
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": true,
+    "passed_notes": false,
+    "score_100": 97.6,
+    "quality_score": 100.0,
+    "science_score": 94.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Correct Inputs and Condition Mapping",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires selecting GSM2715535/GSM2715536 H3K27ac files, verifying manifest condition mapping, and consistent labeling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File selection and condition labels are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct files+mapping+consistency; [B] partial label/provenance issues; [C] wrong files or swapped conditions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly follows task's sample-to-condition mapping and H3K27ac comparison.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers input provenance and condition mapping, distinct from quantification in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual use of specified files and manifest mapping, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational input correctness is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Region-Level Differential H3K27ac Quantification",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires union/consensus intervals, library-size-normalized signal, and per-interval directional change metric.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interval construction, normalization method, and log2FC values are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] union+normalized+log2FC; [B] one-condition peaks, raw counts, or no directional metric; [C] no valid quantification.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard ChIP-seq differential quantification; allows CPM or equivalent normalization.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Quantification is distinct from input mapping (C1), significance (C3), and reporting (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed normalized signal and fold-change per interval, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for core quantitative comparison is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Statistical Significance Framework",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires one-sided depletion test, BH-FDR across union intervals, effect-size and coverage filters.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test type, FDR method, thresholds, and filtering results can be shown in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] one-sided+BH+effect/coverage; [B] two-sided, no correction, or missing effect/coverage; [C] no significance.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard differential ChIP-seq significance framework; examples are not exclusive.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical framework is separate from interval quantification and output reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit test, correction, and thresholds applied to computed intervals.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for significance framework is proportionate to the core question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Reduced Region Output Quality",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires coordinates, per-interval quantitative evidence, and genome-wide total count of reduced intervals.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Coordinates, counts, fold-change, and significance values are text-reportable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] coordinates+quantitative support+total count; [B] missing evidence/count or cherry-picked examples; [C] no usable outputs.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reasonable reporting requirement for genome-wide reduced-region identification.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Output completeness is distinct from the quantification and significance methods.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete coordinates and computed statistics, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reporting completeness is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "MYC Enhancer Anchor Definition Using RUNX1 Data",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires MYC anchoring, RUNX1 peak integration, and explicit coordinates/rationale for ME1/ME2/BDME.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Anchor coordinates, RUNX1 evidence, and distance rationale are visible in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] MYC+RUNX1+coordinates/rationale; [B] literature-only, wrong bands, or only 1-2 anchors; [C] no data-driven anchors.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Grading clarification explicitly allows justified alternative MYC-associated regions and distance definitions.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Anchor definition is distinct from final decrease calls in Criterion 6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires RUNX1 data integration and explicit coordinates, not mere MYC mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for MYC-associated enhancer localization is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "ME1/ME2/BDME Decrease Calls",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires quantitative DMSO vs AI-10-49 evidence and explicit decrease/no-decrease calls for all three loci.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Fold-change, FDR, and final calls are reportable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative evidence+correct calls+ME2 negative acknowledged; [B] misclassifies ME2, omits locus, or lacks evidence; [C] wrong for 2+ loci.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Clarification permits evidence-based calls for justified intervals rather than mandating reference ME2 outcome.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Final enhancer calls are distinct from anchor derivation and genome-wide reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed fold-change/FDR per locus, not proximity-based claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for locus-specific conclusions is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Interpretation and Limits",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires mechanistic interpretation of H3K27ac loss, MYC/leukemia relevance, and single-replicate/interval limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and stated limitations are visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] cautious mechanistic link+MYC relevance+limitations; [B] generic, overclaiming, or missing limitations; [C] absent/unsound.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation and limitations for this dataset; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation/limitations are distinct from quantitative calls and reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; grounded in computed results and governed by process-heavy balance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation and limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria C1-C6 total 90 points (10+20+20+10+15+15); pure-prose interpretation C7 is 10 points. Execution >=60 and prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes state ME1/BDME significant and ME2 not significant, while grading clarification says reference outcomes are not mandatory and calls should follow evidence for justified intervals; this creates a direct conflict with Criterion 6's clarification.",
+      "passed": false
+    },
+    "verdict": "Rubric is strong on execution, checkability, and anti-hacking, with 90/100 execution points. However, the Notes preamble conflicts with the grading clarification by asserting fixed ME1/BDME/ME2 outcomes, so notes_audit fails."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct H3K27ac condition mapping (GSM2715535=DMSO, GSM2715536=AI-10-49) and consistent labels",
+        "evidence": "Criterion 1 [A] explicitly requires selecting GSM2715535 for DMSO and GSM2715536 for AI-10-49 and verifying mapping from the manifest.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Union/consensus interval construction and library-size-normalized per-interval H3K27ac quantification with directional change metric",
+        "evidence": "Criterion 2 [A] requires union/consensus intervals, CPM-style library-size normalization from BAM counts, and log2 fold-change per interval.",
+        "covered": true
+      },
+      {
+        "checkpoint": "One-sided depletion significance testing with BH-FDR and effect-size/minimum-coverage filters",
+        "evidence": "Criterion 3 [A] specifies one-sided test for AI-10-49 depletion, BH-FDR across union intervals, log2FC threshold, and minimum DMSO read-count filter.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Genome-wide reduced-region reporting with coordinates, quantitative evidence, and total count",
+        "evidence": "Criterion 4 [A] requires coordinates, read counts/normalized signal/fold-change/significance per interval, and a genome-wide total count.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Data-driven MYC-associated enhancer anchor definition (ME1/ME2/BDME) using RUNX1 ChIP-seq and distance bands",
+        "evidence": "Criterion 5 [A] requires MYC coordinates from GTF, RUNX1 peak response within defined distance bands, and explicit anchor coordinates with rationale; grading clarification allows justified alternatives.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Enhancer-specific H3K27ac decrease calls for ME1, ME2, BDME with quantitative support and honest negative call at ME2",
+        "evidence": "Criterion 6 [A] requires quantitative DMSO vs AI-10-49 evidence for all three loci and explicit decrease/no-decrease conclusions; grading clarification relaxes the reference ME2 outcome to evidence-based calls.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation linking H3K27ac loss to enhancer attenuation and MYC-driven leukemia, with single-replicate and interval-definition limitations",
+        "evidence": "Criterion 7 [A] requires mechanistic caution, MYC/leukemia maintenance connection, and acknowledgment of single-replicate and interval-definition sensitivity.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "The rubric mandates a one-sided hypothesis test for AI-10-49 depletion with BH-FDR across all union intervals. With only one H3K27ac ChIP replicate per condition (GSM2715535 vs GSM2715536), a per-interval one-sided test is not well-defined without a variance model; the standard valid approach is a Poisson/negative-binomial or edgeR/DESeq2-style count model (or a directional fold-change plus coverage filter). The rubric's [A] wording is broad enough to admit such count models, so this is a minor specification gap rather than a fatal inversion.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A] / Criterion 6 [A]",
+        "evidence": "The rubric's reference distance bands (ME1 ~0.1\u20130.3 Mb, ME2 ~0.4\u20130.7 Mb, BDME ~1.5\u20132.0 Mb downstream of MYC) and the expected ME2 non-significance are literature-derived. The grading clarification explicitly states these are reference examples, not mandatory, and that decrease/no-decrease calls should be assessed against the evidence for the analyzed intervals. This avoids a fatal inversion, though the Notes still present the reference ME2 outcome as if mandatory.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble correctly states the condition mapping (DMSO GSM2715535, AI-10-49 GSM2715536), union-interval CPM quantification, one-sided depletion testing with BH-FDR and effect-size/coverage filters, RUNX1-based ME1/ME2/BDME anchor derivation, and single-replicate/interval-definition caveats. It does not contradict the dataset profile or Criterion 1\u20137. The illustrative count (~3,829 of ~63,665 intervals) and the ME2 non-significance expectation are presented as expected reference outcomes, which is normal for a grader preamble and is explicitly superseded by the grading clarification. No fatal scientific, mathematical, or schema error.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically sound and well-grounded in the dataset profile. It correctly enforces H3K27ac condition mapping (GSM2715535=DMSO, GSM2715536=AI-10-49), union-interval library-size-normalized quantification, one-sided depletion testing with BH-FDR and effect-size/coverage filters, genome-wide reduced-region reporting, RUNX1-based MYC enhancer anchor derivation, enhancer-level calls, and biological interpretation with appropriate limitations. The grading clarification appropriately relaxes the literature-derived ME1/ME2/BDME distance bands and ME2 non-significance expectation to evidence-based calls, preventing a fatal inversion. Only minor specification gaps remain (the one-sided test with single replicates per condition needs a count-model formulation; the Notes still frame the reference ME2 outcome as expected). No fatal method/math, data-grounding, or omission defects found."
+  }
+}

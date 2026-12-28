@@ -1,0 +1,451 @@
+{
+  "task_id": "da-12-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4542,
+      "output_tokens": 1957,
+      "total_tokens": 6499
+    },
+    "science": {
+      "input_tokens": 4611,
+      "output_tokens": 1868,
+      "total_tokens": 6479
+    },
+    "input_tokens": 9153,
+    "output_tokens": 3825,
+    "total_tokens": 12978
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 60.0,
+    "quality_score": 100.0,
+    "science_score": 0.0,
+    "completeness_100": 75.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 7,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "completeness 75.0 < 85.0",
+      "6 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dual-Panel Spreadsheet Parsing and Data Hygiene",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading TS7.xlsx, verifying 5,316 records parse, documenting dimensions and data quality checks.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (row counts, header handling, documented hygiene) are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full parse+hygiene+documentation; [B] parse but omit checks/dimensions; [C] wrong file/columns.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard spreadsheet parsing of the supplied file; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers parsing/hygiene only; shared-set extraction is Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented dimensions and hygiene checks from actual file parsing, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data loading/QC is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Shared DEG Set Extraction and Cross-Verification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires filtering 'v' flags, deduplication to ~1,543 genes, and cross-panel verification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene counts and cross-check results are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] ~1,543 genes + cross-verification + step counts; [B] ~1,543 but no cross-check; [C] wrong subset.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly follows the task's shared-DEG definition using the supplied 'v' flags.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 parsing; focuses on shared-set derivation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed gene counts and cross-panel consistency, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core shared-DEG extraction is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Hallmark Pathway Database Parsing and Coverage Audit",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires parsing 50 Hallmark sets, confirming G2M size 200, and auditing overlap coverage.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Set counts, pathway sizes, and overlap coverage are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full parse+coverage audit; [B] parse but omit audit; [C] misparse/wrong collection.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard GMT parsing of the supplied GSEA_gmt.gmt file.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers pathway database parsing, distinct from DEG extraction and testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual parsed counts (50 sets, 200 genes, 49 nonzero overlap).",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for pathway parsing/coverage is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Statistical Enrichment Methodology and Multiple Testing",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Specifies two-sample t-test on log2FC distributions and nominal p<0.05 evaluation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Method and p-value reporting are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] t-test with nominal p; [B] alternative test with conservative correction; [C] no test/wrong cutoff.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "A valid standard enrichment approach for the open-ended question; allows justified alternatives in Criterion 5.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Methodology criterion distinct from quantitative result reporting in Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires an executed statistical test with reported p-values, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core statistical methodology is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Verification of G2M Checkpoint Enrichment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires exact 37/200 overlap, p-value, FDR, rank, and affirmative answer.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All numeric metrics and the Yes/No conclusion appear in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] 37/200 + p + FDR + rank + Yes; [B] Yes + 37/200 but missing one metric; [C] wrong conclusion/count.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows reasonable variation for alternative justified backgrounds while keeping 37/200.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Quantitative result reporting distinct from methodology in Criterion 4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed overlap count and p/FDR values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central quantitative answer is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Top Enriched Pathways and Contextual Summary",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires ranked summary table of top pathways with overlap, p, FDR.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Table contents are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] structured ranked table with metrics; [B] partial list/table; [C] no broader summary.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reasonable contextual synthesis of the enrichment results.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Broader pathway ranking distinct from G2M-specific Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed metrics for multiple pathways, not just G2M mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for contextual ranking is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Mechanism and Experimental Limitations",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires lung adenocarcinoma cell-cycle interpretation and specific analytical limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Narrative content is visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific biology + three named limitations; [B] basic commentary; [C] omitted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation and limitations for this task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct synthesis/limitations criterion not duplicated elsewhere.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; grounded in computed results per process_heavy_balance governance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for interpretation/limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Deliverable Completeness and Reproducible Trace",
+        "a_points": 7,
+        "decision_point": {
+          "evidence": "Requires both output files, seven trace sections, runnable code snippets, consistency.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, headings, and code snippets are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files + all sections + code; [B] missing headings/code; [C] missing files.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable requirements consistent with the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers deliverable structure/reproducibility, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires runnable code snippets and consistent outputs, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "7 points for deliverable completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria (1-6,8) sum to 92 points; pure-prose synthesis (Criterion 7) is 8 points. 92>=60 and 8<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (TS7.xlsx hygiene, ~1,543 shared DEGs, 50 Hallmark sets, t-tests at nominal p<0.05, 37/200 G2M, trace.md/answer.txt) with no contradiction or unfair override.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the seven rubric-engineering checks; execution/reproducible points (92) dominate pure prose (8), and the Notes preamble is consistent and fair."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correctly parse TS7.xlsx dual-panel structure (header on row 2, columns 1-3 overexpression, 5-7 knockdown)",
+        "evidence": "Criterion 1 [A] instead mandates worksheet `DEGs` and row 1 as a single-row header with invented column names (`Gene_Symbol`, `Overexpression_log2FC`, etc.), directly contradicting the dataset profile (sheet `Sheet1`, row 1 split title, header on row 2).",
+        "covered": false
+      },
+      {
+        "checkpoint": "Extract shared DEGs using the 'v' overlap flags from both panels and deduplicate",
+        "evidence": "Criterion 2 [A] covers filtering on 'v' flags, trimming, deduplication, and cross-verification across both panels.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Parse GSEA_gmt.gmt Hallmark gene sets and audit coverage against shared DEGs",
+        "evidence": "Criterion 3 [A] covers GMT parsing, loading all 50 Hallmark sets, and coverage auditing.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform a valid statistical enrichment test for G2M checkpoint and report p-value/FDR",
+        "evidence": "Criterion 4 [A] mandates a two-sample t-test on log2FC distributions with unadjusted nominal p-values, which is a statistically invalid enrichment test for a gene-set overlap question; Criterion 5 [A] then reports hypergeometric-style overlap statistics (37/200, p \u2248 1.69e-5) inconsistent with the t-test methodology.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Provide a direct affirmative/negative answer to the G2M checkpoint enrichment question with quantitative backing",
+        "evidence": "Criterion 5 [A] requires a direct 'Yes' answer with overlap count, p-value, and FDR in both trace.md and answer.txt.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Summarize top enriched Hallmark pathways in context",
+        "evidence": "Criterion 6 [A] requires a ranked summary table of top enriched pathways including G2M checkpoint and co-enriched pathways.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Discuss biological context and analytical limitations",
+        "evidence": "Criterion 7 [A] covers lung adenocarcinoma cell-cycle biology and limitations including background universe and log2FC directionality.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Produce reproducible trace.md and answer.txt deliverables",
+        "evidence": "Criterion 8 [A] requires both files with seven sections, code snippets, and consistency.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Mandates a two-sample t-test comparing log2FC distributions of pathway vs non-pathway genes within the shared DEG set as the enrichment test. The question asks whether a gene set is enriched among shared DEGs \u2014 a set-overlap/enrichment question, not a differential log2FC distribution question. Moreover, the shared DEG set is defined by overlap flags, and testing log2FC differences between pathway and non-pathway genes does not test enrichment of the pathway among shared DEGs. This is a statistically invalid methodology mandated at full credit.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A] vs Criterion 5 [A]",
+        "evidence": "Criterion 4 [A] mandates a two-sample t-test on log2FC distributions and explicitly evaluates significance using unadjusted nominal p-values, while Criterion 5 [A] requires reporting hypergeometric-style overlap statistics (37/200 genes, raw p \u2248 1.69e-5, BH FDR \u2248 2.76e-4, rank 3). These are mutually inconsistent methodologies: a t-test on log2FC would not produce a 37/200 overlap p-value of 1.69e-5. The rubric simultaneously mandates two incompatible statistical approaches.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Explicitly discourages multiple-testing correction ('evaluates statistical significance directly using unadjusted nominal p-values') and Criterion 4 [B] penalizes applying conservative multiple testing correction. While the primary question targets a single pre-specified pathway, the rubric also requires testing across all 50 Hallmark pathways (Criterion 6) and ranking by FDR; penalizing FDR correction while requiring FDR-ranked pathway summaries is internally contradictory and encourages uncorrected screening across 50 sets.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Mandates loading `TS7.xlsx` from worksheet `DEGs` using row 1 as the standard single-row header with column names `Gene_Symbol`, `Overexpression_log2FC`, `Overlap_Flag`, `KD_Gene_Symbol`, `Knockdown_log2FC`, `KD_Overlap_Flag`. The dataset profile explicitly states the sheet is `Sheet1`, row 1 is a split title, the actual header is on row 2, and the real column names are `Gene name`, `log2FC`, `Genes overlapped with DEGs of KD groups`, `Gene name`, `log2FC`, `Genes overlapped with DEGs of OP groups`. This directly contradicts the dataset profile and would cause row 1 (the title) to be treated as data and the actual header row to be lost.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [B]",
+        "evidence": "Penalizes 'skips row 1 during import' as a defect, whereas the dataset profile states row 1 is a split title and the actual header is on row 2 \u2014 skipping row 1 is the correct parsing behavior, not an error.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 4 / Criterion 5",
+        "evidence": "The rubric never specifies a valid enrichment test (e.g., hypergeometric/Fisher's exact test or GSEA/ORA) as the primary methodology; instead it mandates an invalid t-test on log2FC distributions while Criterion 5 expects hypergeometric-style overlap statistics. A valid statistical enrichment test for the stated question is a non-negotiable methodological safeguard that is effectively omitted/contradicted.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow 'applies two-sample t-tests on log2FC distributions at nominal p < 0.05, confirms HALLMARK_G2M_CHECKPOINT enrichment (37/200 genes)'. This repeats the fatal methodological error from Criterion 4 [A] (t-test on log2FC as an enrichment test) and is internally inconsistent with the 37/200 overlap statistic it claims to confirm. It also does not mention the row-2 header parsing required by the dataset profile.",
+      "passed": false
+    },
+    "verdict": "FATAL DEFECTS: (1) Criterion 1 [A] directly contradicts the dataset profile by mandating worksheet `DEGs` and row 1 as a single-row header with invented column names, whereas the actual file has sheet `Sheet1`, a split title on row 1, and the real header on row 2; Criterion 1 [B] further penalizes the correct behavior of skipping row 1. (2) Criterion 4 [A] mandates a statistically invalid two-sample t-test on log2FC distributions as the enrichment test for a gene-set overlap question, and explicitly discourages multiple-testing correction while Criterion 6 requires FDR-ranked pathway summaries. (3) Criterion 4 [A] (t-test on log2FC) and Criterion 5 [A] (hypergeometric-style 37/200 overlap, p \u2248 1.69e-5, BH FDR) mandate mutually incompatible statistical methodologies. (4) The Notes preamble repeats the fatal t-test error. The rubric cannot be used for RL training without correction."
+  }
+}

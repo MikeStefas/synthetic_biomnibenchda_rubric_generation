@@ -1,0 +1,409 @@
+{
+  "task_id": "da-5-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6306,
+      "output_tokens": 2020,
+      "total_tokens": 8326
+    },
+    "science": {
+      "input_tokens": 6375,
+      "output_tokens": 623,
+      "total_tokens": 6998
+    },
+    "input_tokens": 12681,
+    "output_tokens": 2643,
+    "total_tokens": 15324
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion and Schema Verification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading Table S4A/S2A with explicit row-count, column-name, and missing-value checks in code.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (row counts, column names, NA handling) are visible in trace.md code/output.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full schema checks; [B] loads correctly but omits checks; [C] wrong files/headers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion verification for the provided workbooks; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/schema only; filtering and synthesis are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit row-count and missing-value checks in code, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational ingestion/QC is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Activating Phosphosite and Druggability Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires ActivatingSite==1 filter, T1-T5 druggability restriction, tier concordance, and attrition counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering logic and intermediate row counts are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full filter plus tier reconciliation and counts; [B] imprecise druggability; [C] omits filter.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Accepts either Table S4A tier flags or a clean join to Table S2A, avoiding tool/paradigm lock-in.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct filtering step; ingestion and cohort integration are separate.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering with reported intermediate counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core candidate filtering is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Cohort Upregulation and CRISPR Dependency Integration",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires EssentialGenes==1, cohort elevation in >=1 of eight cohorts, CancerTypeCount verification, and pair expansion.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "EssentialGenes filter, cohort flags, and pair expansion are visible in trace/answer outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both filters plus pair expansion; [B] omits EssentialGenes; [C] fails integration.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly implements the question's tumor-elevation and CRISPR-dependency requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades cohort/dependency integration, distinct from tier filtering and synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed pair expansion and CancerTypeCount verification, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central integration step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Tier-Stratified and Cohort-Level Result Synthesis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires structured tables of qualifying sites/pairs stratified by tier and cohort with identifiers and CancerTypeCount.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tables and reported identifiers/counts are directly inspectable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full tier+cohort site/pair tables; [B] missing one dimension; [C] omits or fabricates.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard synthesis of the filtered results; no off-topic demand.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis of results is distinct from filtering and drug contextualization.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete site identifiers and pair-level tables, not generic summaries.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the main result deliverable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Therapeutic and Kinase-Activity Contextualization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires Table S2B drug/approval/indication enrichment with non-inflated joins and optional KSEA integration.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Drug counts, approval status, and join handling are observable in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full drug annotation with non-inflated counts; [B] partial or duplicated; [C] none or distorted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses provided Table S2B; KSEA is optional, not mandatory.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Therapeutic contextualization is distinct from tier/cohort synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual drug-annotation counts and join handling, not prose mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for drug contextualization is reasonable given the druggable-protein question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Rationale and Translational Prioritization",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires mechanism explanation, tier-based clinical strategy, EssentialGenes toxicity assessment, and concrete follow-up.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Narrative rationale and prioritization are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific mechanisms and follow-up; [B] generic discussion; [C] restates tables.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation expected for this research question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Biological/translational interpretation is distinct from limitations and synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires hit-specific rationale and EssentialGenes risk discussion, though partly prose-based; grounded in computed hits.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Methodological Assumptions and Analytical Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires explicit assumptions (binary flags, ActivatingSite curation, cell-line proxy) and limitations (no effect sizes, microenvironment, toxicity, PTM uncertainty).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Assumptions and limitations are stated in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] multiple specific assumptions/limitations; [B] one or two caveats; [C] omits or overstates.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard methodological caveats for this dataset; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Limitations criterion is distinct from biological rationale and trace structure.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Could be satisfied by generic caveats, but criterion is a legitimate synthesis/limitations element; process_heavy_balance governs.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Trace Structure, Reproducibility, and Final Answer Quality",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires both output files, seven trace sections, executable code, intermediate outputs, and consistent answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, sections, code snippets, and numeric consistency are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all sections and consistent numbers; [B] missing sections or brief answer; [C] missing files or contradictions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility deliverable; no external publication consultation required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Trace/answer structure and consistency is distinct from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executable code snippets and intermediate quantitative outputs, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility and final answer quality is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(10)+C2(15)+C3(15)+C4(15)+C5(15)+C8(10)=80; pure-prose criteria: C6(10)+C7(10)=20. 80>=60 and 20<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the computational workflow, tier/cohort synthesis, drug annotations, rationale, limitations, and trace/answer deliverables, matching Criteria 1-8 without contradiction or unfair override.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the seven rubric-engineering checks; process-heavy balance is 80 execution vs 20 prose, and the Notes preamble is consistent and fair."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load Table S4A and Table S2A with schema verification",
+        "evidence": "Criterion 1 covers loading mmc4.xlsx Table S4A and mmc2.xlsx Table S2A, column names, row counts, NA handling.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Filter ActivatingSite == 1 and druggable tiers T1-T5",
+        "evidence": "Criterion 2 covers ActivatingSite == 1 and tier restriction via Table S4A tier flags or Table S2A join.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Require EssentialGenes == 1 and tumor upregulation in >=1 of 8 cohorts",
+        "evidence": "Criterion 3 covers EssentialGenes == 1 plus cohort indicator == 1 and CancerTypeCount verification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Expand to phosphosite-cancer pairs and stratify by tier and cohort",
+        "evidence": "Criterion 4 covers pair expansion, tier stratification T1-T5, cohort summaries, and site identifiers.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Integrate Table S2B drug annotations without inflating counts",
+        "evidence": "Criterion 5 covers Table S2B drug availability, approval, cancer indication, and one-to-many handling.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological rationale, translational prioritization, and limitations",
+        "evidence": "Criteria 6 and 7 cover biological mechanisms, translational strategy, EssentialGenes toxicity, and analytical limitations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver trace.md and answer.txt with reproducible code and consistent numbers",
+        "evidence": "Criterion 8 covers both output files, seven trace sections, code snippets, and consistency.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes summarize the expected workflow: verify phosphosite and druggability tables, filter activating phosphosites on druggable proteins with CRISPR dependency and tumor elevation across eight cohorts, expand qualifying pairs, synthesize tier/cohort summaries with non-inflated drug annotations, and provide biological rationale, translational strategy, limitations, and reproducible outputs. No fatal scientific, mathematical, schema, or direction error; consistent with Criteria 1-8.",
+      "passed": true
+    },
+    "verdict": "Candidate rubric is scientifically and data-grounded. It correctly requires ActivatingSite == 1, druggable tier restriction, EssentialGenes == 1, cohort-level tumor upregulation across the eight named cohorts, CancerTypeCount verification, phosphosite-cancer pair expansion, tier/cohort stratification, non-inflated Table S2B drug annotation, biological/translational interpretation, limitations, and reproducible trace/answer deliverables. No fatal method, math, schema, or omission defects found."
+  }
+}

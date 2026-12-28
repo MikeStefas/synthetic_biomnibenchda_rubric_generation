@@ -1,0 +1,385 @@
+{
+  "task_id": "da-26-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5552,
+      "output_tokens": 1985,
+      "total_tokens": 7537
+    },
+    "science": {
+      "input_tokens": 5621,
+      "output_tokens": 1221,
+      "total_tokens": 6842
+    },
+    "input_tokens": 11173,
+    "output_tokens": 3206,
+    "total_tokens": 14379
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 70.8,
+    "quality_score": 100.0,
+    "science_score": 27.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "1 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "BRCA Cohort Filtering and Multi-Omics Data Alignment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires subsetting metadata to breast cohort, separating CL vs tumor, aligning IDs across mutation/dependency/expression files with matched counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (filtering, ID alignment, reported matched sample counts) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full alignment + exact counts; [B] partial alignment/missing counts; [C] no cohort restriction or alignment \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-wrangling step directly implied by the provided BRCA multi-omics files and task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers cohort filtering and cross-file ID alignment; distinct from gene harmonization (C2) and modeling (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual filtering and reported matched sample counts from the data, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data alignment is proportionate to the task's data-integration core.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Loss-of-Function Feature Preparation and Gene Identifier Harmonization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires handling duplicate model rows, harmonizing SYMBOL(ENTREZ) vs SYMBOL..ENTREZ. naming, and filtering sparse LOF predictors.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Duplicate handling, gene-name reconciliation, and filtering thresholds are all reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] duplicate handling + harmonization + stated threshold; [B] harmonization but missing duplicate handling/filtering; [C] no reconciliation \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard preprocessing for the provided mutation/dependency/expression files; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on feature construction and gene-ID harmonization, distinct from C1's sample alignment.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete preprocessing decisions and stated thresholds grounded in the actual files.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches the centrality of LOF feature engineering to the synthetic-lethality task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Cross-Validated Lasso Regression Implementation",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires L1-penalized regression with CV-selected lambda/alpha, scaling, and documented model spec in trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model specification, CV settings, and implementation are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] CV-tuned Lasso with preprocessing; [B] Lasso with fixed lambda or undocumented CV; [C] no Lasso \u2014 clear tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Lasso regression is explicitly requested in the task instruction; Python or R both allowed.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades the modeling step itself, distinct from feature prep (C2) and hit filtering (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires runnable CV-tuned Lasso workflow with documented settings, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core modeling methodology is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Synthetic Lethality Directionality, Effect-Size, and Significance Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires correct sign interpretation, retaining positive coefficients, and quantitative significance/FDR/stability filtering.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Sign convention, retained pairs, and filter thresholds are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] positive coefficients + quantitative significance/FDR/stability; [B] positive only with ad hoc filter; [C] negative retained or no filtering \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard synthetic-lethality directionality and multiple-testing practice; no arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades hit filtering/directionality, distinct from ranking (C5) and modeling (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit quantitative filtering criteria applied to computed coefficients, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for directionality and significance filtering is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Candidate Synthetic Lethality Ranking and Biological Prioritization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires explicit ranked gene pairs with supporting metrics and biological prioritization (self-dependency removal, pathway/paralog checks).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranked list, metrics, and prioritization rationale are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] justified ranking + metrics + biological checks; [B] partial metrics/unclear criterion; [C] no ranked list \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Ranking and biological prioritization are directly requested by the task instruction.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades ranking/prioritization output, distinct from filtering (C4) and translational analysis (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed metrics (coefficient, FDR, prevalence) tied to actual model output, not generic lists.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the primary deliverable (ranked synthetic lethal candidates) is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Translational Relevance Assessment Using TCGA Patient Predicted Dependencies",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires subsetting TCGA predicted dependencies to BRCA tumors, quantitative patient-level evaluation, and coverage-limit notes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Subsetting, quantitative summaries, and coverage notes are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] proper BRCA subsetting + quantitative summaries + coverage limits; [B] partial inspection; [C] no TCGA analysis \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly matches the task's patient-relevance discussion using provided TCGA files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades patient-level translational analysis, distinct from cell-line ranking (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative patient-level summaries computed from sub_TCGA_depmapscore.txt, not generic clinical commentary.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for the translational component is proportionate to the task's second half.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Quantitative Reporting, Assumptions, and Trace-to-Answer Consistency",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires consistent trace/answer files, stated assumptions, sample-size limitations, and caveats.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, numerical consistency, and stated caveats are all checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] consistent files + full caveats; [B] minor discrepancies/incomplete caveats; [C] missing files or major contradictions \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reporting/consistency requirement; no off-topic or arbitrary constraints.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades cross-file consistency and caveat reporting, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Consistency between trace and answer plus explicit caveats cannot be faked by generic prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for reporting/consistency is appropriately modest.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(15)+C2(15)+C3(20)+C4(15)+C5(15)+C6(12)=92 points; pure-prose/reporting: C7(8). Execution 92 >= 60 and prose 8 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (BRCA subsetting, harmonization, CV Lasso, positive-pair filtering, ranking, TCGA evaluation, consistent trace/answer) with no contradictions or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the GRPO quality checks: concrete, checkable, distinct-tiered, fair, unique, anti-hackable, and proportionally weighted. Execution-heavy balance is 92 vs 8 prose points, and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "BRCA cohort filtering and cross-file cell-line ID alignment",
+        "evidence": "Criterion 1 [A] requires subsetting meta to breast/CL, recognizing depmapscore orientation, and aligning ModelID/DepMap_ID/sampleID across mutation, dependency, and expression files.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Loss-of-function feature construction with gene identifier harmonization and duplicate-model handling",
+        "evidence": "Criterion 2 [A] covers IsDefaultEntryForModel/ModelID aggregation, SYMBOL(ENTREZ) harmonization across files, and sparse/zero-variance filtering.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Cross-validated Lasso regression with scaling and documented model specification",
+        "evidence": "Criterion 3 [A] requires L1-penalized regression, CV-selected lambda/alpha, in-pipeline scaling, and documentation in trace.md.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Correct DepMap sign convention and positive-coefficient synthetic lethality filtering with significance/FDR/stability",
+        "evidence": "Criterion 4 [A] states higher positive dependency score = stronger dependency, retains strictly positive Lasso coefficients, and requires quantitative significance/FDR/stability filtering.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Ranked candidate synthetic lethal pairs with quantitative metrics and biological sanity checks",
+        "evidence": "Criterion 5 [A] requires explicit ranking with LOF and target genes, supporting metrics, and biological prioritization such as excluding self-dependencies.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Patient-level translational evaluation using TCGA predicted dependencies restricted to BRCA tumors",
+        "evidence": "Criterion 6 [A] requires BRCA tumor subsetting of sub_TCGA_depmapscore.txt, quantitative patient-level evaluation of top targets, and coverage-limit reporting.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Consistent trace.md and answer.txt deliverables with assumptions and caveats",
+        "evidence": "Criterion 7 [A] requires both files, numerical consistency, stated assumptions/sample-size limitations, and caveats about predicted dependencies and absent TCGA mutation calls.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "The rubric states 'higher positive dependency score = stronger dependency' and simultaneously requires 'strictly positive Lasso coefficients (higher, more positive target dependency scores in LOF-mutated cell lines relative to wild-type cell lines)'. This is internally contradictory: if higher scores mean stronger dependency, a positive coefficient means LOF-mutated lines have higher (more dependent) scores, which is consistent with synthetic lethality; however, the parenthetical 'higher, more positive target dependency scores' is consistent with the stated sign convention, so the only issue is the rubric's own wording. Wait\u2014re-read: 'Correctly interprets DepMap essentiality sign convention (higher positive dependency score = stronger dependency)' \u2014 this is WRONG. In DepMap, more negative = stronger dependency (as stated in task_instruction: 'more negative = stronger dependency'). The rubric inverts the sign convention. Then it says retain strictly positive Lasso coefficients meaning 'higher, more positive target dependency scores in LOF-mutated cell lines relative to wild-type'. Under the true convention (more negative = stronger dependency), synthetic lethality requires a NEGATIVE coefficient (LOF-mutated lines have more negative dependency scores). So Criterion 4 [A] contains a fatal sign inversion: it mandates the wrong sign convention and retains positive coefficients as synthetic lethal, which would select buffering/protective interactions instead. This is a fatal mathematical/biological inversion.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] says 'recognizes that sub_CCLE_depmapscore.txt has cell lines as rows (DepMap_ID) and genes as columns'. The dataset_profile confirms sub_CCLE_depmapscore.txt has 195 data rows x 18120 cols with first column DepMap_ID and gene columns like A1BG..1. \u2014 this is correct. No conflict.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble says 'retains positive synthetic lethal pairs passing significance or stability filters'. This repeats the fatal sign inversion from Criterion 4 [A]: under the task_instruction's stated convention ('more negative = stronger dependency'), synthetic lethality corresponds to negative coefficients, not positive. The Notes therefore actively state a fatal biological-direction error.",
+      "passed": false
+    },
+    "verdict": "FATAL: Criterion 4 [A] inverts the DepMap essentiality sign convention. The task_instruction explicitly states 'more negative = stronger dependency', but Criterion 4 [A] claims 'higher positive dependency score = stronger dependency' and mandates retaining strictly positive Lasso coefficients as synthetic lethal candidates. Under the true convention, synthetic lethality (LOF-mutated lines more dependent) corresponds to more negative dependency scores and thus negative coefficients; the rubric would select buffering/protective interactions instead. The Notes preamble repeats this inversion ('retains positive synthetic lethal pairs'). All other checkpoints are substantively covered and data-grounded."
+  }
+}

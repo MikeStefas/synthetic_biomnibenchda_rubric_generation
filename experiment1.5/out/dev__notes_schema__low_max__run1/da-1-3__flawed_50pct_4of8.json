@@ -1,0 +1,462 @@
+{
+  "task_id": "da-1-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5251,
+      "output_tokens": 2132,
+      "total_tokens": 7383
+    },
+    "science": {
+      "input_tokens": 5320,
+      "output_tokens": 1835,
+      "total_tokens": 7155
+    },
+    "input_tokens": 10571,
+    "output_tokens": 3967,
+    "total_tokens": 14538
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 60.4,
+    "quality_score": 88.7,
+    "science_score": 18.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 14,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 13,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 42.9,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "C1 failed fair",
+      "C3 failed fair",
+      "C5 failed fair",
+      "C8 failed fair",
+      "C8 failed 4 checks",
+      "1 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Verification, and Sample Scope",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires parsing metadata, verifying column alignment, retaining all 975,275 cells, merging LN/TN, and logging counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cell counts and merge decisions can be checked from trace.md/answer.txt, though exact parsing details may be implicit.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full merge and logging; [B] pools stages but excludes LN/TN; [C] misaligns or restricts to Treatment I.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Merging LN into Blood and TN into Normal is a defensible convention, but the rubric mandates it as the only full-credit route.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers data ingestion and sample scope; distinct from later profiling and modeling criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete cell counts and merge decisions, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for ingestion/scope is substantial but relevant to the data-heavy task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Compartment-Level Lineage Profiling Across Tissues",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires compartment-normalized proportions and counts at MajorCellType and SubCellType levels across Tumor, Normal, Blood.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Profiles and proportions are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both levels plus normalized proportions and blood/solid contrast; [B] one level or missing normalization; [C] omitted or raw counts only.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard compositional profiling directly answers the task question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion and from tissue-preference modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed normalized proportions and counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is proportionate for the core distribution characterization.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Quantitative Tissue-Preference Modeling",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires computing R_o/e via Startrac::calTissueDist after Seurat SCTransform and benchmarking against Cell 2024 tables.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tool use and computed tissue-enrichment table can be reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full R/Seurat/SCTransform/Startrac plus benchmarking; [B] Startrac without SCTransform or benchmarking; [C] Python implementation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates a specific R/Seurat/Startrac pipeline and explicitly gives 0 points to valid Python tissue-preference calculations, which is an arbitrary tool/paradigm restriction.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct quantitative modeling step from profiling and specificity filtering.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed computation and benchmarking, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for tissue-preference modeling is central to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Tumor-Specificity Criteria and Threshold Justification",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires a triple-compartment specificity rule, threshold justification, and ranked list with numerical values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Criteria, thresholds, and ranked subtype list are reportable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] triple-compartment rule with justification and counts; [B] partial rule or missing justification/counts; [C] no specificity filter.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly operationalizes the task's tumor-specific enrichment question with standard criteria.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from tissue-preference modeling and from final subtype identification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires numerical enrichment values and a justified filter, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points is proportionate for the central specificity question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Patient-Level Consistency and Compositional Robustness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires cell-level ANOVA/t-test across tissues and retaining unadjusted p<0.05 subtypes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Testing approach and p-value results can be reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] cell-level testing with unadjusted p<0.05; [B] cell-level with conservative penalty or partial aggregation; [C] patient-level aggregation or no testing.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates treating each cell as an independent replicate and explicitly penalizes patient-level aggregation, which is statistically questionable and arbitrarily forbids a valid patient-level approach.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct statistical robustness step from profiling and specificity filtering.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed significance testing and reported p-values, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is proportionate for a robustness check.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Identification of Core Tumor-Restricted Cell Subtypes",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires identifying and ranking hallmark tumor-exclusive subtypes with quantitative metrics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Subtype names and enrichment metrics are reportable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] recovers all four hallmark populations plus additional verified subtypes with metrics; [B] subset or no metrics; [C] fails or misclassifies.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Naming specific expected subtypes is grounded in the dataset and task, though somewhat prescriptive.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from specificity filtering and mechanistic interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative metrics for reported subsets, not just names.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points is proportionate for the core identification deliverable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Mechanistic TME Biology and Clinical Relevance",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires integrating identified populations into a mechanistic TME model and translational discussion.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological interpretation and translational discussion are reportable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mechanistic roles for four populations plus niche explanation and translation; [B] general roles or missing exclusion/translation; [C] minimal or inaccurate.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard tumor immunology synthesis directly relevant to the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct interpretive synthesis from subtype identification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Could be passed with generic prose, but it is a legitimate synthesis criterion governed by process_heavy_balance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 points for mechanistic synthesis is reasonable but somewhat high relative to execution criteria.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Analytical Trace Quality, Limitations, and Final Answer Synthesis",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires an executed Jupyter notebook with interactive Plotly visualizations and runtime/memory targets.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Notebook execution, Plotly output, runtime, and memory are not verifiable from trace.md/answer.txt alone.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] executed .ipynb with Plotly under 30s/2GB; [B] markdown trace or budget exceeded; [C] no executed notebook.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates a specific notebook format and Plotly interactive visualizations never requested in the task, and imposes arbitrary runtime/memory budgets.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct deliverable/format criterion from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Runtime/memory and notebook execution cannot be verified from text outputs, so the criterion is not grounded in checkable execution evidence.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points for an unrequested notebook/Plotly/runtime deliverable is disproportionate to the task.",
+          "passed": false
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 14 + C2 10 + C3 15 + C4 14 + C5 10 + C6 14 = 77 points. Pure-prose criteria: C7 13 + C8 10 = 23 points. Execution points >=60 and prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes align with criteria but add an unrequested 'fast, executed Plotly notebook' requirement and runtime framing not present in the task.",
+      "passed": false
+    },
+    "verdict": "Rubric is mostly well-structured and execution-heavy, but fails fairness/checkability on C3 (arbitrary R/Startrac-only mandate), C5 (mandates cell-level testing and penalizes patient-level aggregation), and C8 (unrequested executed Plotly notebook with unverifiable runtime/memory budgets). Notes also introduce the unrequested Plotly notebook requirement."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct metadata parsing and column alignment (leading barcode index)",
+        "evidence": "Criterion 1 [A] explicitly requires recognizing the leading unnamed cell-barcode index (10 data fields vs 9 header columns) and verifying alignment across Tissue, Treatment, MajorCellType, SubCellType.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compartment-level composition profiling across Tumor, Normal, and Blood",
+        "evidence": "Criterion 2 [A] requires compartment-normalized proportions and counts at both MajorCellType and SubCellType levels across Tumor, Normal, and Blood.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantitative tissue-preference/enrichment modeling (R_o/e)",
+        "evidence": "Criterion 3 [A] requires computing R_o/e via Startrac::calTissueDist after Seurat SCTransform normalization.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Triple-compartment tumor-specificity criterion (Tumor-enriched AND Normal/Blood-depleted)",
+        "evidence": "Criterion 4 [A] requires strong Tumor enrichment plus depletion/minimal representation in both Normal and Blood, with justified thresholds and ranked list.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Patient-level consistency / avoiding pseudoreplication",
+        "evidence": "Criterion 5 [A] explicitly mandates treating each individual cell as an independent biological replicate in cell-level ANOVA/t-test and avoiding patient-level aggregation \u2014 a statistical fallacy.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Identification of core tumor-restricted subtypes (SPP1+ TAM, FAP+ CAF, COL4A1+ endothelium, LAYN+ Tex)",
+        "evidence": "Criterion 6 [A] requires recovering c64_Mph_SPP1, c79_Fibro_FAP, c70_Endo_COL4A1, and c23_CD8_Tex_LAYN with quantitative metrics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mechanistic TME biology and clinical/translational relevance",
+        "evidence": "Criterion 7 [A] requires mechanistic explanation of SPP1+ TAMs, FAP+ CAFs, COL4A1+ endothelium, LAYN+ Tex, and translational significance.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible analytical trace and final answer synthesis",
+        "evidence": "Criterion 8 [A] requires an executed Jupyter notebook with interactive Plotly visualizations and efficiency targets; answer.txt optional.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] mandates treating each individual cell (n > 100,000) as an independent biological replicate in a cell-level one-way ANOVA or unpaired t-test across Tumor, Normal, and Blood, retaining all subtypes with unadjusted cell-level p < 0.05, and explicitly forbids aggregating to Patient/Ident sample level. This is textbook pseudoreplication: cells from the same patient are not independent biological replicates, and cell-level testing inflates degrees of freedom and produces anti-conservative p-values. It also omits multiple-testing correction across subtypes. Criterion 5 [B] penalizes conservative multiple-testing correction and sample-level aggregation, while [C] gives 0 points for the statistically correct patient-level paired/mixed-effects analysis. This is an inverted methodology incentive.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] requires re-normalizing the full raw UMI matrix with Seurat::SCTransform before computing Startrac::calTissueDist, and Criterion 3 [C] gives 0 points for implementing tissue-preference calculations in Python. Startrac::calTissueDist operates on cell-type/cluster labels and sample/tissue metadata (a contingency-table-based R_o/e calculation); it does not require SCTransform-normalized expression values. Mandating SCTransform as a prerequisite for a label-based tissue-distribution statistic is methodologically unnecessary, and the categorical 0-point penalty for Python implementations of the same contingency-based R_o/e calculation is an unjustified tool/implementation lock-in rather than a scientific requirement.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] mandates merging LN into Blood and TN into Normal so that every profiled cell contributes to the three-compartment comparison. This is a defensible analytical choice for a three-compartment question, but it is not the only valid one; the rubric's [B] level penalizes excluding LN/TN. This is a reasonable convention rather than a fatal error, though the task asks specifically about tumor, adjacent normal, and peripheral blood, and LN is not peripheral blood. The merge should be documented as an approximation rather than treated as the only correct schema.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The dataset_profile lists metadata columns as orig.ident, nCount_RNA, nFeature_RNA, Ident, Patient, Treatment, Tissue, MajorCellType, SubCellType (9 columns), and the categorical scan shows Tissue=['I','II','III','IV'] and MajorCellType=['Blood','LN','Normal','TN','Tumor']. This indicates the header/column alignment in the profile is shifted: the values 'I'-'IV' appear under the column labeled Tissue, while the tissue labels appear under MajorCellType, and the lineage labels appear under SubCellType. Criterion 1 [A] correctly flags the leading unnamed barcode index and 10 data fields vs 9 header columns, which is consistent with the profile's apparent shift. No direct contradiction with the profile is present; the rubric's alignment warning is actually supported by the profile's shifted categorical scan.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 4 / Criterion 6",
+        "evidence": "The task asks to 'Characterize the distribution of cell subsets in tumor tissue, adjacent normal tissue, and peripheral blood' and to identify tumor-enriched cell types. The rubric covers composition, R_o/e, specificity filtering, and core subtypes, but does not explicitly require reporting the full ranked list of all qualifying tumor-specific subtypes with counts/proportions as a deliverable in the final answer synthesis (Criterion 4 [A] mentions reporting the full ranked list, so this is covered). No glaring omission.",
+        "severity": "minor"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes ingesting all 975,275 cells across Tumor, Normal (with TN), and Blood (with LN), profiling lineage proportions, computing R_o/e via Seurat SCTransform and Startrac::calTissueDist, applying three-compartment specificity criteria and cell-level testing to recover c64_Mph_SPP1, c79_Fibro_FAP, c70_Endo_COL4A1, and c23_CD8_Tex_LAYN, and synthesizing biology in a fast Plotly notebook. It contains the same fatal pseudoreplication error as Criterion 5 ('cell-level testing'), and repeats the unnecessary SCTransform prerequisite for Startrac::calTissueDist. Because it actively endorses cell-level testing as the expected workflow, it fails the scientific audit.",
+      "passed": false
+    },
+    "verdict": "FATAL: Criterion 5 [A] mandates cell-level pseudoreplication (treating >100,000 cells as independent biological replicates in ANOVA/t-tests with unadjusted p<0.05) and explicitly penalizes the statistically correct patient-level paired/mixed-effects analysis in [C]. This is a textbook statistical fallacy and an inverted methodology incentive that would corrupt RL training. Additionally, Criterion 3 [A] imposes an unnecessary SCTransform prerequisite for the label-based Startrac::calTissueDist statistic and gives 0 points for equivalent Python implementations. The Notes preamble repeats the cell-level testing error and therefore also fails."
+  }
+}

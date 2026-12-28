@@ -1,0 +1,419 @@
+{
+  "task_id": "da-17-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4312,
+      "output_tokens": 2249,
+      "total_tokens": 6561
+    },
+    "science": {
+      "input_tokens": 4381,
+      "output_tokens": 803,
+      "total_tokens": 5184
+    },
+    "input_tokens": 8693,
+    "output_tokens": 3052,
+    "total_tokens": 11745
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Input Data Audit and Classical Monocyte Extraction",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires inspecting h5ad and ISG file, verifying raw counts in adata.raw.X, and subsetting classical monocytes with intermediate counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (cohort dimensions, comment-line handling, raw count location, subset counts) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies raw-count verification, file QC, and intermediate counts; [B] partial; [C] wrong lineage or file mishandling.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-audit and cell-subsetting steps directly required by the task and dataset profile.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers input audit and classical monocyte extraction; distinct from donor aggregation in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete file inspection, raw-count verification, and reported intermediate cell counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for essential data loading, QC, and lineage subsetting is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Donor-Level Pseudobulk Aggregation and Sample QC",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires summing raw UMI counts per donor, inspecting donor cell counts/library sizes, and applying documented filters.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Donor aggregation method, QC metrics, and filtering thresholds are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] raw-count pseudobulk plus QC; [B] donor aggregation but normalized averaging or skipped QC; [C] cell-level pseudoreplication.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Donor-level pseudobulk is a standard, scientifically valid approach for this cohort design.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 extraction and Criterion 3 DE modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed aggregation and reported donor-level QC counts, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the central pseudobulk construction step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Differential Expression Model Specification and Confounder Handling",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Specifies a pseudobulk DE model, explicit SLE-vs-control contrast, BH FDR, and covariate handling or justification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model choice, contrast direction, FDR method, and covariate decisions are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] rigorous count model with FDR and covariate check; [B] donor-level test with FDR but weaker method or no covariate evaluation; [C] no FDR or inappropriate model.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Accepts DESeq2, PyDESeq2, edgeR, or limma-voom and allows justified unadjusted design.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers model specification and confounder handling, separate from Criterion 2 aggregation and Criterion 4 result summary.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires an executed DE model with explicit contrast and FDR, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the core statistical inference step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Summary of Upregulated and Downregulated Monocyte Genes",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires quantified bidirectional DEGs with FDR/FC criteria and tabular gene symbols, log2FC, and adjusted p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "DEG counts, tables, effect sizes, and adjusted p-values are directly checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] bidirectional table with effect sizes and adjusted p-values; [B] omits direction/effect sizes/p-values; [C] no table or reversed/inconsistent results.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard DE reporting; named example genes are illustrative rather than exclusive.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 model specification and Criterion 5 ISG enrichment.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed gene-level statistics and consistent tables, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the primary quantitative DE deliverable is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Type-I Interferon Signature Over-Representation and Ranking Analysis",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires mapping the 25 ISGs to the tested universe and running a formal enrichment test with overlap, background, effect size, and p-value.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Enrichment test type, overlap count, background size, odds ratio/NES, and p-value are reportable and checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] formal enrichment test with statistics; [B] overlap count only; [C] omitted or improper enrichment.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Formal ISG enrichment is directly relevant to the provided signature file and SLE question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 4 DEG summary; adds formal signature enrichment.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a computed enrichment statistic and p-value against a defined background, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the signature enrichment analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Synthesis and Therapeutic Target Prioritization",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires a mechanistic model distinguishing systemic/paracrine IFN from intrinsic changes and data-grounded target prioritization.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Mechanistic interpretation and target rationale are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] coherent mechanistic model plus specific data-grounded targets; [B] generic IFN link or generic therapy; [C] absent or contradicted interpretation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Synthesis and target prioritization are requested by the task question about therapeutic targets.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 7 limitations and Criterion 4/5 quantitative results.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; grounded in computed DE/ISG results, though prose-heavy by nature.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for mechanistic synthesis and target prioritization is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Critical Appraisal of Assumptions, Confounders, and Limitations",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires documenting modeling decisions and evaluating SLE-specific confounders and pseudobulk/causal limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Assumptions and limitations are explicitly stated in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific SLE confounders and pseudobulk constraints; [B] generic limitations; [C] omitted or overclaimed.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Critical appraisal is standard and relevant to observational scRNA-seq DE.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 6 mechanistic synthesis and Criterion 8 trace completeness.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Limitations essay is prose-based but tied to specific SLE/pseudobulk constraints; acceptable as synthesis.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for limitations is modest and proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Trace Completeness, Code Transparency, and Final Answer Alignment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires both output files, seven mandatory trace sections, runnable code snippets, intermediate counts, and consistency.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, headings, code snippets, counts, and trace-answer consistency are checkable from the text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all sections, code, counts, consistency; [B] minor omissions/discrepancies; [C] missing file or non-reproducible narrative.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deliverable and trace requirements are standard and aligned with the task outputs.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers trace/answer deliverable completeness and alignment, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires runnable code snippets and intermediate counts in trace.md, preventing pure narrative gaming.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace completeness and reproducibility is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 12 + C2 14 + C3 16 + C4 16 + C5 14 + C8 10 = 82 points. Pure-prose criteria: C6 10 + C7 8 = 18 points. Execution points (82) >= 60 and prose points (18) <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow as Criteria 1-8: data audit, classical monocyte subsetting, donor pseudobulk QC, FDR-controlled DE, ISG enrichment, mechanistic targets, limitations, and trace/answer alignment. No contradictions or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the rubric-engineering checks: they are checkable, distinct, fair, non-duplicative, and anti-hacking, with 82 execution/quantitative points versus 18 prose points. The Notes preamble is consistent and introduces no unfair rules."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load h5ad and ISG signature file correctly (skip 4 comment lines; 25 genes)",
+        "evidence": "Criterion 1 [A] explicitly requires documenting the 25-gene headerless ISG file after skipping 4 `#` comment lines and loading the h5ad.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Subset classical monocytes (e.g., author_cell_type == 'cM')",
+        "evidence": "Criterion 1 [A] requires accurate classical monocyte subsetting via `author_cell_type == 'cM'` or equivalent annotation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Aggregate raw UMI counts to donor-level pseudobulk to avoid pseudoreplication",
+        "evidence": "Criterion 2 [A] requires summing raw UMI counts per donor across classical monocytes and explicitly avoids cell-level pseudoreplication.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Run FDR-controlled donor-level DE model with explicit SLE vs control contrast",
+        "evidence": "Criterion 3 [A] requires DESeq2/PyDESeq2/edgeR/limma-voom with explicit SLE-versus-control contrast and Benjamini-Hochberg FDR.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report bidirectional DEGs with effect sizes and adjusted p-values",
+        "evidence": "Criterion 4 [A] requires total significant DEGs in both directions with FDR and fold-change criteria and tabular gene symbols, log2FC, and adjusted p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Formal type-I ISG enrichment test against expressed background",
+        "evidence": "Criterion 5 [A] requires mapping the 25 ISGs to the tested gene universe and performing Fisher/hypergeometric/GSEA enrichment with overlap, background, effect size, and p-value.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mechanistic synthesis and data-grounded therapeutic target prioritization",
+        "evidence": "Criterion 6 [A] requires a mechanistic model distinguishing systemic IFN exposure from intrinsic changes and prioritizes targets such as IFNAR1/JAK1/TYK2/SIGLEC1.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Critical appraisal of SLE confounders and pseudobulk limitations",
+        "evidence": "Criterion 7 [A] requires documenting medication/steroid confounding, flare heterogeneity, loss of substate resolution, and cross-sectional causality limits.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver trace.md with 7 mandatory sections and answer.txt with code transparency",
+        "evidence": "Criterion 8 [A] requires both `/app/trace.md` with all 7 mandatory sections and `/app/answer.txt`, runnable code, intermediate counts, and internal consistency.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble accurately summarizes the expected workflow: auditing the PBMC dataset and 25-gene ISG signature, subsetting classical monocytes, donor-level pseudobulk aggregation of raw UMI counts with sample QC, FDR-controlled SLE-vs-control DE with covariate checks, bidirectional DEG quantification, ISG enrichment testing, mechanistic target prioritization, limitation appraisal, and trace/answer alignment. It contains no fatal scientific, mathematical, schema, or direction error and is consistent with Criteria 1-8.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically sound and well-grounded in the dataset profile and task instruction. It correctly requires raw UMI count verification, donor-level pseudobulk aggregation to avoid pseudoreplication, FDR-controlled DE with explicit SLE-versus-control contrast, formal ISG enrichment against an expressed background, mechanistic and therapeutic synthesis, limitation appraisal, and complete trace/answer deliverables. No fatal methodological, mathematical, data-grounding, or omission defects were identified."
+  }
+}

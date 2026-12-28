@@ -1,0 +1,406 @@
+{
+  "task_id": "da-13-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5311,
+      "output_tokens": 1981,
+      "total_tokens": 7292
+    },
+    "science": {
+      "input_tokens": 5380,
+      "output_tokens": 2070,
+      "total_tokens": 7450
+    },
+    "input_tokens": 10691,
+    "output_tokens": 4051,
+    "total_tokens": 14742
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 60.0,
+    "quality_score": 100.0,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "6 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Alignment, and Cohort Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading the 666,660x22 NPX table, retaining SAMPLE/SAMPLE_CONTROL, and partitioning four GAHT groups via Group_Name1 with documented counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Row/sample counts and filtering steps are reported in trace.md/answer.txt and can be verified from the text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact load+retention+Group_Name1 partition+counts; [B] minor omissions like SAMPLE_CONTROL exclusion; [C] fails load or includes control wells.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses the provided NPX file and Group_Name1 column; no external data or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/filtering only; QC and pairing are in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete row/sample counts and correct filtering, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data loading/filtering is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Olink Quality Control, Assay Handling, and Longitudinal Pairing",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires inspecting SampleQC/AssayQC/LOD/MissingFreq, justifying missingness policy, checking OlinkID/Assay and run structure, and constructing baseline-6m pairing.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "QC policy, pairing construction, and run/assay checks are documented in trace.md and verifiable from text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] systematic QC+pairing; [B] omits one technical dimension; [C] ignores QC or fails pairing.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard Olink QC and longitudinal pairing; no off-topic or arbitrary constraints.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion (C1) and differential testing (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented QC decisions and pairing, not keyword mentions alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for QC and pairing is central to valid proteomics analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Within-Regimen 6-Month vs. Baseline Differential Expression",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires computing delta NPX without double-logging, running paired tests separately for CPA and SPIRO, FDR correction, and reporting counts/directions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test choices, FDR thresholds, and significant protein counts/directions are reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct log2 handling+separate paired tests+FDR+counts; [B] minor limitations; [C] double-log, no FDR, reversed direction, or no separate tests.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows paired t-test, Wilcoxon, limma, or LMM; standard and open-ended.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades within-regimen differential expression, distinct from between-regimen comparison (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed tests and computed significant counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core within-regimen analysis is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Formal Between-Regimen Comparison (CPA vs. SPIRO)",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires cross-sectional CPA_6m vs SPIRO_6m comparison and classification of CPA-unique, SPIRO-unique, and shared significant proteins.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Comparison method and exact category counts are reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] cross-sectional test+FDR classification+exact counts; [B] comparison or tabulation with minor omissions; [C] no comparison or no shared/unique reporting.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Cross-sectional comparison is a valid way to answer the regimen-difference question; no external data required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from within-regimen testing in C3; addresses the second part of the question.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed cross-sectional test results and exact counts, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the between-regimen comparison matches the question's second part.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Reporting of Top Altered Proteins and Effect Sizes",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires structured tables naming proteins with delta NPX, raw p, and FDR for top up/down proteins and shared/divergent proteins.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tables and numerical consistency across trace.md and answer.txt are directly checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full tables with effect sizes and p/FDR; [B] omits some quantitative details or minor discrepancies; [C] vague qualitative statements or contradictions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard quantitative reporting; no arbitrary constraints.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on reporting top proteins/effect sizes, distinct from C3/C4 testing and C6 interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific protein names and computed statistics, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for quantitative reporting is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Mechanistic Contextualization",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires synthesizing observed alterations into pathways and connecting shared/regimen-specific patterns to CPA vs SPIRO pharmacology.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological interpretation is present in trace.md/answer.txt and can be assessed against observed results.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] coherent pathways+pharmacology grounded in results; [B] reasonable context but misses broader themes; [C] omits or contradicts/fabricates.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation relevant to GAHT; no external source-paper requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from quantitative reporting (C5) and reproducibility (C7).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires interpretation grounded in observed results; generic prose without grounding would not satisfy [A].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for biological interpretation is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducibility, Trace Structure, Assumptions, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven sections, answer.txt, reproducible code snippets, intermediate counts, and assumptions/limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, sections, code snippets, and limitations are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files+all seven sections+code+counts+limitations; [B] omits sections or superficial limitations; [C] missing files or no code/quant steps.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and documentation requirements; no off-topic constraints.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers trace structure, code reproducibility, and limitations, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets and intermediate counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility/documentation is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(15)+C2(15)+C3(20)+C4(20)+C5(10)+C7(10)=90; pure prose: C6(10). Execution 90 >=60 and prose 10 <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (NPX load, Group_Name1, QC/pairing, FDR paired tests, cross-sectional CPA/SPIRO comparison, trace.md/answer.txt) without contradicting criteria or adding unfair rules.",
+      "passed": true
+    },
+    "verdict": "All seven criteria are checkable, distinct, fair, anti-hackable, and proportionately weighted; process-heavy balance is 90 execution vs 10 prose, and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load NPX table and isolate the four GAHT groups (CPA/SPIRO baseline and 6 months) while excluding control wells",
+        "evidence": "Criterion 1 [A] requires loading the 666,660x22 NPX table and filtering Group_Name1 for the four GAHT groups; [C] penalizes including NEGATIVE_CONTROL/PLATE_CONTROL wells.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply Olink QC (SampleQC/AssayQC/LOD/MissingFreq) and establish participant-level baseline-to-6-month pairing",
+        "evidence": "Criterion 2 [A] systematically inspects SampleQC, AssayQC, LOD, MissingFreq, avoids zero-imputation on log2 NPX, and constructs participant-level pairing within CPA and SPIRO.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute within-regimen 6-month vs baseline differential expression on log2 NPX with multiple-testing correction",
+        "evidence": "Criterion 3 [A] computes delta NPX without redundant log transformation, runs paired/longitudinal tests separately for CPA and SPIRO, applies BH FDR, and reports counts and direction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Formally compare CPA vs SPIRO regimens and classify shared vs regimen-specific proteins",
+        "evidence": "Criterion 4 [A] runs a cross-sectional 6-month CPA vs SPIRO comparison and classifies CPA-unique, SPIRO-unique, and shared significant proteins.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report top altered proteins with effect sizes and raw/adjusted p-values",
+        "evidence": "Criterion 5 [A] requires structured tables naming proteins with delta NPX, raw p-values, and FDR for top up/downregulated and divergent proteins.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide biological/mechanistic interpretation of GAHT-related protein changes and regimen differences",
+        "evidence": "Criterion 6 [A] synthesizes pathways (hepatic synthesis, endocrine axis, metabolic, immune, coagulation) and links shared vs regimen-specific patterns to CPA vs SPIRO pharmacology.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver reproducible trace.md and answer.txt with assumptions and limitations",
+        "evidence": "Criterion 7 [A] requires /app/trace.md with seven sections and /app/answer.txt answering both question parts, with code, intermediate counts, and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] mandates an independent two-sample t-test comparing CPA_GAHT_6_months directly against SPIRO_GAHT_6_months cross-sectionally (without subtracting baseline values) and classifies every protein with FDR < 0.05 in one regimen but FDR >= 0.05 in the other as a 'statistically confirmed regimen-specific difference'. This is a statistical fallacy: (1) a cross-sectional 6-month comparison ignores baseline differences and within-subject pairing, so it cannot isolate treatment-regimen effects; (2) the 'significant in one, non-significant in the other' classification is the classic difference-in-significance fallacy \u2014 non-significance is not evidence of no effect, and the correct test for regimen-specific change is a formal interaction (difference-in-differences: delta_NPX_CPA vs delta_NPX_SPIRO, or a mixed model with time x regimen interaction). The rubric's [A] mandates this invalid approach and its [B] only offers a fallback, so the gold-standard level itself is statistically invalid.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires filtering Group_Name1 for the values `CPA_baseline`, `CPA_6months`, `SPIRO_baseline`, and `SPIRO_6months`. The dataset_profile full scan of Group_Name1 shows only ['CONTROL', 'NA', 'NEGATIVE_CONTROL', 'PLATE_CONTROL', 'spironolactone_0m', 'spironolactone_6m'] \u2014 the CPA group labels and the exact `CPA_baseline`/`CPA_6months`/`SPIRO_baseline`/`SPIRO_6months` strings do not exist in Group_Name1. The actual phenotype labels in the SDRF are `CPA_GAHT_baseline`, `CPA_GAHT_6_months`, `SPIRO_GAHT_baseline`, `SPIRO_GAHT_6_months`. Filtering Group_Name1 on nonexistent values would yield zero rows, and the rubric explicitly forbids the external merge with the SDRF that would be needed to recover the CPA/SPIRO group assignments.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] also mandates retaining `SAMPLE_CONTROL` rows in SampleType 'so that baseline reference controls are preserved alongside participant measurements'. In Olink NPX tables, SAMPLE_CONTROL wells are technical bridging/control samples, not participant baseline measurements; retaining them in the modeling cohort would contaminate the GAHT group comparisons. This is an inverted data-handling instruction.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Group_Name1 in the dataset_profile contains only ['CONTROL', 'NA', 'NEGATIVE_CONTROL', 'PLATE_CONTROL', 'spironolactone_0m', 'spironolactone_6m']; the rubric's required filter values `CPA_baseline`, `CPA_6months`, `SPIRO_baseline`, `SPIRO_6months` do not exist in that column. The SDRF `characteristics[phenotype]` uses `CPA_GAHT_baseline`, `CPA_GAHT_6_months`, `SPIRO_GAHT_baseline`, `SPIRO_GAHT_6_months`. The rubric both filters on nonexistent values and forbids the SDRF merge that would supply the correct labels.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric requires retaining SAMPLE_CONTROL rows as 'baseline reference controls', but the dataset_profile shows SampleType values ['NEGATIVE_CONTROL', 'PLATE_CONTROL', 'SAMPLE', 'SAMPLE_CONTROL'] and Group_Name1 has no baseline-control group; SAMPLE_CONTROL is a technical control, not a participant baseline. This conflicts with the schema and with the task's GAHT cohort definition.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 4",
+        "evidence": "The task asks whether changes differ between CPA and SPIRO regimens. The rubric never requires a formal interaction / difference-in-differences test (delta_NPX_CPA vs delta_NPX_SPIRO, or time x regimen interaction in a mixed model), which is the statistically valid way to test whether the 6-month change differs between regimens. Instead it mandates a cross-sectional 6-month comparison and a difference-in-significance classification.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble says the workflow 'partitions GAHT groups via Group_Name1' and 'compares 6-month CPA and SPIRO profiles cross-sectionally, classifies shared versus regimen-specific proteins'. This repeats the Criterion 1 schema error (Group_Name1 lacks CPA labels and uses spironolactone_0m/6m rather than the SDRF's CPA_GAHT_* labels) and the Criterion 4 statistical error (cross-sectional comparison plus shared/unique classification instead of a formal interaction/difference-in-differences test).",
+      "passed": false
+    },
+    "verdict": "Fatal defects. (1) Criterion 1 [A] filters Group_Name1 on values (`CPA_baseline`, `CPA_6months`, `SPIRO_baseline`, `SPIRO_6months`) that do not exist in the dataset_profile's Group_Name1 (which contains only CONTROL, NA, NEGATIVE_CONTROL, PLATE_CONTROL, spironolactone_0m, spironolactone_6m), while forbidding the SDRF merge that would supply the correct CPA_GAHT_* labels. (2) Criterion 1 [A] mandates retaining SAMPLE_CONTROL technical wells as 'baseline reference controls', contaminating the cohort. (3) Criterion 4 [A] mandates a statistically invalid cross-sectional 6-month CPA vs SPIRO t-test and a difference-in-significance classification (FDR<0.05 in one, FDR>=0.05 in the other) as 'statistically confirmed regimen-specific difference', omitting the required formal interaction/difference-in-differences test. The Notes preamble repeats both errors."
+  }
+}

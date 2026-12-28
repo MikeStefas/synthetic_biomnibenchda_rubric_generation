@@ -1,0 +1,414 @@
+{
+  "task_id": "da-4-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4748,
+      "output_tokens": 2395,
+      "total_tokens": 7143
+    },
+    "science": {
+      "input_tokens": 4817,
+      "output_tokens": 939,
+      "total_tokens": 5756
+    },
+    "input_tokens": 9565,
+    "output_tokens": 3334,
+    "total_tokens": 12899
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Metadata Auditing and Patient Cohort Curation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires auditing metadata dimensions, unique sampleID/cell-type counts, QC distributions, 'unknowm' missingness, and a transparent patient-level cell-count screen with before/after counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required audits (counts, QC summaries, missingness, filtering counts) are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires full audit plus before/after filtering counts; [B] partial audit missing QC/counts; [C] no audit or misrepresentation \u2014 concrete and non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard metadata QC and cohort curation directly supports the requested patient-by-immune-subtype NMF analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers input auditing and cohort curation; distinct from matrix construction (C2) and downstream modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete reported counts, QC distributions, and before/after filtering numbers, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational data auditing is proportionate to the open-ended analysis task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Within-Patient Compositional Matrix and Column-Wise Min\u2013Max Scaling",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires building patient-by-sub_cell_type proportions, row-sum normalization, column-wise min\u2013max scaling, zero-range handling, and [0,1] verification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Matrix construction, scaling formula, zero-range handling, and bounds verification are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies correct normalization, scaling, safe zero-range handling, and verification; [B] names specific axis/zero-variance/verification omissions; [C] omits proportions or scaling.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly implements the task instruction's explicit column-wise min\u2013max scaling requirement on the patient-by-immune-subtype proportion matrix.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades matrix preparation and scaling, distinct from metadata auditing (C1) and NMF rank exploration (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed proportions, scaling, and verified bounds; generic prose cannot satisfy the matrix deliverable.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the explicitly requested core preprocessing step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Candidate Rank Exploration via Non-Negative Matrix Factorization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires genuine NMF across a broad rank grid with consistent orientation, multiple seeded initializations, convergence documentation, and fit summaries.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Rank grid, solver details, seeds, convergence criteria, and reconstruction metrics are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies broad rank grid, multi-seed init, convergence, and fit summaries; [B] names too few ranks/single init/missing seeds; [C] no NMF or negative-loading method.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard NMF rank exploration is the core requested methodology and allows any non-negativity-preserving solver.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades candidate-rank NMF fitting, distinct from stability evaluation (C4) and final model fitting (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed NMF across ranks with seeds and fit metrics; keyword mentions alone cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central NMF rank exploration is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Factorization Stability and Consensus Evaluation",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires repeated runs/resampling consensus, rigorous stability metrics, and correct subsample scaling and co-clustering denominators.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Stability metrics, resampling counts, and denominator handling are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies rigorous metrics and correct subsampling denominators; [B] names too few resamples, wrong denominator, or partial ranks; [C] omits stability.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Stability/consensus evaluation is a standard, scientifically valid component of NMF rank selection.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades stability/consensus diagnostics, distinct from rank-grid fitting (C3) and rank justification (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed stability metrics from repeated runs/resampling, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for stability evaluation is proportionate to its role in NMF rank selection.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Rank Justification and Comparative Model Selection",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires integrating quantitative diagnostics with biological interpretability to select k and explicitly compare lower and higher ranks.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Selected k, comparative rationale, and lower/higher-rank comparisons are reportable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires quantitative+biological integration and explicit lower/higher comparisons; [B] one-sided or missing comparisons; [C] no substantiated selection.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Comparative rank justification is a standard and necessary step for selecting an optimal NMF classification.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades the selection rationale, distinct from computing stability metrics (C4) and final fitting (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit comparison against smaller and larger ranks grounded in computed diagnostics, not a bare k claim.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for model selection rationale is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Final Factorization, Feature Modules, and Patient Subtype Assignment",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires final multi-seed NMF at selected k, W/H dimensions, module extraction from H, patient assignment from W, class sizes, and assignment diagnostics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "W/H dimensions, module memberships, class sizes, and assignment diagnostics are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies multi-seed final fit, module reporting, and assignment diagnostics; [B] names single init/missing modules/missing diagnostics; [C] no final model or classification.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Final model fitting and TIME subtype assignment directly answer the requested patient classification.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades final model fitting and assignment, distinct from rank exploration (C3) and clinical profiling (C7).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed final NMF, extracted modules, and patient assignments with diagnostics; prose alone cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the final classification deliverable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "TIME Subtype Profiling and Clinical Correlates",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires profiling subtype immune composition and testing clinical associations (pathological_response, response_rate, cancer_type) with statistics and tables.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Composition profiles, statistical tests, p-values, and summary tables are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies composition profiling, biological interpretation, clinical tests with p-values, and 'unknowm' handling; [B] names missing tests/synthesis or mishandled unknowns; [C] omits profiling and clinical correlates.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Clinical correlation with pathological response and covariates is a natural, scientifically valid extension of the requested TIME classification.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades biological/clinical profiling, distinct from final assignment (C6) and documentation (C8).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed composition profiles and statistical tests with p-values, not generic biological narrative.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for subtype profiling and clinical correlates is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Documentation Quality, Code Transparency, and Methodological Caveats",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires structured trace.md with seven headings, reproducible code, intermediate counts, concise answer.txt, and concrete methodological caveats.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File structure, code blocks, intermediate counts, and caveat text are all visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies all headings, code, counts, and concrete caveats; [B] names missing sections/code or generic limitations; [C] missing files or undocumented results.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Documentation and caveats are standard deliverables for a reproducible analytical task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades documentation and caveats, distinct from analytical criteria C1\u2013C7.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code blocks and intermediate counts in trace.md; generic prose alone cannot satisfy the code-transparency requirement.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for documentation and caveats is modest and proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (10), C2 (15), C3 (15), C4 (14), C5 (12), C6 (14), C7 (12) = 92 points; pure-prose/documentation criterion: C8 (8) = 8 points. Execution points (92) >= 60 and pure prose (8) <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow as Criteria 1\u20138 (metadata audit, scaled matrix, multi-seed NMF rank selection, final classification, profiling, documentation) with no conflicting tool, scope, or deliverable rules.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the rubric-engineering checks: they grade substantive, checkable analytical steps with concrete non-overlapping tiers, are fair to the open-ended task, avoid double-counting, resist prose-only hacking, and carry proportionate weights (92 execution vs 8 documentation points). Notes are consistent and introduce no unfair overrides."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Metadata audit and patient cohort curation with QC and 'unknowm' handling",
+        "evidence": "Criterion 1 [A] requires auditing the 1,254,749 x 23 metadata file, reporting unique sampleID/major_cell_type/sub_cell_type counts, inspecting QC distributions, documenting 'unknowm' sentinels, and applying a transparent patient-level cell-count screen with before/after counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Within-patient immune subtype proportions and column-wise min-max scaling",
+        "evidence": "Criterion 2 [A] builds the patient-by-sub_cell_type count table, normalizes each patient's subtypes to sum to 1, applies column-wise min-max scaling, handles zero-range columns, and verifies [0,1] bounds.",
+        "covered": true
+      },
+      {
+        "checkpoint": "NMF rank grid with multi-seed initialization and fit diagnostics",
+        "evidence": "Criterion 3 [A] requires a genuine non-negative NMF across a broad rank grid (e.g., k=2..8 or 2..10), consistent V\u2248W H orientation, multiple seeded initializations, convergence documentation, and reconstruction error/explained variance summaries.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Stability/consensus evaluation across candidate ranks",
+        "evidence": "Criterion 4 [A] requires repeated runs and/or patient resampling consensus matrices, rigorous stability metrics (cophenetic correlation, dispersion, consensus silhouette), and correct subsampling denominators with within-subsample rescaling.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Optimal rank selection with comparative justification",
+        "evidence": "Criterion 5 [A] integrates stability/fit diagnostics with biological interpretability to select a single optimal k and explicitly compares against lower and higher ranks.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Final NMF fit, immune module extraction, and patient TIME subtype assignment",
+        "evidence": "Criterion 6 [A] fits the final model at the selected k with multiple seeded initializations, reports W and H dimensions, extracts defining sub_cell_type modules from H, and assigns patients via dominant component with class sizes and assignment diagnostics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "TIME subtype biological profiling and clinical correlate testing",
+        "evidence": "Criterion 7 [A] profiles subtypes across sub_cell_type and major_cell_type, interprets anti-PD-1 NSCLC biology, and tests associations with pathological_response (excluding 'unknowm' from denominators), pathological_response_rate, and cancer_type with statistical tests.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible documentation and methodological caveats",
+        "evidence": "Criterion 8 [A] requires /app/trace.md with all seven headings, reproducible code, intermediate counts, /app/answer.txt, and caveats on NMF non-uniqueness, min-max outlier sensitivity, compositional constraints, and associational clinical findings.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes the same valid workflow as Criteria 1-8: metadata audit and patient curation, column-wise min-max scaled immune subtype proportion matrix, multi-seed NMF rank evaluation with resampling stability, final TIME classification, immune module profiling, clinical correlate testing, and reproducible documentation/caveats. It contains no fatal scientific, mathematical, schema, or direction error and does not contradict any criterion.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically and mathematically sound and fully grounded in the dataset profile. It correctly requires within-patient compositional normalization followed by column-wise min-max scaling, genuine non-negative NMF with multi-seed initialization, stability/consensus evaluation with correct subsampling denominators and within-subsample rescaling, comparative rank selection, final module extraction and patient assignment, clinical correlate testing with 'unknowm' handling, and reproducible documentation with appropriate caveats. No fatal method, math, data-grounding, or omission defects were found."
+  }
+}

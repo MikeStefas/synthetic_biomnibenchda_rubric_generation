@@ -1,0 +1,399 @@
+{
+  "task_id": "da-1-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4945,
+      "output_tokens": 2057,
+      "total_tokens": 7002
+    },
+    "science": {
+      "input_tokens": 5014,
+      "output_tokens": 1262,
+      "total_tokens": 6276
+    },
+    "input_tokens": 9959,
+    "output_tokens": 3319,
+    "total_tokens": 13278
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 54.8,
+    "quality_score": 91.4,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 18,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 14,
+        "score_100": 57.1,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "C4 failed fair",
+      "C5 failed fair",
+      "C5 failed 3 checks",
+      "3 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Parsing, Schema Verification, and Cohort Alignment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires parsing metadata with leading barcode index, loading clinical.xlsx with row-2 header, confirming numeric Tumor Regression Ratio, and recognizing Validation sheet lacks subtype/TRR data.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All parsing/alignment claims are verifiable from trace.md/answer.txt descriptions and reported schema checks.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full parsing plus missing-value and validation-sheet checks; [B] correct loading but omitted verification; [C] explicit misalignment/banner/validation misuse.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading requirements directly tied to the provided files and task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data ingestion/schema alignment only; later criteria cover subsetting, filtering, statistics, interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete parsing and verification of named files/columns, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational parsing/alignment is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Baseline Tumor Subsetting and Compositional Feature Construction",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Specifies Treatment=='I' and Tissue=='Tumor' subsetting, Patient x SubCellType aggregation, column-wise normalization, and merge with clinical outcomes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Subsetting, aggregation, normalization, and merge steps can be checked from trace.md code/output and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct subsetting plus column-wise normalization and step counts; [B] correct subsetting/normalization but missing counts/ambiguity; [C] pools wrong cells, row-normalizes, uses MajorCellType, or fails merge.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Baseline tumor subsetting and compositional normalization are standard for the stated question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from parsing (Criterion 1) and sparse filtering (Criterion 3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed subsetting/normalization and merge, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the core feature-construction step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Subtype Eligibility and Edge-Case Handling",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires a transparent eligibility rule for sparse subtypes and exclusion of zero-variance subtypes, with reported counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering thresholds and initial/eligible subtype counts are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both safeguards plus reported counts; [B] one safeguard or missing threshold/count; [C] ignores sparsity/zero-variance causing NaN/unstable results.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard statistical hygiene for compositional correlation analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Separate from baseline subsetting and statistical modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit filtering rule and reported counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for edge-case handling is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Statistical Association Analysis and Robustness",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Mandates speckle::propeller in R plus scCODA in Python and benchmarking against published Cell 2024 coefficients/panels.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tool usage and benchmark comparisons can be reported in trace.md/answer.txt, though external paper values are not in dataset_profile.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both frameworks plus numerical benchmarking; [B] one framework plus directional comparison; [C] only scipy or no publication verification.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandating both speckle::propeller and scCODA is a genuinely off-topic/arbitrary tool requirement: the question asks for correlation between tumor regression ratio and baseline subtype proportions, and neither tool is requested in task_instruction nor present in dataset_profile; scipy Spearman/Pearson is a valid equivalent.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers statistical association modeling and benchmarking, distinct from feature construction and interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed modeling and numerical benchmarking, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for a core statistical step is proportionate, though the mandated tools are unfair.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Directionality, Ranking, and Quantitative Fidelity",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires a decisive overall correlation direction in answer.txt plus 300 DPI colorblind-safe scatter plots in trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Direction statement is checkable in answer.txt; plot DPI/colorblind styling is only partially verifiable from text artifacts.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] decisive direction plus publication-grade styled plots; [B] readable direction but basic/unstyled plots; [C] dense mixed tables without headline direction or no plots.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Asking for a clear direction is fair, but 300 DPI colorblind-safe publication typography is an arbitrary presentation mandate not requested by the task.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Directionality/visual summary is distinct from statistical modeling and mechanistic interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "A decisive direction plus plots requires computed results, though plot styling is cosmetic.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points is high for a criterion heavily weighted toward presentation polish rather than analytical content.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Interpretation and Clinical Context",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Interprets positive correlations as progression/resistance and negative as response, linking to CRC immune biology and clinical covariates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and covariate discussion are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct directional interpretation plus biology and covariates; [B] correct direction with brief biology or no covariates; [C] reverses direction or omits interpretation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation of correlation direction with clinical context.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from statistical computation and limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires correct direction-specific interpretation grounded in computed correlations, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for interpretation is proportionate to the question's 'what does this imply' component.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Methodological Caveats and Trace Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires discussion of sample size, compositional closure, multiple testing, confounding, cross-sectional design, validation-cohort limits, and seven trace sections.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitations and trace sections are checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] thorough limitations plus all seven sections with code; [B] core limitations and most sections but missing caveats/code; [C] omits limitations or required files.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard methodological caveats and trace structure are reasonable for a computational analysis task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers limitations and trace completeness, distinct from interpretation and statistics.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific caveats and reproducible trace sections, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for caveats and trace completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 18 + C3 10 + C4 18 = 61 points. Pure-prose/presentation criteria: C5 14 (direction plus plot styling) + C6 15 (interpretation) + C7 10 (limitations/trace) = 39 points. Execution points 61 >= 60 and prose 39 <= 40, so balance passes narrowly.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow as Criteria 1-7: metadata alignment, baseline tumor subsetting, column-wise normalization, sparse filtering, speckle::propeller/scCODA, decisive direction, interpretation, limitations, and styled plots. No contradiction or extra uncheckable rule beyond the criteria.",
+      "passed": true
+    },
+    "verdict": "Rubric is mostly well-structured and checkable, but Criterion 4 unfairly mandates both speckle::propeller and scCODA plus benchmarking against an external Cell 2024 paper not requested in the task, and Criterion 5 overweights arbitrary 300 DPI/colorblind-safe plot styling. Process-heavy balance passes narrowly at 61 execution vs 39 prose points."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct parsing of metadata and clinical files (leading index column, header row 2)",
+        "evidence": "Criterion 1 [A] explicitly requires handling the unnamed leading barcode column in metadata and using row 2 as header in clinical.xlsx.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Subset to baseline (pre-treatment) tumor cells only",
+        "evidence": "Criterion 2 [A] requires Treatment == 'I' and Tissue == 'Tumor', excluding on-treatment and non-tumor tissues.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute per-patient baseline subtype proportions and correlate with Tumor Regression Ratio",
+        "evidence": "Criterion 2 [A] aggregates counts at Patient x SubCellType and merges with Tumor Regression Ratio; Criterion 4/5 address correlation analysis and direction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Handle sparse/zero-variance subtypes to avoid undefined correlations",
+        "evidence": "Criterion 3 [A] requires filtering sparse SubCellType populations and excluding zero-variance subtypes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report correlation direction and biological/clinical interpretation",
+        "evidence": "Criterion 5 [A] requires a clear overall direction in answer.txt; Criterion 6 [A] interprets positive vs negative correlations biologically.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Discuss limitations and provide reproducible trace/answer deliverables",
+        "evidence": "Criterion 7 [A] requires limitations discussion and complete trace.md with seven sections plus answer.txt.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "The rubric mandates column-wise normalization (dividing each patient's subtype cell count by the total cells of that subtype summed across all patients) so each subtype sums to 1 across the cohort. This is not a per-patient compositional proportion; it destroys the patient-level denominator and makes the 'proportion' depend on the cohort's total cell yield for that subtype. The task asks for the baseline proportion of cell subtypes per patient, which should be computed as subtype count / total cells within each patient (row-wise compositional proportion), then correlated across patients with Tumor Regression Ratio. Criterion 2 [C] explicitly penalizes row-wise within-patient normalization, inverting the statistically valid compositional approach.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "The rubric requires running both speckle::propeller (R) and scCODA (Python) and benchmarking against published Cell 2024 correlation coefficients. However, the task asks for a simple across-patient correlation between Tumor Regression Ratio and baseline subtype proportion. speckle::propeller and scCODA are differential-composition tools for group comparisons (e.g., response vs non-response), not correlation-with-continuous-outcome methods; mandating them as the exact required workflow is methodologically inappropriate and not supported by the task instruction. Criterion 4 [C] penalizes standard Spearman/Pearson correlation, which is the appropriate method for the stated question.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "The rubric demands a single clear overall correlation direction (positive or negative) and penalizes presenting mixed positive and negative subtype correlations. Because different cell subtypes can plausibly correlate in opposite directions with tumor regression, forcing a single headline direction without subtype-level results is scientifically misleading and may suppress valid heterogeneous findings.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "The rubric states Tissue values to exclude include 'Blood', 'LN', 'Normal', 'TN'. The dataset_profile shows Tissue categorical values are ['I', 'II', 'III', 'IV'] and MajorCellType values are ['Blood', 'LN', 'Normal', 'TN', 'Tumor']. Thus the rubric swaps the Tissue and MajorCellType columns: Treatment is actually ['I','II','III','IV'] and Tissue is ['Blood','LN','Normal','TN','Tumor'] per the task instruction, but the dataset_profile's categorical scan appears shifted. The rubric's subsetting rule (Treatment == 'I' and Tissue == 'Tumor') follows the task instruction, but its exclusion list mixes values from MajorCellType into Tissue. This is a schema confusion that could cause incorrect filtering if implemented literally.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble repeats the same fatal methodological errors as the criteria: it endorses column-wise normalization across patients and mandates speckle::propeller and scCODA for a correlation-with-continuous-outcome question. It also says 'reports a decisive direction' without acknowledging subtype heterogeneity. These are active scientific errors, not mere brevity.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains fatal methodological inversions. Criterion 2 mandates column-wise normalization across patients (subtype count divided by cohort-wide subtype total) instead of per-patient compositional proportions, and explicitly penalizes the correct within-patient normalization. Criterion 4 mandates speckle::propeller and scCODA\u2014group differential-composition tools\u2014for a continuous correlation question, while penalizing standard Spearman/Pearson correlation. Criterion 2 also confuses Tissue and MajorCellType categorical values in its exclusion list. The Notes preamble repeats these errors. The rubric is not scientifically sound for RL training."
+  }
+}

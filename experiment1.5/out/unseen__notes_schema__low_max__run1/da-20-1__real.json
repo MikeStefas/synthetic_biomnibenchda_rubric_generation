@@ -1,0 +1,326 @@
+{
+  "task_id": "da-20-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4641,
+      "output_tokens": 1701,
+      "total_tokens": 6342
+    },
+    "science": {
+      "input_tokens": 4710,
+      "output_tokens": 623,
+      "total_tokens": 5333
+    },
+    "input_tokens": 9351,
+    "output_tokens": 2324,
+    "total_tokens": 11675
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Selection and Precision Filtering",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires filtering DMSO at 0.0625%, deduplicating, aligning sample IDs to matrix columns, and summarizing QC metrics for the 192-sample subset.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (filter values, dedup, alignment, QC .describe() output) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] adds QC summary; [B] filters/dedups without QC review; [C] wrong condition or no dedup/alignment. Concrete and non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard baseline-isolation methodology directly answering the open-ended validation question; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data selection/filtering/QC; distinct from normalization (C2), SVD (C3), clustering (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering, dedup, matrix alignment, and computed QC summaries, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the foundational data-isolation step central to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Normalization and Feature Selection",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Requires logCPM normalization, top ~10,000 variable-gene filtering, and TruncatedSVD/PCA dimensionality reduction.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Normalization method, gene count, and SVD component count are all stated in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all three steps plus sparse-matrix rationale; [B] omits gene filtering or SVD rationale; [C] skips normalization/feature selection. Clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard DRUG-seq pipeline; allows equivalent dense PCA with caveat, not an arbitrary tool ban.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Normalization/feature selection distinct from C1 filtering and C3 SVD execution.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires implemented normalization, variance filtering, and dimensionality reduction with stated parameters.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 points for the core bioinformatics pipeline step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Dimensionality Reduction",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires TruncatedSVD with 50-100 components, variance verification, and use of embedding for clustering.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Component count, explained-variance inspection, and clustering input are observable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] justified components plus variance check; [B] unjustified count or wrong order; [C] no reduction. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard dimensionality-reduction practice for sparse UMI matrices.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on SVD execution/component justification, distinct from C2's normalization/feature selection.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed SVD with component count and variance inspection, not keyword mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points appropriate for the dimensionality-reduction step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cluster Validation and Cell-Line Concordance",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires K-means k=4 on SVD embedding plus cross-tabulation showing one cell line per cluster.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "k=4 justification and cross-tabulation/value_counts are directly visible in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] k=4 with quantitative concordance; [B] k=4 without cross-tab or imperfect separation; [C] no clustering/justification. Clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "K-means k=4 is a standard, reasonable choice for four known cell types.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Clustering and concordance verification distinct from SVD (C3) and interpretation (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed clustering and computed cross-tabulation, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central clustering/validation deliverable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Biological Interpretation of Lineage Similarity",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires identifying AoSMC-SkMM similarity, citing specific markers (ACTA2, TAGLN, etc.), and attributing to mesenchymal/contractile lineage.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Marker names and lineage attribution are stated in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full marker set plus lineage attribution; [B] similarity stated but missing lineage or specific markers; [C] misinterprets or no interpretation. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the question's 'which cell types are most similar' with standard lineage biology.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Biological interpretation distinct from clustering concordance (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific marker-gene evidence tied to the observed similarity pattern, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for the interpretive synthesis answering the question's second half.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Assumptions and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires explicit acknowledgment of at least two specific analytical limitations (K-means assumptions, SVD arbitrariness, subset representativeness, marker validation).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitation statements are directly observable in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] two specific limitations; [B] one vague limitation; [C] none or misrepresented robustness. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scientific limitations discussion appropriate to an open-ended analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Limitations distinct from all other criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific, task-grounded limitations rather than generic boilerplate; acceptable synthesis criterion.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for limitations, proportionate to a secondary but expected component.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (20) + C2 (25) + C3 (15) + C4 (20) = 80 points. Pure-prose criteria: C5 (10) + C6 (10) = 20 points. 80 >= 60 and 20 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same four workflow stages (DMSO 0.0625% filtering, logCPM/top-10k/SVD, K-means k=4 concordance, AoSMC-SkMM lineage interpretation) consistent with Criteria 1-5; no conflicting tool rules or prose-only overrides.",
+      "passed": true
+    },
+    "verdict": "All six criteria are concrete, checkable, distinct, fair, unique, anti-hackable, and proportionally weighted; execution points (80) dominate prose (20), and the Notes preamble is consistent with the scored criteria. PASS."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct baseline subsetting to DMSO controls at 0.0625% DMSO with duplicate removal and QC review",
+        "evidence": "Criterion 1 [A] requires compound == 'DMSO', percent_volume_dmso == 0.0625, drop_duplicates, sample ID alignment, and QC summary.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Normalization of sparse UMI counts (logCPM) and variance-based feature selection",
+        "evidence": "Criterion 2 [A] requires logCPM normalization and top ~10,000 variable genes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Dimensionality reduction appropriate for sparse matrices (TruncatedSVD) with component justification",
+        "evidence": "Criterion 3 [A] requires TruncatedSVD with 50-100 components and explained-variance inspection.",
+        "covered": true
+      },
+      {
+        "checkpoint": "K-means clustering with k=4 and quantitative cluster-to-cell-line concordance verification",
+        "evidence": "Criterion 4 [A] requires K-means k=4 and cross-tabulation showing one cell line per cluster.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation identifying AoSMC-SkMM similarity and marker-gene evidence",
+        "evidence": "Criterion 5 [A] requires AoSMC-SkMM similarity, lineage attribution, and markers ACTA2/TAGLN, MEST/MDK, PMEL/MLANA, DCN/LUM.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Explicit acknowledgment of analytical assumptions and limitations",
+        "evidence": "Criterion 6 [A] requires at least two limitations among K-means assumptions, SVD component choice, sample representativeness, and marker validation.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes summarize the same workflow as Criteria 1-6: DMSO 0.0625% baseline isolation with duplicate removal and QC, logCPM normalization, top 10,000 variable genes, TruncatedSVD 50-100 components, K-means k=4 with concordance verification, and AoSMC-SkMM mesenchymal/contractile similarity with marker evidence. No fatal scientific, mathematical, schema, or direction error is stated.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically and data-grounding sound. It correctly specifies DMSO 0.0625% baseline selection, duplicate handling, QC review, logCPM normalization, variance filtering, sparse-matrix-appropriate TruncatedSVD, K-means k=4 with concordance verification, and biologically plausible AoSMC-SkMM lineage similarity with marker evidence. No fatal methodological, mathematical, schema, or omission defects were identified."
+  }
+}

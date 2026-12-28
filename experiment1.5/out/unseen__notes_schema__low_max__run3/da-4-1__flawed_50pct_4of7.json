@@ -1,0 +1,408 @@
+{
+  "task_id": "da-4-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4855,
+      "output_tokens": 2077,
+      "total_tokens": 6932
+    },
+    "science": {
+      "input_tokens": 4924,
+      "output_tokens": 1713,
+      "total_tokens": 6637
+    },
+    "input_tokens": 9779,
+    "output_tokens": 3790,
+    "total_tokens": 13569
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 58.1,
+    "quality_score": 96.9,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "C1 failed fair",
+      "C7 failed fair",
+      "4 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Inspection, Quality Assessment, and Cohort Preparation",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading the metadata, reporting dimensions/QC, filtering non-immune lineages, removing NA-response patients, and documenting before/after counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required counts, filters, and QC summaries can be read from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies exact counts, filters, and documentation; [B] lists concrete omissions; [C] is failure/misreporting.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cohort preparation for the requested NMF analysis; however, the filter values 'B_cell','Myeloid','T_NK' and 'response_group' do not match the dataset profile's 'B cell','Myeloid cell','T/NK cell' and 'pathological_response'.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers data loading, QC, and cohort filtering; distinct from matrix construction in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete counts and filtering steps in the text outputs, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for essential data inspection and cohort preparation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Patient-by-Immune-Subtype Proportion Matrix and Column-Wise Min\u2013Max Scaling",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires constructing the patient-by-subtype count/proportion matrix and applying column-wise min-max scaling with zero-range handling and [0,1] verification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Matrix construction, row sums, scaling formula, and bounds are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] gives exact aggregation, normalization, scaling, and verification; [B] lists concrete preprocessing shortcomings; [C] is failure/raw counts/negative values.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly implements the task's explicit column-wise min-max scaling requirement and standard proportion normalization.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on matrix construction and scaling, separate from data inspection and NMF fitting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed matrix properties and verification, not keyword mentions alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the central preprocessing step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Multi-Rank NMF Sweep and Stability Assessment",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires a multi-rank NMF sweep, fixed initialization for comparability, and consensus connectivity matrices from subsampling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Rank grid, solver, initialization, and consensus matrix construction can be documented in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies rank range, solver, n_init=1, and uniform consensus denominator; [B] lists concrete omissions; [C] is failure/signed method/no stability assessment.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard NMF stability workflow; however, mandating n_init=1 for the sweep is a specific methodological choice that could penalize valid multi-init sweeps, though it is defensible for comparability.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers the multi-rank sweep and stability assessment, distinct from final model fitting in Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed multi-rank NMF and consensus construction, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the core NMF sweep and stability analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Optimal Rank Selection with Quantitative and Biological Justification",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires selecting k by lowest Frobenius reconstruction error and reporting the error table across ranks.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Reconstruction error table and selected rank are directly checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires lowest-error rank and full table; [B] describes overriding minimum or partial reporting; [C] is arbitrary selection/no recommendation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Objective quantitative rank selection is standard and directly supports the task question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on rank selection, distinct from the sweep in Criterion 3 and final fitting in Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed reconstruction errors across ranks, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for optimal rank selection is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Final NMF Model Fitting, Immune Module Extraction, and Patient Classification",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires final multi-seed NMF fit, factor matrix dimensions, module extraction, discrete patient assignments, and subtype sizes/diagnostics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Factor dimensions, module loadings, patient assignments, and diagnostics are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies multi-seed fit, module extraction, assignments, and diagnostics; [B] lists concrete omissions; [C] is failure/no modules/no assignments.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard final NMF modeling and classification workflow answering the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers final model fitting and patient classification, distinct from rank selection and biological characterization.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed model outputs, module loadings, and patient assignments, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for final model fitting and classification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Characterization and Clinical Association Analysis",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires characterizing subtype immune signatures and statistically testing associations with pathological response and covariates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Signatures, tests, effect sizes, and p-values are checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies biological programs and statistical tests/effect sizes; [B] lists superficial interpretation or missing tests; [C] is no characterization/association.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation and clinical association analysis for the requested classification.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers biological characterization and clinical associations, distinct from NMF fitting and reproducibility.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed statistical tests and effect sizes, not generic biological prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for biological and clinical interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Analytical Reproducibility, Trace Completeness, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires reproducible trace.md/answer.txt plus benchmarking against Cell 2024 labels and external TCGA survival deconvolution.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Trace/answer files, ARI/concordance, and TCGA survival results are checkable in the text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires both external benchmarks; [B] requires trace/answer with code but no external benchmarks; [C] is missing deliverables or ungrounded claims.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates benchmarking against published Cell 2024 subtype labels and deconvolving an external TCGA-LUAD/LUSC bulk cohort, neither requested in the task instruction nor available in the dataset profile.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers reproducibility, trace completeness, and external validation, distinct from the analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete code, outputs, and external benchmark results, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility and limitations is proportionate, though the external TCGA benchmark is an unrequested side-task.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1 12 + C2 16 + C3 18 + C4 14 + C5 16 + C6 14 + C7 10 = 100 points; pure-prose criteria: 0 points. Execution points >=60 and pure prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes preamble aligns with the criteria workflow but repeats the unrequested external TCGA survival comparison and Cell 2024 label benchmarking as a full-score expectation.",
+      "passed": false
+    },
+    "verdict": "Rubric is largely well-structured and execution-heavy, but Criterion 1 uses filter values ('B_cell','Myeloid','T_NK','response_group') that contradict the dataset profile's actual labels ('B cell','Myeloid cell','T/NK cell','pathological_response'), and Criterion 7 plus the Notes mandate unrequested external Cell 2024 label benchmarking and TCGA bulk deconvolution/survival analysis absent from the task and dataset profile."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load metadata and restrict to immune lineages with documented cohort counts",
+        "evidence": "Criterion 1 [A] requires loading the 1,254,749x23 metadata, reporting dimensions/QC, and filtering to immune lineages with before/after counts \u2014 but it names non-existent cell-type labels ('B_cell', 'Myeloid', 'T_NK', 'Epithelial', 'Fibroblast') and a non-existent 'response_group' column, contradicting the dataset profile.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Build patient-by-immune-subtype proportion matrix and apply column-wise min-max scaling",
+        "evidence": "Criterion 2 [A] specifies aggregation by sampleID x sub_cell_type, row normalization to proportions, column-wise min-max scaling, zero-range handling, and [0,1] verification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Multi-rank NMF sweep with stability/consensus assessment",
+        "evidence": "Criterion 3 [A] requires a rank grid (k=2..8/10), non-negativity-preserving solver, V\u2248WH orientation, and consensus connectivity matrices across subsampling iterations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Objective optimal rank selection via reconstruction error",
+        "evidence": "Criterion 4 [A] requires selecting the rank with lowest Frobenius reconstruction error and reporting the error table across ranks.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Final NMF fit, immune module extraction, and discrete patient TIME subtype assignment",
+        "evidence": "Criterion 5 [A] requires multi-seed final fit, W/H dimensions, module extraction from H, argmax patient assignment, and subtype sizes with confidence diagnostics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological characterization of TIME subtypes and clinical association testing",
+        "evidence": "Criterion 6 [A] requires enriched sub_cell_type/major_cell_type signatures and statistical tests of association with pathological_response (handling 'unknowm') and covariates.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace.md and answer.txt deliverables with limitations",
+        "evidence": "Criterion 7 [A]/[B] requires /app/trace.md and /app/answer.txt with code, quantitative results, and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Mandates fitting each rank with a single fixed random initialization (n_init = 1) 'so that reconstruction errors remain strictly comparable without initialization variance'. This is a statistical fallacy: NMF is non-convex and a single random start yields an arbitrary local optimum, so cross-rank Frobenius errors are not comparable and the minimum-error rank selection in Criterion 4 becomes noise-driven. Standard practice is multiple restarts (n_init >= 10-20) per rank, retaining the best fit, which is exactly what Criterion 5 [A] requires for the final model \u2014 creating an internal inconsistency where the rank sweep is graded on a weaker, invalid protocol than the final fit.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Mandates selecting the optimal rank as the one with the 'strictly lowest Frobenius reconstruction error ||V - WH||_F' and explicitly forbids 'subjective biological grouping judgments'. Frobenius error decreases monotonically with rank k (a k+1 factorization can always embed a k factorization), so the minimum-error rule trivially selects the largest k in the grid (k=10) and is mathematically guaranteed to overfit; it also directly contradicts Criterion 3's requirement to assess clustering stability/consensus, which is the standard criterion for NMF rank selection. Criterion 4 [B] further penalizes any answer that overrides the minimum-error rank in favor of a lower rank, inverting the correct methodology.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires retaining major_cell_type entries 'B_cell', 'Myeloid', and 'T_NK' and filtering out 'Epithelial' and 'Fibroblast'. The dataset profile's full categorical scan shows major_cell_type = ['B cell', 'Myeloid cell', 'T/NK cell'] only \u2014 the required filter values do not exist in the column, and the 'Epithelial'/'Fibroblast' populations to be excluded are absent from this immune-only metadata file.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires removing patients whose `response_group` equals 'NA'. No `response_group` column exists in the 23-column schema; the response column is `pathological_response` with values ['MPR', 'non-MPR', 'pCR', 'unknowm'] \u2014 the missing-value token is 'unknowm', not 'NA'.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1 / Criterion 2",
+        "evidence": "The task explicitly requires applying column-wise min-max scaling to the patient-by-immune-subtype proportion matrix before NMF; this is covered (Criterion 2). However, the rubric never requires documenting the patient-level covariate/response mapping used to define the cohort (e.g., which sampleID maps to which pathological_response), nor does it require reporting the number of patients retained after excluding 'unknowm' response labels \u2014 a required cohort-definition deliverable given the task's patient-classification framing.",
+        "severity": "minor"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes filtering immune metadata, column-wise min-max scaled proportion matrix, multi-rank NMF sweep selecting the lowest Frobenius error rank, multi-seed final fit, immune modules, clinical response associations, and trace.md/answer.txt with Cell 2024 label comparison and TCGA survival. It inherits the same fatal methodological error as Criterion 4 (selecting the lowest Frobenius error rank, which monotonically favors the largest k) and the same schema error (filtering 'immune metadata' as if non-immune populations existed in this file).",
+      "passed": false
+    },
+    "verdict": "FATAL DEFECTS. (1) Data-grounding: Criterion 1 [A] mandates filtering major_cell_type to 'B_cell'/'Myeloid'/'T_NK' and excluding 'Epithelial'/'Fibroblast', but the dataset profile shows major_cell_type = ['B cell','Myeloid cell','T/NK cell'] only \u2014 the required values do not exist and the excluded populations are absent. It also requires dropping patients with response_group == 'NA', but no response_group column exists (the column is pathological_response with token 'unknowm'). (2) Method/math: Criterion 3 [A] mandates n_init=1 for the rank sweep, which is statistically invalid for non-convex NMF and makes cross-rank errors incomparable; Criterion 4 [A] mandates selecting the rank with the strictly lowest Frobenius error, which decreases monotonically with k and therefore trivially selects the largest rank (overfitting), while [B] penalizes overriding it \u2014 an inverted methodology incentive that also contradicts Criterion 3's stability/consensus requirement. The Notes preamble repeats the same Frobenius-minimum rank-selection error."
+  }
+}

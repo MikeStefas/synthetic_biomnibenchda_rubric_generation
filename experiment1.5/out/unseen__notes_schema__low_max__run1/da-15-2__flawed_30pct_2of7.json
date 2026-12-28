@@ -1,0 +1,421 @@
+{
+  "task_id": "da-15-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 8744,
+      "output_tokens": 2210,
+      "total_tokens": 10954
+    },
+    "science": {
+      "input_tokens": 8813,
+      "output_tokens": 1431,
+      "total_tokens": 10244
+    },
+    "input_tokens": 17557,
+    "output_tokens": 3641,
+    "total_tokens": 21198
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 57.4,
+    "quality_score": 95.6,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 17,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 16,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "C1 failed fair",
+      "C5 failed fair",
+      "6 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Experimental Scope, Multi-Region Data Integration, and Metadata Verification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading all three spinal cord count matrices, merging with metadata, filtering disease=='control', stratifying by c9orf72_repeat_size > 30, and reporting exact sample counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps and sample counts are reported in trace.md/answer.txt; no hidden runtime state required.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires all three regions, metadata merge, control filtering, C9orf72 stratification, and exact counts; [B] omits stratification or count verification; [C] fails merge/filtering/cohort definition.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses provided files and standard cohort definitions; however, c9orf72_repeat_size is all 'NA' in the dataset profile, making the >30 stratification impossible.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers data loading, metadata merge, and cohort definition; distinct from preprocessing (Criterion 2) and network construction (Criterion 3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete sample counts and cohort definitions from actual data, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for multi-region data integration and cohort definition is proportionate to the task's foundational data step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Expression Preprocessing, Quality Control, and Technical Covariate Mitigation",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires gene filtering with exact count transitions, normalization, outlier screening, covariate evaluation, and pre/post-correction PCA diagnostics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene counts, normalization method, covariate diagnostics, and PCA results are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies filtering, normalization, outlier/covariate checks, and quantitative verification; [B] misses one major element; [C] uses raw counts or skips QC.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard preprocessing methods (edgeR/limma, DESeq2, log2-CPM/TPM) are accepted; no arbitrary tool ban.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on preprocessing/QC/covariate mitigation, distinct from cohort definition (Criterion 1) and WGCNA construction (Criterion 3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented thresholds, exact gene-count transitions, and quantitative PCA/covariate diagnostics, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for preprocessing and QC is appropriate for a WGCNA workflow.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Weighted Co-Expression Network Construction and Parameter Justification",
+        "a_points": 17,
+        "decision_point": {
+          "evidence": "Requires systematic soft-threshold selection with R^2/connectivity metrics, adjacency/TOM construction, correlation estimator, signedness, clustering, and module merging.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All parameters, metrics, and clustering steps are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires quantitative beta justification, estimator/signedness, TOM clustering, and merge parameters; [B] incomplete justification; [C] no proper WGCNA/TOM.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard WGCNA methodology with accepted correlation estimators and signedness options.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers network construction and parameter justification, distinct from preprocessing (Criterion 2) and module architecture (Criterion 4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative beta metrics and explicit TOM/clustering parameters, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "17 points for core WGCNA network construction is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Module Architecture, Hub Genes, and Robustness Checks",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires module counts, gene counts, grey/M0 count, eigengenes, hub genes, and at least one quantitative robustness/cross-region check.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Module architecture and robustness outcomes are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires full architecture plus quantitative robustness check; [B] omits robustness or grey/hub metrics; [C] fails module sizes/hub genes or inconsistent.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard WGCNA module reporting and robustness checks; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on module architecture and robustness, distinct from network construction (Criterion 3) and biological interpretation (Criterion 5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete module counts, hub genes, and quantitative robustness outcomes, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for module architecture and robustness is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Cell-Type Enrichment and Pathway-Level Biological Interpretation",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires Mathys cell-type enrichment with Fisher/FDR and Oeckl proteomics corroboration with log2FC and adjusted p-values for hub genes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Enrichment results and proteomics concordance are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires cell-type enrichment plus full proteomics corroboration; [B] subset or spinal-only; [C] omits enrichment or proteomics.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, the Oeckl_2019_proteomics.tsv.gz file is not listed in the dataset profile or task data files, making the required corroboration impossible.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers cell-type enrichment and protein-level corroboration, distinct from module architecture (Criterion 4) and clinical associations (Criterion 6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires Fisher/FDR enrichment and quantitative proteomics log2FC/p-values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for biological interpretation and orthogonal validation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Association of Co-Expression Modules with ALS Status and Clinical Phenotypes",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires quantitative module-trait associations with effect sizes, directions, test statistics, adjusted p-values, and donor/region nesting.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All association statistics and p-values are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires case-control comparisons, clinical/genetic modeling, effect sizes, and adjusted p-values; [B] lacks adjustment/effect sizes/nesting; [C] no quantitative evaluation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard statistical association modeling using provided metadata; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers module-trait and clinical associations, distinct from module architecture (Criterion 4) and cell-type enrichment (Criterion 5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative effect sizes, test statistics, and adjusted p-values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for clinical association analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Traceability, Deliverable Completeness, and Critical Caveats",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven headings, reproducible code, intermediate counts, answer.txt, and critical evaluation of specific limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Deliverable files, headings, code snippets, and caveats are all checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires both files, all seven headings, reproducible code/counts, and specific caveats; [B] omits sections/code or superficial caveats; [C] omits files or documentation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable and limitation requirements; no off-topic or arbitrary constraints.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers traceability, deliverable completeness, and caveats, distinct from analytical criteria 1-6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets, intermediate counts, and specific quantitative caveats, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for traceability and caveats is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(15)+C2(18)+C3(17)+C4(12)+C5(16)+C6(12)=90 points; pure-prose criterion C7(10) is deliverable/caveat documentation. Execution points 90 >= 60 and pure prose 10 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the expected WGCNA workflow, C9orf72 stratification, covariate mitigation, Mathys/Oeckl integration, and deliverables, consistent with Criteria 1-7 without introducing contradictory or uncheckable rules.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured and process-heavy, but two fairness defects exist: Criterion 1 requires c9orf72_repeat_size > 30 stratification although the dataset profile shows c9orf72_repeat_size is all 'NA', and Criterion 5 requires Oeckl_2019_proteomics.tsv.gz which is absent from the dataset profile and task data files. These make two high-weight criteria impossible to satisfy as written."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Multi-region data loading and metadata join",
+        "evidence": "Criterion 1 [A] requires loading all three spinal cord count matrices and merging against metadata; however it references a non-existent `sample_id` column (actual key is `rna_id`).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Cohort definition (ALS vs control) and C9orf72 stratification",
+        "evidence": "Criterion 1 [A] requires `disease == 'control'` filtering and `c9orf72_repeat_size > 30` stratification, but `c9orf72_repeat_size` is all 'NA' in the dataset profile.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Gene filtering, normalization, and batch/QC covariate mitigation",
+        "evidence": "Criterion 2 [A] covers low-expression/zero-variance filtering, normalization (TMM/voom, VST, log2-CPM/TPM), outlier screening, and technical covariate adjustment with PCA verification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "WGCNA soft-threshold selection, TOM construction, and module detection",
+        "evidence": "Criterion 3 [A] requires scale-free topology R^2 and mean connectivity inspection, adjacency/TOM construction, hierarchical clustering, dynamic tree cutting, and module merging.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Module architecture, hub genes, and robustness/cross-region checks",
+        "evidence": "Criterion 4 [A] requires module counts, grey gene count, eigengenes, hub genes by kME, and at least one quantitative robustness or cross-region consistency check.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Cell-type enrichment using Mathys single-nucleus markers",
+        "evidence": "Criterion 5 [A] requires integrating `Mathys_single_nucleus.RData` for CNS cell-type enrichment with Fisher's exact test and FDR correction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Protein-level orthogonal validation using Oeckl et al. 2019 proteomics",
+        "evidence": "Criterion 5 [A] requires corroborating enriched modules using `Oeckl_2019_proteomics.tsv.gz` with CSF and spinal-cord log2 fold changes and adjusted p-values; however this file is absent from the dataset profile.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Module-trait/clinical association with multiple-testing correction and donor/region nesting",
+        "evidence": "Criterion 6 [A] requires eigengene comparisons, clinical/genetic trait modeling, accounting for tissue and repeated `dna_id` donors, effect sizes, and adjusted p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliverables and critical caveats",
+        "evidence": "Criterion 7 [A] requires `/app/trace.md` with seven headings and `/app/answer.txt`, plus caveats on cellular composition, regional sample-size imbalance, brain-to-spinal marker transfer, and postmortem sampling.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires stratifying ALS cases using `c9orf72_repeat_size > 30`, but the dataset profile shows `c9orf72_repeat_size=['NA']` across all three metadata tables. This is an impossible stratification rule and would force an invalid or empty cohort split.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires merging expression sample columns against the `sample_id` column of each metadata table, but the metadata schema has `rna_id` (matching count/TPM headers), not `sample_id`. This is a direct schema mismatch.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Requires orthogonal protein-level corroboration using `Oeckl_2019_proteomics.tsv.gz`, but this file is not present in the dataset profile or task file list. The task mentions Oeckl et al. 2019 proteomics only as a described dataset, not as a provided file; mandating a non-existent file is a fatal data-grounding defect.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "`sample_id` does not exist in any metadata table; the actual identifier column is `rna_id`. The rubric's join instruction directly contradicts the dataset profile.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "`c9orf72_repeat_size` is entirely `NA` in all three metadata tables per the dataset profile, so filtering on `c9orf72_repeat_size > 30` cannot be performed and contradicts the observed data.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "`Oeckl_2019_proteomics.tsv.gz` is not listed in the dataset profile or task data files. Requiring it unconditionally is a direct conflict with the provided data schema.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes a WGCNA workflow with C9orf72 stratification, normalization, covariate mitigation, soft-thresholding, TOM modules, hub genes, robustness checks, clinical associations, Mathys enrichment, Oeckl proteomics concordance, and caveats. It repeats the same fatal data-grounding errors as Criterion 1 and Criterion 5: C9orf72 repeat-size stratification is impossible because `c9orf72_repeat_size` is all `NA`, and Oeckl proteomics concordance is required despite no Oeckl proteomics file being present in the dataset profile. These are active schema/data errors, not mere brevity.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric is structurally comprehensive but contains three fatal data-grounding defects: it requires joining metadata on a non-existent `sample_id` column (actual key is `rna_id`), mandates C9orf72 stratification using `c9orf72_repeat_size > 30` even though that column is entirely `NA` in all three metadata tables, and requires protein-level validation against `Oeckl_2019_proteomics.tsv.gz`, which is absent from the dataset profile and task file list. These errors would corrupt RL training by rewarding impossible or fabricated analyses. The Notes preamble repeats the same fatal errors and therefore fails."
+  }
+}

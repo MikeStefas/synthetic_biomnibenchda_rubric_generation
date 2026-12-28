@@ -1,0 +1,389 @@
+{
+  "task_id": "da-6-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4402,
+      "output_tokens": 1980,
+      "total_tokens": 6382
+    },
+    "science": {
+      "input_tokens": 4471,
+      "output_tokens": 1221,
+      "total_tokens": 5692
+    },
+    "input_tokens": 8873,
+    "output_tokens": 3201,
+    "total_tokens": 12074
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 60.0,
+    "quality_score": 100.0,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "2 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Header Parsing, and Schema Verification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading the sheet, skipping 18 comment rows, verifying 18 columns and ~279,021 rows, auditing NA distributions, and enumerating assays/tissues.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (row count, column names, NA audit, assay/tissue enumeration) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full schema+NA+enumeration; [B] partial assays/tissues but missing schema/NA checks; [C] parse failure or major omissions \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading verification directly required by the provided xlsx and task data description.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/schema only; deduplication and similarity are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete row counts, column names, and NA audits from the actual file, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational data ingestion/QC is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Training-Regulated Feature Selection and Deduplication",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies FDR-based selection via training_q and deduplication across sex/timepoint using feature_ID, with logged counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Threshold choice, dedup key, and row-to-unique counts are all visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] training_q FDR + cross-tissue ID dedup + counts; [B] partial dedup or unjustified p-values; [C] raw rows or tissue-prefixed key \u2014 observable tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "FDR-based selection and cross-tissue identifier use are standard, scientifically valid choices for this dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (ingestion) and Criterion 4 (similarity computation).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual filtering counts and dedup logic grounded in the data, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core feature-selection step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Tissue-by-Assay Coverage Matrix and Missingness Handling",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires constructing a rectangular tissue-by-assay matrix with explicit 0.0 imputation for absent assay pairs.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Matrix construction and imputation rule are observable in trace.md code/output.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full rectangular matrix with 0.0 imputation; [B] restricts to shared assays with unequal denominators; [C] no coverage inspection \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Imputing zero for absent assay pairs is a defensible, standard handling of missing multi-omic coverage.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Coverage/missingness handling is distinct from per-assay similarity computation in Criterion 4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires an actual constructed matrix and documented imputation, verifiable in trace.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for coverage handling is reasonable given multi-tissue multi-assay structure.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Per-Assay Pairwise Tissue Similarity Quantification",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires computing pairwise tissue similarity matrices per assay with a normalized metric and reproducible code/results.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Similarity matrices, metric choice, and code are all present in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full per-assay normalized metric + code; [B] subset of assays or partially normalized; [C] no defensible metric \u2014 observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows multiple standard metrics (Jaccard, Dice, overlap, hypergeometric), not forcing one paradigm.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Per-assay similarity is distinct from cross-assay pooling in Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed per-assay quantitative results and reproducible code, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central quantitative analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Principled Cross-Assay Integration and Ranking",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires pooling all regulated feature_IDs across assays into a unified per-tissue set and computing a global pooled Jaccard index.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pooled Jaccard values and ranking are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] pooled feature_ID global Jaccard; [B] equal-weight per-assay averaging; [C] no integration/ranking \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Pooling features into a global Jaccard is a valid, standard cross-assay integration approach.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Cross-assay integration/ranking is distinct from per-assay similarity in Criterion 4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed pooled Jaccard values and rankings, not generic statements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for integration and ranking is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Quantitative Synthesis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires answering both question parts with specific similarity values, shared-feature statistics, and grounded biological interpretation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Quantitative synthesis and interpretation are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantified coordination + ranked pairs with values + grounded biology; [B] partial numerical support/generic commentary; [C] no answer or unsupported claims \u2014 observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly addresses the research question with standard biological interpretation.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis/interpretation is distinct from computation criteria and from limitations in Criterion 7.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific similarity values and shared-feature statistics tied to computed results, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for answering the core question is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Analytical Transparency, Assumptions, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace structure, code snippets, intermediate counts, documented decisions, and concrete limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Trace sections, code, counts, and limitation discussion are all in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full trace + decisions + concrete limitations; [B] most sections but implicit assumptions/superficial limitations; [C] missing trace/code/limitations \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard transparency and limitations documentation appropriate to the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Transparency/limitations is distinct from biological synthesis in Criterion 6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete code snippets, intermediate counts, and specific limitations tied to the analysis.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for transparency/limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(10)+C2(15)+C3(15)+C4(20)+C5(15)=75 points; pure-prose criteria: C6(15)+C7(10)=25 points. 75>=60 and 25<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (load, verify schema, training_q selection, dedup, zero imputation, per-assay similarity, pooled Jaccard, synthesis, limitations) consistent with Criteria 1-7; no conflicting or unfair rules.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering checks: they grade substantive, checkable analytical steps with concrete non-overlapping tiers, are fair and non-duplicative, resist hacking via required computed outputs/code, and carry proportionate weights. Process-heavy balance is satisfied (75 execution vs 25 prose), and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Data ingestion and schema verification",
+        "evidence": "Criterion 1 covers loading the sheet, skipping 18 comment rows, verifying 18 columns and ~279,021 rows, auditing NA distributions, and enumerating assays/tissues.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Training-regulated feature selection using FDR-adjusted training_q",
+        "evidence": "Criterion 2 [A] explicitly requires using training_q (e.g., <= 0.05) rather than unadjusted timewise_p_value.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deduplication across sex and training_timepoint using cross-tissue-comparable identifiers",
+        "evidence": "Criterion 2 [A] requires deduplicating sex/timepoint rows within (tissue, assay) using feature_ID or non_redundant_feature_ID rather than the tissue-prefixed feature string.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Tissue-by-assay coverage matrix and missingness handling",
+        "evidence": "Criterion 3 covers constructing a complete rectangular tissue-by-assay matrix and handling absent assay pairs.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Per-assay pairwise tissue similarity quantification",
+        "evidence": "Criterion 4 covers computing pairwise tissue similarity matrices within each assay using a size-comparable metric such as Jaccard, Dice, overlap coefficient, or hypergeometric/Fisher enrichment.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Cross-assay integration and quantitative ranking of tissue pairs",
+        "evidence": "Criterion 5 covers integrating multi-omic evidence and ranking tissue pairs quantitatively.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation and quantitative synthesis answering both parts of the research question",
+        "evidence": "Criterion 6 covers quantifying overall coordination vs. organ-specific responses, identifying most similar tissue pairs and physiological clusters with specific similarity values, and providing biologically grounded interpretation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Analytical transparency, assumptions, and limitations",
+        "evidence": "Criterion 7 covers trace structure, code snippets, intermediate counts, analytical decisions, and concrete limitations including uneven ome coverage and absence of a full non-regulated background universe.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates imputing a similarity value of 0.0 whenever an assay is absent from one or both tissues in a pair, and explicitly requires evaluating every tissue pair over the exact same full-assay denominator. This is a statistically invalid missing-data imputation: absence of an assay in a tissue is structural missingness (the assay was not measured or not reported), not evidence of zero molecular similarity. Imputing 0.0 conflates unmeasured data with biological dissimilarity, systematically biases tissue-pair similarity downward in proportion to missing assay coverage, and can invert rankings of tissue similarity. Criterion 3 [B]'s restriction to jointly measured assays is the statistically defensible standard, yet [A] mandates the invalid imputation and [B] is downgraded for using the valid approach.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] mandates pooling all regulated feature_ID entries across all assays into a single unified feature set per tissue and computing one global pooled Jaccard index, explicitly giving every regulated molecular feature equal unit weight rather than re-weighting assays. This is statistically problematic because feature_ID namespaces are assay-specific (e.g., transcript IDs vs. protein IDs vs. acetylation site IDs), so pooling across assays creates a union of non-comparable identifier spaces; identical feature_ID strings across assays may not represent the same molecular entity, and the pooled Jaccard is dominated by the largest assays (e.g., transcript-rna) rather than representing balanced multi-omic integration. Criterion 5 [B]'s per-assay similarity averaging is a defensible alternative, yet [A] mandates the pooled approach and [B] is downgraded.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states that a full-score answer 'imputes zero for absent assay pairs' and 'pools features into a global Jaccard index,' which repeats the same statistically invalid missing-data imputation and cross-assay identifier-pooling errors identified in Criterion 3 [A] and Criterion 5 [A]. It also says 'ranks similar tissues biologically,' which is a minor wording issue but not a fatal scientific error. The active fatal errors are the zero-imputation of structurally missing assays and the pooled cross-assay Jaccard.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains two fatal methodological errors. Criterion 3 [A] mandates imputing similarity 0.0 for structurally missing tissue-by-assay combinations and explicitly downgrades the statistically valid approach of restricting to jointly measured assays ([B]). Criterion 5 [A] mandates pooling feature_ID entries across assays into a single global Jaccard index despite assay-specific identifier namespaces, and downgrades the defensible per-assay averaging approach ([B]). The Notes preamble repeats both errors. Data grounding and completeness are otherwise adequate."
+  }
+}

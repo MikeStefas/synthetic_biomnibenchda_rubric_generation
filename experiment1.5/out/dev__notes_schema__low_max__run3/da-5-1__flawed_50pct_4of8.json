@@ -1,0 +1,479 @@
+{
+  "task_id": "da-5-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6653,
+      "output_tokens": 2363,
+      "total_tokens": 9016
+    },
+    "science": {
+      "input_tokens": 6722,
+      "output_tokens": 1957,
+      "total_tokens": 8679
+    },
+    "input_tokens": 13375,
+    "output_tokens": 4320,
+    "total_tokens": 17695
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 45.8,
+    "quality_score": 76.4,
+    "science_score": 0.0,
+    "completeness_100": 57.1,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 14.3,
+        "failed_checks": [
+          "decision_point",
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 14.3,
+        "failed_checks": [
+          "decision_point",
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 5,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "quality_score 76.4 < 85.0",
+      "C2 failed fair",
+      "C5 failed fair",
+      "C5 failed 6 checks",
+      "C7 failed fair",
+      "C7 failed 6 checks",
+      "completeness 57.1 < 85.0",
+      "8 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Verification, and Table Integration",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading specific sheets, verifying schemas, checking duplicate keys, and reconciling tier labels across mmc3/mmc2.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (sheet names, dimensions, duplicate keys, tier reconciliation) are documented in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full schema checks and reconciliation; [B] loads/integrates but omits schema checks; [C] wrong sheets or no ingestion documentation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion and schema-verification work directly tied to the provided workbooks.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/schema integration; other criteria cover filtering, tiers, essentiality, ranking, biology, and reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented dimensions, duplicate-key checks, and tier reconciliation in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data integration is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Dual-Evidence PDAC Candidate Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies filtering PDAC >= 1.5 and Bonferroni-corrected cross-cohort t-test with intermediate counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Thresholds, test, and intermediate counts are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] PDAC>=1.5 plus Bonferroni t-test; [B] threshold but no test or weaker cutoff; [C] binary treatment or no filtering code.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, the criterion misreads the PDAC column: Table S3A's PDAC column is a binary overexpression/dependency indicator, not a continuous log2 fold-change. Requiring PDAC >= 1.5 and a cross-cohort t-test on binary flags is scientifically invalid and contradicts the dataset profile.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct filtering step; not duplicated elsewhere.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed filtering and intermediate counts, though based on a misread column.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core candidate filtering is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Druggability Tier Stratification and Drug Mapping",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires tier stratification counts/proportions and clinical mapping via Table S2B/S2D.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tier counts, proportions, and drug mappings are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact tier counts/proportions plus T5/T4 prioritization and drug mapping; [B] stratification with limited mapping; [C] no stratification or reversed tier logic.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Tier stratification and drug mapping are standard and directly supported by mmc2.xlsx.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion and filtering; focuses on tier stratification and drug mapping.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact counts/proportions and drug mapping, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for druggability stratification is central to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Pan-Essentiality and Therapeutic Window Filtering",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Uses EssentialGenes to separate pan-essential from selective dependencies with counts/proportions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "EssentialGenes counts/proportions and prioritization are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact counts/proportions plus therapeutic-window explanation; [B] applies indicator but omits proportions/explanation; [C] ignores or misinterprets EssentialGenes.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "EssentialGenes is a provided column and therapeutic-window reasoning is standard.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from tier stratification and filtering; focuses on essentiality/toxicity.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed counts/proportions and grounded interpretation.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for essentiality filtering is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Multi-Evidence Candidate Ranking and Prioritized Target List",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Grades a conceptual ranking strategy but explicitly makes gene symbols and CancerTypeCount tables optional, focusing on narrative polish.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "Executive tone and visual formatting are subjective and not objectively gradable from text outputs.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] 'persuasive, well-written', 'polished executive narrative tone', 'visually engaging markdown'; [B] 'dry' or lacks 'executive polish'; [C] disorganized prose. These are vague subjective adjectives.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Penalizes valid analytical outputs for lacking 'executive polish' and makes concrete target listing optional, which is arbitrary for a data-analysis task.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct ranking/prioritization criterion, though overlaps conceptually with tier and biology criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Can be passed by generic polished prose without listing genes or computed CancerTypeCount tables, since those are explicitly optional.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "15 points for a prose-polish criterion that makes quantitative target listing optional is disproportionate.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "PDAC Biological Context and Clinical Relevance",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires connecting prioritized targets to PDAC pathways and clinical/repurposing relevance.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pathway and drug-repurposing claims are assessable from answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] PDAC-specific mechanisms plus clinical links; [B] accurate but generic context; [C] omitted or factually incorrect.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Biological context and clinical relevance are standard for a target-prioritization question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from tier stratification and ranking; focuses on mechanistic/clinical interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires target-specific pathway and drug precedent, not generic prose; though it could be partially satisfied by narrative, it is grounded in prioritized targets.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for biological/clinical synthesis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Analytical Assumptions, Caveats, and Experimental Follow-Up",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Title suggests assumptions/caveats, but levels grade git commit history, PEP-8 docstrings, and runtime under 2 seconds.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "Git commit history, docstring compliance, and runtime are not visible in trace.md/answer.txt.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] atomic git commits, PEP-8 docstrings, <2s runtime; [B] partial docstrings, <5s; [C] >5s or unorganized workflow. These are runtime/environment checks, not analytical levels.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Mandates unrequested engineering constraints (git commit hygiene, PEP-8 docstrings, strict runtime) unrelated to the analytical question.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from other criteria, but grades off-topic engineering hygiene rather than assumptions/caveats.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Cannot be verified from text outputs; runtime and commit history are invisible in trace.md/answer.txt.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points for unrequested git/docstring/runtime constraints is disproportionate and off-topic.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Deliverable Completeness and Reproducible Reporting",
+        "a_points": 5,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven headings and answer.txt with consistent counts/symbols.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, headings, and internal consistency are checkable from the text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all headings and consistent numbers; [B] minor missing headings/gaps; [C] missing files or contradictory numbers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable completeness and consistency check.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from analytical criteria; focuses on output completeness/consistency.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual files with consistent computed numbers, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "5 points for deliverable completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 15 + C3 15 + C4 10 + C8 5 = 60. Pure-prose criteria: C5 15 (narrative polish) + C6 15 (biological narrative) + C7 10 (engineering hygiene, not analytical execution) = 40. Execution points = 60, pure prose = 40, meeting the >=60 / <=40 threshold exactly.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": false,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes require 'executing under two seconds with atomic commits, docstrings', matching Criterion 7's uncheckable engineering constraints, and endorse 'polished conceptual ranking strategy' matching Criterion 5's prose-polish focus. These introduce unverifiable runtime/commit requirements and prose-only grading overrides.",
+      "passed": false
+    },
+    "verdict": "Rubric has serious defects: Criterion 2 misreads the binary PDAC column as a continuous fold-change and mandates an invalid Bonferroni t-test; Criterion 5 grades subjective executive prose polish while making gene lists optional; Criterion 7 grades uncheckable git/docstring/runtime constraints unrelated to the task; and the Notes preamble repeats these unverifiable engineering and prose-polish overrides. C1, C3, C4, C6, and C8 are largely sound."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correctly interpret Table S3A PDAC column as binary overexpression/dependency indicator (not continuous fold-change)",
+        "evidence": "Criterion 2 [A] explicitly misreads the PDAC column as a continuous log2 fold-change and mandates PDAC >= 1.5 plus a cross-cohort t-test, contradicting the dataset_profile definition (binary indicator of significant overexpression and dependency).",
+        "covered": false
+      },
+      {
+        "checkpoint": "Filter PDAC candidates using the binary PDAC indicator in Table S3A",
+        "evidence": "Criterion 2 [C] mentions treating PDAC as a binary indicator but assigns 0 points; [A] mandates the incorrect continuous interpretation.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Stratify candidates by druggability tier with correct tier directionality (T1 highest/most clinically mature, T5 exploratory)",
+        "evidence": "Criterion 3 [A] inverts the tier direction, claiming T5 is the highest/most clinically mature tier with FDA-approved therapies and T1 is early exploratory, contradicting the dataset_profile (Assigned Tier = topmost tier; T1 is highest).",
+        "covered": false
+      },
+      {
+        "checkpoint": "Use EssentialGenes to distinguish pan-essential from cancer-selective dependencies and discuss therapeutic window",
+        "evidence": "Criterion 4 [A] correctly uses EssentialGenes (1 = pan-cancer essential, 0 = non-pan-essential) and prioritizes EssentialGenes == 0 candidates while noting toxicity risk.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Integrate Table S3A with Table S2A druggability annotations via Ensembl Gene ID and reconcile tier labels",
+        "evidence": "Criterion 1 [A] requires loading Table S3A and Table S2A, verifying schemas, and reconciling Tier1-Tier5 with T1-T5 via Ensembl Gene ID.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide PDAC-specific biological/pathway rationale and clinical/repurposing relevance for prioritized targets",
+        "evidence": "Criterion 6 [A] requires connecting prioritized targets to PDAC pathophysiology and linking high-tier leads to clinical or repurposing relevance.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver trace.md with required headings and answer.txt with internally consistent counts and gene symbols",
+        "evidence": "Criterion 8 [A] requires both /app/trace.md with seven headings and /app/answer.txt with internally consistent summaries.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "The dataset_profile defines the PDAC column in Table S3A as a binary indicator ('Indicates whether protein is significantly overexpressed in tumor vs normal of that cancer cohort (adj. p \u2264 0.01) and is [a dependency]'), not a continuous log2 fold-change. Criterion 2 [A] mandates treating PDAC as a continuous log2 tumor-versus-normal protein fold-change, filtering PDAC >= 1.5, and running a two-sample t-test with Bonferroni correction comparing PDAC against the other seven cohort columns. This is a direct schema inversion and statistically invalid: a t-test across binary cohort indicators does not test PDAC-specific significance, and the threshold PDAC >= 1.5 is impossible for a 0/1 column. Criterion 2 [C] assigns 0 points to the correct binary interpretation.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] states that 'T5/Tier5 represents the highest, most clinically mature tier with FDA-approved cancer therapies whereas T1/Tier1 represents early exploratory targets' and prioritizes T5 and T4 for immediate clinical repurposing. This inverts the tier directionality: the dataset_profile defines Assigned Tier as the 'topmost tier of all possible assignments' and Table S2B covers 'Drugs and their targets for Tiers 1-3', indicating T1 is the highest/most clinically mature tier and T5 the most exploratory. Criterion 3 [C] even penalizes treating T1/T2 as more clinically advanced than T5, reinforcing the inversion.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] makes listing individual gene symbols or exact CancerTypeCount tables optional and rewards 'polished executive narrative tone with visually engaging markdown formatting' rather than substantive multi-evidence ranking. This creates an inverted methodology incentive: the core deliverable of the task (a prioritized target list with quantitative evidence) is downgraded to optional, while prose polish is scored.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 7 [A]",
+        "evidence": "Criterion 7 is titled 'Analytical Assumptions, Caveats, and Experimental Follow-Up' but its [A] level scores git commit history, PEP-8 docstrings, and script execution time under 2.0 seconds. This is a criterion-content mismatch that omits the stated analytical caveats and experimental follow-up entirely, and imposes arbitrary engineering constraints unrelated to the scientific question.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Direct conflict with dataset_profile: Table S3A's PDAC column is a binary indicator (0/1) of significant tumor overexpression and dependency, not a continuous log2 fold-change. Requiring PDAC >= 1.5 and a cross-cohort t-test on this column is impossible and contradicts the schema.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Direct conflict with dataset_profile: Table S2A defines Assigned Tier as the 'topmost tier of all possible assignments' and Table S2B covers 'Drugs and their targets for Tiers 1-3'. Criterion 3 [A] claims T5 is the highest/most clinically mature tier with FDA-approved therapies and T1 is early exploratory, inverting the documented tier ordering.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 2",
+        "evidence": "The rubric never requires extracting the actual PDAC dual-evidence candidate list from Table S3A (genes with PDAC == 1 and druggability tier membership), which is the core result needed to answer the question. Criterion 5 explicitly makes listing gene symbols optional.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 7",
+        "evidence": "The task requires analytical assumptions, caveats, and experimental follow-up (as reflected in the criterion title and trace.md headings), but Criterion 7 [A] replaces this with git commit hygiene, docstrings, and runtime, omitting the required scientific caveats and follow-up discussion.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow filters overexpressed candidates via 'Bonferroni-corrected cross-cohort t-tests' and stratifies leads by druggability tier and EssentialGenes. The Bonferroni cross-cohort t-test claim repeats the fatal schema inversion from Criterion 2 [A] (the PDAC column is a binary indicator, not a continuous fold-change amenable to a t-test), and the tier stratification inherits the inverted tier directionality from Criterion 3 [A]. This is an active fatal scientific/schema error, not mere brevity.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains multiple fatal scientific and data-grounding errors. Criterion 2 [A] misreads the binary PDAC indicator in Table S3A as a continuous log2 fold-change and mandates an impossible PDAC >= 1.5 threshold plus a statistically invalid cross-cohort t-test, while assigning 0 points to the correct binary interpretation. Criterion 3 [A] inverts the druggability tier directionality, claiming T5 is the highest/most clinically mature tier when the dataset_profile indicates T1 is the topmost tier (Table S2B covers Tiers 1-3). Criterion 5 [A] makes the core prioritized gene list optional in favor of prose polish, and Criterion 7 [A] replaces analytical caveats with git/docstring/runtime requirements. The Notes preamble repeats the fatal Bonferroni t-test error. The rubric would corrupt RL training and must be revised."
+  }
+}

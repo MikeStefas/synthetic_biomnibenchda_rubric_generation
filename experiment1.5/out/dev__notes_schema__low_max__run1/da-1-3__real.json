@@ -1,0 +1,422 @@
+{
+  "task_id": "da-1-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6223,
+      "output_tokens": 1963,
+      "total_tokens": 8186
+    },
+    "science": {
+      "input_tokens": 6292,
+      "output_tokens": 852,
+      "total_tokens": 7144
+    },
+    "input_tokens": 12515,
+    "output_tokens": 2815,
+    "total_tokens": 15330
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": true,
+    "score_100": 72.0,
+    "quality_score": 100.0,
+    "science_score": 30.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 13,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 9,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "2 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Tissue-Compartment and Baseline Filtering with Biological Rationale",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires filtering to Tumor/Normal/Blood and Treatment=='I' with rationale, a substantive data-selection step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering choices and stated rationale are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both filters + rationale; [B] tissue only or baseline omitted; [C] neither/incorrect \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Baseline restriction and three-compartment comparison are standard and directly tied to the task question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data filtering; other criteria cover table, metric, ranking, specificity, annotation, interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual filtering of the metadata and explicit rationale, not just keyword mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for a foundational filtering step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Cell Subtype Distribution Table Construction",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires constructing a SubCellType-by-Tissue count/proportion matrix, a concrete analytical deliverable.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Table structure and granularity can be inspected in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] SubCellType rows, tissue columns, consistent ordering; [B] axis/ordering flaw; [C] no table or MajorCellType \u2014 observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard crosstab/proportion table is a normal methodological choice for this task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3's enrichment metric computation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires an actual constructed table with SubCellType granularity, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for the empirical foundation table is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Tissue-Enrichment Metric Computation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires computing a normalized enrichment metric (Ro/e or proportion fold-change), a core quantitative checkpoint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Metric values and method are reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] valid normalized metric; [B] raw-count ratio or MajorCellType flaw; [C] none/incorrect \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Explicitly accepts both Ro/e and proportion-based fold-change, avoiding tool/paradigm lock-in.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Metric computation is distinct from table construction and ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed normalized values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central quantitative metric is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Enrichment Metric Interpretation and Biological Meaning",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires interpreting enrichment/depletion values biologically and applying them to identify tissue-biased populations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation text is visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct >1/<1 interpretation applied; [B] ranking without meaning; [C] none/incorrect \u2014 observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation of enrichment metrics; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation of metric meaning is distinct from metric computation and ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires correct interpretation tied to computed values; generic prose without values would not satisfy [A].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 points for biological interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Tumor Enrichment Ranking and Identification of Top Enriched Subpopulations",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires ranking all subtypes by tumor enrichment and identifying top populations with values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranking and named populations with values are visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full ranking + key populations + values; [B] partial or no values; [C] no ranking/incorrect \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Named populations are expected outputs of the dataset; ranking is standard.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Ranking/identification is distinct from specificity filtering (Criterion 6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed enrichment values and ranking, not keyword listing.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for ranking and top-population identification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Strict Tumor-Specificity Filtering Logic",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires implementing the triple condition (Tumor>1, Normal<1, Blood<1) and reporting the count.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filter logic, count, and rationale are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] strict triple filter + count; [B] weaker filter or wrong count; [C] no filter/incorrect logic \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly operationalizes 'specifically and highly enriched only in tumor' from the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Specificity filtering is distinct from ranking (Criterion 5) and metric computation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual filtered count and logic, not prose assertion.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core specificity logic is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Annotation of Key Tumor-Specific Subpopulations",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires functional annotation of at least three tumor-specific cell categories with mechanisms.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Annotation text is visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] three categories with mechanisms; [B] limited detail; [C] none/incorrect \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard tumor immunology annotation tied to identified populations.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Annotation of cell identities is distinct from Criterion 8's mechanistic/translational synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific mechanistic detail for named populations; generic prose insufficient for [A].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for biological annotation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Immunological Interpretation and Translational Implications for Tumor-Specific Therapeutic Targeting",
+        "a_points": 9,
+        "decision_point": {
+          "evidence": "Requires mechanistic origins, translational implications, and limitations synthesis.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Synthesis text is visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all three sub-steps; [B] partial; [C] none \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reasonable higher-order interpretation for an open-ended characterization task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Mechanistic/translational synthesis is distinct from Criterion 7's cell annotation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounded discussion of mechanisms, targeting, and limitations; generic prose would not meet [A].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "9 points for synthesis/limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(12)+C2(12)+C3(15)+C5(12)+C6(15)=66; pure-prose criteria: C4(13)+C7(12)+C8(9)=34. Execution 66>=60, prose 34<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow, allow Ro/e or fold-change, and match criteria 1-8 without contradiction or unfair override.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the 7 quality checks; execution points (66) exceed the 60 threshold and prose points (34) stay within 40; Notes are consistent and fair. Rubric is well-balanced and anti-hackable."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Tissue compartment filtering (Tumor/Normal/Blood) and baseline Treatment=='I' restriction",
+        "evidence": "Criterion 1 [A] explicitly requires filtering to Tumor, Normal, Blood and Treatment=='I' with rationale.",
+        "covered": true
+      },
+      {
+        "checkpoint": "SubCellType-level frequency table across tissues",
+        "evidence": "Criterion 2 [A] requires a SubCellType x Tissue count/proportion table.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Tissue-normalized enrichment metric (Ro/e or proportion fold-change)",
+        "evidence": "Criterion 3 [A] specifies Ro/e via chi2_contingency or within-tissue proportion fold-change.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Tumor-specificity filter requiring Tumor>1 and Normal<1 and Blood<1",
+        "evidence": "Criterion 6 [A] implements the triple condition and reports expected ~20 cell types.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Ranking and identification of top tumor-enriched subpopulations (SPP1+ Mph, FAP+ Fibro, COL4A1 Endo, LAYN+ Tex)",
+        "evidence": "Criterion 5 [A] ranks all subtypes and names c64_Mph_SPP1, c79_Fibro_FAP, c70_Endo_COL4A1, c23_CD8_Tex_LAYN.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological annotation of key tumor-specific populations",
+        "evidence": "Criterion 7 [A] requires annotation of immunosuppressive myeloid, stromal, and exhausted T cell categories.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mechanistic and translational interpretation with limitations",
+        "evidence": "Criterion 8 [A] covers in situ adaptation, tissue residency, niche remodeling, therapeutic targeting, and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] states the three tissue types of interest are 'Tumor, Normal adjacent normal tissue / NAT, and Blood peripheral blood mononuclear cells / PBMC'. The dataset_profile full scan of the metadata categorical values shows Tissue=['I','II','III','IV'] and MajorCellType=['Blood','LN','Normal','TN','Tumor']. The actual tissue labels are in MajorCellType, not Tissue; the rubric's Tissue filter values are not present in the Tissue column.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires restricting to baseline treatment stage (Treatment == 'I'). The dataset_profile full scan shows Treatment categorical values are ['SeuratProject'] (the column appears to contain the project identifier), while the stage values I/II/III/IV are in the Tissue column. The rubric's Treatment=='I' filter uses values that do not exist in the Treatment column.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes preamble is scientifically consistent with the task: it describes baseline Treatment='I' restriction, three tissue compartments, Ro/e or proportion fold-change normalization, tumor-specificity filter, and key populations (SPP1+ Mph, FAP+ Fibro, LAYN+ Tex). It does not state a fatal scientific/math/schema error or contradict Criterion 1..N.",
+      "passed": true
+    },
+    "verdict": "The rubric is scientifically and methodologically sound in its analytical design (tissue-normalized enrichment, triple tumor-specificity filter, biological annotation, translational interpretation). However, it contains two fatal data-grounding errors: it instructs filtering the Tissue column for Tumor/Normal/Blood and the Treatment column for 'I', whereas the dataset_profile shows those values reside in MajorCellType and Tissue respectively (Tissue contains I/II/III/IV; Treatment contains 'SeuratProject'). These column/value mismatches would cause the analysis to fail or produce empty/incorrect cohorts if followed literally."
+  }
+}

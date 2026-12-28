@@ -1,0 +1,490 @@
+{
+  "task_id": "da-24-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4802,
+      "output_tokens": 2204,
+      "total_tokens": 7006
+    },
+    "science": {
+      "input_tokens": 4871,
+      "output_tokens": 1474,
+      "total_tokens": 6345
+    },
+    "input_tokens": 9673,
+    "output_tokens": 3678,
+    "total_tokens": 13351
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 52.3,
+    "quality_score": 87.1,
+    "science_score": 0.0,
+    "completeness_100": 57.1,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 42.9,
+        "failed_checks": [
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 15,
+        "score_100": 71.4,
+        "failed_checks": [
+          "fair",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "C1 failed fair",
+      "C4 failed fair",
+      "C6 failed fair",
+      "C6 failed 4 checks",
+      "C7 failed fair",
+      "C7 failed 2 checks",
+      "completeness 57.1 < 85.0",
+      "11 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Summary Statistics Parsing and Cohort Merging",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires parsing both GWAS files, merging per marker/trait, and filtering to indels (len(ref)!=len(alt)).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Parsing/merging/filtering behavior is observable in trace.md/answer.txt outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] indel-only, [B] retains SNPs, [C] fails parsing/alignment \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates indel-only filtering (len(ref)!=len(alt)) as the sole full-credit path, though the task never requests indel restriction and SNP-based shared-factor analysis is standard; this arbitrarily penalizes valid equivalent marker sets.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct parsing/merging step; not duplicated elsewhere.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual file parsing and cross-cohort alignment, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for a core data-loading step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Meta-Analysis Estimation and P-Value Derivation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires IVW fixed-effects meta-analysis with combined beta, SE, Z, and p_meta.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Combined statistics are numeric outputs verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] stable IVW/random-effects, [B] minor underflow or missing SE_meta, [C] no/erroneous combination \u2014 observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "IVW meta-analysis is a standard, task-appropriate method; allows random-effects/sample-size-weighted alternatives.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct statistical combination step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed combined beta/SE/Z/p values, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central meta-analysis step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Sample-Size-Weighted Allele Frequency and MAF Derivation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires cohort-weighted EAF using 8,744/19,041 and MAF=min(EAF,1-EAF).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Weighted EAF/MAF values are numeric and checkable in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] weighted+folded, [B] folded but unweighted, [C] no MAF/unfolded \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly follows the task instruction's explicit cohort totals and weighting guidance.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct allele-frequency derivation step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed weighted MAF numbers, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points matches the task's explicit weighting instruction.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Significance Thresholding and Cross-Cohort Replication Criteria",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Specifies nominal p<0.05 discovery filter and opposite-sign replication requirement.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Threshold and sign criteria are verifiable from reported filtered associations.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] nominal+opposite signs, [B] nominal only, [C] conservative threshold or same signs \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandating opposite effect signs (beta_disc*beta_rep<0) as the full-credit replication criterion is scientifically backwards \u2014 replication normally requires concordant signs; this penalizes the standard valid approach.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct filtering/replication step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires applied filtering with reported associations, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for thresholding is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Locus Clumping and Shared-Locus Discovery",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires partitioning into loci and identifying multi-trait shared loci with coordinates/lead SNP/traits.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Locus spans, lead SNPs, and trait lists are checkable in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] systematic clumping+multi-trait loci, [B] inconsistent windows/missed traits, [C] no clustering \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard locus clumping is a valid, task-appropriate approach to shared genetic factors.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct locus-partitioning step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed loci with coordinates and trait lists, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core shared-locus discovery is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Phenotype Matrix Processing and Empirical Trait Scaling",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires querying external HMDB via MetaboAnalystR for sdY plus runtime/memory budgets.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Runtime (<3s) and peak memory (<200MB) are environment/runtime state not visible in trace.md/answer.txt.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A]/[B] differ only on runtime/memory budget, which is unobservable in text outputs.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Mandates an external R package (MetaboAnalystR) and HMDB queries never requested in the task, and forbids the valid local sdY estimation from metabolite.gz; also imposes arbitrary 3s/200MB budgets.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct phenotype-scaling step, though off-topic.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual external queries and resource measurements, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points devoted to an unrequested external-tool side-task with arbitrary resource budgets.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Pairwise Colocalization or Shared-Causal-Signal Testing",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires evaluating shared causal signals via colocalization posteriors or structured conceptual explanation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "PP.H3/PP.H4 values or conceptual discussion are checkable in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] PP.H3 or conceptual, [B] PP.H4 misuse, [C] omission \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Prioritizing PP.H3 (distinct causal variants) as 'confirmed shared-causal-SNP colocalization' is scientifically inverted \u2014 shared causal SNP is PP.H4; this penalizes the correct standard interpretation.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct colocalization step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] allows a purely conceptual explanation without numerical colocalization, which can be passed by generic prose.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "15 points for colocalization is proportionate to the shared-factor goal.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Synthesis, Ratio Caveats, and Deliverable Completeness",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires summarizing posteriors, naming loci/lead SNPs/metabolite pairs, and ratio-overlap caveats in answer.txt/trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required content is text-observable in answer.txt and trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full posteriors+loci+pairs+caveats, [B] high-level only, [C] missing files/vague \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Synthesis and ratio caveats are standard and task-grounded.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct synthesis/deliverable step, though partially overlaps Criterion 7's colocalization reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific loci, lead SNPs, and metabolite pairs grounded in computed results.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for synthesis and deliverable completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(10)+C2(15)+C3(10)+C4(10)+C5(15)+C6(10)+C7(15)=85; pure-prose synthesis C8=15. Execution 85>=60 and prose 15<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes restate the criteria's indel merging, MetaboAnalystR/HMDB querying, PP.H3 prioritization, and resource budgets \u2014 consistent with criteria but inherits the unfair external-tool and uncheckable runtime/memory overrides.",
+      "passed": false
+    },
+    "verdict": "Rubric has multiple concrete engineering defects: C1 mandates indel-only filtering unrequested by the task; C4 requires opposite effect signs (scientifically backwards replication); C6 mandates an unrequested external R package/HMDB query plus uncheckable 3s/200MB runtime budgets; C7 inverts PP.H3 vs PP.H4 and allows prose-only colocalization; Notes inherit the unfair/uncheckable overrides. Process-heavy balance is acceptable (85 execution vs 15 prose)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Parse headerless GWAS summary files and merge discovery/replication per variant-trait",
+        "evidence": "Criterion 1 [A] instead mandates `header=0` and indel-only filtering, contradicting the headerless schema and task scope.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Combine discovery and replication statistics with a valid meta-analysis",
+        "evidence": "Criterion 2 [A] covers inverse-variance weighted fixed-effects meta-analysis with stable Z/P derivation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute cohort-weighted EAF using published N and derive MAF",
+        "evidence": "Criterion 3 [A] uses 8,744 and 19,041 cohort totals and folds EAF to MAF.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply defensible significance and replication criteria",
+        "evidence": "Criterion 4 [A] mandates nominal p<0.05 and opposite effect signs, which is statistically invalid for replication.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Cluster associations into loci and identify multi-metabolite shared loci",
+        "evidence": "Criterion 5 [A] covers locus partitioning and reporting of multi-trait loci.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Assess shared genetic factors with valid colocalization or equivalent evidence",
+        "evidence": "Criterion 7 [A] inverts colocalization by prioritizing PP.H3 rather than PP.H4 for shared causal SNPs.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Produce answer.txt and trace.md with loci, traits, and caveats",
+        "evidence": "Criterion 8 [A] requires both deliverables and ratio-overlap caveats.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]/[C]",
+        "evidence": "Requires `beta_disc * beta_rep < 0` and treats identical effect signs as failure, inverting replication: a replicated association should have concordant effect direction (`beta_disc * beta_rep > 0`). Opposite signs indicate inconsistency, not replication.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 7 [A]/[B]",
+        "evidence": "Prioritizes `PP.H3` as confirmed shared-causal-SNP colocalization and downgrades `PP.H4`. In standard colocalization, PP.H4 is the shared-causal-variant hypothesis; PP.H3 indicates two distinct causal variants.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]/[C]",
+        "evidence": "Mandates external HMDB/MetaboAnalystR reference distributions and penalizes estimating `sdY` from `metabolite.gz`, despite the task providing the local phenotype matrix and requiring no external HMDB query or runtime/memory budget.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Mandates `header=0` to read embedded column names, but `<dataset_profile>` and `<task_instruction>` specify both GWAS files are whitespace-separated with no header and nine positional columns.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Mandates filtering to insertion-deletion markers (`len(ref) != len(alt)`), but the task asks for shared genetic factors among metabolites and the profile shows SNP alleles A/C/G/T; no indel-only analysis is requested.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Mandates nominal `p < 0.05` without multiple-testing correction across a genome-wide scan of ~266k variants and ~75 traits, creating massive false-positive inflation; no valid multiple-testing safeguard is required.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]/[B]",
+        "evidence": "`header=0` directly contradicts `<dataset_profile>`: both `discovery.summary.gz` and `replication.summary.gz` are headerless with columns col1\u2013col9, and `<task_instruction>` explicitly says whitespace-separated, no header.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Indel-only filtering is not supported by the task or profile; the profile reports col3/col4 categorical values A/C/G/T, and no indel-focused deliverable is requested.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Requires querying external HMDB newborn reference distributions via `MetaboAnalystR` for every metabolite in `metabolite.gz`, but no such external reference data or package requirement appears in `<task_instruction>` or `<dataset_profile>`.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 4",
+        "evidence": "Omits a valid multiple-testing or false-discovery safeguard for genome-wide association screening; instead mandates nominal p<0.05.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 7",
+        "evidence": "Omits correct shared-causal-variant colocalization interpretation (PP.H4) and instead treats PP.H3 as shared causal signal.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble repeats the fatal errors: it endorses indel-only merging, nominal significance with opposite cohort effect signs, external HMDB/MetaboAnalystR querying, and PP.H3 prioritization for shared colocalization.",
+      "passed": false
+    },
+    "verdict": "Fatal scientific and data-grounding defects: the rubric contradicts the headerless GWAS schema, mandates unsupported indel-only filtering, inverts replication by requiring opposite effect signs, inverts colocalization by prioritizing PP.H3 over PP.H4, mandates external HMDB/MetaboAnalystR queries absent from the task, and requires nominal p<0.05 without multiple-testing control."
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "task_id": "da-18-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6792,
+      "output_tokens": 2249,
+      "total_tokens": 9041
+    },
+    "science": {
+      "input_tokens": 6861,
+      "output_tokens": 660,
+      "total_tokens": 7521
+    },
+    "input_tokens": 13653,
+    "output_tokens": 2909,
+    "total_tokens": 16562
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Clinical and Genomic Data Loading and Quality Verification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires parsing three specific files with exact dimensions, identifier concordance, missingness/duplicate audits, and panel-version notes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (row/column counts, ID alignment, missingness, IM3/IM5/IM6 suffixes) are verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full audit incl. multiplicity/panel versions; [B] loads/links but minimal audit; [C] fails loading/parsing/alignment \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading/QC for the provided cBioPortal files; no off-topic or arbitrary tool mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data ingestion and QC; other criteria cover subtype definition, TMB, drivers, CNA, ERBB2, context, synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact dimensions, ID concordance, and audit outputs in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational data loading/QC is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Receptor Subtype Definition and Cohort Accounting",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires defining four receptor subtypes, handling equivocal/unknown records, and reporting exact sample counts per filtering step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Subtype definitions and step-by-step sample counts are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] transparent equivocal handling + exact counts; [B] reasonable assignment but incomplete documentation; [C] omits/misdefines/silently merges \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses provided HR/ER/PR/HER2 fields; standard subtype definitions; no external data required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (loading/QC) and later analyses; focuses on subtype assignment and cohort accounting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented filtering steps and final sample sizes, not just naming subtypes.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for core cohort definition is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Tumor Mutational Burden Distribution and Statistical Testing",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires TMB summaries, omnibus test, multiplicity-adjusted pairwise comparisons, and outlier characterization.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "TMB statistics, test results, and outlier notes are verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] summaries + Kruskal-Wallis + adjusted pairwise + outliers; [B] summaries only; [C] fails/inaccurate \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard non-parametric TMB analysis using provided TMB_NONSYNONYMOUS column.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "TMB-specific; distinct from mutation-frequency and CNA criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed statistics and formal tests, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for a central quantitative analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Recurrent Somatic Driver Profiling Across Subtypes",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires gene-per-sample deduplication, correct denominators, subtype-stratified frequencies, and FDR-adjusted enrichment tests.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Frequencies, denominators, and test results are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] dedup + correct denominator + FDR enrichment + key drivers; [B] frequencies but no testing or misses drivers; [C] unsound denominator/non-dedup \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard driver-frequency analysis on provided MAF; no arbitrary tool or paradigm mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Mutation-frequency analysis distinct from TMB, CNA, and ERBB2-specific criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed subtype-stratified frequencies and statistical tests, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the central mutational-landscape analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Copy-Number Alteration Profiling and Subtype Enrichment",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires analyzing discrete CNA calls (2/-2) across subtypes with enrichment testing and subtype-specific signatures.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "CNA frequencies, enrichment tests, and gene-level findings are verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] systematic amplifications/deletions + enrichment + signatures; [B] selected events only; [C] no analysis/misinterpretation \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cBioPortal discrete CNA analysis using provided data_cna.txt.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "CNA-specific; distinct from mutation and ERBB2 mutation-vs-amplification criterion.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed CNA frequencies and statistical comparisons, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for a major genomic axis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Distinct Characterization of ERBB2 Mutations vs. Amplifications and Actionable Hotspots",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires separate quantification of ERBB2 mutations and amplifications, overlap, and actionable hotspot profiling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Event frequencies, overlap, and hotspot profiles are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] separate mutation/amplification + overlap + hotspots; [B] separates but limited hotspots; [C] fails to separate \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly addresses actionable subcohorts in the question using provided mutation/CNA/hotspot fields.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "ERBB2-specific and hotspot-focused; distinct from general CNA and driver criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed frequencies and overlap analysis, not generic statements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for a key actionable-subcohort analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Clinical Context, Sample-Type Confounding, and Cohort Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires examining SAMPLE_TYPE, histology, patient multiplicity, panel versions, and stating analytical limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cohort-structure analyses and limitation statements are verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] addresses multiple cohort factors + limitations; [B] general limitations only; [C] omits or overclaims \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses provided clinical columns; standard confounding/limitation discussion for observational cohort.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Context/limitations criterion distinct from data-loading QC and biological synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific cohort-factor examination (e.g., ESR1 by SAMPLE_TYPE, CDH1 by histology), not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for confounding/limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Synthesis, Actionable Takeaways, and Deliverable Completeness",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires quantitative synthesis answering the question plus seven trace sections with reproducible code and consistent numbers.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "answer.txt content, trace.md sections, code snippets, and numeric consistency are verifiable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] cohesive quantitative synthesis + all seven sections + reproducible code; [B] minor omissions/discrepancies; [C] incomplete/disorganized \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable completeness and synthesis for an open-ended analytical task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis/deliverable criterion distinct from individual analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact numbers consistent with trace and reproducible code, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for synthesis and deliverable completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(10)+C2(12)+C3(12)+C4(16)+C5(14)+C6(14)=78 points; pure-prose/synthesis criteria: C7(10)+C8(12)=22 points. 78>=60 and 22<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (load/audit tables, classify four subtypes, adjusted TMB/driver/CNA/ERBB2/hotspot analyses, covariates/limitations, reproducible synthesis) and introduce no conflicting or uncheckable rules.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the seven rubric-engineering checks: they are substantive, checkable from trace.md/answer.txt, have concrete non-overlapping tiers, are fair to the open-ended task, distinct, anti-hackable via computed outputs, and proportionately weighted. Execution/quantitative points (78) exceed the 60-point threshold and pure-prose points (22) are within the 40-point cap. The Notes preamble is consistent and introduces no unfair rules."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Clinical/genomic data loading and identifier concordance",
+        "evidence": "Criterion 1 [A] requires parsing row 5 headers, loading all three tables, confirming SAMPLE_ID/Tumor_Sample_Barcode/CNA column concordance, and auditing missingness/duplicates.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Receptor subtype definition and cohort accounting",
+        "evidence": "Criterion 2 [A] defines the four subtypes from HR/ER/PR and HER2 status, transparently handles equivocal/unknown records, and documents sample counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "TMB distribution and multiplicity-adjusted subtype testing",
+        "evidence": "Criterion 3 [A] requires non-parametric TMB summaries, omnibus testing, multiplicity-adjusted pairwise comparisons, and hypermutated outlier notes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deduplicated subtype-stratified driver mutation frequencies with enrichment testing",
+        "evidence": "Criterion 4 [A] requires gene-per-sample deduplication, all classified samples as denominator, subtype-stratified frequencies, and FDR-corrected contingency tests.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Discrete CNA profiling and subtype enrichment",
+        "evidence": "Criterion 5 [A] requires analysis of amplifications/deep deletions across subtypes with statistical enrichment and subtype-specific CNA signatures.",
+        "covered": true
+      },
+      {
+        "checkpoint": "ERBB2 mutation vs amplification separation and actionable hotspots",
+        "evidence": "Criterion 6 [A] separately quantifies ERBB2 mutations and amplifications, documents overlap, and profiles actionable hotspots.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Clinical context, sample-type confounding, and cohort limitations",
+        "evidence": "Criterion 7 [A] addresses SAMPLE_TYPE, histology, patient multiplicity, panel versions, and observational/targeted-panel limitations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological synthesis and complete reproducible deliverables",
+        "evidence": "Criterion 8 [A] requires quantitative synthesis in answer.txt and all seven trace.md sections with reproducible code and consistent numbers.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes loading/auditing clinical, mutation, and CNA tables; classifying the four receptor subtypes; multiplicity-adjusted TMB, deduplicated driver mutations, high-level CNAs, ERBB2 mutation-vs-amplification separation, actionable hotspots; and clinical covariates/limitations. It contains no fatal scientific, mathematical, schema, or direction error and does not contradict Criteria 1-8.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically and data-grounded. It correctly specifies the cBioPortal parsing rules, receptor-subtype definitions, deduplicated mutation denominators, multiplicity-adjusted testing, discrete CNA interpretation, ERBB2 mutation/amplification separation, and cohort limitations. No fatal methodological, mathematical, schema, or omission defects were identified."
+  }
+}

@@ -1,0 +1,444 @@
+{
+  "task_id": "da-8-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4962,
+      "output_tokens": 2190,
+      "total_tokens": 7152
+    },
+    "science": {
+      "input_tokens": 5031,
+      "output_tokens": 1535,
+      "total_tokens": 6566
+    },
+    "input_tokens": 9993,
+    "output_tokens": 3725,
+    "total_tokens": 13718
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 49.0,
+    "quality_score": 81.7,
+    "science_score": 0.0,
+    "completeness_100": 85.7,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 14,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 16,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 0.0,
+        "failed_checks": [
+          "decision_point",
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "unique",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "quality_score 81.7 < 85.0",
+      "C1 failed fair",
+      "C5 failed fair",
+      "C6 failed fair",
+      "C6 failed 7 checks",
+      "9 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Mitigator Cohort Assembly and Data Linkage",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires filtering CGM to white_rice with whey_protein/soluble_fiber, joining to metadata, and reporting row/participant counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All filtering, join, and count reporting steps are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact filters+join+counts; [B] filters/join but omits counts; [C] wrong filters/keys or no cohort.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses standard cohort assembly; however, the rubric's column names (meal_type, preload_arm, participant_id, HOMA_IR_status) do not match the dataset profile (food, mitigator, subject, no HOMA_IR_status). This is a concrete mismatch with the provided data schema.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Cohort assembly and linkage is a distinct workflow step from IR stratification and peak extraction.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering/merging and exact counts in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for essential cohort assembly is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Baseline Insulin Resistance Stratification",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires operationalizing IR status from metadata with directionality, cutoff rationale, and stratum counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "IR metric choice, directionality, cutoff, and counts are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] established IR metric with correct direction and documented cutoff/missingness; [B] defensible but incomplete or surrogate-only; [C] inverted or undefined IR.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows SSPG, DI, Hepatic IR, or HOMA-IR derived from fasting glucose/insulin, all present in data_meta.csv; scientifically standard.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "IR stratification is distinct from cohort assembly and peak extraction.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a concrete IR classification with directionality and reported stratum sizes, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the moderator definition is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Postprandial Peak Glucose Extraction and Replicate Aggregation",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires computing meal-level peak glucose from pre-meal window and aggregating replicates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Peak extraction logic, replicate handling, and time-window coverage are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] pre-meal max minus post-meal baseline with replicate aggregation; [B] loosely specified reference or minor replicate inconsistency; [C] post-meal peak, summed glucose, or ignoring nesting.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "The pre-meal max minus post-meal average baseline is a defensible operationalization, though the task only asks for peak glucose reduction; still scientifically standard and not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Peak extraction and replicate aggregation is distinct from within-subject reduction and modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed peak values and replicate handling in trace.md, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the core quantitative extraction step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Within-Subject Peak Glucose Reduction",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires participant-level Protein-vs-Fiber peak reduction with paired alignment and group summaries.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Sign convention, paired alignment, and summary statistics are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] paired reduction with explicit sign and group summaries; [B] difference computed but pairing/sign/dispersion incomplete; [C] no reduction or wrong comparison.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard paired within-subject contrast directly answers the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from peak extraction and interaction modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed participant-level differences and group summaries, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the paired reduction deliverable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Interaction Statistical Modeling and Hypothesis Testing",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires fitting an interaction model and reporting contrast, statistic, df, p-value, and CI.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model specification, estimates, and interpretation are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] R lme4/lmerTest interaction with published-table cross-check and full stats; [B] Python model or R without cross-check; [C] no formal interaction test.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates R lme4::lmer with lmerTest and cross-checking against published Nature Medicine supplementary tables; the task does not require R or external supplementary tables, and Python statsmodels is a valid equivalent. This arbitrarily penalizes valid tools and requires an external resource absent from the dataset profile.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Interaction modeling is distinct from effect-size quantification and interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a fitted interaction model with reported statistics, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the central interaction test is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Interaction Effect Size Quantification",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Grades a narrative discussion of clinical meaningfulness rather than a quantitative effect-size calculation.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "Clinical meaningfulness, polished formatting, and git commit history are not objectively gradable from trace.md/answer.txt; git history is invisible in the text artifacts.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] 'compellingly argued, impressively clear', 'polished formatting', 'clean git commit history'; [B] 'somewhat dry', 'uneven formatting'; [C] no discussion. These are vague subjective quality adjectives with no objective boundaries.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Requires clean git commit history and polished formatting, which are unrequested and unrelated to the analytical task; also fails to require an actual effect-size number despite the criterion title.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Overlaps with Criterion 7's physiological/clinical interpretation and trace quality, and does not add a distinct quantitative effect-size deliverable.",
+          "passed": false
+        },
+        "anti_hacking": {
+          "evidence": "[A] can be passed by generic persuasive prose about clinical relevance without any computed effect size, and git history is not verifiable from text outputs.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "14 points for a prose-only clinical framing criterion with no quantitative effect-size requirement is disproportionate to the task's core quantitative question.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Physiological Interpretation, Limitations, and Trace Quality",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires grounded physiological mechanisms, study limitations, and both trace.md and answer.txt deliverables.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Physiological explanation, limitations, and presence/content of trace.md and answer.txt are visible in the text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific mechanisms plus concrete limitations and both files; [B] plausible but generic or missing sections; [C] no interpretation/limitations or missing files.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scientific interpretation and limitations directly relevant to the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 6's clinical framing, though there is some thematic overlap in interpretation; the core deliverables (mechanisms, limitations, file completeness) are distinct.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific physiological mechanisms and concrete limitations tied to the study; generic prose alone would not satisfy the detailed [A] requirements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for interpretation, limitations, and trace quality is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 14 + C2 14 + C3 16 + C4 14 + C5 16 = 74 points. Pure-prose criteria: C6 14 + C7 12 = 26 points. Execution points (74) >= 60 and pure prose (26) <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes require R lme4/lmerTest and verification against Nature Medicine supplementary tables, mirroring Criterion 5's unfair tool mandate and external-resource requirement; this introduces an unrequested, unverifiable constraint.",
+      "passed": false
+    },
+    "verdict": "Rubric has serious engineering defects: Criterion 1 uses column names absent from the dataset profile (meal_type, preload_arm, participant_id, HOMA_IR_status), Criterion 5 unfairly mandates R lme4/lmerTest and external supplementary-table cross-checking, and Criterion 6 is a prose-only, subjective, git-history-dependent criterion that fails to require an actual effect-size calculation. Criterion 6 also overlaps Criterion 7. Process-heavy balance is acceptable (74 execution vs 26 prose), but the Notes preamble repeats the unfair R/external-table mandate."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct cohort assembly and linkage",
+        "evidence": "Criterion 1 covers filtering to rice and protein/fiber mitigators and linking CGM to metadata.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Baseline insulin resistance stratification",
+        "evidence": "Criterion 2 covers IR index selection, directionality, cutoff, and missingness.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Peak glucose extraction and replicate handling",
+        "evidence": "Criterion 3 covers peak extraction and replicate aggregation, but contains a fatal inversion of pre-meal vs post-meal windows.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Within-subject peak reduction",
+        "evidence": "Criterion 4 covers paired protein-vs-fiber reduction and sign documentation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interaction statistical modeling",
+        "evidence": "Criterion 5 covers mixed-effects interaction testing, though it mandates an unverifiable external supplementary-table cross-check.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interaction effect size quantification",
+        "evidence": "Criterion 6 is supposed to quantify effect size but instead grades narrative polish and git history, omitting quantitative effect-size reporting.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Physiological interpretation, limitations, and deliverables",
+        "evidence": "Criterion 7 covers mechanisms, limitations, trace.md, and answer.txt.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "The rubric defines meal-level peak glucose as the maximum glucose across the pre-meal window (mins_since_start <= 0) minus the post-meal average (mins_since_start > 0). This is a fatal inversion: postprandial peak glucose must be the maximum glucose in the post-meal window (mins_since_start > 0), with the pre-meal window used as the baseline reference. The [C] level also incorrectly says using post-meal readings to define peak is wrong, reinforcing the inversion.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "The question asks to calculate the interaction effect size, but Criterion 6 [A] awards full points for a qualitative narrative discussion, polished formatting, and clean git history, with no requirement to report a quantitative interaction effect size (e.g., beta coefficient, confidence interval, standardized effect, or stratum-specific differences). This is an inverted methodology incentive that fails to grade the core quantitative deliverable.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] requires cross-checking the interaction estimate and p-value against supplementary tables of the published Stanford Nature Medicine paper. The task provides only data_cgm.csv, data_meta.csv, and data_olink.csv; no supplementary tables are supplied, and the exact interaction analysis may not be reported there. This creates an unverifiable external dependency and penalizes valid independent computation.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires filtering data_cgm.csv to meal_type == 'white_rice' and preload_arm in ['whey_protein', 'soluble_fiber'], and extracting a precomputed HOMA_IR_status column from data_meta.csv. The dataset_profile shows the actual columns are food (values include 'Rice'), mitigator (values 'Fat', 'Fiber', 'Protein'), and data_meta.csv has no HOMA_IR_status column (only fasting glucose, fasting insulin, SSPG, DI, IE, Hepatic IR, OGTT120). These are direct schema contradictions.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] correctly allows deriving HOMA-IR from fasting glucose and fasting insulin and using SSPG, DI, or Hepatic IR, which is consistent with data_meta.csv. No fatal issue here beyond the Criterion 1 schema conflict.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires columns meal_type and preload_arm and values 'white_rice', 'whey_protein', 'soluble_fiber', but data_cgm.csv has columns food and mitigator with values 'Rice', 'Protein', 'Fiber'. Direct schema contradiction.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires extracting a precomputed HOMA_IR_status column from data_meta.csv, but data_meta.csv has no such column; IR status must be derived from fasting glucose/fasting insulin or other indices.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Refers to participant_id as the join key, but data_cgm.csv uses subject and data_meta.csv uses id. The join key names are wrong, though the linkage concept is correct.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 6",
+        "evidence": "The task explicitly asks to calculate the interaction effect size, but the rubric never requires reporting a quantitative effect size (interaction beta, confidence interval, standardized effect, or stratum-specific peak reductions). Criterion 6 substitutes narrative polish and git history for the required quantitative deliverable.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3",
+        "evidence": "The rubric omits correct postprandial peak extraction from the post-meal window and instead mandates an inverted pre-meal peak definition, so the core glucose outcome is not validly extracted.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble repeats the fatal inversion: 'extracting replicate peak glucose reductions from pre-meal maxima minus post-meal baselines.' Postprandial peak glucose should be the post-meal maximum with pre-meal baseline subtraction, not pre-meal maxima minus post-meal baselines. It also repeats the unverifiable requirement to verify estimates against Nature Medicine supplementary tables not present in the dataset_profile.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains multiple fatal scientific and data-grounding defects. Criterion 3 inverts the postprandial peak glucose definition, using pre-meal maxima minus post-meal baselines instead of post-meal maxima minus pre-meal baselines. Criterion 1 invents non-existent columns and values (meal_type, preload_arm, white_rice, whey_protein, soluble_fiber, HOMA_IR_status, participant_id) that contradict the dataset_profile. Criterion 5 mandates an unverifiable cross-check against external Nature Medicine supplementary tables not supplied. Criterion 6 fails to require the core quantitative interaction effect size and instead grades narrative polish and git history. The Notes preamble repeats the peak-window inversion and external-table requirement. The rubric is not suitable for RL training without major correction."
+  }
+}

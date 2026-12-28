@@ -1,0 +1,383 @@
+{
+  "task_id": "da-14-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 3925,
+      "output_tokens": 1968,
+      "total_tokens": 5893
+    },
+    "science": {
+      "input_tokens": 3994,
+      "output_tokens": 933,
+      "total_tokens": 4927
+    },
+    "input_tokens": 7919,
+    "output_tokens": 2901,
+    "total_tokens": 10820
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": true,
+    "score_100": 84.8,
+    "quality_score": 100.0,
+    "science_score": 62.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "1 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Objective and Cohort Definition",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires restating objective, defining complete answer, and checking whether the CSV contains non-critically ill/control records requiring cohort filtering.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cohort filtering and objective statements are visible in trace.md text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires objective + success criteria + cohort verification; [B] states goal but omits success criteria/cohort check; [C] omits or misstates objective.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Cohort verification is a standard, task-grounded step for a proportion question in critically ill patients.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Cohort definition is distinct from data ingestion (Criterion 2) and classification (Criterion 3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit cohort verification in trace.md, not just generic prose; though partly framing, it is grounded in the data file.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for objective/cohort framing is modest relative to 100 total.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Data Ingestion and Integrity Verification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires reproducible loading, dimension confirmation (3,948x69), schema inspection, missingness/duplicate checks, and row counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Code, dimensions, and row counts are all reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires dimensions, schema, missingness, duplicates, and row counts; [B] omits some checks; [C] fails to load.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-integrity checks for a CSV analysis; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Data loading/integrity is distinct from cohort definition and classification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed code and exact reported counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points is appropriate for data ingestion and integrity in a data-analysis task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Immune Dysregulation Subgroup Classification Framework",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Requires defining mutually exclusive/exhaustive subgroups from myeloid/lymphoid scores with justified threshold, directionality, and classification code.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Threshold, directionality, subgroup assignment, and code are all visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies threshold, directionality, sub-threshold handling, code, rationale; [B] leaves directionality/sub-threshold handling ambiguous; [C] overlapping/arbitrary/inverted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows any statistically defensible cutoff (e.g., z>=1.65) and does not mandate a single arbitrary rule.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Classification framework is distinct from quantification (Criterion 4) and sensitivity (Criterion 5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires copy-pasteable classification code and explicit statistical rationale, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 points reflects the centrality of subgroup classification to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Exact Subgroup Quantification and Consistency Checks",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires exact counts and proportions for every subgroup in trace.md and answer.txt, sum-to-100% verification, and largest/smallest identification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Counts, percentages, and sum checks are directly visible in the text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact counts+proportions+sum check+extremes; [B] rounded/missing subgroup/no sum check; [C] missing or inconsistent.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the task question with standard quantitative reporting.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Quantification is distinct from classification framework and sensitivity analysis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed exact counts and proportions consistent with code output; generic prose cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points is appropriate for the core quantitative deliverable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Sensitivity Analysis and Endotype Contextualization",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires either threshold/missingness sensitivity analysis or quantitative cross-tabulation against published endotype annotations with code.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Sensitivity results or cross-tabulations are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative sensitivity or cross-tab with code; [B] qualitative mention only; [C] omitted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses columns present in the dataset (sweeney/davenport/cano endotypes) and standard sensitivity checks; not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Sensitivity/endotype context is distinct from core quantification and interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative check or cross-tabulation with reproducible code, not qualitative mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for an optional robustness/context step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Clinical Interpretation and Methodological Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires interpreting distribution in sepsis immunobiology context, threshold/cohort influence, and explicit limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and limitations are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] biological interpretation + threshold/cohort influence + explicit limitations; [B] brief summary or missing limitations; [C] contradictory/unsupported/omitted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation and limitations for an open-ended analytical question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation/limitations is distinct from quantification and sensitivity.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Pure-prose criterion; governed by process_heavy_balance, and [A] requires grounding in observed distribution and threshold assumptions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation/limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducibility, Traceability, and Literature Grounding",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires complete trace.md with five sections, copy-pasteable code, traceable numbers, answer.txt, and real citations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File contents, sections, code, numbers, and citations are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all five sections+code+traceable numbers+real citations; [B] missing section/incomplete code/vague citations; [C] missing files/fabricated.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and citation expectations; no off-topic external data required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Reproducibility/traceability/citations is distinct from data ingestion and quantification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires traceable numbers to executed code and real identifiable citations; fabricated or copied results fail.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility and grounding is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C2(15)+C3(25)+C4(20)+C5(10)=70 points; pure-prose criteria: C1(10)+C6(10)+C7(10)=30 points. 70>=60 and 30<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (cohort verification, missingness/duplicates, justified threshold, exact counts/proportions, sensitivity/endotype checks, trace.md/answer.txt, interpretation/limitations/citations) and align with Criteria 1-7 without contradiction or unfair override.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the GRPO quality checks: they are checkable from trace.md/answer.txt, have concrete non-overlapping tiers, are fair and task-grounded, distinct, anti-hackable via required code/computed outputs, and proportionately weighted. Process-heavy balance is 70 execution vs 30 prose, and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Cohort definition and verification of critically ill target population",
+        "evidence": "Criterion 1 [A] explicitly requires checking whether subspace_score_table.csv contains non-critically ill/control records and confirming retained accessions belong to the critically ill target population.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Data ingestion, schema inspection, and integrity checks (dimensions, missingness, duplicates)",
+        "evidence": "Criterion 2 [A] requires loading the CSV, confirming 3,948 x 69 dimensions, inspecting schema, and checking missing values and duplicate accessions with row counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Explicit, mutually exclusive and exhaustive subgroup classification rule with justified threshold and directionality",
+        "evidence": "Criterion 3 [A] requires mutually exclusive/exhaustive subgroups from myeloid and lymphoid scores with an explicit statistically defensible threshold, directionality, and handling of sub-threshold scores.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Exact subgroup counts and proportions summing to 100% with largest/smallest identification",
+        "evidence": "Criterion 4 [A] requires exact n and percentages for every subgroup, verification that counts sum to cohort size and proportions to 100%, and identification of largest and smallest subgroups.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Sensitivity analysis or quantitative cross-tabulation against published endotypes",
+        "evidence": "Criterion 5 [A] requires robustness checks across cutoffs/missingness or quantitative cross-tabulation against sweeney/davenport/cano endotypes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Clinical interpretation and explicit methodological limitations",
+        "evidence": "Criterion 6 [A] requires sepsis immunobiology interpretation, threshold/cohort influence discussion, and explicit statement of what cannot be concluded.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace.md and answer.txt with traceable numbers and real citations",
+        "evidence": "Criterion 7 [A] requires /app/trace.md with five sections, /app/answer.txt, traceable numbers/columns, and identifiable peer-reviewed citations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "The rubric mandates an upper-tail z-score cutoff of z >= 1.65 (~95th percentile) for defining immune dysregulation subgroups, but the dataset profile shows the score columns (mod1_score..mod4_score, detrimental_score, protective_score, som_score, inflammopathic_score, adaptive_score, coagulopathic_score) are not stated to be standardized z-scores. Applying a z-score threshold to raw or non-standardized scores is a scale-dependent methodological error; the rubric should require standardization or a data-driven cutoff (e.g., quantile/tertile) rather than assuming z-score units.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "The rubric requires defining 'mutually exclusive and collectively exhaustive' subgroups from myeloid and lymphoid scores, but the dataset profile does not identify which columns are myeloid vs lymphoid scores, and the listed columns include multiple overlapping published endotype scores (sweeney, davenport, cano, yao, wong). The rubric does not specify which score columns define the subgroups, leaving the classification framework underspecified and potentially conflating distinct published endotype systems.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes a reproducible workflow verifying the critically ill cohort, checking missingness/duplicates, classifying into mutually exclusive subgroups with a justified threshold, reporting counts/proportions totaling 100%, and delivering trace.md/answer.txt with interpretation, limitations, and citations. It contains no fatal scientific, mathematical, schema, or direction error and does not contradict Criterion 1..N.",
+      "passed": true
+    },
+    "verdict": "The rubric is largely well-grounded and complete, covering cohort verification, data integrity, explicit subgroup classification, exact quantification, sensitivity/endotype checks, interpretation, and reproducibility. However, Criterion 3 [A] contains a fatal methodological assumption: it mandates an upper-tail z-score cutoff (z >= 1.65) without establishing that the dataset's score columns are standardized z-scores, which is a scale-dependent error that could corrupt classification. A minor issue is the underspecification of which score columns constitute the myeloid/lymphoid axes given the multiple overlapping endotype systems in the dataset."
+  }
+}

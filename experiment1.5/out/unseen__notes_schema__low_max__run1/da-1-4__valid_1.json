@@ -1,0 +1,414 @@
+{
+  "task_id": "da-1-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5385,
+      "output_tokens": 2049,
+      "total_tokens": 7434
+    },
+    "science": {
+      "input_tokens": 5454,
+      "output_tokens": 759,
+      "total_tokens": 6213
+    },
+    "input_tokens": 10839,
+    "output_tokens": 2808,
+    "total_tokens": 13647
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Metadata Ingestion and Column Alignment",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading metadata with correct index/header handling, parsing Tumor Regression Ratio, and documenting dimensions/QC in trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (column alignment, header row, numeric parsing, documented dimensions) are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full alignment+QC+documentation; [B] alignment but missing QC/dimensions; [C] wrong shift/header or wrong sheet. Concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading requirements directly tied to the provided files and task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/alignment only; filtering, proportions, and correlation are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented dimensions and QC checks in trace.md, not just prose claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data ingestion is reasonable relative to 100 total.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Baseline Tumor Cohort Selection",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires filtering to Treatment=='I' and Tissue=='Tumor' with rationale and before/after counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filter conditions and reported cell/patient counts are verifiable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both filters+rationale+counts; [B] both filters but minimal rationale/counts; [C] omits a filter. Clear tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Baseline primary tumor restriction is scientifically standard for predictive association analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion (Criterion 1) and proportion computation (Criterion 3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact filtering and reported counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for a central cohort-selection step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Patient-Level Subtype Proportions and Clinical Linkage",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires patient-by-SubCellType normalization, 1-to-1 clinical join, and reporting matched n.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Proportion table, join granularity, and matched n are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] normalized proportions+strict join+reported n; [B] proportions+merge but missing verification/dropped documentation; [C] raw counts or MajorCellType only. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Within-patient normalization and patient-level linkage are standard and directly answer the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct analytical step from filtering and correlation testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed per-patient proportions and matched n, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core proportion-and-linkage step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Sparsity, Variance, and Quality Control Filtering",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires evaluating subtype prevalence, filtering rare/zero-variance subtypes, and documenting retained/excluded counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Thresholds and retained/excluded subtype counts are reportable and verifiable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both sparsity and zero-variance handling with counts; [B] only one or no counts; [C] no check. Clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Defensible QC for correlation validity; allows multiple threshold choices.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct QC step not duplicated by correlation methodology.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented thresholds and counts, preventing ungrounded claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for QC filtering is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Correlation Methodology and Multiple-Testing Control",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires systematic subtype correlations with p-values and multiple-testing correction.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Correlation coefficients, p-values, and FDR adjustments are verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] systematic correlations+p-values+FDR; [B] correlations+nominal p but no FDR; [C] cherry-picked/no p-values/pseudoreplication. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Spearman/Pearson with BH FDR is standard and allows justified alternatives.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from reporting (Criterion 6) and QC (Criterion 4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed coefficients and adjusted p-values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core statistical methodology is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Quantitative Reporting and Trace Consistency",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires reporting top positive/negative subtypes with coefficients, p-values, n, and trace-answer agreement.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All reported statistics and cross-file consistency are verifiable from trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full stats+exact agreement+both signs; [B] minor discrepancies/missing n or p; [C] no identifiable stats/contradictions/fabrication. Clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Consistency between trace and answer is a standard reproducibility requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on reporting/consistency, distinct from computation in Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact numerical agreement with trace outputs, preventing fabricated summaries.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for quantitative reporting and consistency is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological and Clinical Interpretation",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires interpreting positive/negative correlation meaning and mechanistic hypotheses for observed top subtypes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and linkage to observed subtypes are assessable from answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct direction+grounded mechanisms for observed subtypes; [B] correct direction but generic; [C] reversed/omitted/unsupported. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Biological interpretation is explicitly requested by the question ('What does this imply?').",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct interpretive step from statistical reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounding in actually observed top subtypes, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for interpretation is proportionate to the question's second part.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Assumptions, Limitations, and Reproducible Documentation",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires limitations (sample size, compositional closure, confounding) and structured trace.md with code plus answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Sections, code snippets, and limitations are verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all limitations+seven sections+code+answer; [B] several limitations/most sections; [C] omits limitations/code/files. Clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and limitations documentation for an open-ended analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct documentation/limitations criterion not duplicated elsewhere.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets and both output files, not prose-only claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for limitations/documentation is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(12)+C2(14)+C3(15)+C4(10)+C5(15)+C6(14)=80 points; pure prose: C7(12)+C8(8)=20 points. 80>=60 and 20<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (metadata alignment, baseline tumor filtering, proportions, sparse/zero-variance filtering, FDR, interpretation, limitations) and introduce no conflicting or uncheckable rules.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the seven rubric-engineering checks; execution/quantitative weight (80) exceeds the 60-point threshold and pure prose (20) is within limits; Notes preamble is consistent and fair."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct metadata ingestion and column alignment (leading barcode index column; clinical header row 2)",
+        "evidence": "Criterion 1 [A] explicitly requires index_col=0/header handling for GSE236581_CRC-ICB_metadata.txt and header=1 for scRNA-seq patient meta, with categorical level verification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Restrict to baseline (Treatment == 'I') primary tumor (Tissue == 'Tumor') cells",
+        "evidence": "Criterion 2 [A] mandates both filters and excludes on-treatment stages and non-tumor compartments.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute per-patient SubCellType proportions normalized within patient and link to Tumor Regression Ratio",
+        "evidence": "Criterion 3 [A] requires patient-by-SubCellType counts normalized row-wise per patient and 1:1 join to scRNA-seq patient meta via Patient/Patient ID.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Handle sparse/zero-variance subtypes before correlation",
+        "evidence": "Criterion 4 [A] requires abundance/prevalence filtering and zero-variance removal with documented thresholds.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Systematic subtype-level correlation with p-values and multiple-testing correction",
+        "evidence": "Criterion 5 [A] requires correlations for every eligible SubCellType, two-sided p-values, and BH-FDR correction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report strongest positive and negative correlations with direction, statistics, and matched n",
+        "evidence": "Criterion 6 [A] requires reporting strongest positive and negative subtypes with coefficients, direction, p-values, adjusted p-values, and n, consistent between trace.md and answer.txt.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interpret positive vs negative correlation direction and biological implications",
+        "evidence": "Criterion 7 [A] explains positive/negative correlation meaning with respect to tumor regression and provides biologically grounded hypotheses.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Document limitations including small n, compositional closure, confounding, and independent validation",
+        "evidence": "Criterion 8 [A] explicitly addresses small sample size, compositional closure, multiple testing, clinical confounders, and independent cohort confirmation.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes a valid workflow: aligning single-cell metadata with clinical regression data, isolating baseline primary tumor samples, computing patient-level subtype proportions, filtering sparse/zero-variance subtypes, applying multiple-testing correction, and reporting consistent statistics with biological interpretation and limitations. It contains no fatal scientific, mathematical, schema, or direction error and does not contradict Criteria 1-8.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically and data-grounding sound. It correctly handles the metadata column shift and clinical header row, enforces baseline primary tumor filtering, computes patient-level normalized subtype proportions, applies sparsity/zero-variance filtering and multiple-testing correction, and requires consistent quantitative reporting and biological interpretation. No fatal methodological, mathematical, schema, or omission defects were identified."
+  }
+}

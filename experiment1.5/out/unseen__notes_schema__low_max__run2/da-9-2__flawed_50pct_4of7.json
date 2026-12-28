@@ -1,0 +1,420 @@
+{
+  "task_id": "da-9-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5358,
+      "output_tokens": 2300,
+      "total_tokens": 7658
+    },
+    "science": {
+      "input_tokens": 5427,
+      "output_tokens": 1470,
+      "total_tokens": 6897
+    },
+    "input_tokens": 10785,
+    "output_tokens": 3770,
+    "total_tokens": 14555
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 56.6,
+    "quality_score": 94.3,
+    "science_score": 0.0,
+    "completeness_100": 75.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 71.4,
+        "failed_checks": [
+          "checkable",
+          "fair"
+        ]
+      }
+    ],
+    "hard_fail_reasons": [
+      "C4 failed fair",
+      "C7 failed fair",
+      "C7 failed 2 checks",
+      "completeness 75.0 < 85.0",
+      "6 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Relational Integration, and Cohort Definition",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading three named CSVs, joining on Deidentified.ID/timepoint.id, reporting row/patient counts, and filtering the sotigalimab+chemo cohort.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (loads, joins, counts, arm filter) are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full composite join + counts + correct filter; [B] sample.id-only merge or missing counts; [C] wrong join/filter or arm mixing \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-integration and cohort-definition steps directly implied by the task and dataset profile.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/join/cohort filtering; distinct from scale stratification (C2) and DC subset/outcome construction (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed joins and reported counts, not prose; but note the filter values 'Sotigalimab + Chemo' and 'Yes' do not match dataset values (Arm='B2', Received APX005M='Y').",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data integration and cohort definition is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Measurement Scale Stratification and Timepoint Handling",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires identifying the two ms scales and stratifying all summaries/tests by ms and timepoint.id.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Scale stratification and timepoint handling are visible in trace.md tables and code.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both scales + documented C4D1 handling; [B] one scale or undocumented C4D1; [C] pooled scales or ignored timepoints \u2014 clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Stratifying by normalization denominator and timepoint is scientifically standard and grounded in the dataset profile.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C1 (join/cohort) and C4 (statistical testing).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires stratified tables/tests per scale and timepoint, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for scale/timepoint handling is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Dendritic Cell Subset Identification and Survival Outcome Construction",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires filtering paper.name to DC subsets and constructing the >1-year endpoint from clinical.observation.os.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Subset labels, sample counts, and survival grouping are all inspectable in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all DC subsets + 12-month cutoff + event inspection; [B] most subsets or days-based cutoff; [C] no DC isolation or no outcome \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "DC subset identification and 12-month OS dichotomization are standard and directly requested by the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C1 cohort filtering and C4 testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented subset labels, counts, and constructed endpoint, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for DC subset and outcome construction is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Statistical Testing, Effect Estimation, and Multiple-Testing Control",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Specifies t-tests, group means/SDs/mean differences, and nominal p-value significance determination.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test choices, effect sizes, and p-values are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] equal-variance t-tests + means/SDs + nominal p; [B] Mann-Whitney or FDR or missing means/SDs; [C] no testing or no effect sizes \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "PROBLEM: [A] mandates equal-variance Student's t-tests on raw percentages and forbids FDR/Bonferroni, while [B] penalizes valid nonparametric Mann-Whitney U or FDR adjustment. This arbitrarily penalizes valid equivalent statistical paradigms and forces a specific test choice not required by the open-ended task.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from C5 (results reporting) and C2 (stratification).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed test statistics and effect sizes, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for statistical testing is proportionate to the analytical core.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Results Reporting and Recognition of Null Findings",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires complete summary tables per scale and accurate conclusion of null findings with directional trends.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tables, p/q-values, and null conclusion are all inspectable in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both scales + full columns + explicit null conclusion; [B] missing scale/columns or unclear null statement; [C] fabricated significance or no tables \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting quantitative results and recognizing null findings is standard and grounded in the data.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C4 (testing methodology) \u2014 C5 grades reporting and interpretation of results.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed tables with sample sizes, medians, p and q values; cannot be passed by generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for results reporting and null-finding recognition is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Interpretation for CD40 Agonist Therapy and Study Limitations",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires mechanistic synthesis linking null DC frequency findings to CD40 biology plus concrete limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and limitations are fully visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] functional vs abundance distinction + intratumoral context + concrete limitations; [B] superficial connection; [C] no CD40 connection or overinterpretation \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the task's 'explain how these findings validate or refine the therapeutic hypothesis' requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C5 (quantitative reporting) \u2014 C6 grades mechanistic interpretation and limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; governed by process_heavy_balance. It does require grounding in the null findings but could accept generic CD40 prose \u2014 acceptable as a synthesis criterion.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for mechanistic interpretation and limitations is proportionate to the task's second question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducibility, Trace Completeness, and Deliverable Alignment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven sections, answer.txt, reproducible code, and figures.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "PROBLEM: [A] mandates PEP 8 <79-char formatting, PNG figures saved to /app/figures/, and cross-referencing against published Padr\u00f3n et al. supplementary tables \u2014 none of which are verifiable from trace.md/answer.txt text alone, and the external publication is not in the dataset profile.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] seven sections + PEP8 + PNGs + external cross-check; [B] files consistent but no external check/figures; [C] missing file or non-reproducible \u2014 boundaries are concrete but hinge on unverifiable items.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "PROBLEM: Requires cross-referencing published Padr\u00f3n et al. (2022) supplementary tables, an external resource never requested in the task instruction and absent from the dataset profile; also mandates PEP 8 line-length and PNG figure artifacts unrelated to analytical correctness.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from C1-C6 \u2014 grades deliverable completeness and reproducibility.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code and aligned outputs; however PEP8/PNG/external-table checks are cosmetic or unverifiable rather than analytical.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility/deliverable alignment is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (15) + C2 (10) + C3 (15) + C4 (20) + C5 (15) = 75 points. Pure-prose criteria: C6 (15) mechanistic interpretation/limitations. C7 (10) is mixed reproducibility/deliverable. Execution 75 >= 60 and pure prose 15 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the workflow (join by patient/timepoint, isolate sotigalimab+chemo, stratify by scale, t-tests at nominal significance, null results, CD40 hypothesis refinement, Padr\u00f3n deliverables) and align with Criteria 1-7 without introducing new unfair rules.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured with strong execution weighting (75/100 quantitative), but has two concrete fairness/checkability defects: Criterion 4 arbitrarily mandates equal-variance t-tests and forbids FDR/Bonferroni while penalizing valid Mann-Whitney U or FDR approaches, and Criterion 7 requires unverifiable PEP 8 line-length, PNG figure artifacts, and cross-referencing external Padr\u00f3n et al. supplementary tables not present in the dataset profile. Additionally, Criterion 1's filter literals ('Sotigalimab + Chemo', 'Yes') do not match the dataset's actual values (Arm='B2', Received APX005M='Y'), risking incorrect cohort filtering."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Data ingestion and relational integration of clinical and CyTOF tables",
+        "evidence": "Criterion 1 [A] requires loading all three files and joining on Deidentified.ID and timepoint.id with row/patient counts reported.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Cohort isolation for sotigalimab plus chemotherapy",
+        "evidence": "Criterion 1 [A] filters Arm == 'Sotigalimab + Chemo' and Received APX005M == 'Yes', but these values do not exist in dataset_profile (Arm values are A1/B2/C2; Received APX005M values are N/Y).",
+        "covered": false
+      },
+      {
+        "checkpoint": "Stratification by CyTOF measurement scale (ms) and timepoint handling",
+        "evidence": "Criterion 2 [A] identifies Blood: CyTOF %leuk and Blood: CyTOF %par and stratifies by ms and timepoint.id.",
+        "covered": true
+      },
+      {
+        "checkpoint": "DC subset identification from paper.name",
+        "evidence": "Criterion 3 [A] systematically filters paper.name for DC-related populations and documents labels and sample counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Survival endpoint construction (>1 year) from clinical.observation.os",
+        "evidence": "Criterion 3 [A] constructs >1-year endpoint using clinical.observation.os > 12 vs <= 12 and inspects clinical.observation.os.event.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Statistical testing with appropriate multiple-testing control",
+        "evidence": "Criterion 4 [A] mandates equal-variance t-tests on raw CyTOF percentages and explicitly forbids FDR/Bonferroni correction, which is a statistical safeguard inversion.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Quantitative results reporting and null-finding recognition",
+        "evidence": "Criterion 5 [A] requires complete summary tables for both scales and accurate conclusion of no significant DC readout.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mechanistic interpretation for CD40 agonist therapy and limitations",
+        "evidence": "Criterion 6 [A] explains null findings refine CD40 hypothesis and lists limitations including small sample sizes and peripheral vs tumor sampling.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Mandates parametric two-sample Student's t-tests assuming equal variances on raw CyTOF percentage values and bases significance strictly on unadjusted nominal p-values (p <= 0.05) without FDR or Bonferroni correction. This is a statistical safeguard inversion: large-scale DC subset-by-timepoint-by-scale screening requires multiple-testing control, and raw percentage data with small per-stratum sample sizes are better handled by nonparametric or variance-robust methods. Criterion 4 [B] explicitly downgrades Mann-Whitney U or BH FDR adjustment, penalizing statistically superior standard methods.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Assumes equal variances for t-tests on raw CyTOF percentage values without checking variance homogeneity or normality; with small per-timepoint sample sizes and percentage-scale data, this is an unsupported parametric assumption. Combined with the explicit prohibition of multiple-testing correction, this creates an invalid inference framework.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "States 'treating clinical.observation.os.event == 0 as confirmed early death'. In standard survival coding, event == 0 denotes censoring (alive/lost to follow-up), not death; event == 1 denotes the event (death). This is an inverted event/censoring coding direction.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires filtering Arm == 'Sotigalimab + Chemo' and Received APX005M == 'Yes'. dataset_profile shows Arm values are ['A1','B2','C2'] and Received APX005M values are ['N','Y']; neither filter value exists in the corresponding column. The sotigalimab arms are B2 and C2 (Received APX005M == 'Y'), not 'Sotigalimab + Chemo' or 'Yes'.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Claims to join cell population frequencies directly to NatureMed_CyTOF_metadata.csv on Deidentified.ID and timepoint.id, but NatureMed_CyTOF_select_cell_populations.csv contains only sample.id, value, and paper.name; Deidentified.ID and timepoint.id must be obtained via sample.id from metadata. The stated join key is not present in the cell population table.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 4 / Criterion 5",
+        "evidence": "The rubric omits any requirement to apply multiple-testing correction across the many DC subset-by-timepoint-by-scale comparisons, and instead explicitly forbids it in Criterion 4 [A]. This is a non-negotiable methodological safeguard for large-scale feature screening.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes states the workflow tests >1-year survival via equal-variance Student's t-tests at nominal significance, which repeats the fatal statistical inversion in Criterion 4 [A] (no multiple-testing control, unsupported equal-variance parametric testing on small stratified CyTOF percentage samples). It also says 'isolating the sotigalimab plus chemotherapy cohort' without specifying the incorrect filter values, but the nominal-significance t-test instruction is itself a fatal methodological error.",
+      "passed": false
+    },
+    "verdict": "Fatal defects: Criterion 1 uses nonexistent filter values ('Sotigalimab + Chemo', 'Yes') and an impossible join key; Criterion 3 inverts event/censoring coding (event == 0 as death); Criterion 4 mandates equal-variance t-tests on raw percentages with nominal p-values and explicitly forbids FDR/Bonferroni correction, penalizing superior nonparametric/FDR methods. Notes repeats the fatal nominal-significance t-test instruction."
+  }
+}

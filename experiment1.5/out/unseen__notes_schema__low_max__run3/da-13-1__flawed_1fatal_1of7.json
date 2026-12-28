@@ -1,0 +1,390 @@
+{
+  "task_id": "da-13-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5456,
+      "output_tokens": 1904,
+      "total_tokens": 7360
+    },
+    "science": {
+      "input_tokens": 5525,
+      "output_tokens": 1278,
+      "total_tokens": 6803
+    },
+    "input_tokens": 10981,
+    "output_tokens": 3182,
+    "total_tokens": 14163
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 60.0,
+    "quality_score": 100.0,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "2 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Alignment, and Cohort Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading/merging NPX and SDRF, filtering SampleType=='SAMPLE', isolating four GAHT groups, documenting counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps and counts are observable in trace.md/answer.txt outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact merge/filter/counts; [B] minor omissions; [C] fails merge or mixes controls\u2014clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-wrangling steps directly required by the task's two files and phenotype groups.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/filtering only; QC and pairing are in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented exact row/sample counts and correct group isolation, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data prep is proportionate to task centrality.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Olink Quality Control, Assay Handling, and Longitudinal Pairing",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires inspecting SampleQC/AssayQC/LOD/MissingFreq, handling duplicate OlinkIDs, and constructing participant-level pairing.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "QC policies, counts, and pairing construction are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] systematic QC+pairing; [B] omits one dimension; [C] ignores QC or zero-imputes\u2014observable tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard Olink proteomics QC and repeated-measures pairing appropriate to the dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1's ingestion/filtering; focuses on QC and pairing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete QC decisions and pairing evidence, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches importance of QC and longitudinal design.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Within-Regimen 6-Month vs. Baseline Differential Expression",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Specifies log2(NPX+1) transform, separate paired tests per regimen, nominal p<0.05, directional counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Transformation, test choice, and protein counts/directions are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] transform+paired tests+nominal counts; [B] omits breakdown or applies correction; [C] untransformed/reversed/no separate tests.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Paired within-regimen testing is standard; however mandating no multiple-testing correction is a debatable methodological choice, though it is a concrete, defensible exploratory choice rather than off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers within-regimen DE; between-regimen comparison is Criterion 4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed protein counts and directional breakdown from executed tests.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for core differential expression analysis is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Formal Between-Regimen Comparison (CPA vs. SPIRO)",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires formal interaction or delta-NPX test with correction plus concordance analysis.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interaction/delta test results and concordance metrics are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] formal test+correction+concordance; [B] list comparison only; [C] no comparison or cross-sectional only.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Formal interaction or delta-NPX comparison is a standard, valid approach to the second research question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3's within-regimen tests; addresses the CPA-vs-SPIRO question.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed formal statistical test and quantitative concordance, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points matches the centrality of the regimen-difference question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Reporting of Top Altered Proteins and Effect Sizes",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires structured tables naming proteins with delta NPX, raw and adjusted p-values, consistent across outputs.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tables and numeric values are directly checkable in trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full stats tables; [B] omits some details or minor discrepancies; [C] vague or contradictory numbers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting top proteins with effect sizes and p-values is standard for this question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on reporting/consistency of quantitative results, distinct from analysis criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific named proteins with computed statistics, not generic statements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for quantitative reporting is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Mechanistic Contextualization",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires synthesizing alterations into pathways and linking shared/divergent patterns to CPA vs SPIRO pharmacology.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation text is present in answer.txt/trace.md and can be assessed against reported results.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] pathway synthesis+pharmacology link; [B] limited context; [C] omitted or contradictory/fabricated.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Biological interpretation is a natural part of answering the research question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from quantitative reporting; focuses on mechanistic synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Grounded in observed results; [C] penalizes fabricated/external claims, though [A] could accept plausible prose\u2014still tied to reported proteins.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation is reasonable relative to analytical criteria.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducibility, Trace Structure, Assumptions, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven sections, answer.txt, reproducible code, intermediate counts, and limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File existence, sections, code snippets, and counts are checkable in the text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all sections+code+counts+limitations; [B] missing sections/gaps; [C] missing files or code.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reproducible trace and limitations are standard deliverables for this task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers trace structure/reproducibility/limitations, distinct from analysis criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets and intermediate counts, not just prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility and limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(15)+C2(15)+C3(20)+C4(20)+C5(10)=80 points; pure-prose criteria: C6(10)+C7(10)=20 points. 80>=60 and 20<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize merge, cohort isolation, QC, log2(NPX+1), paired tests, FDR regimen comparisons, and trace/answer deliverables, matching Criteria 1-7 without contradiction.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering checks: they are checkable, distinct, fair, non-duplicative, anti-hackable, and proportionally weighted. Execution/quantitative points (80) dominate pure prose (20), and the Notes preamble is consistent with the criteria."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Merge NPX table with SDRF metadata on SampleID/source name and restrict to biological samples (SampleType == 'SAMPLE')",
+        "evidence": "Criterion 1 [A] explicitly requires merging on SampleID and source name and restricting to SampleType == 'SAMPLE', excluding technical controls.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Isolate the four GAHT groups (CPA baseline/6 months, SPIRO baseline/6 months) using phenotype metadata rather than Group_Name1, excluding pregnancy and non-GAHT controls",
+        "evidence": "Criterion 1 [A] specifies using characteristics[phenotype] or factor value[phenotype] to isolate the four GAHT groups and exclude pregnancy and control arms.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply Olink QC (SampleQC, AssayQC, LOD, MissingFreq) and establish participant-level baseline-to-6-month pairing",
+        "evidence": "Criterion 2 [A] requires inspecting SampleQC, AssayQC, LOD, MissingFreq, avoiding biased zero-imputation, and constructing participant-level longitudinal pairing.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Run within-regimen paired differential testing for CPA and SPIRO separately and report significant proteins with directional breakdown",
+        "evidence": "Criterion 3 [A] requires separate paired tests for CPA and SPIRO and reporting exact counts and up/down breakdown.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Formally test whether 6-month changes differ between CPA and SPIRO (interaction or delta NPX comparison) with multiple testing correction",
+        "evidence": "Criterion 4 [A] requires a formal regimen-by-timepoint interaction or delta NPX two-sample test with multiple testing correction, plus concordance analysis.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report top altered proteins with effect sizes and p-values/FDR consistently across trace.md and answer.txt",
+        "evidence": "Criterion 5 [A] requires structured summary tables naming proteins with delta NPX, raw p-values, and FDR, with numerical consistency across outputs.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide biological interpretation of shared vs regimen-specific changes and produce reproducible trace.md and answer.txt with limitations",
+        "evidence": "Criteria 6 and 7 cover mechanistic interpretation and required trace.md/answer.txt deliverables with assumptions and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates applying a log2(NPX + 1) transformation to raw NPX values prior to statistical testing. However, NPX is already a log2-scale normalized protein expression value (as stated in the task instruction: 'NPX (Normalized Protein eXpression, log2 scale)'). Applying log2(NPX + 1) to an already log2-transformed quantity is a double-log transformation that distorts the scale and is statistically inappropriate; standard Olink analysis uses NPX directly (or linearized 2^NPX if a linear scale is needed). Criterion 3 [C] further penalizes testing untransformed NPX directly, inverting the correct methodology.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] explicitly mandates using an unadjusted nominal threshold (p < 0.05) without Benjamini-Hochberg or Bonferroni correction 'so as to preserve discovery power', and Criterion 3 [B] penalizes applying multiple testing correction. Across a high-throughput Olink Explore HT panel (thousands of proteins), omitting multiple-testing correction is a core statistical fallacy that inflates false discoveries; the rubric actively incentivizes an invalid inference and downgrades the statistically standard FDR-controlled approach.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] states that Group_Name1 'lacks CPA labels'. The dataset_profile shows Group_Name1 categorical values include 'spironolactone_0m' and 'spironolactone_6m' (plus CONTROL, NA, NEGATIVE_CONTROL, PLATE_CONTROL), which indeed lacks CPA labels; this is consistent with the profile. No conflict.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow 'applies log2(NPX+1) transformation before separate paired tests at nominal significance alongside FDR-corrected regimen comparisons.' This repeats the fatal double-log transformation error and the nominal-significance-without-correction error from Criterion 3 [A], contradicting the fact that NPX is already on a log2 scale and that high-throughput proteomics requires multiple-testing control.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains two fatal scientific/mathematical errors in Criterion 3 [A] (and echoed in the Notes preamble): (1) it mandates a log2(NPX + 1) transformation even though NPX is already on a log2 scale, producing an invalid double-log transformation and penalizing the correct use of NPX directly; and (2) it mandates unadjusted nominal p < 0.05 testing without multiple-testing correction across a high-throughput Olink panel, actively penalizing FDR/Bonferroni correction. These inverted methodological incentives would corrupt RL training. Data grounding and completeness are otherwise sound."
+  }
+}

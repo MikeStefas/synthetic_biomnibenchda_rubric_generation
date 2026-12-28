@@ -1,0 +1,403 @@
+{
+  "task_id": "da-9-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5366,
+      "output_tokens": 2270,
+      "total_tokens": 7636
+    },
+    "science": {
+      "input_tokens": 5435,
+      "output_tokens": 1511,
+      "total_tokens": 6946
+    },
+    "input_tokens": 10801,
+    "output_tokens": 3781,
+    "total_tokens": 14582
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": true,
+    "score_100": 58.7,
+    "quality_score": 97.9,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "C5 failed fair",
+      "3 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Relational Integration, and Cohort Definition",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading three named CSVs, joining on sample.id/Deidentified.ID, isolating Arm B2, and documenting Phase/APX005M/Efficacy subgroup handling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (row counts, merge keys, Arm B2 filter, subgroup documentation) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full merge+counts+subgroup documentation; [B] merge+Arm B2 but missing counts or subgroup docs; [C] wrong keys or arm contamination \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-integration and cohort-definition steps directly required by the task's Arm B2 sotigalimab question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/merge/cohort isolation; Criterion 2 covers ms pooling and timepoints, Criterion 3 covers DC filtering and survival endpoint.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported row/patient counts at each step and explicit subgroup handling, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data integration and cohort definition is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Measurement Scale Stratification and Timepoint Handling",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires pooling or averaging %leuk and %par scales and documenting C4D1 handling across C1D1/C1D15/C2D1.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pooling decision and timepoint documentation are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] pools scales and documents C4D1; [B] keeps scales separate or leaves C4D1 undocumented; [C] ignores timepoints or drops a scale unjustified.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Handling two CyTOF measurement scales and multiple timepoints is a legitimate, standard analytical choice for this dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (ingestion/cohort) and Criterion 3 (DC subset/survival construction).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires an explicit pooling/averaging decision and documented timepoint handling, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for scale/timepoint handling is modest and proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Dendritic Cell Subset Identification and Survival Outcome Construction",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires filtering paper.name to DC subsets, constructing >365-day endpoint from os, checking os.event censoring, and verifying group sizes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Subset labels, sample counts, survival grouping, and censoring checks are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all DC subsets + censoring check + group-size check; [B] misses a subset or censoring/group-size check; [C] fails DC isolation or survival construction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "DC subset identification and >1-year survival construction are directly mandated by the task question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers DC filtering and outcome construction; Criterion 4 covers statistical testing, Criterion 5 covers results tables.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented subset labels, sample counts per timepoint, and censoring verification grounded in the data.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for DC subset identification and survival endpoint construction is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Statistical Testing, Effect Estimation, and Multiple-Testing Control",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires nonparametric two-group tests, effect size/direction, nominal p-values, and BH FDR correction across DC hypotheses.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test choices, effect sizes, p-values, and q-values are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] tests + effect size + FDR; [B] tests but missing effect size or FDR or incomplete reporting; [C] inappropriate framework or no testing.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mann-Whitney/Wilcoxon with FDR is standard for small-sample skewed CyTOF frequencies; Cox/log-rank offered as optional sensitivity.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical methodology distinct from Criterion 3 (outcome construction) and Criterion 5 (results tables/significance recognition).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed test statistics, effect sizes, and adjusted q-values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core statistical analysis is the largest weight and appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Results Reporting and Recognition of Null Findings",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires complete summary tables (population, timepoint, n, medians, effect size, p, q) and identification of significant DC biomarkers.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tables with medians, p-values, q-values, and significance calls are directly inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] complete tables + >=2 significant DC biomarkers (p<=0.05, q<=0.10); [B] tables but only borderline/null; [C] omits tables or fails to evaluate DC populations.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting quantitative tables and interpreting significance is standard; however [A] hard-codes a specific expected finding (CD141+ and conventional DCs significant at p<=0.05, q<=0.10) that may not hold in the actual data, creating a potential fairness tension with Criterion 6's null-finding framing.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers results tables and significance recognition; Criterion 4 covers test methodology, Criterion 6 covers mechanistic interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed medians, p-values, and q-values in tables; cannot be passed by prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for quantitative results reporting is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic Interpretation for CD40 Agonist Therapy and Study Limitations",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires explaining how null DC frequency findings refine the CD40 licensing hypothesis and articulating concrete limitations (power, blood vs tumor, dichotomization, missing functional/Olink readouts).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Mechanistic argument and limitations are fully visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] functional-vs-abundance distinction + concrete limitations; [B] superficial connection or missing depth; [C] no CD40 connection or overinterpretation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Interpreting findings in the context of CD40 agonist biology and stating limitations is explicitly requested by the task question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 5 (quantitative tables) and Criterion 7 (reproducibility/deliverables).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; grounded in computed results per process_heavy_balance governance, though generic prose could partially satisfy [A] without computed grounding.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for mechanistic interpretation and limitations is proportionate to the task's explicit second question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducibility, Trace Completeness, and Deliverable Alignment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires both /app/trace.md with seven named sections and /app/answer.txt with reproducible code, filtering counts, and consistent conclusions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File existence, section presence, code snippets, and cross-file consistency are inspectable in the text deliverables.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files + all seven sections + code + counts; [B] both files but missing sections/counts/sparse code; [C] missing file or contradictory or external lookup.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deliverable and reproducibility requirements are standard and consistent with the task's analytical nature.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers deliverable structure and reproducibility; distinct from analytical criteria 1-6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets, stepwise counts, and cross-file consistency, preventing prose-only credit.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility and deliverable alignment is modest and appropriate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (15) + C2 (10) + C3 (15) + C4 (20) + C5 (15) + C7 (10) = 85 points; pure-prose synthesis: C6 (15) = 15 points. 85 >= 60 and 15 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the Arm B2 workflow, scale pooling, nonparametric tests with FDR, and mechanistic/limitations reporting, matching Criteria 1-7 without contradiction or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-engineered with strong execution weighting (85/100) and checkable, distinct criteria. One fairness concern: Criterion 5 [A] hard-codes a specific expected finding (CD141+ and conventional DCs significant at p<=0.05, q<=0.10) that may conflict with the actual data and with Criterion 6's null-finding framing, risking penalizing honest null results. All other checks pass."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct three-table relational integration and Arm B2 cohort isolation",
+        "evidence": "Criterion 1 [A] requires loading all three files, joining on sample.id and Deidentified.ID, and isolating Arm B2 while documenting Phase, Received APX005M, and Efficacy Population Flag handling.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Baseline and early on-treatment timepoint handling with measurement-scale documentation",
+        "evidence": "Criterion 2 [A] requires pooling or averaging Blood: CyTOF %leuk and %par across C1D1 and early on-treatment timepoints and documenting C4D1 handling.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Dendritic cell subset extraction from paper.name",
+        "evidence": "Criterion 3 [A] requires systematic filtering of paper.name to capture conventional DC, CD1C+ CD141+ DC, cross-presenting DC, and CD40+ pDC subsets with exact labels and sample counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": ">1-year survival endpoint construction with censoring verification",
+        "evidence": "Criterion 3 [A] requires constructing the >365-day endpoint from clinical.observation.os and inspecting clinical.observation.os.event for censoring before 1 year.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Appropriate nonparametric testing, effect estimation, and multiple-testing correction",
+        "evidence": "Criterion 4 [A] requires two-sided Mann-Whitney/Wilcoxon tests, medians and effect sizes, nominal p-values, and Benjamini-Hochberg FDR correction across DC hypotheses.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantitative results tables and recognition of null findings",
+        "evidence": "Criterion 5 [A] requires complete summary tables with sample sizes, medians, effect sizes, p-values, and q-values, and Criterion 6 [A] requires interpreting the absence of significant peripheral DC frequency associations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "CD40 agonist mechanistic interpretation and study limitations",
+        "evidence": "Criterion 6 [A] requires explaining how null peripheral DC abundance findings refine the CD40 licensing/cross-presentation hypothesis and articulating sample-size, tissue-sampling, dichotomization, and functional-readout limitations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace and answer deliverables",
+        "evidence": "Criterion 7 [A] requires /app/trace.md with all seven sections and /app/answer.txt with reproducible code, filtering counts, and consistent conclusions.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] mandates that the analysis identify at least two statistically significant DC biomarkers (CD141+ cross-presenting DCs and conventional DCs) with nominal p <= 0.05 and FDR q <= 0.10 and positive enrichment in >1-year survivors. This directly contradicts Criterion 6 [A], which requires explaining the absence of statistically significant peripheral DC frequency associations, and it pre-commits a specific positive result rather than allowing the data-driven null finding. The rubric is internally inconsistent and creates an inverted incentive to report significance where the expected analysis may find none.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] instructs pooling Blood: CyTOF %leuk and Blood: CyTOF %par rows into a single dataset per DC subset or averaging the two percentage readouts per patient-timepoint. These are distinct mass-spectrometry measurement scales (%leuk vs %par) with different denominators and cannot be treated as interchangeable replicate measurements; pooling or averaging them without scale adjustment can distort DC frequency estimates and inflate effective sample size. The rubric should require separate analysis or explicit scale harmonization rather than unconditional pooling.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] states that Arm B2 is the sotigalimab plus chemotherapy cohort and requires documenting Phase, Received APX005M, and Efficacy Population Flag handling. The dataset profile shows Arm B2 includes both PHASE II B2 and B2: GEM/NP/APX005M 0.3 MG/KG records, with Received APX005M values Y and N within B2. The rubric does not specify whether the primary cohort should be restricted to Received APX005M == Y or include all Arm B2 patients, leaving a potentially material cohort-definition ambiguity. However, because the task instruction defines the cohort by treatment arm and the profile shows B2 is predominantly APX005M-treated, this is a minor documentation issue rather than a direct contradiction.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "The task asks for DC-related readouts measured at baseline or early on treatment associated with survival benefit (>1 year). Criterion 3 [A] requires inspecting clinical.observation.os.event for censoring but does not explicitly require excluding or handling patients censored before 1 year in the binary >1-year endpoint. This is a critical survival-analysis safeguard because patients censored before 365 days cannot be classified as <=1-year survivors without bias.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes the expected workflow: integrating clinical, CyTOF metadata, and cell population tables for Arm B2, pooling measurement scales across baseline and early timepoints, evaluating DC subsets against >1-year survival with nonparametric tests, effect sizes, and FDR correction, and reporting quantitative tables with CD40 mechanistic interpretation and limitations. It contains no active fatal scientific, mathematical, schema, or direction error and does not contradict Criterion 1..N, though it inherits the same pooling language as Criterion 2.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is largely complete and well grounded in the dataset schema, but it contains two fatal scientific issues: Criterion 5 [A] mandates a specific positive biomarker result that directly contradicts Criterion 6 [A]'s null-finding interpretation, and Criterion 2 [A] unconditionally pools or averages two distinct CyTOF measurement scales (%leuk and %par) with different denominators. It also omits explicit handling of patients censored before 1 year in the binary survival endpoint. These issues would corrupt RL training by incentivizing fabricated significance and statistically invalid scale pooling."
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "task_id": "da-14-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4830,
+      "output_tokens": 2025,
+      "total_tokens": 6855
+    },
+    "science": {
+      "input_tokens": 4899,
+      "output_tokens": 1126,
+      "total_tokens": 6025
+    },
+    "input_tokens": 9729,
+    "output_tokens": 3151,
+    "total_tokens": 12880
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 60.0,
+    "quality_score": 100.0,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "2 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Ingestion, Feature Selection, and Quality Verification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading the 3,948x69 table, verifying dimensions/types/accession uniqueness, selecting numeric signature scores, and documenting missingness and prob-column handling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (dimensions, column lists, missingness counts, prob-column justification) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full verification and documentation; [B] mostly appropriate selection with minor documentation gaps; [C] fails to load or mixes non-numeric/covariate columns.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion and QC steps directly required by the task's provided CSV.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/feature selection/QC; distinct from correlation computation (C2) and clustering (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete counts, column lists, and missingness audits in trace output, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data loading and feature selection is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Pairwise Correlation Computation and Distributional Justification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires computing the full symmetric pairwise correlation matrix with justified metric, missing-data strategy, and reported coefficients.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Correlation matrix, symmetry/diagonal checks, and reported coefficients are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] justified metric plus symmetry/missingness verification and reported coefficients; [B] correlations without justification or fragmentary reporting; [C] inappropriate measure or no correlations.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Spearman/Pearson correlation is standard for score-correlation clustering; allows Pearson with rank check.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C1 ingestion and C3 clustering; focuses on correlation computation itself.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed correlation coefficients and matrix verification, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches the centrality of the correlation matrix to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Clustering Methodology and Distance Formulation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires agglomerative hierarchical clustering with d=1+r dissimilarity, documented linkage, symmetric reordering, and a cluster-cut rule.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Linkage choice, distance transformation, reordering, and cut criterion are all reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies d=1+r, linkage, symmetric reordering, and cut rule; [B] uses d=1+r but omits linkage/cut details; [C] omits clustering or uses unshifted/1-r matrix.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Hierarchical clustering on correlation distance is a standard, valid method for the open-ended question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on clustering algorithm/distance; C4 handles cluster membership and characterization.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed clustering with specified distance and linkage, verifiable in trace output.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core clustering methodology is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cluster Identification and Quantitative Characterization",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires enumerating every cluster with complete membership lists plus within/between-cluster correlation summaries and negative-pair contrasts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cluster memberships and quantitative correlation summaries are directly observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] complete memberships plus quantitative within/between summaries; [B] primary clusters but missing quantitative summaries or unassigned signatures; [C] incoherent or fabricated groupings.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cluster reporting grounded in computed correlations; biological groupings are data-supported.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C3 (method) and C6 (biological synthesis); C4 covers membership and quantitative characterization.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific signature names, membership lists, and computed correlation summaries, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central deliverable (which signatures cluster together) is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Robustness Checks and Sensitivity Analysis",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires at least one quantitative sensitivity check (Spearman vs Pearson, alternative linkage/distance, cluster metrics, or prob-column inclusion) with reported comparisons.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Sensitivity comparisons and stability interpretation are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative comparison and stability interpretation; [B] cursory mention without metrics; [C] no robustness checks.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Sensitivity analysis is a standard, reasonable expectation for clustering robustness.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C2/C3/C4; specifically evaluates stability under alternative choices.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete quantitative comparisons, not mere mention of robustness.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for a secondary robustness check is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Domain Synthesis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires biologically coherent synthesis of cross-framework co-clustering, distinguishing positive redundancy from negative opposition with scientific restraint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and restraint statements are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] coherent pathway-level synthesis with redundancy/opposition distinction and restraint; [B] superficial or blurred interpretation; [C] incoherent or unsupported causal claims.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Domain synthesis is directly relevant to interpreting which signatures cluster together.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C4 quantitative characterization; C6 covers biological meaning.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Grounded in computed clusters; however, generic prose could partially satisfy [B], but [A] requires synthesis tied to the specific co-clustering results.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for biological synthesis is proportionate to the question's interpretive component.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Reporting, Assumptions, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires both trace.md with seven named sections and code/counts plus answer.txt, with documented decisions and substantive limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, section headers, code snippets, counts, and limitation statements are observable in the text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files, all seven sections, code/counts, substantive limitations; [B] both files but missing sections or generic limitations; [C] missing files or contradictory findings.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting deliverables and limitations are standard and consistent with the task's trace/answer convention.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers reporting structure and limitations; distinct from analytical criteria C1-C6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete code snippets, intermediate counts, and specific limitations rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reporting and limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (15) + C2 (15) + C3 (15) + C4 (20) + C5 (10) = 75 points. Pure-prose criteria: C6 (15) + C7 (10) = 25 points. Execution points (75) >= 60 and prose points (25) <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (load CSV, verify quality, correlation matrix, d=1+r hierarchical clustering, cluster memberships, sensitivity, biology, limitations in trace.md/answer.txt) and align with Criteria 1-7 without contradiction or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering checks: each grades a substantive, checkable analytical step with concrete non-overlapping tiers, is fair and unique, resists prose-only hacking, and carries proportionate weight. Execution/quantitative points total 75 vs 25 pure-prose, satisfying process_heavy_balance. The Notes preamble is consistent with the criteria and introduces no unfair or uncheckable rules."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load and verify subspace_score_table.csv (3,948 rows x 69 cols), confirm unique accession, and select numeric endotyping signature score columns across frameworks while excluding identifiers, categorical endotypes, and clinical covariates",
+        "evidence": "Criterion 1 [A] explicitly requires loading the table, verifying dimensions/types, confirming accession uniqueness, and distinguishing numeric signature scores from identifiers, categorical labels, and covariates.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute a complete symmetric pairwise correlation matrix across selected signature scores with a justified correlation metric and documented missing-data handling",
+        "evidence": "Criterion 2 [A] requires a complete symmetric pairwise correlation matrix using Spearman (or Pearson with rank check), explicit missing-data strategy, symmetry/unit-diagonal verification, and reported coefficients.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply hierarchical clustering to the correlation matrix using a non-negative dissimilarity transformation and document linkage and cluster-cut criteria",
+        "evidence": "Criterion 3 [A] requires agglomerative hierarchical clustering with d = 1 + r, documented linkage, symmetric reordering, and a reproducible cluster-definition criterion.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Enumerate complete cluster memberships and quantitatively characterize clusters with within-/between-cluster correlations and anti-correlated pairs",
+        "evidence": "Criterion 4 [A] requires complete membership lists, within-/between-cluster correlation summaries, and prominent negative/anti-correlated pairs.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interpret clusters biologically across frameworks, distinguishing positive redundancy from negative opposition and avoiding causal/prognostic overclaims",
+        "evidence": "Criterion 6 [A] requires biologically coherent cross-framework synthesis, distinction of positive redundancy from negative opposition, and restraint from causal/prognostic claims.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform robustness/sensitivity checks on correlation metric, linkage/distance, or inclusion of probability columns",
+        "evidence": "Criterion 5 [A] requires at least one targeted quantitative sensitivity check with concrete comparisons and interpretation of stability.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver /app/trace.md with all seven required sections and /app/answer.txt with a consistent direct answer, documenting assumptions and limitations",
+        "evidence": "Criterion 7 [A] requires both files, all seven trace sections, executable code snippets, intermediate counts, and substantive limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]/[C]",
+        "evidence": "The rubric mandates d = 1 + r as the dissimilarity transformation and explicitly treats d = 1 - r as invalid in [C]. For a correlation matrix, the standard dissimilarity is d = 1 - r (or 1 - |r|), which maps r = 1 to 0 and r = -1 to 2. The proposed d = 1 + r maps r = 1 to 2 and r = -1 to 0, so it is an anti-similarity: perfectly positively correlated signatures receive maximum distance and perfectly negatively correlated signatures receive zero distance. This inverts the clustering objective and would group biologically opposing signatures together while separating redundant ones. The rubric's stated rationale that d = 1 + r is needed to keep distances non-negative is mathematically false because 1 - r is already non-negative on [-1, 1].",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "The rubric requires symmetric row-and-column reordering when organizing the correlation matrix, but does not require that the clustering be applied to the correlation-derived dissimilarity matrix in a way that preserves the intended similarity structure. Combined with the inverted d = 1 + r transformation, the prescribed workflow would produce clusters that contradict the computed correlation matrix, directly undermining Criterion 4's requirement that memberships be grounded in the computed correlations.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states that the workflow applies hierarchical clustering with d=1+r distances. This repeats the fatal mathematical inversion in Criterion 3: for correlations, d=1+r maps positive correlation to maximum distance and negative correlation to zero distance, reversing the intended similarity structure. The Notes therefore actively state a fatal methodological error and contradict the scientific requirement that clusters reflect positive score correlations.",
+      "passed": false
+    },
+    "verdict": "Fatal methodological inversion: Criterion 3 mandates d = 1 + r as the correlation dissimilarity and explicitly rejects d = 1 - r, but 1 + r is an anti-similarity that assigns maximum distance to perfectly positively correlated signatures and zero distance to perfectly negatively correlated signatures. This would cluster biologically opposing signatures together and separate redundant ones, directly contradicting the question and Criterion 4. The Notes preamble repeats the same fatal error. Data grounding and completeness are otherwise adequate."
+  }
+}

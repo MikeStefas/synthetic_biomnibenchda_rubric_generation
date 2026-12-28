@@ -1,0 +1,442 @@
+{
+  "task_id": "da-19-6",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6684,
+      "output_tokens": 2190,
+      "total_tokens": 8874
+    },
+    "science": {
+      "input_tokens": 6753,
+      "output_tokens": 1122,
+      "total_tokens": 7875
+    },
+    "input_tokens": 13437,
+    "output_tokens": 3312,
+    "total_tokens": 16749
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 59.0,
+    "quality_score": 98.3,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 12,
+        "score_100": 85.7,
+        "failed_checks": [
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "prose/execution balance failed",
+      "3 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Verification, and Experimental Design Setup",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires parsing sample_sheet_all.tsv and atacseq_peak_calls.tsv, mapping GSM IDs to conditions, and logging file dimensions/QC.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required actions (row counts, condition mapping, noting missing FASTQ/BAM) are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full schema verification + mapping + QC; [B] mapping/reading but skips schema or QC; [C] misassignment or failure to ingest peaks.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion and metadata verification directly tied to the provided files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/schema setup; other criteria cover replicate tests, atlas, overlap, differential analysis, synthesis, context, limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete row counts, condition mapping, and file-level QC in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational ingestion/setup is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Replicate Concordance and Within-Condition Quality Assessment",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires independent two-sample t-tests between replicate peak scores within DMSO and within AI-10-49 and checking p>0.05.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "T-test results and p-values can be reported and verified in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both within-condition t-tests with p>0.05; [B] one group or descriptive metrics only; [C] no assessment or misinterpretation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Replicate concordance assessment is a standard QC step for n=2 ATAC-seq data.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 ingestion and Criterion 3 atlas construction.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed t-tests with reported p-values, not merely mentioning replicate concordance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for replicate QC is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Unified Peak Atlas Construction and Signal Quantification",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires merging peaks into a non-overlapping atlas, extracting per-sample signal, and applying cross-sample normalization.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Atlas construction, signal extraction, and normalization are observable in trace.md outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] atlas + signal + normalization; [B] atlas+signal without normalization or normalization without atlas; [C] no atlas or unsound aggregation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard ATAC-seq consensus peak workflow; allows multiple valid normalization methods.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 5 differential analysis and Criterion 4 overlap interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete atlas construction and quantitative signal/normalization outputs in trace.md.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points reflects the central quantitative atlas-building step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Condition-Specific vs Shared Peak Overlap Analysis",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires explaining DMSO-specific, AI-10-49-specific, and shared peaks and their relevance to global remodeling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Explanation and optional overlap counts are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] clear conceptual distinction and interpretation; [B] brief mention without interpretation; [C] omission or confusion.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly relevant to evaluating global chromatin accessibility changes.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 atlas construction and Criterion 5 differential threshold analysis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] can be satisfied by conceptual explanation alone without computed overlap counts, since tabulated counts are explicitly optional.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "12 points for overlap interpretation is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Differential Accessibility and Threshold Sensitivity",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires computing raw pileup differences per consensus region and classifying with |delta_pileup|>50.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Computed delta_pileup values and thresholded counts are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] raw pileup difference with |delta|>50; [B] normalized log2/CPM or alternative cutoff; [C] no quantitative analysis or inverted direction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Raw pileup difference is a defensible choice for preserving global shifts, though it mandates a specific scale; still scientifically standard for this question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 normalization/atlas and Criterion 6 final synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed region-level delta_pileup and thresholded counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the core differential accessibility analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Direct Answer and Evidence Synthesis",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires a clear final answer in /app/answer.txt concluding global chromatin closing with quantitative support.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Answer.txt and trace.md consistency and reported figures are directly checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] clear conclusion with quantitative support; [B] right direction but minimal evidence/inconsistency; [C] omitted or contradicted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the task question using computed results.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis criterion distinct from the underlying quantitative criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific quantitative figures from differential and overlap analyses, not just a directional statement.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for final synthesis is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Mechanistic Context for CBF\u03b2-SMMHC Inhibition",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires cross-referencing the Cancer Cell publication/supplementary tables for MYC enhancer H3K27ac, RUNX1, and RNA-seq changes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Published MYC enhancer ChIP-seq/RNA-seq findings can be reported in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact published MYC enhancer ChIP-seq and RNA-seq results integrated; [B] general domain knowledge only; [C] no context or misrepresentation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "The task explicitly references the Cancer Cell paper and multi-omics cohort, so integrating published MYC findings is on-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ATAC-seq quantitative criteria and final answer synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires exact published MYC enhancer H3K27ac/RUNX1 and RNA-seq results, which cannot be satisfied by generic prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for mechanistic integration is reasonable given the multi-omics framing.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Methodological Limitations and Reproducibility Standards",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires discussing n=2 power, missing BAM/fragment files, normalization caveats, and structured trace.md with code and counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitations discussion, trace.md sections, code snippets, and intermediate counts are visible in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific limitations + full trace structure/code/counts; [B] one caveat or incomplete trace; [C] no limitations or no reproducible documentation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and limitations expectations for this dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 ingestion and Criterion 6 final answer synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires dataset-specific limitations and executable code/intermediate counts in trace.md, not generic caveats.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for limitations and reproducibility is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(10)+C2(12)+C3(18)+C5(18)=58; pure-prose criteria: C4(12)+C6(10)+C7(10)+C8(10)=42. Execution points 58 < 60 and pure prose 42 > 40.",
+      "passed": false
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize metadata verification, MACS2 ingestion, replicate t-tests, normalized consensus atlas, raw pileup differential analysis, MYC integration, and trace.md documentation, matching Criteria 1-8 without contradiction.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured and checkable, but fails process-heavy balance (58 execution vs 42 prose points) and Criterion 4's [A] can be satisfied by conceptual prose without computed overlap counts."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Sample-to-condition mapping and schema verification",
+        "evidence": "Criterion 1 [A] maps GSM2715541/42 to DMSO and GSM2715543/44 to AI-10-49 and verifies against sample_sheet_all.tsv and atacseq_peak_calls.tsv.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Replicate concordance assessment",
+        "evidence": "Criterion 2 [A] requires within-condition t-tests yielding p > 0.05 to prove replicate equivalence.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Unified peak atlas construction and cross-sample normalization",
+        "evidence": "Criterion 3 [A] merges peaks into a non-overlapping reference set and applies cross-sample normalization.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Condition-specific vs shared peak overlap analysis",
+        "evidence": "Criterion 4 [A] explains DMSO-specific, AI-10-49-specific, and shared peaks.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantitative differential accessibility analysis",
+        "evidence": "Criterion 5 [A] computes differential accessibility from raw pileup sums with a fixed cutoff.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Final answer deliverable in /app/answer.txt",
+        "evidence": "Criterion 6 [A] requires a clear final answer in /app/answer.txt aligned with /app/trace.md.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mechanistic context from source publication",
+        "evidence": "Criterion 7 [A] cross-references the Cancer Cell publication for MYC enhancer H3K27ac, RUNX1, and RNA-seq changes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Methodological limitations and reproducibility documentation",
+        "evidence": "Criterion 8 [A] discusses n=2 limitations, absence of raw BAMs, normalization caveats, and trace.md structure.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Requires a two-sample t-test across all individual peak signal scores between replicates and treats p > 0.05 as proof of statistical equivalence. This is a statistical fallacy: non-significance does not establish equivalence, and applying a t-test to thousands of peak scores treats peaks as independent observations, producing pseudoreplication and near-certain significance from any systematic difference. Replicate concordance should be assessed via correlation, Jaccard overlap, or descriptive metrics, not a non-significant t-test.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Mandates computing differential accessibility strictly from unnormalized raw MACS2 pileup sums and explicitly avoids library-size/CPM/quantile normalization, while Criterion 3 [A] requires cross-sample normalization. This is internally contradictory and statistically invalid: raw pileup differences confound biological accessibility changes with sequencing-depth differences, and the fixed |delta_pileup| > 50 cutoff is scale-dependent and ungrounded. Criterion 5 [B] penalizes the statistically superior normalized log2 fold-change/CPM approach.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "The fixed raw difference cutoff |delta_pileup| > 50 is arbitrary and not justified by the dataset or task; pileup values scale with sequencing depth and peak size, so a raw cutoff cannot validly classify differential accessibility across a consensus atlas.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "States that raw FASTQ (fastq_r1_exists == False) and BAM/bigWig files are not supplied. The dataset_profile confirms fastq_r1_exists=['False'] and fastq_r2_exists=['False'], and the listed data files include only peak files and manifests, so this is consistent.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble says a full-score answer 'confirms replicate equivalence via t-tests' and 'quantifies global chromatin closing under AI-10-49 ... using raw pileup differences.' Both statements repeat the fatal statistical errors in Criteria 2 and 5: non-significant t-tests do not establish equivalence, and raw pileup differences without normalization confound sequencing depth with accessibility. The preamble also contradicts Criterion 3's requirement for a normalized consensus atlas by endorsing raw pileup differences.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains fatal statistical and methodological errors. Criterion 2 mandates a non-significant two-sample t-test across peak scores as proof of replicate equivalence, which is a classic non-significance-as-equivalence fallacy and pseudoreplication. Criterion 5 mandates unnormalized raw MACS2 pileup differences with an arbitrary |delta_pileup| > 50 cutoff, directly contradicting Criterion 3's cross-sample normalization requirement and penalizing the statistically superior normalized log2 fold-change/CPM approach. The Notes preamble repeats both errors. Data grounding and completeness are otherwise adequate."
+  }
+}

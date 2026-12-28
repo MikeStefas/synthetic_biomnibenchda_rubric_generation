@@ -1,0 +1,414 @@
+{
+  "task_id": "da-15-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 9208,
+      "output_tokens": 2297,
+      "total_tokens": 11505
+    },
+    "science": {
+      "input_tokens": 9277,
+      "output_tokens": 573,
+      "total_tokens": 9850
+    },
+    "input_tokens": 18485,
+    "output_tokens": 2870,
+    "total_tokens": 21355
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Sample Alignment, and Cohort Definition",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading expression/metadata, verifying rna_id alignment with exact sample counts, and defining cohort via disease/subject_group.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (file loads, alignment, sample counts, cohort definition) are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact counts and justified cohort; [B] loads but omits count transitions or leaves ALS-AD/FTD handling unspecified; [C] fails alignment or cohort documentation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion and cohort-definition step directly tied to the provided spinal cord files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/alignment/cohort; gene filtering and normalization are separate in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete sample counts and alignment verification, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data alignment and cohort definition is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Gene Filtering, Expression Normalization, and Outlier QC",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires quantitative gene filtering, variance-stabilizing normalization, and sample-level outlier QC with counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Before/after gene counts, normalization method, and outlier removals are all reportable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] explicit quantitative filtering, normalization, and QC with counts; [B] reasonable but omits counts/duplicates/outlier screening; [C] raw counts or no preprocessing.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard WGCNA preprocessing; allows multiple valid normalization methods (voom, VST, log2 CPM/TPM).",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 ingestion and Criterion 3 confounder adjustment.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported before/after counts and specific normalization/QC steps, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for essential preprocessing/QC is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Confounder Assessment and Technical Batch Adjustment",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires evaluating site_id, tissue, library_prep, seq_platform, rin, sex, age, QC metrics, and dna_id against PCs, plus adjustment diagnostics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Covariate associations, adjustment method, and pre/post diagnostics are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] systematic covariate evaluation plus adjustment and diagnostics; [B] partial adjustment without key variables or verification; [C] ignores confounding or removes ALS signal.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard confounder handling for multi-region bulk RNA-seq; allows removeBatchEffect, ComBat, or residualization.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from preprocessing (Criterion 2) and downstream trait testing (Criterion 6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative pre/post diagnostics and specific covariate evaluation, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for confounder control in multi-region data is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Co-Expression Network Construction and Soft-Threshold Selection",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires soft-threshold power evaluation via scale-free R2 and mean connectivity, adjacency/TOM construction, and correlation/signedness specification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "R2 values, mean connectivity, selected beta, and network type are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative beta diagnostics and stated correlation/signedness; [B] builds network but omits diagnostics or justification; [C] no weighted TOM or broken criteria.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Core WGCNA methodology; allows Pearson or bicor and signed/signed-hybrid/unsigned with rationale.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from module identification (Criterion 5) and preprocessing (Criterion 2).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete R2/connectivity values and TOM construction, not generic WGCNA mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the central network-construction step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Module Identification, Merging, and Eigengene Extraction",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires hierarchical clustering on 1-TOM, dynamic tree cutting parameters, module counts/sizes, grey fraction, eigengenes, and hub genes via kME.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Module counts, sizes, parameters, eigengenes, and hub genes are all reportable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] explicit parameters, module/grey counts, eigengenes, and hub genes; [B] modules/eigengenes but missing parameters, grey fraction, or hubs; [C] no interpretable assignments or contradictory counts.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard WGCNA module detection and eigengene extraction.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from network construction (Criterion 4) and trait association (Criterion 6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete module counts, sizes, parameters, and hub-gene identification, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for module identification and eigengene extraction is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Dysregulation Analysis and Clinical Trait Associations",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires statistical tests linking module eigengenes to ALS status and clinical/genetic traits with effect sizes, statistics, and FDR correction.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test statistics, effect sizes, and adjusted p-values are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] sound tests with effect sizes and FDR accounting for tissue/donor; [B] tests but omits FDR, donor/region structure, or effect sizes; [C] no statistical link or invalid tests.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the ALS dysregulation question using standard module-trait association methods.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from module identification (Criterion 5) and cell-type enrichment (Criterion 7).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed test statistics and adjusted p-values, not generic claims of dysregulation.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for the core disease-association analysis is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Cell-Type Marker Enrichment and Functional Characterization",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires enrichment testing of modules against Mathys markers/pathways with defined background universe, FDR correction, and biological interpretation citing hub genes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Enrichment statistics, background definition, and biological interpretation are reportable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] rigorous background, FDR, multiple cell types, and specific hub-gene interpretation; [B] enrichment but undefined background, no FDR, or superficial interpretation; [C] omitted or invalid enrichment.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses provided Mathys_single_nucleus.RData and standard marker/pathway enrichment; directly relevant to interpreting ALS modules.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from trait association (Criterion 6) and module extraction (Criterion 5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed enrichment statistics and specific hub genes, not generic biological narrative.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for cell-type/functional characterization is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Reproducible Reporting, Trace Completeness, and Limitations",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven headings, code snippets, intermediate counts, answer.txt synthesis, and specific limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Both files, headings, code snippets, counts, and limitations are directly inspectable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all headings, code, counts, and thoughtful limitations; [B] missing headings/code/counts or generic limitations; [C] missing files or unsupported answer.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reporting deliverable; limitations topics are study-specific and reasonable.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers reporting completeness and limitations, distinct from analytical criteria 1-7.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets, intermediate counts, and quantitative synthesis, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for reporting and limitations is modest and appropriate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria (1-7) total 92 points (12+14+12+16+14+12+12); pure-prose reporting/limitations (Criterion 8) is 8 points. Execution >=60 and prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same WGCNA workflow, confounder adjustment, FDR associations, cell-type enrichment, and reproducible reporting as Criteria 1-8; no contradictory or unfair rules.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria are substantive, checkable, distinct, fair, non-duplicative, and anti-hacking; execution-heavy balance is 92 vs 8 prose points, and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Expression-metadata alignment and cohort definition",
+        "evidence": "Criterion 1 requires loading counts/TPM and metadata, verifying rna_id alignment, and defining ALS/Control cohort with exact sample counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Gene filtering, normalization, and sample QC",
+        "evidence": "Criterion 2 requires quantitative gene filtering, variance-stabilizing/log normalization, and sample-level outlier QC.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Technical confounder assessment and batch adjustment",
+        "evidence": "Criterion 3 requires evaluating site_id, tissue, library_prep, seq_platform, rin, sex, age, QC metrics, and dna_id, with adjustment or justification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "WGCNA soft-threshold selection and network construction",
+        "evidence": "Criterion 4 requires scale-free topology diagnostics, adjacency/TOM construction, correlation estimator, and signedness justification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Module detection, merging, eigengenes, and hub genes",
+        "evidence": "Criterion 5 requires TOM clustering, dynamic tree cutting, module merging, eigengene extraction, and hub-gene identification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "ALS and clinical trait association testing with FDR",
+        "evidence": "Criterion 6 requires module eigengene associations with ALS status/clinical traits, effect sizes, and multiple-testing correction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Cell-type marker enrichment and functional interpretation",
+        "evidence": "Criterion 7 requires Mathys marker enrichment with defined background universe, FDR correction, and biological interpretation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace and answer deliverables with limitations",
+        "evidence": "Criterion 8 requires /app/trace.md with seven headings, /app/answer.txt, code snippets, intermediate counts, and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes a valid WGCNA workflow: expression-metadata alignment, filtering/normalization, outlier screening, confounder adjustment, scale-free soft-threshold selection, TOM modules, eigengenes, hub genes, FDR-adjusted ALS/clinical associations, CNS cell-type enrichment, and reproducible reporting. It contains no fatal scientific, mathematical, schema, or direction error and does not contradict Criteria 1-8.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically sound and data-grounded. It covers all essential WGCNA checkpoints, correctly requires normalization, confounder adjustment, multiple-testing correction, and rigorous enrichment background definition, and contains no fatal methodological, mathematical, schema, or omission defects."
+  }
+}

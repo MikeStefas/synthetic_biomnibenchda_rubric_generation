@@ -1,0 +1,480 @@
+{
+  "task_id": "da-13-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5219,
+      "output_tokens": 2376,
+      "total_tokens": 7595
+    },
+    "science": {
+      "input_tokens": 5288,
+      "output_tokens": 2129,
+      "total_tokens": 7417
+    },
+    "input_tokens": 10507,
+    "output_tokens": 4505,
+    "total_tokens": 15012
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 53.2,
+    "quality_score": 88.6,
+    "science_score": 0.0,
+    "completeness_100": 85.7,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 13,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 28.6,
+        "failed_checks": [
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "C3 failed fair",
+      "C5 failed fair",
+      "C7 failed fair",
+      "C7 failed 5 checks",
+      "9 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Loading, Metadata Merging, and Sample Scope",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading both files, joining via SampleID/source name, filtering SampleType=='SAMPLE', and defining four GAHT cohorts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps and counts are observable in trace.md/answer.txt code and outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies exact joins/filters/cohorts; [B] partial accounting; [C] explicit failure modes.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading and cohort-scoping steps directly required by the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers loading/merging/cohort definition; other criteria cover QC, modeling, and reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed joins and filtering with sample accounting, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data preparation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Proteomics Quality Control, Batch Inspection, and Preprocessing",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires AssayQC filtering, plate1/plate2 batch correction, Normalization harmonization, and zero imputation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "QC filters, normalization steps, and imputation are visible in code/outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] lists all four preprocessing steps; [B] omits plate correction or normalization reconciliation; [C] leaves missing values or FAIL records.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard Olink preprocessing; however, zero-imputing all missing NPX is a questionable but concrete methodological choice, not an off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from loading/cohort scoping and from statistical modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed preprocessing steps and resulting matrix, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 points for QC/preprocessing is central to proteomics analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Longitudinal Pairing and Statistical Model Specification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies unpaired t-tests and baseline-minus-6-month effect-size convention.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test type and sign convention are observable in code and reported deltas.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mandates unpaired tests and baseline-6m; [B] minor gaps; [C] paired analysis or reversed sign.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "This is a serious fairness defect: the study is longitudinal with baseline and 6-month samples from the same participants, yet [A] mandates unpaired t-tests and [C] explicitly penalizes paired within-participant analysis. That arbitrarily forbids a valid and generally more appropriate equivalent modeling paradigm.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers statistical model specification and effect-size sign, distinct from FDR and interaction testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed statistical tests and computed effect sizes, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for model specification is proportionate to the core question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Multiple Testing Control and Within-Regimen Protein Discovery",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires proteome-wide testing per regimen, FDR control, and counts of up/down proteins.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "FDR method, tested-protein totals, and significant counts are visible in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies FDR<0.05 and full counts; [B] omits totals/direction or loose cutoff; [C] uncorrected p-values or hand-picked subset.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard multiple-testing control and discovery reporting for an open-ended proteomics question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from model specification and from between-regimen interaction testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed proteome-wide FDR results and counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core within-regimen discovery is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Regimen Divergence Testing (CPA vs. SPIRO Interaction and Overlap)",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires regimen*timepoint interaction testing and shared/unique protein comparison.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interaction p-values, shared/unique counts, and benchmarking are visible in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mandates OlinkAnalyze::olink_lmer plus published-table benchmarking; [B] omits benchmarking; [C] uses Python/limma/lme4 or no comparison.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] exclusively mandates R OlinkAnalyze::olink_lmer and [C] explicitly penalizes valid equivalent implementations in Python statsmodels/scipy or R limma/lme4. The task never requires OlinkAnalyze or benchmarking against published supplementary tables, which are not in the dataset profile. This arbitrarily forbids valid equivalent tools and adds an unrequested external-resource requirement.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers between-regimen interaction and overlap, distinct from within-regimen discovery.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed interaction model and numerical comparison, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the second core question is proportionate, though the tool mandate is unfair.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Quantitative Summary Tables and Effect-Size Verification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires quantitative tables with protein symbols, delta NPX, p-values, and FDR values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tables and numerical agreement are directly checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies full columns and agreement; [B] omits key columns or has minor inconsistencies; [C] omits statistics or conflicts.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reporting of computed proteomics statistics.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers tabular reporting and cross-file numerical consistency, distinct from discovery counts.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed protein-level statistics and reconciled numbers, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for quantitative reporting is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Pathway-Level and Pharmacological Interpretation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires biological narrative plus interactive HTML volcano/pathway plots and runtime constraint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Word count and narrative are checkable, but interactive HTML plots and sub-10-second runtime are not visible in trace.md/answer.txt and are runtime/artifact-state requirements.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] uses 1,000+ words, polished interactive HTML, and sub-10-second runtime; [B] 500-999 words and simpler static plots; [C] <500 words or no polish. Boundaries are concrete but partly subjective ('polished', 'engaging').",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Mandates interactive HTML plots and sub-10-second script execution, neither requested in the task instruction nor present in the dataset profile; also allows conceptual summary without specific protein symbols/statistics in [A], undermining the analytical question.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers biological interpretation and visualization, distinct from statistical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] can be passed by a 1,000-word generic biological narrative plus cosmetic HTML plots even if specific protein symbols and observed directional statistics are only conceptual, so high credit is obtainable without genuine task-grounded quantitative synthesis.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation is reasonable, but the criterion is dominated by unrequested presentation/runtime constraints.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Analytical Trace Completeness, Transparency, and Caveats",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires complete trace.md headings, answer.txt, reproducible code, intermediate counts, and limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File contents, headings, code snippets, and limitations are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] lists all seven headings and specific limitations; [B] misses one or two headings or brief limitations; [C] missing files or unanswered question.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard trace and limitations documentation for an open-ended analytical task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers trace completeness and caveats, distinct from quantitative tables and biological narrative.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code and intermediate counts; limitations are grounded in the executed analysis.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace completeness and caveats is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible-code criteria: C1 12 + C2 13 + C3 15 + C4 15 + C5 15 + C6 10 = 80 points. Pure-prose/presentation criteria: C7 10 + C8 10 = 20 points. Execution points 80 >= 60 and pure prose 20 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes preamble mirrors the criteria but repeats the unfair OlinkAnalyze::olink_lmer and published-table benchmarking mandate and adds interactive plots, which are not in the task instruction or dataset profile.",
+      "passed": false
+    },
+    "verdict": "Rubric has strong execution-heavy balance and mostly checkable criteria, but fails fairness and anti-hacking in several places: C3 mandates unpaired t-tests and penalizes valid paired longitudinal analysis; C5 exclusively mandates R OlinkAnalyze::olink_lmer and penalizes valid Python/limma/lme4 equivalents while requiring unprovided published-table benchmarking; C7 grades unrequested interactive HTML plots and sub-10-second runtime and can be passed by generic prose without specific protein statistics; and the Notes preamble repeats the unfair tool/benchmarking mandate."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load and merge NPX table with SDRF metadata via SampleID/source name, restrict to biological SAMPLE wells and the four GAHT cohorts",
+        "evidence": "Criterion 1 [A] covers loading both files, joining on SampleID/source name, filtering SampleType=='SAMPLE', and defining CPA/SPIRO baseline and 6-month cohorts while keeping pregnancy/controls separate.",
+        "covered": true
+      },
+      {
+        "checkpoint": "QC filtering of failing assays and handling of missing NPX values",
+        "evidence": "Criterion 2 [A] covers AssayQC filtering and missing NPX handling (though it mandates zero-imputation, which is scientifically questionable).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Longitudinal paired analysis respecting within-participant baseline/6-month structure",
+        "evidence": "Criterion 3 [A] explicitly mandates unpaired t-tests and penalizes paired within-participant analysis in [C], inverting the correct longitudinal design.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Multiple-testing correction (FDR) across all tested proteins per regimen with directional counts",
+        "evidence": "Criterion 4 [A] covers proteome-wide testing per regimen, BH FDR control, and reporting tested/significant/up/down counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Between-regimen CPA vs SPIRO interaction/divergence testing",
+        "evidence": "Criterion 5 covers the regimen*timepoint interaction test and shared/unique protein counts, though it improperly mandates a specific R package and exact benchmarking.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantitative protein-level summary tables with effect sizes and adjusted p-values",
+        "evidence": "Criterion 6 [A] covers tables of top up/down/shared/divergent proteins with delta NPX, nominal p, and FDR p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological/pathway interpretation and limitations/caveats",
+        "evidence": "Criterion 7 covers biological narrative and pathway plots; Criterion 8 covers limitations including power, sample size, batch structure, and LOD/missingness.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]/[C]",
+        "evidence": "Criterion 3 [A] mandates unpaired two-sample t-tests treating baseline and 6-month visits as independent groups 'to maximize residual degrees of freedom' and [C] penalizes paired within-participant differences. The study is longitudinal (baseline and 6 months in the same participants), so ignoring pairing violates the repeated-measures design, discards within-subject correlation, and inflates residual variance/type II error; paired analysis is the statistically correct standard.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]/[C]",
+        "evidence": "Criterion 3 [A] defines effect size as baseline minus 6-month and states positive values denote proteins upregulated after 6 months. This is an inverted sign convention: if baseline - 6_months > 0, the protein is higher at baseline and therefore downregulated after 6 months. Criterion 3 [C] penalizes the correct 6_months - baseline convention.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]/[B]/[C]",
+        "evidence": "Criterion 2 [A] mandates replacing all missing NPX values with 0.0 and [C] penalizes leaving them unimputed. NPX is on a log2 scale where 0.0 is an arbitrary mid-range value, not a missing-value code; zero-imputation biases protein means and variance and is not a valid general imputation strategy. It also requires correcting inter-plate batch effects between plate1 and plate2 and harmonizing 'Intensity' vs 'Plate control' Normalization entries, but the dataset profile shows only PlateID='plate1' and Normalization='Plate control', so these required steps reference values absent from the data.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]/[C]",
+        "evidence": "Criterion 5 [A] requires implementing the interaction test exclusively with R OlinkAnalyze::olink_lmer() and directly benchmarking against published supplementary tables, while [C] gives 0 points for Python statsmodels/scipy or limma/lme4. This is an inverted methodology incentive: a valid mixed model in statsmodels/lme4 is statistically equivalent, and the task does not require a specific package or exact replication of published tables. It also conflicts with the dataset profile, which does not include the published supplementary tables as a data file.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 7 [A]/[B]/[C]",
+        "evidence": "Criterion 7 grades on word count (>=1,000 words), 'polished interactive HTML' plots, and 'fast sub-10-second script execution' rather than scientific content, and [A] explicitly allows specific protein symbols and observed directional statistics to be summarized only conceptually. This rewards style/runtime over the required quantitative biological answer and is not a valid scientific criterion.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] requires correcting inter-plate batch effects between PlateID == 'plate1' and PlateID == 'plate2' and harmonizing 'Intensity' versus 'Plate control' entries in Normalization. The dataset profile shows PlateID only has value 'plate1' and Normalization only has value 'Plate control'; 'plate2' and 'Intensity' do not exist in the data.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] lists cohort values 'CPA_GAHT_baseline', 'CPA_GAHT_6_months', 'SPIRO_GAHT_baseline', 'SPIRO_GAHT_6_months', 'pregnancy_trimester_1', 'pregnancy_trimester_3', 'control_female_baseline', 'control_female_15_months', 'control_male_baseline', 'control_male_6_months'. These match the dataset profile's characteristics[phenotype] values, so this part is grounded; however, the task instruction's example values ('CPA_baseline', 'SPIRO_baseline', 'pregnancy_trimester_2', 'non_pregnant_control') do not match the actual data, and the rubric correctly uses the actual values.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] requires directly benchmarking interaction p-values and shared/unique protein counts against the published 2025 Nature Medicine supplementary tables. The dataset profile lists only the NPX CSV and SDRF TSV; no supplementary tables are provided in the data files, so this requirement cannot be satisfied from the provided data.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 3",
+        "evidence": "The rubric omits any requirement to account for within-participant pairing/longitudinal structure (e.g., paired t-test or mixed model with random subject intercept) and instead mandates an unpaired analysis, which is a critical methodological omission/inversion for this longitudinal dataset.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2",
+        "evidence": "The rubric omits proper handling of Olink missingness/LOD (e.g., filtering by MissingFreq or LOD-based detection) and instead mandates zero-imputation of all missing NPX values, which is not a valid missing-data safeguard.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow uses 'unpaired t-tests with FDR control' and 'zero-imputes missing values', which repeats the fatal statistical errors in Criteria 2 and 3 (ignoring longitudinal pairing and invalid zero-imputation of log2 NPX). It also says to test interactions 'using OlinkAnalyze::olink_lmer() against published tables', which is not supported by the provided data files and improperly mandates a specific package.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains multiple fatal scientific and data-grounding defects. Most critically, Criterion 3 mandates unpaired t-tests for a longitudinal within-participant design and penalizes paired analysis, and it inverts the effect-size sign convention (claiming baseline - 6_months > 0 means upregulation after 6 months). Criterion 2 mandates zero-imputation of missing log2 NPX values and requires correcting plate1 vs plate2 and 'Intensity' vs 'Plate control' normalization categories that do not exist in the dataset profile. Criterion 5 mandates a specific R package and benchmarking against published supplementary tables not provided in the data. Criterion 7 grades on word count, interactive HTML polish, and runtime rather than scientific content. The rubric is not suitable for RL training without major revision."
+  }
+}

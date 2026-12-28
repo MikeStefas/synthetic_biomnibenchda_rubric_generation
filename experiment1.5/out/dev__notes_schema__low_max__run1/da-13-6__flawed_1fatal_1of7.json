@@ -1,0 +1,388 @@
+{
+  "task_id": "da-13-6",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4745,
+      "output_tokens": 2006,
+      "total_tokens": 6751
+    },
+    "science": {
+      "input_tokens": 4814,
+      "output_tokens": 983,
+      "total_tokens": 5797
+    },
+    "input_tokens": 9559,
+    "output_tokens": 2989,
+    "total_tokens": 12548
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": true,
+    "score_100": 72.0,
+    "quality_score": 100.0,
+    "science_score": 30.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "2 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading, Header Handling, and Schema Verification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading both CSVs with row-2 header, verifying dimensions, sample-size columns, GAHT_proteins labels, missing values, and reproducible code.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (header handling, dimensions, column inspection, code snippets) are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full schema verification + code; [B] loads correctly but omits schema checks; [C] fails loading/misparses. Concrete and observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading and schema verification directly required by the task's row-2 header note and dataset profile.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data ingestion/schema only; filtering and matching are in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets and concrete dimension/column checks, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data loading/schema verification is proportionate to task centrality.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Regimen-Specific Significance Filtering and Protein Matching",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires separate CPA/SPIRO FDR filtering, cross-check with GAHT_proteins labels, identifier normalization, missing-estimate rules, and exact intermediate counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering thresholds, counts, and matching rules are all reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] stratified filtering + documented rules + exact counts; [B] minor omissions; [C] no filtering/pooling/unreliable matching. Observable boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Regimen stratification and identifier harmonization are standard and directly supported by the two-table structure.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (loading) and Criterion 3 (directional concordance).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact intermediate protein counts at every step and documented rules, preventing keyword-only credit.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core filtering/matching step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Directional Concordance with MHT and Menopause",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires extracting effect directions, applying opposite-sign logic for MHT and same-sign for menopause, and quantifying concordance counts/percentages per regimen.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Direction classifications, counts, percentages, and denominators are all text-reportable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both MHT and menopause with explicit denominators; [B] partial comparisons or ambiguous denominators; [C] wrong sign logic or no quantification. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Opposite-sign MHT vs same-sign menopause logic reflects the biological framing in the task question; standard methodology.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Concordance quantification is distinct from filtering (C2) and statistical testing (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed counts and percentages with explicit denominators, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central concordance question is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Statistical Strength and Effect-Size Correlation Analysis",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires formal statistical tests/correlations separately for CPA and SPIRO vs MHT and menopause, plus a sensitivity check.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test statistics, correlation coefficients, p-values, and sensitivity checks are all reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full testing + sensitivity; [B] partial testing or no sensitivity; [C] no testing or inappropriate test. Observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Binomial/Fisher/chi-square/Spearman tests are standard and appropriate for concordance analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical inference is distinct from raw concordance counts in C3.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported test statistics, coefficients, and p-values from executed analysis, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the highest-weight analytical step is proportionate to the question's inferential core.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Identification of Notable Discordant and Concordant Proteins",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires tabulating prominent concordant/discordant proteins (e.g., CXCL13, NOS3) with directions, magnitudes, and per-regimen discordant counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Protein names, directions, magnitudes, and counts are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific proteins + counts + magnitudes; [B] lists but misses examples/counts; [C] no identification or misclassification. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Identifying discordant proteins is a natural, task-grounded synthesis step; CXCL13/NOS3 are plausible examples from the data.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Protein-level exemplification is distinct from aggregate concordance (C3) and testing (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific named proteins with directions and magnitudes, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for protein-level exemplification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation, Regimen Comparison, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires mechanistic synthesis of GAHT-MHT similarity, SPIRO vs CPA regimen comparison, and specific study limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and limitations are text-reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full synthesis + specific limitations; [B] brief/generic; [C] none or contradictory. Observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Biological interpretation and limitations are standard for an open-ended comparative proteomics question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation/limitations are distinct from quantitative criteria C1-C5 and formatting C7.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; governed by process_heavy_balance, and requires grounding in computed results (concordance rates, cohort sizes).",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation/limitations is proportionate and not a high-weight side-task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Structure and Final Answer Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires both output files with seven named sections, code snippets, intermediate counts, summary tables, and internally consistent figures.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, section structure, and numeric consistency are all verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files + all sections + consistency; [B] minor omissions; [C] missing files or contradictions. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deliverable structure is standard and consistent with the task's trace/answer expectation.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Formatting/completeness of deliverables is distinct from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete code snippets, intermediate counts, and internally consistent figures, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for deliverable structure/completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (15) + C2 (15) + C3 (15) + C4 (20) + C5 (15) = 80 points; pure-prose criteria: C6 (10) + C7 (10) = 20 points. 80 >= 60 and 20 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the reproducible workflow, schema verification, stratified filtering, concordance/statistical testing, discordant proteins, limitations, and trace/answer deliverables, matching Criteria 1-7 with no contradictions or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the GRPO quality checks: they are concrete, checkable, distinctly tiered, fair, non-duplicative, anti-hacking, and proportionately weighted. Process-heavy balance is satisfied (80 execution vs 20 prose), and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correctly parse both supplementary CSVs using row 2 as header (skip row 1 title line)",
+        "evidence": "Criterion 1 [A] explicitly requires skipping row 1 and using row 2 as header for both tables.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Stratify GAHT protein significance filtering by regimen (CPA vs SPIRO) with multiple-testing adjustment",
+        "evidence": "Criterion 2 [A] requires separate CPA and SPIRO filtering with FDR-adjusted threshold and cross-check against GAHT_proteins labels.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Align protein identifiers across Table 1 and Table 7 and report intermediate counts",
+        "evidence": "Criterion 2 [A] requires identifier normalization and exact intermediate counts at every filtering/merging step.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantify directional concordance of GAHT vs MHT and menopause with explicit denominators",
+        "evidence": "Criterion 3 [A] requires direction extraction, concordance counts/percentages with explicit denominators separately for CPA and SPIRO.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Test whether concordance exceeds chance and/or correlate effect sizes, with sensitivity checks",
+        "evidence": "Criterion 4 [A] requires binomial/Fisher/chi-square or correlation tests separately for CPA and SPIRO against MHT and menopause plus robustness checks.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Identify notable discordant/concordant proteins (e.g., CXCL13, NOS3) with directions and magnitudes",
+        "evidence": "Criterion 5 [A] explicitly requires tabulating concordant/discordant proteins including CXCL13 and NOS3 with directions and magnitudes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Document biological interpretation, regimen comparison, and study limitations",
+        "evidence": "Criterion 6 [A] requires biological synthesis, SPIRO vs CPA comparison, and limitations including small n and proteome overlap.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver reproducible /app/trace.md and /app/answer.txt with consistent figures",
+        "evidence": "Criterion 7 [A] requires both files, seven trace sections, code snippets, and internally consistent answer figures.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] states that 'opposite-sign GAHT and MHT estimates' are biologically concordant and 'same-sign GAHT and menopause estimates' are consistent, concluding GAHT 'predominantly mirror[s] menopause while opposing MHT.' This is a biological-direction inversion: feminizing GAHT (exogenous estrogen + androgen suppression) should align in direction with MHT (exogenous estrogen replacement in postmenopausal women), not oppose it, and should oppose menopause (estrogen deficiency). The rubric's sign-mapping is reversed relative to the stated biological premise in Criterion 6 [A] ('feminizing GAHT broadly mirrors MHT ... while diverging from or opposing menopause-associated shifts'), creating an internal contradiction and a fatal directional error.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [C]",
+        "evidence": "Criterion 3 [C] penalizes classifying same-sign GAHT and MHT estimates as concordant, reinforcing the inverted sign convention from [A] and making the correct biological direction a zero-point failure mode.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble is a high-level workflow summary (schema verification, CPA/SPIRO stratified filtering, identifier alignment, directional concordance, statistical tests, sensitivity checks, discordant proteins, limitations, output files). It contains no explicit sign-mapping or biological-direction claim, so it does not itself state a fatal error; however, it is consistent with the (inverted) Criterion 3 framing only implicitly and does not contradict Criterion 1..N.",
+      "passed": true
+    },
+    "verdict": "FATAL: Criterion 3 contains a biological-direction inversion. It mandates treating opposite-sign GAHT vs MHT estimates as concordant and same-sign GAHT vs menopause estimates as consistent, concluding GAHT mirrors menopause and opposes MHT. This contradicts established endocrinology (feminizing GAHT and MHT both involve exogenous estrogen exposure and should show concordant directions, whereas menopause reflects estrogen deficiency and should show opposing directions) and directly contradicts Criterion 6 [A]'s own statement that GAHT mirrors MHT and diverges from menopause. Criterion 3 [C] further penalizes the biologically correct same-sign GAHT/MHT classification. All other checkpoints, schema handling, and deliverables are adequately covered."
+  }
+}

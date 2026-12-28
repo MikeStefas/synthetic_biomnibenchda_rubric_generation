@@ -1,0 +1,413 @@
+{
+  "task_id": "da-17-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4276,
+      "output_tokens": 2048,
+      "total_tokens": 6324
+    },
+    "science": {
+      "input_tokens": 4345,
+      "output_tokens": 1686,
+      "total_tokens": 6031
+    },
+    "input_tokens": 8621,
+    "output_tokens": 3734,
+    "total_tokens": 12355
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": true,
+    "score_100": 55.7,
+    "quality_score": 92.9,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 28.6,
+        "failed_checks": [
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      }
+    ],
+    "hard_fail_reasons": [
+      "C7 failed fair",
+      "C7 failed 5 checks",
+      "4 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Metadata Inspection, and Cohort Stratification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading the h5ad, identifying self_reported_ethnicity/donor/disease/cell-type fields, and cross-checking donor counts against published tables.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Donor counts and metadata field names are reported in trace.md/answer.txt; cross-verification against published tables is text-visible.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires exact donor counts plus published-table cross-check; [B] requires counts without cross-check; [C] fails inspection or uses wrong field.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard metadata inspection and cohort stratification directly serve the ancestry-comparison question; published counts are from the cited Science 2022 study.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data loading and cohort stratification; distinct from donor-level aggregation (C2) and testing (C3/C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete donor counts (83/24, 75/74) and field identification from the actual file, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for essential data ingestion and cohort definition is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Donor-Level Immune Cell Proportion Aggregation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires per-donor proportion computation, ancestry/disease stratification, and handling of low-cell-count donors or multi-sample structure.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Per-donor proportion tables, stratification, and filtering/sensitivity choices are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] adds stability/multi-sample handling; [B] computes proportions without stability handling; [C] pools cells globally.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Donor-level aggregation is the standard, scientifically valid approach for scRNA-seq proportion analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on aggregation and stability; distinct from C1 ingestion and C3/C4 testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed per-donor proportions and explicit stability handling, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core donor-level aggregation step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Within-Ancestry Disease Association Testing",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires within-ancestry SLE vs Control donor-level tests with reported means, fold changes, t-statistics, and raw p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test statistics, p-values, and group summaries are text-visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies unadjusted t-tests with full statistics; [B] uses FDR or omits summaries; [C] performs no comparison.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Within-ancestry t-tests on donor percentages are a standard exploratory approach; nominal threshold is a defensible choice.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades within-ancestry testing, distinct from between-ancestry interaction in C4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual computed t-statistics and p-values for both cohorts, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for within-ancestry association testing is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Formal Between-Ancestry Interaction and Heterogeneity Testing",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires a formal disease*ancestry interaction or heterogeneity test plus compositional/covariate sensitivity checks.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interaction model outputs, p-values, and sensitivity checks are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires formal interaction plus sensitivity checks; [B] formal test without sensitivity or descriptive comparison; [C] no formal test or misinterpretation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Formal interaction testing is the scientifically appropriate way to answer whether ancestry differences exist.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from within-ancestry tests (C3) and quantitative reporting (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed interaction model with p-values and sensitivity checks, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central between-ancestry comparison is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Accuracy of Ancestry-Specific Immune Shifts",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires reporting specific fold changes (~0.61 European American, ~0.83 Asian CD4+ T cells), group means, and interaction p-value.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Fold changes, group means, and p-values are text-visible and comparable to trace outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires both ancestry fold changes plus interaction p-value; [B] partial quantitative support; [C] fabricated or reversed attribution.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Quantitative targets derive from the cited dataset and standard analysis; reasonable filtering tolerance is allowed in [B].",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades quantitative accuracy of reported findings, distinct from test execution in C3/C4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific computed numbers consistent with trace outputs, not generic statements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for quantitative accuracy of the primary findings is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation, Clinical Implications, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires connecting ancestry-divergent shifts to immunopathology, translational implications, and specific limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and limitations are text-visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] covers both biological/clinical relevance and specific limitations; [B] covers one superficially; [C] omits both or makes unsupported claims.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Interpretation and limitations are standard components of an open-ended research question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from quantitative reporting (C5) and reproducibility (C7).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; governed by process_heavy_balance, and requires grounding in the analysis rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation and limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Documentation and Final Answer Clarity",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires producing trace.md and answer.txt with reproducible code and formatting.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Runtime (<60s), RAM (<4GB), PEP 8, and type annotations are not observable in trace.md/answer.txt text artifacts.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A]/[B]/[C] boundaries hinge on unobservable runtime/RAM and subjective PEP 8/formatting quality.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Mandating <60s runtime and <4GB RAM for a ~12.2 GB h5ad file is an arbitrary, likely infeasible constraint not requested in the task.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Grades reproducibility/formatting, distinct from analytical criteria C1-C6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Runtime/memory/PEP 8 mandates cannot be verified from text outputs and reward unverifiable claims.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points for documentation is reasonable, but the criterion is dominated by unrequested runtime/style mandates.",
+          "passed": false
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria C1-C5 total 80 points (15+15+15+20+15); pure-prose criteria C6 (10) plus C7's formatting portion (10) total 20 points. Execution >=60 and prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the expected workflow (efficient loading, donor-count verification, donor-level proportions, within-ancestry t-tests plus interaction models, clinical synthesis) and align with Criteria 1-6 without introducing conflicting or uncheckable rules.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-engineered: Criteria 1-6 are checkable, distinct, fair, and anti-hacking with proportionate weights (80 execution points vs 20 prose). Criterion 7 is defective because it mandates unobservable runtime (<60s), RAM (<4GB), PEP 8, and type annotations that cannot be graded from trace.md/answer.txt and are infeasible for a 12.2 GB h5ad file. Notes preamble is consistent and acceptable."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load the ~12.2 GB h5ad memory-consciously and identify ancestry, donor, disease, and cell-type metadata",
+        "evidence": "Criterion 1 [A]/[B] requires memory-conscious loading of the h5ad and identification of `self_reported_ethnicity` plus donor ID, disease status, and cell type annotation columns.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Stratify donors by ancestry and disease status and restrict primary analysis to Asian and European American cohorts",
+        "evidence": "Criterion 1 [A] restricts primary analysis to Asian and European American cohorts; Criterion 2 [A] stratifies donor-level tables by ethnicity and disease status.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Aggregate cell-type counts to donor-level proportions so donors are the independent unit (avoid cell-level pseudoreplication)",
+        "evidence": "Criterion 2 [A] explicitly requires per-donor proportions (`cell_type_count / total_donor_cells`) and treats each donor as the independent statistical unit; [C] penalizes pooled cell-level frequencies.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform within-ancestry SLE vs Control association testing on donor-level proportions",
+        "evidence": "Criterion 3 [A] requires within-ancestry SLE versus Control comparisons on donor-level percentages with reported group means, fold changes, t-statistics, and p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Formally test between-ancestry heterogeneity/interaction rather than comparing significance thresholds",
+        "evidence": "Criterion 4 [A] requires a formal `disease * ancestry` interaction or heterogeneity test and explicitly rejects equating significance in one ancestry with a significant ancestry difference.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Address compositional closure and donor-level covariates/batch structure in sensitivity analyses",
+        "evidence": "Criterion 4 [A] requires robustness checks to compositional closure (CLR/ALR) or donor covariates such as sex, age, batch, or cell count; Criterion 2 [A] addresses multi-sample/batch structure.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report quantitative ancestry-specific immune shifts, including the stronger CD4+ T cell reduction in European American SLE patients",
+        "evidence": "Criterion 5 [A] requires reporting the stronger CD4+ T cell reduction in European American patients (fold change ~0.61 vs ~0.83 in Asian) with group summaries and interaction p-value.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Discuss biological/clinical implications and key limitations (self-reported ethnicity proxy, small Asian control group, excluded underpowered cohorts, confounding)",
+        "evidence": "Criterion 6 [A] requires biological/clinical interpretation and explicit limitations including self-reported ethnicity, modest Asian control sample size, exclusion of African American/Hispanic cohorts, and confounding.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] explicitly mandates unadjusted two-sample t-tests on raw donor percentages with a nominal p < 0.05 threshold and no multiple-testing correction, and Criterion 3 [B] penalizes applying FDR correction as 'conservative' that 'reduces the number of reported nominal findings.' This is an inverted methodology incentive: screening multiple PBMC cell types without any multiplicity control inflates false positives, and penalizing FDR correction rewards a statistically inferior practice. A valid rubric should require multiplicity control (e.g., BH-FDR) or clearly frame nominal p-values as exploratory only, not penalize FDR.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] states the expected direction as 'a more pronounced SLE-associated CD4+ T cell reduction in European American patients (fold change approximately 0.61, ~39% reduction relative to European American controls) than in Asian patients (fold change approximately 0.83, ~17% reduction relative to Asian controls).' This directly contradicts Criterion 6 [A], which states 'particularly pronounced CD4+ T cell lymphopenia in Asian SLE patients.' The two criteria assign the larger CD4+ T cell reduction to opposite ancestries, creating an internal biological-direction inversion that would corrupt grading.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 7 [A]",
+        "evidence": "Criterion 7 [A] requires the entire analysis script to complete in under 60 seconds wall-clock time with peak RAM below 4 GB while loading and processing a ~12.2 GB h5ad file containing ~1.26M cells. This is computationally infeasible for a full single-cell analysis and imposes an arbitrary, non-scientific performance constraint that would force incomplete or invalid data handling; it is not a valid scientific requirement.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires cross-checking extracted donor counts (Asian: 83 SLE, 24 Control; European American: 75 SLE, 74 Control; plus African American and Hispanic) 'directly against the published Science 2022 supplementary cohort tables and main figures.' The dataset_profile provides only the h5ad file and no supplementary tables or figures, so this deliverable cannot be verified from the provided data and imposes an external, unavailable reference requirement.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 3 / Criterion 4",
+        "evidence": "The task asks whether SLE-associated immune cell changes differ between Asian and European ancestry patients. The rubric never requires an explicit final answer to that question in `/app/answer.txt` beyond trace documentation; Criterion 7 only requires producing the files, not that the answer directly state the ancestry-difference conclusion. However, Criterion 5 and 6 do require reporting the quantitative and biological conclusion, so this is partially covered rather than a glaring omission.",
+        "severity": "minor"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes loading the dataset, verifying donor counts, donor-level aggregation, within-ancestry t-tests, formal interaction models, sensitivity checks, and clinical/limitation synthesis. It contains no active fatal scientific, mathematical, schema, or biological-direction error and does not contradict Criterion 1..N. It is brief but acceptable as an unscored grader preamble.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric has fatal scientific and data-grounding defects. Criterion 3 [A] mandates unadjusted t-tests with nominal p < 0.05 and explicitly penalizes FDR correction, inverting standard multiplicity-control practice. Criterion 5 [A] and Criterion 6 [A] assign the larger CD4+ T cell reduction to opposite ancestries (European American vs Asian), creating an internal biological-direction contradiction. Criterion 7 [A] imposes an infeasible <60 s / <4 GB constraint for a ~12.2 GB, ~1.26M-cell h5ad analysis. Criterion 1 [A] requires cross-verification against Science 2022 supplementary tables/figures that are not provided in the dataset_profile. These defects would corrupt RL training and must be corrected."
+  }
+}

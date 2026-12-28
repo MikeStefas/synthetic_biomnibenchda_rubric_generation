@@ -1,0 +1,343 @@
+{
+  "task_id": "da-6-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 3485,
+      "output_tokens": 1612,
+      "total_tokens": 5097
+    },
+    "science": {
+      "input_tokens": 3554,
+      "output_tokens": 815,
+      "total_tokens": 4369
+    },
+    "input_tokens": 7039,
+    "output_tokens": 2427,
+    "total_tokens": 9466
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 96.4,
+    "quality_score": 100.0,
+    "science_score": 91.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Correct dataset filtering (RNA + SKM-VL)",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires filtering the DEG table to TRNSCRPT assay and SKM-VL tissue, a concrete data-selection step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering result is observable in trace.md/answer.txt (assay/tissue restriction and row counts).",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both correct; [B] one of assay/tissue or extra rows; [C] wrong combination \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "TRNSCRPT and SKM-VL are directly implied by the question's SKM-VL RNA focus and present in the dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers only the assay/tissue filtering step; other criteria cover completeness, encoding, categorization, ranking, interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual filtering of the 279k-row table; generic prose cannot demonstrate correct TRNSCRPT/SKM-VL restriction.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for a foundational data-restriction step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "4-timepoint completeness requirement",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires a per-sex filter that a gene is significant at all four timepoints before state encoding.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "The presence/absence of the 4-timepoint filter and resulting gene counts are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all 4 timepoints; [B] partial e.g. 3/4; [C] no filter \u2014 observable and non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "A defensible methodological choice for temporal trajectory analysis; not off-topic or tool-restrictive.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (filtering) and Criterion 3 (directional encoding).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering with reported gene counts; prose alone cannot satisfy.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for a central methodological requirement of the temporal analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Directional state encoding methodology (Up/Down)",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires encoding each timepoint as Up/Down via a logFC threshold and building 4-state strings per sex.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "State strings and threshold are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] reasonable threshold and correct 4-state strings; [B] encoding exists but threshold unclear; [C] none \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard directional encoding; example threshold 0.2 is reasonable and not forced.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Encoding step is distinct from completeness filtering (C2) and categorization (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed per-gene state strings from logFC values, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core state-construction step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Shared vs sex-specific categorization logic",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires mutually exclusive female-specific, male-specific, and shared pattern categories.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Category assignments and mutual exclusivity are verifiable from reported pattern tables in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] three mutually exclusive categories; [B] overlap/double-counting; [C] none \u2014 observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the question's sex-specific vs shared temporal patterns; standard logic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Categorization logic is separate from ranking (C5) and encoding (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual set operations on encoded patterns; generic prose cannot demonstrate exclusivity.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for a central question component.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Pattern ranking and frequency analysis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires ranking patterns by gene count and identifying top patterns overall and per category.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranked pattern tables with counts are directly checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] accurate counts and labels; [B] ranking exists but counting/categorization errors; [C] none \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard frequency analysis answering the 'predominant patterns' part of the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Ranking/frequency is distinct from categorization logic (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed gene counts per pattern; unselective dumps or prose cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the frequency/ranking deliverable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Interpretation of temporal and sex patterns",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires biological interpretation connecting top patterns to exercise adaptation and sex differences.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation text is present in answer.txt and can be assessed against reported patterns.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] evidence-based interpretation; [B] minimal/speculative; [C] none \u2014 somewhat qualitative but anchored to reported patterns.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly requested by the question's 'what are the predominant patterns' framing.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation is distinct from quantitative ranking (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; governed by process_heavy_balance, and must reference computed patterns to earn [A].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation is modest relative to 80 points of execution.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 20 + C3 20 + C4 20 + C5 15 = 90 points; pure-prose interpretation C6 = 10 points. 90 >= 60 and 10 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes restate TRNSCRPT/SKM-VL restriction, 4-timepoint significance, and shared vs sex-specific categorization, matching Criteria 1, 2, and 4 with no conflicting or uncheckable rules.",
+      "passed": true
+    },
+    "verdict": "All six criteria are concrete, checkable, non-overlapping, fairly weighted, and resistant to prose-only hacking; execution points (90) dominate prose (10), and the Notes preamble is consistent with the scored criteria."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Filter to TRNSCRPT assay and SKM-VL tissue",
+        "evidence": "Criterion 1 [A] explicitly requires filtering to TRNSCRPT and SKM-VL.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Require significance at all 4 timepoints (1w,2w,4w,8w) per sex",
+        "evidence": "Criterion 2 [A] requires presence at all 4 timepoints per sex.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Encode directional state (Up/Down) per timepoint using logFC threshold",
+        "evidence": "Criterion 3 [A] encodes 4-state strings per sex with a logFC threshold.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Categorize patterns as female-specific, male-specific, or shared with mutual exclusivity",
+        "evidence": "Criterion 4 [A] implements three mutually exclusive categories excluding shared from sex-specific.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Rank patterns by gene count and identify top patterns overall and per category",
+        "evidence": "Criterion 5 [A] ranks patterns by frequency with accurate counts and category labels.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interpret biological meaning of top temporal and sex-specific/shared patterns",
+        "evidence": "Criterion 6 [A] requires evidence-based interpretation connecting patterns to exercise adaptation biology.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2",
+        "evidence": "The rubric requires significance at all 4 timepoints per sex before encoding states, but the task asks how expression dynamically changes over the 8-week course and what predominant sex-specific or shared temporal patterns exist. Requiring complete 4-timepoint significance per sex is a defensible complete-case convention for state-string construction, but it is not mandated by the task and can discard many genes with significant changes at 1-3 timepoints; this is a methodological choice rather than a fatal inversion.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 3",
+        "evidence": "The rubric says to encode Up/Down using a logFC threshold (e.g., 0.2) but does not specify whether significance (timewise_p_value or training_q) must also be applied. Using only a logFC threshold on all rows, including non-significant timepoints, could misclassify states; however, the rubric's [A] wording is permissive and not an explicit inversion.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1",
+        "evidence": "The task explicitly names the assay_code value `transcript-rna` and tissue `SKM-VL`; the rubric says TRNSCRPT and SKM-VL. The dataset profile shows assay_code values such as `prot-ac` and `transcript-rna`, while `TRNSCRPT` is likely the assay label. This is a naming ambiguity rather than a direct contradiction, but the rubric should specify the exact assay_code/tissue_code values to avoid filtering errors.",
+        "severity": "minor"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble correctly summarizes restriction to TRNSCRPT/SKM-VL, 4-timepoint directional state strings per sex requiring significance at all timepoints, and shared vs sex-specific pattern identification. It contains no fatal scientific, mathematical, schema, or direction error and does not contradict Criteria 1-6.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically and data-grounded overall. It covers the core workflow: RNA/SKM-VL filtering, 4-timepoint completeness, directional state encoding, mutually exclusive sex-specific/shared categorization, pattern ranking, and biological interpretation. Minor concerns are the unstated significance criterion alongside the logFC threshold and the assay naming ambiguity (TRNSCRPT vs transcript-rna), but no fatal methodological inversion or direct dataset contradiction was found."
+  }
+}

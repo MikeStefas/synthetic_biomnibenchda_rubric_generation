@@ -1,0 +1,303 @@
+{
+  "task_id": "da-8-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4453,
+      "output_tokens": 1454,
+      "total_tokens": 5907
+    },
+    "science": {
+      "input_tokens": 4522,
+      "output_tokens": 968,
+      "total_tokens": 5490
+    },
+    "input_tokens": 8975,
+    "output_tokens": 2422,
+    "total_tokens": 11397
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 96.4,
+    "quality_score": 100.0,
+    "science_score": 91.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Baseline Insulin Resistance Status Classification",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires classifying each subject's baseline IR status via DI/SSPG median split and identifying 19 complete subjects (6 High, 13 Low).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Classification counts and marker choice are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies DI primary, median split, SSPG fallback, 19 subjects (6/13); [B] lists concrete errors; [C] no classification.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "DI/SSPG are standard IR indices present in data_meta.csv; median split is a standard moderation grouping.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers only IR-status classification; other criteria cover peak glucose, reduction, ANOVA, and effect size.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires specific marker interpretation, median split, and exact 6/13 counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for a core moderator-classification step in the requested interaction analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Peak Glucose Calculation",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Requires filtering protein/fiber rice, baseline/peak windows, replicate averaging, and 19-subject completeness.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Time windows, aggregation choices, and subject counts are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] gives concrete windows (\u22640, \u22650), mean baseline, max peak, replicate averaging; [B] lists specific errors; [C] no calculation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard CGM peak-glucose methodology using provided columns; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3, which computes the protein-vs-fiber reduction from these peaks.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering, baseline/peak computation, and replicate aggregation, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 points for the central quantitative peak-glucose extraction step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Peak Glucose Reduction Calculation",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires per-subject Fiber\u2212Protein reduction and group means (+11.53 Low IR, \u22125.37 High IR).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Formula, per-subject values, and group means are checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies formula, sign interpretation, and exact means; [B] lists formula/direction errors; [C] no reduction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Fiber\u2212Protein reduction is a standard, valid operationalization of protein-preload benefit.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades reduction computation and interpretation, distinct from peak extraction and ANOVA.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed per-subject reductions and exact group means, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core reduction magnitude requested in the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Interaction Effect Analysis and Statistical Testing",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Requires two-way ANOVA with condition*IR_status interaction, F/p reporting, and difference-of-differences (\u221216.90).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model specification, F-statistic, p-value, and interaction contrast are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] gives concrete model, F\u22480.2840, p\u22480.5976, difference-of-differences; [B] lists model/interpretation errors; [C] no interaction analysis.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Two-way ANOVA with interaction is the standard test for moderation by a categorical IR status.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades the interaction test; Criterion 5 grades effect-size calculation and clinical interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed ANOVA with specific F/p and contrast values, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 points for the central statistical interaction test requested.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Interaction Effect Size Calculation and Interpretation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires partial eta-squared (0.0083), optional Cohen's f, and clinical-pattern interpretation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Effect-size value and interpretation are checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies \u03b7\u00b2p=0.0083, negligible interpretation, clinical pattern; [B] lists formula/interpretation errors; [C] no effect size.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Partial eta-squared is a standard ANOVA effect size; clinical interpretation is appropriate to the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 4: focuses on effect-size metric and clinical significance rather than the ANOVA test itself.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed \u03b7\u00b2p and grounded clinical interpretation tied to the group means.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for effect-size calculation and interpretation, proportionate to its role.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 20 + C2 25 + C3 20 + C4 25 + C5 10 = 100; pure-prose criteria: 0. Execution points (100) \u2265 60 and prose (0) \u2264 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same five steps and values (DI/SSPG, peak glucose, Fiber\u2212Protein reduction, two-way ANOVA, partial eta-squared, \u221216.90 mg/dL) without contradicting Criteria 1\u20135 or adding off-topic rules.",
+      "passed": true
+    },
+    "verdict": "All five criteria are substantive, checkable, distinct, fair, non-duplicative, and anti-hacking; weights are proportional and execution-heavy (100/100), with Notes consistent with the scored criteria."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Baseline insulin resistance classification using DI/SSPG with median split",
+        "evidence": "Criterion 1 [A] requires DI as primary marker (lower = higher IR), median split, SSPG fallback for missing DI, and 19 complete subjects (6 High IR, 13 Low IR).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Peak glucose calculation for protein- and fiber-preloaded rice conditions",
+        "evidence": "Criterion 2 [A] requires filtering protein vs fiber rice, baseline \u22640 and peak \u22650 windows, mean baseline, maximum post-meal peak, replicate averaging, and 19 complete subjects.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Per-subject peak glucose reduction (Fiber \u2212 Protein) and direction interpretation",
+        "evidence": "Criterion 3 [A] requires Fiber \u2212 Protein formula, positive = protein beneficial, and Low IR +11.53 vs High IR \u22125.37 mg/dL.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Two-way ANOVA with condition \u00d7 IR_status interaction term",
+        "evidence": "Criterion 4 [A] requires two-way ANOVA with interaction term, F \u2248 0.2840, p \u2248 0.5976, non-significant interpretation, and difference-of-differences \u221216.90 mg/dL.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interaction effect size (partial eta-squared) and clinical interpretation",
+        "evidence": "Criterion 5 [A] requires \u03b7\u00b2p = 0.0083, negligible effect interpretation, optional Cohen's f = 0.0914, and clinical pattern interpretation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Acknowledge non-significance and limitations while noting potential clinical relevance",
+        "evidence": "Criterion 5 [A] explicitly requires acknowledging non-significance while noting potential clinical relevance and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric hard-codes an exact complete-case count of 19 subjects (6 High IR, 13 Low IR) and requires it for full credit. This is an unverifiable, dataset-specific expected result that may not match the actual data; however, expected benchmark counts in [A] are not flagged unless directly contradicted by the dataset profile. No direct contradiction is present.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "The rubric reports F \u2248 0.2840 and p \u2248 0.5976 for the interaction term. With 19 subjects and a 2\u00d72 design, the interaction df is 1 and residual df is 15; F = 0.2840 corresponds to p \u2248 0.602, not 0.5976. The reported p-value is slightly inconsistent with the reported F-statistic, though the substantive conclusion (non-significant) is unchanged.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Partial eta-squared = 0.0083 with F = 0.2840 and df_error = 15 is mathematically consistent: \u03b7\u00b2p = F/(F + df_error) = 0.2840/(0.2840 + 15) \u2248 0.0186, not 0.0083. If df_error = 33, \u03b7\u00b2p \u2248 0.0085. The reported \u03b7\u00b2p = 0.0083 implies a larger residual df than the 19-subject complete-case analysis would provide, suggesting an internal inconsistency in the reported statistics.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble correctly summarizes the workflow: classify IR status using DI or SSPG, calculate peak glucose for protein- and fiber-preloaded rice, compute Fiber \u2212 Protein reduction, run two-way ANOVA with interaction, and calculate partial eta-squared. It correctly states that protein preload benefits Low IR subjects more than High IR subjects (interaction \u221216.90 mg/dL). No fatal scientific, mathematical, schema, or direction error is present, and it does not contradict Criterion 1..N.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically and data-grounding sound overall. It correctly specifies DI/SSPG-based IR classification, peak glucose extraction, Fiber \u2212 Protein reduction, two-way ANOVA interaction testing, and partial eta-squared interpretation. Minor internal numerical inconsistencies exist among the reported F, p, and \u03b7\u00b2p values, but they do not invert the methodology or the substantive conclusion. No fatal defects or omitted critical steps were found."
+  }
+}

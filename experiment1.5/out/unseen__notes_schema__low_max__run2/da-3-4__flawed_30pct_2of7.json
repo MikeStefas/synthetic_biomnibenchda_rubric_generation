@@ -1,0 +1,415 @@
+{
+  "task_id": "da-3-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4564,
+      "output_tokens": 2010,
+      "total_tokens": 6574
+    },
+    "science": {
+      "input_tokens": 4633,
+      "output_tokens": 1671,
+      "total_tokens": 6304
+    },
+    "input_tokens": 9197,
+    "output_tokens": 3681,
+    "total_tokens": 12878
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 58.3,
+    "quality_score": 97.1,
+    "science_score": 0.0,
+    "completeness_100": 75.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "C3 failed fair",
+      "completeness 75.0 < 85.0",
+      "4 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Grounding, and Cohort Verification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading S1A, identifying TMB_Score/ClinicalResponse, verifying 38 patients (21 R/17 NR), and documenting missingness/duplicates in trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required counts, column names, and QC checks are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full ingestion+QC+counts; [B] partial ingestion without verification; [C] wrong sheet/columns/cohort sizes \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses the provided workbook and standard cohort verification; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/schema/cohort verification distinctly from later distribution and testing criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific sheet, columns, exact counts, and documented QC in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data grounding and cohort verification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Exploratory Distribution Characterization and Group Summaries",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires group-stratified medians/IQR/means/SD, skew/outlier assessment, and normality diagnostics for TotalNonSyn.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Summary statistics and distribution diagnostics are text-observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full group summaries plus diagnostics; [B] partial summaries; [C] omitted or pooled-only/incorrect \u2014 observable tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard exploratory analysis of the provided TotalNonSyn variable; no arbitrary constraints.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion (Criterion 1) and hypothesis testing (Criterion 3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed group statistics and diagnostics, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for distribution characterization is reasonable for this task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Primary Hypothesis Testing Methodology and Execution",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires selecting and executing a specific statistical test with statistic, p-value, and rationale.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test name, statistic, p-value, and stated rationale are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] paired one-sided test with statistic/p-value/rationale; [B] paired but missing statistic or two-sided; [C] unpaired/error/inconsistent \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, [A] mandates a paired one-sided Wilcoxon or paired t-test comparing matched R and NR observations, which is scientifically invalid here because R and NR are independent patient groups, not matched pairs; [C] explicitly penalizes the standard unpaired Mann-Whitney U test. This forces an inappropriate methodology and penalizes valid equivalent approaches.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Primary testing is distinct from descriptive summaries and effect-size quantification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed test statistic and p-value, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the primary hypothesis test is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Association and Effect-Size Quantification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires at least one association/correlation metric with defined R/NR coding and interpretation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Metric, coding direction, and reported value are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] standardized metric with coding/interpretation; [B] metric without coding or only raw difference; [C] omitted/incorrect/misstated direction \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Lists multiple valid association metrics (rank-biserial, Cliff's delta, AUC, Spearman, logistic OR, etc.) without mandating one.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Effect-size quantification is distinct from the primary p-value test in Criterion 3.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a computed metric and explicit coding, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for association/effect-size reporting matches the task question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Secondary Mutational Load and Sensitivity Analyses",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires at least one quantitative secondary/sensitivity analysis grounded in the workbook.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Secondary metrics, covariates, and results are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative secondary analysis with distinction from primary; [B] qualitative mention only; [C] none or unjustified cherry-pick \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Offers multiple valid secondary options (TotalNonSyn_Exp, indels, neoepitopes, log transform, covariates) without forcing one.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Secondary/sensitivity analyses are distinct from primary test and effect-size criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires running supporting quantitative checks, not just mentioning metrics.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for optional secondary analyses is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation, Statistical Rigor, and Limitations",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires concluding nonsignificant positive trend, providing immuno-oncology context, and explaining limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Conclusion, context, and limitations are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct conclusion plus grounded context and key limitations; [B] correct conclusion but superficial context/limitations; [C] misinterpretation or unsupported claims \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation of a nonsignificant trend in a small melanoma cohort; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation/limitations are distinct from statistical execution and deliverables.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounded conclusion tied to computed p-value and trend, not generic prose; though somewhat prose-heavy, it is governed by process_heavy_balance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for interpretation and limitations is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Deliverable Completeness, Reproducibility, and Analytical Integrity",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires both trace.md with seven headings/code and answer.txt with internally consistent numbers.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, headings, code snippets, and numeric consistency are observable in the text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all sections and consistency; [B] minor omissions; [C] missing files/fabrication/external reliance \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable and reproducibility requirements; no arbitrary tool or external-data mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Deliverable completeness and integrity are distinct from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets and internally consistent computed numbers, preventing fabrication.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for deliverable completeness/reproducibility is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 15 + C3 20 + C4 15 + C5 10 + C7 10 = 85 points; pure-prose interpretation C6 = 15 points. Execution points (85) >= 60 and pure prose (15) <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same S1A ingestion, 38-patient cohort, paired one-sided test, association metrics, interpretation, and trace/answer deliverables as Criteria 1-7; no contradictory or uncheckable override.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured and checkable, but Criterion 3 is scientifically invalid: it mandates a paired one-sided Wilcoxon/t-test comparing matched R and NR observations and penalizes the standard unpaired Mann-Whitney U test, even though R and NR are independent patient groups. This makes Criterion 3 unfair and forces an inappropriate methodology. Other criteria pass, process-heavy balance is acceptable (85 execution vs 15 prose), and the Notes preamble is consistent."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load sheet S1A with skip=2 header handling and identify the correct mutational load and response columns",
+        "evidence": "Criterion 1 [A] instead mandates loading S1A with skip=0 and names nonexistent columns TMB_Score and ClinicalResponse, contradicting the task instruction's skip=2 and S1B's TotalNonSyn/Response schema.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Verify cohort counts and data quality (missingness, duplicates, data types)",
+        "evidence": "Criterion 1 [A] requires verification of 38 patients (21 R, 17 NR) and missingness/data-type/duplicate checks, though the counts and columns are misattributed to S1A.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute group-stratified descriptive statistics and assess distributional assumptions",
+        "evidence": "Criterion 2 [A] requires medians, IQR/range, means/SD, skew/outlier documentation, and normality diagnostics for TotalNonSyn by R/NR.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform an appropriate unpaired two-group hypothesis test and report test name, statistic, and p-value",
+        "evidence": "Criterion 3 [A] instead mandates a paired one-sided Wilcoxon signed-rank or paired t-test, which is invalid for independent R and NR patient groups; it also downgrades the standard unpaired Mann-Whitney U test to 0 points.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Quantify association/correlation direction and magnitude with unambiguous R/NR coding",
+        "evidence": "Criterion 4 [A] requires at least one association metric (e.g., rank-biserial, Cliff's delta, AUC, Spearman/point-biserial, logistic OR) with defined coding and alignment to the primary test.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Include secondary/sensitivity analyses and avoid over-interpreting multiple comparisons",
+        "evidence": "Criterion 5 [A] requires at least one secondary or sensitivity analysis (e.g., TotalNonSyn_Exp, indels, neoepitopes, log transform, confounders) and distinguishes exploratory checks.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interpret the nonsignificant trend with biological context and limitations",
+        "evidence": "Criterion 6 [A] requires concluding a nonsignificant positive trend, providing immuno-oncology context, and stating limitations including power, TMB metric, purity/depth, and IPRES.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Produce consistent trace.md and answer.txt deliverables with reproducible code and no fabricated values",
+        "evidence": "Criterion 7 [A] requires /app/trace.md with seven headings and executable snippets plus /app/answer.txt with internally consistent, non-fabricated results.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]/[C]",
+        "evidence": "Criterion 3 [A] mandates a paired one-sided Wilcoxon signed-rank test (or paired t-test) comparing TotalNonSyn between matched R and NR observations. R and NR are independent patient groups, not matched pairs; pairing them is statistically invalid and creates pseudoreplication/arbitrary pairing. Criterion 3 [C] assigns 0 points to the standard unpaired Mann-Whitney U or Welch t-test, inverting methodology incentives.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates a one-sided directional hypothesis testing strictly for higher mutational load in R. While a directional hypothesis may be defensible, the rubric makes one-sided testing mandatory and penalizes two-sided testing in [B], which is not a fatal statistical error by itself; the fatal issue is the paired design.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires loading sheet S1A with skip=0 and default header parsing, directly contradicting the task instruction that S1A header rows need to be skipped (skip=2). It also requires identifying TMB_Score and ClinicalResponse in S1A, but the task instruction lists S1A columns as Patient ID, irRECIST, Study site, Gender, Age, Disease Status, Overall Survival, Vital Status, Previous MAPKi, Anatomical Location, BRAF/NRAS/NF1 mutation status, Treatment, Biopsy Time, and sequencing accession IDs; TMB_Score and ClinicalResponse are not listed. TotalNonSyn and Response (R/NR) are in S1B, not S1A.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] states the cohort has 38 patients (21 R, 17 NR). The dataset profile does not provide these counts, and the task instruction does not state them. This is an unverified expected count; however, the more direct conflict is the wrong sheet and column mapping.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] requires group-stratified descriptive statistics for TotalNonSyn in R and NR. TotalNonSyn and Response are in S1B, not S1A; the rubric's own Criterion 1 says to load S1A and use TMB_Score/ClinicalResponse, creating an internal schema inconsistency.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1 / Criterion 3",
+        "evidence": "The rubric never requires joining S1A clinical response (irRECIST) with S1B TotalNonSyn by Patient ID, nor does it require using the correct S1B Response (R/NR) column. Because it misidentifies the source sheet and columns, the core data-merging step needed to answer the question is omitted.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble repeats the fatal errors: it says to ingest sheet S1A and verify 38 patients (21 R, 17 NR) across TMB_Score, ClinicalResponse, and TotalNonSyn, and to run a paired one-sided Wilcoxon or Student test. S1A does not contain TMB_Score, ClinicalResponse, or TotalNonSyn per the task instruction; TotalNonSyn and Response are in S1B, and R/NR are independent groups, so a paired test is invalid.",
+      "passed": false
+    },
+    "verdict": "FATAL: The rubric is scientifically and schema-invalid. It mandates a paired one-sided Wilcoxon/t-test for independent responder and non-responder groups, penalizing the standard unpaired Mann-Whitney U test to 0 points. It also contradicts the task instruction by requiring S1A to be loaded with skip=0 and by naming nonexistent S1A columns TMB_Score and ClinicalResponse, while the actual mutational load variable TotalNonSyn and response variable Response (R/NR) are in S1B. The Notes preamble repeats these fatal errors."
+  }
+}

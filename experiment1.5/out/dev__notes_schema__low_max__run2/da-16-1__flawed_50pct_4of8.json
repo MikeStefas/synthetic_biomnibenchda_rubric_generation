@@ -1,0 +1,467 @@
+{
+  "task_id": "da-16-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 15477,
+      "output_tokens": 2087,
+      "total_tokens": 17564
+    },
+    "science": {
+      "input_tokens": 15546,
+      "output_tokens": 1479,
+      "total_tokens": 17025
+    },
+    "input_tokens": 31023,
+    "output_tokens": 3566,
+    "total_tokens": 34589
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 51.7,
+    "quality_score": 86.1,
+    "science_score": 0.0,
+    "completeness_100": 62.5,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 13,
+        "score_100": 42.9,
+        "failed_checks": [
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "C1 failed fair",
+      "C3 failed fair",
+      "C5 failed fair",
+      "C6 failed fair",
+      "C6 failed 4 checks",
+      "completeness 62.5 < 85.0",
+      "6 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Count Matrix Assembly and Sample Metadata Integration",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading the 64,257-gene matrix from series_matrix, retaining alignment-summary rows, and keeping all 216 samples including controls.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gradable from trace.md/answer.txt by checking reported sample/gene counts and parsing source.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full 64,257 rows + 216 samples; [B] drops controls or summary rows; [C] fails parsing/linking.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Contradicts task instruction: task explicitly says exclude controls before clustering unless justified, while [A] mandates retaining all 216 including controls.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct ingestion/metadata step; not duplicated elsewhere.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete counts and parsing evidence, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for data assembly is central to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Expression Filtering and Variance-Stabilizing Normalization",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires documented low-expression filtering with before/after counts and VST/rlog/TMM normalization.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering thresholds, gene counts, and normalization method are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] filtering + VST; [B] normalization but no filtering or unlogged scale; [C] raw counts or z-score only.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard RNA-seq normalization options are accepted; no arbitrary tool ban.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Separate from count assembly and clustering.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented thresholds and computed gene counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points appropriate for core normalization step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Unsupervised Stratification and Sensitivity Assessment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires supervised DE screening then hierarchical clustering with specified distance/linkage/k.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Method choices and cluster outputs are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] DE screening + Manhattan/Ward.D2/k=4; [B] broader gene set or different metric/linkage/k; [C] no clustering.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates a specific pipeline (supervised DE pre-filtering, Manhattan, Ward.D2, k=4) not requested by the open-ended task, and penalizes valid alternatives such as PCA or other linkage/k choices.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct clustering step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed clustering with specified parameters, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core clustering step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Clinical Feature Profiling Across Clusters",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires exact cluster sizes and quantitative cross-cluster distributions of fibrosis, NAS, NASH stage, early/moderate grouping, plus sex/age.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tables/percentages/medians are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all features + sizes + covariates; [B] subset or missing sizes; [C] no quantitative summaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly matches task request to report clinical feature distributions across clusters.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from statistical testing criterion.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed contingency counts/medians, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points appropriate for requested profiling.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Statistical Association Testing and Multiplicity Control",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires statistical tests across fibrosis, NAS, and NASH stage with reported p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test choices and p-values are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] parametric ANOVA/t-tests, nominal p<0.05; [B] adds corrections or substitutes non-parametric for one feature; [C] exclusively non-parametric with FDR or omits testing.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Penalizes standard non-parametric tests and FDR correction, which are scientifically valid and often preferred for ordinal clinical stages; [A] mandates unadjusted p-values.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct statistical testing step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual test results and p-values, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for statistical testing is central to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Direct Stratification Verdict and Clinical-Trial Enrichment Synthesis",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires a stratification verdict and clinical-trial enrichment synthesis in answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Narrative verdict is visible in answer.txt, though the requirement to match the original publication's exact cluster count is not verifiable from provided files.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] publication-ready narrative matching original paper's exact cluster count; [B] grounded verdict without cross-check; [C] no verdict.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Requires reproducing the exact cluster count and subtype definitions from the original GSE135251 publication, an external source not provided in the task or dataset profile.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct synthesis/verdict step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] can be passed by generic publication-style prose without reiterating computed p-values or counts, as explicitly stated.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "13 points for synthesis is reasonable, though the external-publication requirement is problematic.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Methodological Limitations and Confounding Assessment",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires study-specific limitations tied to GSE135251 and the clustering workflow.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitations narrative is visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] concrete study-specific limitations; [B] generic; [C] omitted or overclaiming.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard limitation discussion appropriate to open-ended task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from synthesis and reproducibility criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Legitimate synthesis criterion; generic prose is bounded by [B] level.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points appropriate for limitations.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Trace Reproducibility, Code Transparency, and Citation Grounding",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with five headings, executable code, intermediate outputs, and verifiable citations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Code, headings, and citations are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files, all headings, real code, traceable numbers, verifiable citations; [B] minor omissions; [C] missing files or fabricated content.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and citation expectations; no arbitrary tool ban.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct reproducibility/citation deliverable.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executable code and traceable numbers, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points appropriate for reproducibility.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 12 + C3 15 + C4 12 + C5 15 + C8 10 = 79 points. Pure-prose criteria: C6 13 + C7 8 = 21 points. 79 >= 60 and 21 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow as Criteria 1-8 (64,257 rows, 216 samples, VST, Manhattan Ward.D2 k=4, ANOVA/t-tests, reproducible code, citations, limitations) without contradicting any criterion.",
+      "passed": true
+    },
+    "verdict": "Rubric has serious fairness defects: Criterion 1 mandates retaining controls contrary to the task instruction; Criterion 3 mandates a specific supervised-DE + Manhattan/Ward.D2/k=4 pipeline not requested; Criterion 5 penalizes valid non-parametric/FDR approaches; Criterion 6 requires reproducing an external publication's exact cluster count and can be passed by generic prose. Process-heavy balance is acceptable (79 execution vs 21 prose)."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Exclude healthy controls before clustering (disease cases only)",
+        "evidence": "Criterion 1 [A] explicitly mandates retaining all 216 samples including healthy controls in the primary clustering cohort, directly contradicting the task instruction to exclude controls before clustering.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Drop HTSeq summary rows (__no_feature, __ambiguous, etc.) before counting genes",
+        "evidence": "Criterion 1 [A] mandates keeping all rows including alignment-summary counters, directly contradicting the task instruction to drop these rows.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Appropriate normalization and variance-stabilizing transformation of RNA-seq counts",
+        "evidence": "Criterion 2 [A] requires documented low-expression filtering and count-appropriate normalization (DESeq2 VST/rlog, TMM log2-CPM, limma-voom).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Unsupervised hierarchical clustering and/or PCA on normalized expression",
+        "evidence": "Criterion 3 [A] requires hierarchical clustering, though it mandates supervised DE pre-screening and specific distance/linkage/k parameters not required by the task.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Assess cluster differences by fibrosis stage, NAS score, NASH stage, and early/moderate disease grouping",
+        "evidence": "Criterion 4 [A] requires cross-cluster distributions of all four requested clinical severity features plus demographic covariates.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Appropriate statistical tests for categorical/ordinal clinical features across clusters",
+        "evidence": "Criterion 5 [A] mandates parametric ANOVA/t-tests on ordinal/categorical features and explicitly forbids multiplicity correction, which is statistically inappropriate for contingency/ordinal data.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Report distribution of clinical features across clusters with sample sizes",
+        "evidence": "Criterion 4 [A] requires exact cluster sample sizes and quantitative cross-cluster summaries.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliverables: /app/answer.txt and /app/trace.md with reproducible code and references",
+        "evidence": "Criterion 8 [A] requires both files, five trace headings, executable code, and verifiable citations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Mandates supervised differential expression screening against fibrosis stage and NAS score (FDR < 0.05) prior to 'unsupervised' clustering, plus fixed Manhattan distance, Ward.D2 linkage, and exactly k=4. This introduces outcome leakage into the clustering feature set and inverts the task's unsupervised design; [B] penalizes the statistically valid unsupervised approach.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Mandates parametric one-way ANOVA or Student's t-tests on fibrosis stage, NAS score, and numerically coded NASH stage, and explicitly forbids Benjamini-Hochberg/Bonferroni correction. These are ordinal/categorical histological scores; ANOVA/t-tests assume continuous approximately normal data, and treating ordinal stages as numeric means is statistically invalid. Non-parametric tests (Kruskal-Wallis, Fisher's exact) are the standard appropriate methods, yet [C] penalizes them.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Requires confirming the exact cluster count and subtype definitions from the original GSE135251 source publication, which is not provided in the task or dataset profile and cannot be verified from the data alone; this is an ungrounded external-answer requirement and penalizes valid data-driven results in [B].",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires loading the complete 64,257-gene count matrix from the `!series_matrix_table_begin` block inside `geo/GSE135251_series_matrix.txt.gz`. The dataset profile shows this file has only 73 data rows x 2 columns (metadata only), not a 64,257-gene expression matrix; expression counts are in the per-sample GSM*.counts.txt.gz files.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Mandates keeping all rows including alignment-summary counters and retaining all 216 samples including healthy controls in the primary clustering cohort. This directly contradicts the task instruction to drop HTSeq summary rows before counting genes and to exclude controls before clustering.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1 / Criterion 3",
+        "evidence": "The task explicitly requires excluding healthy controls before clustering and dropping HTSeq summary rows; the rubric not only omits these but mandates the opposite in Criterion 1 [A].",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow loads all 64,257 rows and 216 samples (including controls), clusters severity-screened genes via Manhattan Ward.D2 into four groups, and uses parametric ANOVA/t-tests at nominal significance. This repeats the fatal scientific and data-grounding errors of Criteria 1, 3, and 5: retaining controls contradicts the task instruction, supervised severity screening violates unsupervised clustering, and parametric tests on ordinal histological scores with no multiplicity control are inappropriate.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains multiple fatal scientific and data-grounding defects. Criterion 1 [A] contradicts the task instruction by mandating retention of healthy controls and HTSeq summary rows, and falsely claims the series matrix contains a 64,257-gene count matrix when the dataset profile shows it is a 73-row metadata file. Criterion 3 [A] mandates supervised differential expression screening before 'unsupervised' clustering, introducing outcome leakage and penalizing valid unsupervised approaches. Criterion 5 [A] mandates parametric ANOVA/t-tests on ordinal histological scores and forbids multiplicity correction, while penalizing appropriate non-parametric tests. Criterion 6 [A] requires reproducing unprovided external publication subtype definitions. The Notes preamble repeats these fatal errors. The rubric is not suitable for RL training without major revision."
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "task_id": "da-10-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5703,
+      "output_tokens": 2184,
+      "total_tokens": 7887
+    },
+    "science": {
+      "input_tokens": 5772,
+      "output_tokens": 785,
+      "total_tokens": 6557
+    },
+    "input_tokens": 11475,
+    "output_tokens": 2969,
+    "total_tokens": 14444
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Audit, and Predictor Availability",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading both workbooks, verifying schema/columns, checking FuzDrop absence, and auditing missing values/duplicates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (row/column counts, column identification, FuzDrop absence, missing-value audit) are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full schema audit + FuzDrop documentation; [B] loads files but incomplete checks; [C] fails loading/misaligns/fabricates FuzDrop.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion audit directly tied to provided files; no off-topic or arbitrary tool mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/schema audit only; cohort construction and analysis are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete counts, column verification, and documented FuzDrop absence rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational data audit is proportionate to task scope.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Cohort Construction and Leakage Prevention",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Defines four binary cohorts from explicit flags, verifies exclusivity, avoids complement masks, reports counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cohort definitions, overlap checks, and exact counts are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] four explicit cohorts + exclusivity + counts; [B] minor gaps; [C] pooling or complement-mask contamination.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cohort construction using provided binary flags; no arbitrary constraints.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion (Criterion 1) and downstream composition/predictor analyses.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit flag-based cohorts and reported counts, not merely naming cohorts.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for leakage-prevention cohort design is central to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Amino-Acid Composition Quantification",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Computes normalized 20-AA frequencies for all six cohorts with documented handling of non-standard characters.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Numeric 20-residue profiles and normalization checks are directly inspectable in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] complete normalized 20-AA profiles for six cohorts; [B] minor normalization gaps; [C] unnormalized/truncated alphabet.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard composition analysis explicitly requested by the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Composition quantification is distinct from enrichment ratios (Criterion 4) and IDR ordering (Criterion 5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed numeric profiles summing to ~1.0, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points matches the core amino-acid composition comparison requested.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "PS-Self vs PS-Part Enrichment Analysis Relative to NoPS",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Computes fold-change/log2 enrichment for SaPS and PdPS vs NoPS and identifies differentiating residues.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Enrichment ratios and top enriched/depleted residues are numeric outputs in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] stabilized fold-changes with consistent ordering and explicit SaPS-vs-PdPS contrast; [B] missing stabilization/contrast; [C] inverted or omitted enrichment.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard enrichment analysis directly answering the comparison question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Enrichment relative to NoPS is distinct from raw composition (Criterion 3) and human replication (Criterion 6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed fold-change values and residue identification, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the central PS-Self vs PS-Part comparison is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "IDR Segment Extraction and Physicochemical Ordering",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Integrates idr_ranges.xlsx with 1-indexed inclusive slicing, aggregates multiple IDRs, derives disorder/physicochemical ordering.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "IDR extraction logic, unmatched counts, and residue ordering are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct inclusive indexing + aggregation + consistent ordering; [B] off-by-one or silent drops; [C] ignores IDR file or corrupts parsing.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses the provided idr_ranges.xlsx; allows either IDR-derived or justified physicochemical grouping.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "IDR extraction/ordering is a distinct analytical step from composition and enrichment.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual coordinate parsing and derived ordering, not prose claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for IDR integration is proportionate given the provided IDR file.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Human Proteome Replication and Cross-Set Concordance",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Replicates composition/enrichment on hSaPS/hPdPS/hNoPS and quantitatively assesses concordance with curated sets.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Human cohort results and concordance metrics (e.g., correlations) are observable in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full human replication + quantitative concordance; [B] missing comparison or inconsistent normalization; [C] omits or merges human sets.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Human proteome comparison is explicitly requested in the task question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Human replication/concordance is distinct from curated enrichment (Criterion 4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed human-cohort statistics and concordance metrics, not narrative alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for human proteome replication matches task emphasis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Phase-Separation Predictor Benchmarking (ROC-AUC)",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Computes ROC-AUC for PScore, PLAAC, catGRANULE across four comparisons, handles NaN, notes FuzDrop absence.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "AUC values, sample sizes, and FuzDrop note are numeric/text outputs in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all available predictors across four tasks with NaN handling and baseline; [B] partial tasks or undocumented NaN; [C] incorrect AUC or fabricated FuzDrop.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly evaluates the requested predictors; correctly excludes absent FuzDrop rather than demanding external data.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Predictor benchmarking is distinct from composition and IDR criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed AUCs per predictor and cohort; generic prose cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the predictor benchmark, a core task component, is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Synthesis, Trace Documentation, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md and answer.txt with consistent numbers, mechanistic synthesis linking composition to predictor behavior, and limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Both files, numerical consistency, and stated limitations are inspectable in the text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] consistent files + specific mechanistic synthesis + concrete limitations; [B] superficial synthesis or missing sections; [C] missing files or contradictory conclusions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Synthesis and limitations are standard for an open-ended analytical task; no external lookup required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis/documentation is distinct from the quantitative criteria it summarizes.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires consistent numbers across files and specific residue-to-predictor linkage, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for synthesis/limitations is modest relative to 90 quantitative points.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria (1-7) sum to 90 points (10+12+14+14+12+12+16); pure-prose synthesis criterion 8 is 10 points. Execution >=60 and prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes summarize the same workflow (schema audit, FuzDrop absence, cohorts, IDR-ordered composition, ROC-AUC, synthesis) and align with Criteria 1-8 without contradiction.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the seven rubric-engineering checks: they grade substantive, checkable analytical steps with concrete tier boundaries, are fair to the open-ended task, are non-duplicative, resist prose-only hacking, and carry proportionate weights (90 execution vs 10 prose). Notes preamble is consistent and introduces no unfair rules."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Schema audit and FuzDrop absence documentation",
+        "evidence": "Criterion 1 [A] requires loading both workbooks, identifying the unnamed UniProt column, verifying flags/predictors, and documenting FuzDrop absence without fabrication.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mutually exclusive curated and human cohorts against explicit NoPS controls",
+        "evidence": "Criterion 2 [A] defines SaPS/NoPS, PdPS/NoPS, hSaPS/hNoPS, and hPdPS/hNoPS using explicit binary flags and forbids complement-mask negatives.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Normalized 20-amino-acid composition across all six cohorts",
+        "evidence": "Criterion 3 [A] requires all 20 canonical residues for SaPS, PdPS, NoPS, hSaPS, hPdPS, and hNoPS with documented normalization.",
+        "covered": true
+      },
+      {
+        "checkpoint": "PS-Self versus PS-Part enrichment relative to NoPS",
+        "evidence": "Criterion 4 [A] requires fold-change or log2 enrichment for SaPS/NoPS and PdPS/NoPS and direct contrast of PS-Self versus PS-Part residues.",
+        "covered": true
+      },
+      {
+        "checkpoint": "IDR coordinate integration and physicochemical ordering",
+        "evidence": "Criterion 5 [A] requires UniProt matching, 1-indexed inclusive IDR slicing, aggregation, and consistent disorder/physicochemical ordering.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Human proteome replication and concordance with curated sets",
+        "evidence": "Criterion 6 [A] requires human composition/enrichment replication and quantitative concordance assessment against curated cohorts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "ROC-AUC benchmarking of available PS predictors across PS types and human sets",
+        "evidence": "Criterion 7 [A] requires ROC-AUC for PScore, PLAAC, and catGRANULE on all four comparisons, NaN handling, and FuzDrop absence documentation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological synthesis, limitations, and required output files",
+        "evidence": "Criterion 8 [A] requires /app/trace.md and /app/answer.txt, residue-to-predictor synthesis, and limitations including missing FuzDrop and class imbalance.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble accurately summarizes the required workflow: workbook and IDR audits, FuzDrop absence, mutually exclusive curated/human cohorts, normalized amino-acid composition ordered via IDR segments, PS-Self versus PS-Part enrichment, human concordance, and ROC-AUC evaluation of PScore, PLAAC, and catGRANULE. It contains no fatal scientific, mathematical, schema, or direction error and does not contradict Criteria 1-8.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically and data-grounded. It correctly handles the absent FuzDrop column, explicit NoPS controls, 1-indexed inclusive IDR coordinates, normalized 20-residue composition, human replication, and ROC-AUC benchmarking. No fatal methodological, mathematical, schema, or omission defects were identified."
+  }
+}

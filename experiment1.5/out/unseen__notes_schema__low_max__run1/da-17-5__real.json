@@ -1,0 +1,337 @@
+{
+  "task_id": "da-17-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 3949,
+      "output_tokens": 1821,
+      "total_tokens": 5770
+    },
+    "science": {
+      "input_tokens": 4018,
+      "output_tokens": 880,
+      "total_tokens": 4898
+    },
+    "input_tokens": 7967,
+    "output_tokens": 2701,
+    "total_tokens": 10668
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 97.6,
+    "quality_score": 100.0,
+    "science_score": 94.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 17,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 13,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading and Ancestry Identification",
+        "a_points": 17,
+        "decision_point": {
+          "evidence": "Requires identifying self_reported_ethnicity, listing ethnicities, reporting per-ethnicity/per-disease donor counts, and noting sample-size limits.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required items (field name, ethnicity list, donor counts, sample-size note) are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full field+counts+limitation; [B] field but incomplete counts or ignores limits; [C] wrong/missing field \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses the dataset's actual self_reported_ethnicity metadata and standard sample-size screening; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ancestry field identification and cohort sample-size reporting; distinct from per-donor calculation and statistical tests.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific donor counts per ethnicity/disease group (e.g., Asian 83 SLE/24 Control), not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "17 points for essential cohort/ancestry scoping before stratified analysis; proportionate to task setup.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Per-Donor Cell Type Calculation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires per-donor percentage computation (100*count/total per donor) stratified by ethnicity and disease, with low-cell-count handling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Per-donor percentages, stratification groups, and filtering decisions are all visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] per-donor + both stratifications + filtering; [B] per-donor but missing stratification or filtering; [C] global percentages/no stratification \u2014 clear tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Per-donor frequency calculation is standard scRNA-seq practice; allows excluding or flagging low-cell donors.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades the frequency-computation step, distinct from ancestry identification (C1) and hypothesis testing (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual per-donor computed percentages and stratified groups, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core quantitative data-preparation step; appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Statistical Comparison Method",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires within-ancestry SLE-vs-Control testing with WLS/Wilcoxon and multiple-testing correction, reporting statistics and p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test choice, correction method, test statistics, and p-values are all reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] within-ancestry test + correction + stats; [B] missing correction or pooled ancestries; [C] no test/flawed \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Accepts WLS or Wilcoxon/Mann-Whitney and FDR/BH or valid correction; standard and non-restrictive.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades the within-ancestry hypothesis-testing methodology, distinct from between-ancestry test (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported test statistics and p-values from executed comparisons, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central statistical comparison; proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Ancestry-Specific Results",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires quantitative ancestry-specific CD4+ T cell fold changes (~0.61 Asian, ~0.83 EA) with supporting means/medians.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Fold changes and group means/medians are numeric outputs verifiable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both ancestries in range with support; [B] one correct or out-of-range or no support; [C] none/wrong/confused \u2014 observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reports expected fold-change ranges from the actual dataset analysis; allows variation due to filtering/method.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades the quantitative result reporting, distinct from method (C3) and between-ancestry test (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific numeric fold changes and underlying means/medians matching computed results; hallucination penalized.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core quantitative findings; proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Between-Ancestry Statistical Comparison and Interpretation",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires formal interaction/difference test between ancestries (p~0.0001) and correct conclusion that Asian reduction is stronger.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test result, p-value, conclusion, and interpretation are all reportable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] formal test + correct conclusion + interpretation; [B] correct conclusion without test or wrong interpretation; [C] none/incorrect \u2014 clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Formal between-ancestry interaction testing is a standard, task-relevant method for the stated question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades the between-ancestry comparison, distinct from within-ancestry testing (C3) and result reporting (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires an actual formal test with p-value and correct directional conclusion, not descriptive prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 points for the between-ancestry test and interpretation; proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Scientific Accuracy and Population-Specific Implications",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires all claims supported by analysis output plus discussion of population-stratified thresholds, trial design, and limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Accuracy claims and limitation/implication discussion are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] fully supported + implications + limitations; [B] minor issues or basic statement; [C] fabricated/contradictory/no implications \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Implications and limitations are directly tied to the task's population-specific treatment framing; no off-topic demand.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades overall claim-data consistency and clinical/limitation synthesis, distinct from specific numeric reporting (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires claims to match actual computed statistics and includes substantive limitation discussion; generic prose alone cannot satisfy the no-fabrication requirement.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for synthesis and limitations; proportionate to the task's translational framing.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (17) + C2 (15) + C3 (20) + C4 (20) + C5 (13) = 85 points; pure-prose synthesis criterion C6 = 15 points. Execution 85 >= 60 and prose 15 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the expected workflow (stratified CD4+ T cell comparison, within-ancestry tests, formal between-ancestry test) and align with Criteria 1-5 without adding conflicting or uncheckable rules.",
+      "passed": true
+    },
+    "verdict": "All six criteria are concrete, checkable, distinctly tiered, fair, non-duplicative, and anti-hackable; execution points (85) dominate prose (15), and the Notes preamble is consistent with the scored criteria. Rubric passes."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Identify ancestry field and report per-ancestry/per-disease donor sample sizes, noting insufficient samples for African American/Hispanic",
+        "evidence": "Criterion 1 [A] requires identifying self_reported_ethnicity, listing ethnicities, reporting donor counts per ethnicity per disease group, and noting insufficient samples for AA/Hispanic.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute per-donor cell type percentages (not global pooled percentages) stratified by ancestry and disease",
+        "evidence": "Criterion 2 [A] requires 100 * cell_type_count / total_cells_per_donor per donor, stratified into Asian SLE, Asian Control, EA SLE, EA Control, with low-cell-count filtering consideration.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Within-ancestry SLE vs Control statistical comparison with multiple-testing correction",
+        "evidence": "Criterion 3 [A] requires within-ancestry comparisons using WLS with cell-count weights or Wilcoxon/Mann-Whitney, with FDR/BH correction and reported test statistics/p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report ancestry-specific CD4+ T cell fold changes with quantitative support (Asian ~0.61, EA ~0.83)",
+        "evidence": "Criterion 4 [A] requires Asian CD4+ T cell fold change ~0.61 (~39% reduction) and EA ~0.83 (~17% reduction), with mean/median percentages for SLE and Control within each ancestry.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Formal between-ancestry interaction test for difference in CD4+ T cell reduction and correct direction of conclusion",
+        "evidence": "Criterion 5 [A] requires a formal between-ancestry test (interaction test or fold-change comparison, p ~0.0001) and concludes CD4+ T cell reduction is more pronounced in Asian patients.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Discuss population-specific clinical implications and acknowledge limitations (self-reported ethnicity proxy, small AA/Hispanic samples, need for validation)",
+        "evidence": "Criterion 6 [A] requires discussion of population-stratified diagnostic thresholds, biomarker validation, trial design, and limitations including self-reported ethnicity as imperfect proxy and limited sample sizes.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "WLS with cell-count weights is a defensible precision-weighting approach for per-donor proportions, and Wilcoxon/Mann-Whitney is offered as a robust alternative; FDR/BH correction across cell types and ancestries is appropriate. No statistical fallacy identified.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "The rubric hard-codes an expected between-ancestry p-value of approximately 0.0001 and mandates the conclusion that CD4+ T cell reduction is more pronounced in Asian patients. This is an expected benchmark result consistent with the task's framing, not a mathematical inversion; the direction (Asian ~0.61 vs EA ~0.83 fold change) is internally consistent with a stronger reduction in Asian patients.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes preamble states the workflow: compare CD4+ T cell frequencies between ancestries with proper stratification, within-ancestry disease comparisons, and formal between-ancestry statistical testing to determine whether Asian patients show more pronounced reduction. This is consistent with Criteria 1-5 and contains no fatal scientific, mathematical, schema, or direction error.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically sound and well-grounded. It correctly requires per-donor (not global) cell-type percentage calculation, stratification by both ancestry and disease, within-ancestry statistical testing with multiple-testing correction, formal between-ancestry interaction testing, and appropriate limitations/clinical implications. The expected fold changes (Asian ~0.61, EA ~0.83) and the conclusion that CD4+ T cell reduction is more pronounced in Asian patients are internally consistent and consistent with the task framing. No fatal methodological, mathematical, schema, or omission defects were found."
+  }
+}

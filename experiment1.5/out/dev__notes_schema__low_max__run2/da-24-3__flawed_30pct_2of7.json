@@ -1,0 +1,401 @@
+{
+  "task_id": "da-24-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4893,
+      "output_tokens": 2061,
+      "total_tokens": 6954
+    },
+    "science": {
+      "input_tokens": 4962,
+      "output_tokens": 1311,
+      "total_tokens": 6273
+    },
+    "input_tokens": 9855,
+    "output_tokens": 3372,
+    "total_tokens": 13227
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 57.4,
+    "quality_score": 95.7,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 20,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "C3 failed fair",
+      "C6 failed fair",
+      "4 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Alignment, and Allele Harmonization",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading both headerless GWAS files, assigning the 9-column schema, merging SNP-trait records, and checking allele orientation/SE integrity.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All ingestion, schema, merge, and allele/SE checks are observable in trace.md/answer.txt outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full schema+merge+allele/SE checks; [B] schema+merge but no allele/SE checks; [C] parse/misassign/alignment failure \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard GWAS ingestion and harmonization directly supports the requested shared-genetic-factor analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data loading/alignment only; meta-analysis, EAF, filtering, loci, coloc, and synthesis are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual parsing of 266,162-row files and allele/SE checks, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational ingestion/alignment is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Fixed-Effects Meta-Analysis and Statistical Significance",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies inverse-variance weighted beta/SE, Z-scores, and two-sided P-values across cohorts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Formulas and computed meta-analysis statistics can be verified from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact IVW formulas and stable P-values; [B] alternative defensible estimator or minor precision issues; [C] no meta-analysis or wrong formula.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "IVW fixed-effects meta-analysis is a standard, defensible method for combining discovery and replication GWAS.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion (C1), EAF computation (C3), and filtering (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed meta-analysis formulas and computed Z/P values, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points reflects the central quantitative meta-analysis step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Cohort-Weighted Allele Frequency and Minor Allele Frequency Computation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires computing EAF_meta and MAF from cohort allele frequencies.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "EAF_meta and MAF values/formulas are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] equal-weight EAF and MAF=1-EAF; [B] equal-weight EAF but min-fold MAF; [C] no EAF or N-weighted EAF.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Equal-weight EAF is a defensible convention; however, the task explicitly says to use cohort totals 8,744 and 19,041 for cohort-level allele-frequency weighting, so penalizing N-weighted EAF in [C] may conflict with the instruction.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "EAF/MAF computation is separate from meta-analysis and colocalization.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed EAF_meta/MAF values, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is proportionate for allele-frequency computation.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Replicated Association Filtering and Effect-Direction Consistency",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires multiple-testing thresholds and concordant effect directions across discovery and replication.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Thresholds, retained associations, and sign concordance are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] rigorous thresholds plus replication and direction concordance; [B] reasonable filtering but omits replication or direction check; [C] no multiple-testing control or contradictory directions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard GWAS filtering and direction concordance are appropriate for shared genetic factors.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Filtering is distinct from meta-analysis computation and locus grouping.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires applied thresholds and retained SNP lists, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches the importance of rigorous association filtering.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Genomic Locus Definition and Multi-Trait Pleiotropy Enumeration",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires grouping significant SNPs into loci and enumerating loci shared by two or more traits.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Locus windows, trait lists, and shared-locus enumeration are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] appropriate windows/clumping and complete multi-trait locus listing; [B] coarse/inconsistent windows or minor counting errors; [C] no locus grouping or no shared loci.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Locus definition and pleiotropy enumeration directly answer the shared-genetic-factors question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from filtering (C4) and colocalization (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete locus/trait outputs from computed associations.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points is proportionate for the core pleiotropy enumeration.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Metabolite Phenotype Dispersion and Colocalization Execution",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires loading metabolite.gz, NA-to-zero imputation, sdY computation, and pairwise coloc.abf execution.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Loading, imputation, sdY, and coloc.abf execution/results are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full load/impute/sdY/coloc.abf with correct varbeta; [B] runs coloc but omits imputation or uses SE^2; [C] fails to load or run coloc.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Colocalization is a standard method for shared causal variants; however, the rubric mandates NA-to-zero imputation and specific coloc.abf argument choices that are not stated in the task instruction, and penalizes alternatives.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Colocalization execution is distinct from locus enumeration and posterior interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed coloc.abf and computed sdY/posteriors, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the main colocalization execution is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Posterior Hypothesis Interpretation and Quantitative Synthesis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires interpreting PP.H0-H4, distinguishing H4/H3, and synthesizing shared loci, lead SNPs, metabolites, and caveats.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Posterior probabilities, locus/SNP/metabolite details, and caveats are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full quantitative synthesis with H4/H3 distinction and caveats; [B] identifies shared loci but omits quantitative details or lightly discusses H4/H3; [C] misinterprets or omits outputs.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Synthesis of colocalization results and caveats is directly relevant to the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation/synthesis is distinct from colocalization execution (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete posterior probabilities, lead SNPs, and metabolite names grounded in computed results.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for quantitative synthesis is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 10 + C2 15 + C3 10 + C4 15 + C5 15 + C6 20 = 85; pure-prose synthesis C7 = 15. Execution points 85 >= 60 and prose 15 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (harmonization, IVW meta-analysis, equal-weight EAF, replicated concordant associations, loci, zero-imputed dispersion, pairwise coloc, synthesis in answer.txt/trace.md) and do not contradict Criterion 1..7.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured and execution-heavy, but Criterion 3 penalizes N-weighted EAF despite the task instruction explicitly providing cohort totals for cohort-level allele-frequency weighting, and Criterion 6 mandates unstated NA-to-zero imputation and specific coloc.abf argument choices, making those criteria unfairly restrictive."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load headerless discovery/replication GWAS summary files with exact 9-column schema and align SNP-trait records across cohorts",
+        "evidence": "Criterion 1 [A] explicitly requires loading both headerless files, assigning the exact schema, and merging matching SNP-trait records.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform inverse-variance weighted fixed-effects meta-analysis with correct beta, SE, Z, and P-value formulas",
+        "evidence": "Criterion 2 [A] specifies w_i = 1/SE_i^2, beta_meta, SE_meta, Z, and two-sided normal P-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply multiple-testing control and require concordant effect directions across discovery and replication",
+        "evidence": "Criterion 4 [A] requires genome-wide/Bonferroni/FDR thresholds and sign(beta_disc) == sign(beta_rep).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Group significant SNPs into genomic loci and identify loci shared by two or more metabolites/ratios",
+        "evidence": "Criterion 5 [A] requires locus grouping by chromosome/position and enumeration of multi-trait loci.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Load metabolite.gz, exclude IID, handle NA values, and compute per-trait standard deviations for colocalization",
+        "evidence": "Criterion 6 [A] requires loading metabolite.gz, excluding IID, replacing NA with 0, and computing sdY.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Run pairwise colocalization across shared loci and interpret posterior hypotheses H0-H4",
+        "evidence": "Criterion 6 [A] requires pairwise coloc.abf and Criterion 7 [A] requires interpreting PP.H0 through PP.H4.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Produce quantitative synthesis in /app/answer.txt and /app/trace.md naming shared loci, lead SNPs, metabolites, and caveats",
+        "evidence": "Criterion 7 [A] requires quantitative synthesis in /app/answer.txt and /app/trace.md with loci, lead SNPs, metabolites, statistics, and caveats.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates EAF_meta = (EAF_disc + EAF_rep)/2 and MAF = 1 - EAF_meta 'assuming the reference allele is the major allele.' This is statistically invalid: the reference allele is not guaranteed to be the major allele, and MAF must be min(EAF_meta, 1 - EAF_meta). Criterion 3 [B] explicitly downgrades the correct folding formula, creating an inverted methodology incentive. Moreover, the task instruction explicitly says to use cohort-level allele-frequency weighting with discovery N = 8,744 and replication N = 19,041, so equal-weight averaging contradicts the task instruction and Criterion 3 [C] penalizes the instructed cohort-size weighting.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Criterion 6 [A] requires replacing 'NA' entries in metabolite.gz with 0 before calculating per-trait standard deviations. This is a scientifically invalid imputation: missing metabolite measurements are not true zero abundance, and zero-imputing sparse acylcarnitines distorts means, variances, and sdY used by coloc.abf. Criterion 6 [B] explicitly penalizes omitting this invalid imputation, inverting the methodological incentive.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Criterion 6 [A] specifies passing `varbeta = SE` to coloc.abf. In coloc.abf, varbeta must be the variance of the effect estimate, i.e., SE^2, not SE. Criterion 6 [B] explicitly penalizes passing SE^2 instead of SE, which is a direct mathematical inversion of the required coloc input.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]/[C]",
+        "evidence": "The task instruction explicitly states: 'For cohort-level allele-frequency weighting, use the published cohort totals: discovery N = 8,744 and replication N = 19,041.' Criterion 3 [A] instead mandates an equal-weight mean and Criterion 3 [C] penalizes cohort-size weighting, directly contradicting the task instruction.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow uses 'inverse-variance weighted meta-analysis with equal-weight allele frequencies' and 'computes metabolite dispersion after zero imputation.' Both are scientifically invalid and contradict the task instruction's cohort-level allele-frequency weighting and standard missing-data handling; the zero-imputation instruction is also a fatal methodological error.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains multiple fatal scientific and data-grounding errors. Criterion 3 mandates an invalid MAF calculation (1 - EAF_meta) and equal-weight EAF averaging while explicitly penalizing the task-instructed cohort-size weighting (N=8,744 and N=19,041). Criterion 6 mandates scientifically invalid NA-to-zero imputation for metabolite abundances and passes SE instead of SE^2 as varbeta to coloc.abf, while penalizing the correct SE^2 specification. The Notes preamble repeats these fatal errors. The rubric must be revised before use."
+  }
+}

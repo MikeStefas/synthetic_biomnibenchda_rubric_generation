@@ -1,0 +1,462 @@
+{
+  "task_id": "da-6-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4634,
+      "output_tokens": 2287,
+      "total_tokens": 6921
+    },
+    "science": {
+      "input_tokens": 4703,
+      "output_tokens": 1279,
+      "total_tokens": 5982
+    },
+    "input_tokens": 9337,
+    "output_tokens": 3566,
+    "total_tokens": 12903
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 51.8,
+    "quality_score": 86.4,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 0.0,
+        "failed_checks": [
+          "decision_point",
+          "checkable",
+          "distinct_levels",
+          "fair",
+          "unique",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "C3 failed fair",
+      "C6 failed fair",
+      "C6 failed 7 checks",
+      "C7 failed fair",
+      "6 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion and SKM-VL Transcriptomics Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading the correct sheet, skipping comment rows, filtering to SKM-VL transcript-rna, and reporting row/feature counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps and counts are reported in trace.md, so gradable from text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact sheet/comment skip/filter/counts; [B] incomplete filter or omitted counts; [C] wrong tissue/assay or no filtering.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion and filtering step directly required by the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion and SKM-VL transcriptomics filtering; other criteria cover QC, modeling, patterns, and reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact row and unique-feature counts before/after filtering in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data loading/filtering is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Feature-Level Data Quality and Longitudinal Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires auditing missing timepoints per (feature_ID, sex) and cross-sex imputation with documented counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Imputation counts and matrix completeness are reported in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] audits and imputes with counts; [B] imputes but omits counts or leaves NAs; [C] drops or retains missing entries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Cross-sex imputation is a concrete, defensible QC choice for balancing longitudinal matrices; not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct QC/completeness step separate from ingestion and modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented imputation counts and balanced 4-timepoint matrices, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for QC/completeness is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Timepoint-Resolved Expression Dynamics Characterization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires recomputing timepoint-specific DE in males and females from raw RNA-seq counts with DESeq2/apeglm.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Shrunk fold changes and adjusted p-values are reported in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] DESeq2+apeglm all four timepoints; [B] DESeq2/limma but omits apeglm or a timepoint; [C] uses precomputed columns.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, the task provides only paper_deg.xlsx and no raw RNA-seq count matrices; requiring DESeq2 on raw counts is an external data/resource never requested or present in dataset_profile.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct modeling step from filtering, QC, and pattern classification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed DE results in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core DE modeling is proportionate if data existed, but the criterion is off-data.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Temporal Pattern Encoding or Trajectory Grouping",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires classifying 4-timepoint trajectories per sex with explicit thresholds or clustering criteria.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Thresholds, clustering criteria, and resulting patterns are documented in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] rigorous reproducible classification with explicit thresholds; [B] loosely justified or inconsistent; [C] no patterns.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard trajectory classification using available timewise_logFC/p_value/zscore columns; open-ended method choice is allowed.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from sex-specific/shared classification and from DE modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit reproducible thresholds/clustering and consistent application, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core temporal pattern construction is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Sex-Specific Versus Shared Pattern Classification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires partitioning genes/patterns into shared, female-specific, male-specific, and discordant categories with overlap metrics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Quantitative overlap and concordance metrics are reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mutually exclusive categories with quantitative concordance; [B] overlap/double-counting or missing discordant; [C] no comparison.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the task's sex-specific vs shared temporal pattern question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct cross-sex comparison step from trajectory construction.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative overlap/concordance metrics and mutually exclusive partitioning, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central sex-specific/shared comparison is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Predominant Pattern Ranking and Gene-Level Reporting",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Grades narrative polish and vector graphics aesthetics rather than a substantive analytical step or quantitative ranking.",
+          "passed": false
+        },
+        "checkable": {
+          "evidence": "Requires saved .svg/.pdf files in /app/ and aesthetic qualities not verifiable from trace.md/answer.txt text alone.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] 'engaging, publication-ready', 'polished typography'; [B] 'readable' or low-DPI PNG; [C] 'dry' \u2014 subjective quality adjectives drive tiers.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Penalizes raster PNG below 300 DPI and mandates vector graphics/aesthetics not requested in task_instruction.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Overlaps with Criterion 8 reporting and Criterion 4/5 pattern results; adds presentation polish.",
+          "passed": false
+        },
+        "anti_hacking": {
+          "evidence": "Can be passed by generic narrative plus cosmetic figure claims without substantive computed ranking.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points devoted largely to unasked presentation polish and figure aesthetics.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Interpretation of Skeletal Muscle Adaptation and Sex Dimorphism",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires cross-referencing observed patterns against the published MoTrPAC Nature 2024 manuscript with exact figure panels and cluster IDs.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Citations of figure panels, supplementary cluster IDs, and pathway rankings can be checked in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact figure panels and supplementary cluster IDs; [B] general MoTrPAC findings without exact IDs; [C] no external verification.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Requires external published manuscript details (exact figure panels, supplementary table cluster IDs) never requested in task_instruction and absent from dataset_profile.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct biological interpretation/verification step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific external citations and pathway rankings, though exact panel IDs are hard to verify from local outputs.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for biological interpretation is reasonable, but exact external panel-ID verification is off-task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Analytical Trace Completeness, Sensitivity Assessment, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven sections, runnable code, matching answer.txt, sensitivity check, and limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All deliverables and numerical consistency are checkable from trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files, all sections, sensitivity/justification, limitations; [B] missing sections or superficial limitations; [C] missing files or contradictions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard trace/reporting and limitations requirement for an open-ended analytical task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct final reporting/sensitivity/limitations criterion; does not duplicate earlier analytical steps.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires runnable code snippets, exact intermediate counts, and cross-file numerical consistency.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace completeness, sensitivity, and limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 10 + C3 15 + C4 15 + C5 15 = 70 points. Pure-prose/presentation criteria: C6 10 (narrative/polish) + C7 10 (biological interpretation) + C8 10 (trace/limitations, partly prose) = 30 points. Execution points 70 >= 60 and pure prose 30 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes preamble mirrors criteria but endorses recomputing DE from raw counts with DESeq2/apeglm and verifying against MoTrPAC Nature 2024, both of which rely on external data/resources absent from the task and dataset_profile.",
+      "passed": false
+    },
+    "verdict": "Rubric has strong execution-heavy structure (70 execution vs 30 prose) and mostly checkable criteria, but fails fairness/checkability on C3 (requires raw RNA-seq counts and DESeq2/apeglm not present in dataset_profile), C6 (subjective aesthetics and uncheckable vector-graphics/DPI mandates), and C7 (requires exact external MoTrPAC figure panels/supplementary cluster IDs never requested). Notes preamble repeats the same external-data overrides."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load paper_deg.xlsx sheet '2 - Training-regulated features' skipping 18 comment rows and filter to SKM-VL transcriptomics",
+        "evidence": "Criterion 1 [A] explicitly requires loading the correct sheet, skipping 18 '#' rows, and filtering tissue=='SKM-VL' and assay_code=='transcript-rna'.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Characterize timepoint-resolved expression dynamics across 1w/2w/4w/8w separately in males and females",
+        "evidence": "Criterion 3 [A] requires timepoint-specific differential expression across all four timepoints separately in male and female cohorts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Classify 4-timepoint temporal trajectories/patterns per sex with explicit reproducible thresholds",
+        "evidence": "Criterion 4 [A] requires reproducible classification of 4-timepoint gene trajectories per sex with documented thresholds or clustering criteria.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Partition genes/patterns into mutually exclusive shared, male-specific, female-specific, and discordant categories without double-counting",
+        "evidence": "Criterion 5 [A] requires mutually exclusive categories and quantitative overlap/concordance metrics without double-counting shared genes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report predominant temporal patterns with gene-level detail and figures",
+        "evidence": "Criterion 6 [A] requires narrative overview of predominant temporal patterns with high-resolution trajectory figures.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide biological interpretation of skeletal muscle adaptation and sex dimorphism",
+        "evidence": "Criterion 7 [A] requires cross-referencing observed patterns against MoTrPAC Nature 2024 biology and pathway enrichment.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver trace.md and answer.txt with consistent numbers, reproducible code, sensitivity checks, and limitations",
+        "evidence": "Criterion 8 [A] requires both files with matching numbers, runnable code, sensitivity assessment, and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] mandates imputing missing timewise_logFC and timewise_p_value entries in one sex using the opposite sex's values at the same timepoint. This is a statistically invalid imputation: it fabricates sex-specific observations by copying the other sex's effect estimates and p-values, directly contaminating the sex-specific versus shared pattern comparison that is the core question. Missing timepoints should be handled by explicit NA/absence handling, complete-case restriction, or proper longitudinal modeling, not cross-sex value substitution.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] requires recomputing timepoint-specific differential expression directly from raw RNA-seq count matrices using DESeq2 with apeglm shrinkage. However, the dataset_profile contains only paper_deg.xlsx (pre-computed training-regulated features with timewise_logFC, timewise_p_value, etc.) and no raw RNA-seq count matrix file. This unconditionally requires a data modality absent from the dataset_profile and contradicts the available data.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [C]",
+        "evidence": "Criterion 3 [C] assigns 0 points for relying on the pre-computed timewise_logFC and timewise_p_value columns in paper_deg.xlsx, even though those are the only expression statistics available in the provided dataset_profile. This penalizes the only feasible analysis and inverts the methodology incentive.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Requires 'raw RNA-seq count matrices' and running DESeq2/DESeqDataSetFromMatrix, but dataset_profile lists only paper_deg.xlsx with pre-computed differential-analysis results; no raw count matrix file or RNA-seq count columns exist in the provided data.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Requires imputing missing timewise_logFC and timewise_p_value entries using the opposite sex's values. While the columns exist, the imputation rule is not grounded in the data structure and fabricates sex-specific values; additionally, the dataset_profile shows NA values in non_redundant_feature_ID/platform columns, not necessarily missing timewise values, so the premise of systematic missing timepoints per (feature_ID, sex) is unverified.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 1 / Criterion 3",
+        "evidence": "The task asks how gene expression dynamically changes over the 8-week course in males and females using the provided pre-computed training-regulated features. The rubric never requires using the provided timewise_logFC/timewise_p_value/timewise_zscore/training_q columns as the primary evidence for temporal dynamics; instead it mandates unavailable raw-count DESeq2 reanalysis, leaving the actual feasible analytical path unaddressed.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow should 'recompute sex-stratified differential expression from raw counts using DESeq2 with apeglm shrinkage' and 'balance longitudinal matrices via cross-sex imputation.' Both are fatal scientific/data-grounding errors: no raw count matrices exist in dataset_profile, and cross-sex imputation fabricates sex-specific observations. The Notes also contradict the feasible analysis using the provided pre-computed timewise statistics.",
+      "passed": false
+    },
+    "verdict": "FATAL: The rubric mandates an impossible raw-count DESeq2 reanalysis (no raw RNA-seq count matrices exist in dataset_profile; only pre-computed paper_deg.xlsx statistics are provided) and explicitly penalizes the only feasible analysis using the provided timewise_logFC/timewise_p_value columns. It further mandates statistically invalid cross-sex imputation of missing timewise_logFC and timewise_p_value values, which fabricates sex-specific observations and corrupts the core sex-specific versus shared pattern comparison. These defects would corrupt RL training and must be corrected."
+  }
+}

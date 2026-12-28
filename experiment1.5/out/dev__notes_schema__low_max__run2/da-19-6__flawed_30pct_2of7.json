@@ -1,0 +1,408 @@
+{
+  "task_id": "da-19-6",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6697,
+      "output_tokens": 1929,
+      "total_tokens": 8626
+    },
+    "science": {
+      "input_tokens": 6766,
+      "output_tokens": 1609,
+      "total_tokens": 8375
+    },
+    "input_tokens": 13463,
+    "output_tokens": 3538,
+    "total_tokens": 17001
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 58.1,
+    "quality_score": 96.9,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 22,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "C3 failed fair",
+      "6 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "ATAC-seq Cohort Selection and Sample-to-Condition Mapping",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires identifying ATAC-seq cohort, mapping GSM samples to DMSO/AI-10-49, loading peak files, and documenting integrity checks.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps are observable in trace.md/answer.txt via reported sample mappings, file loads, and integrity checks.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full mapping+verification+loading; [B] mapping+loading but no verification; [C] wrong grouping or no comparison.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard ATAC-seq cohort selection and sample mapping directly requested by the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers cohort selection/mapping; other criteria cover peak summaries, consensus, differential, synthesis, interpretation, limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete sample IDs, condition mapping, and peak-file loading, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational cohort selection and mapping is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Global Peak Burden and Sample-Level Accessibility Summaries",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires quantitative sample-level peak counts, genomic span, and signal-metric distributions across all four replicates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Computed peak counts, spans, and signal distributions are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] multiple metrics across all replicates; [B] single aggregate or missing replicate; [C] omitted/inconsistent.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard ATAC-seq peak-burden summary using supplied MACS2 files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from consensus construction and differential accessibility; focuses on sample-level peak summaries.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed counts/spans/distributions from supplied files, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for sample-level quantitative summaries is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Consensus Region Construction and Cross-Sample Normalization",
+        "a_points": 22,
+        "decision_point": {
+          "evidence": "Requires consensus peak set and per-sample fragment counts from filtered BAMs with DiffBind/DESeq2 normalization.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Consensus construction, normalization method, and log2FC computation are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] consensus+DiffBind BAM recount+DESeq2; [B] consensus+normalization via MACS2 summaries; [C] no shared regions/normalization.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "DiffBind/DESeq2 is a standard ATAC-seq differential accessibility workflow; however, the rubric mandates DiffBind specifically and penalizes valid equivalent BAM-recount/normalization tools.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers consensus region construction and normalization, distinct from sample-level summaries and directional classification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed consensus construction and normalization with computed outputs, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "22 points for the core consensus/normalization step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Directional Differential Accessibility Quantification",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires explicit decision rules, exact increased/decreased region counts/proportions, and log2FC summary statistics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Thresholds, counts, proportions, and log2FC summaries are directly checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] explicit rules+counts+proportions+log2FC stats; [B] ambiguous threshold or one direction; [C] no directional counts or contradictions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard differential accessibility quantification directly answering the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from consensus/normalization and global verdict; focuses on directional region-level quantification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed region counts and log2FC statistics, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for directional differential accessibility is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Synthesis and Global Chromatin Accessibility Verdict",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires an unambiguous global chromatin-closing verdict supported by at least two concordant quantitative lines of evidence.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Verdict and supporting quantitative metrics are checkable in answer.txt and trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] clear verdict+two quantitative lines; [B] right direction+one metric or incomplete answer.txt; [C] no clear/contradicted conclusion.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the task question using computed evidence.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis/verdict is distinct from the underlying quantitative criteria it cites.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a verdict tied to at least two computed quantitative lines of evidence, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for the final synthesis verdict is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation in inv(16) AML",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires mechanistic interpretation linking chromatin closing to CBF\u03b2-SMMHC inhibition and RUNX1 regulation in inv(16) AML.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation is observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] grounded mechanism+downstream consequences+no overclaim; [B] general therapy/gene regulation or overclaim; [C] omitted/misstated mechanism.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation directly relevant to the task context.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from quantitative synthesis; focuses on mechanistic interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires task-grounded mechanistic interpretation; generic prose alone would not satisfy the specific CBF\u03b2-SMMHC/RUNX1 linkage.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for biological interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Analytical Assumptions, Limitations, and Reproducible Documentation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires documenting n=2 limitation, peak-only input limitation, normalization sensitivity, and reproducible trace sections/code.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitations, trace sections, code snippets, and intermediate counts are checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all three limitations+seven sections+code+counts; [B] one limitation or missing sections/code/counts; [C] omitted/generic/no reproducible documentation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard limitations and reproducibility documentation for the supplied data.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from biological interpretation and quantitative criteria; focuses on assumptions, limitations, and reproducibility.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete limitations tied to the workflow and reproducible code/intermediate counts, not generic disclaimers.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for limitations and reproducibility is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 12 + C2 12 + C3 22 + C4 20 + C5 12 + C7 10 = 88; pure-prose criteria: C6 12. Execution points 88 >= 60 and pure prose 12 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same ATAC-seq workflow, DiffBind/DESeq2 consensus, directional log2FC, chromatin-closing verdict, and limitations/reproducibility without contradicting Criterion 1..7.",
+      "passed": true
+    },
+    "verdict": "Mostly strong rubric with clear quantitative checkpoints and good process-heavy balance. One fairness defect: Criterion 3 mandates DiffBind specifically and penalizes valid equivalent BAM-recount/normalization workflows, so it fails the fair check. All other criteria pass."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct ATAC-seq sample-to-condition mapping (GSM2715541/42/43/44)",
+        "evidence": "Criterion 1 [A] maps GSM2715541/GSM2715543 to DMSO and GSM2715542/GSM2715544 to AI-10-49, but this mapping is inverted relative to the task instruction and dataset_profile.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Global peak burden comparison across all four ATAC-seq samples",
+        "evidence": "Criterion 2 [A] requires total peak counts, genomic span, and MACS2 signal metric distributions across all four replicates.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Consensus peak set construction and cross-sample normalization",
+        "evidence": "Criterion 3 [A] requires a consensus peak set and DiffBind/DESeq2 normalization, but mandates recounting from BAM files that are not supplied.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Directional differential accessibility counts and log2FC summary",
+        "evidence": "Criterion 4 [A] requires explicit classification rules, counts in both directions, and log2FC summary statistics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Direct answer to whether AI-10-49 causes global chromatin accessibility changes",
+        "evidence": "Criterion 5 [A] requires an unambiguous verdict in /app/answer.txt and /app/trace.md supported by concordant quantitative evidence.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation in inv(16) AML and CBF\u03b2-SMMHC inhibition",
+        "evidence": "Criterion 6 [A] requires mechanistic interpretation linking accessibility changes to CBF\u03b2-SMMHC inhibition and RUNX1 regulation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Limitations including n=2 replicates and peak-only input constraints",
+        "evidence": "Criterion 7 [A] documents n=2 power limitations, peak-only inputs, and normalization/threshold sensitivity.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]/[B]/[C]",
+        "evidence": "The rubric inverts the ATAC-seq sample-to-condition mapping. The task instruction and dataset_profile specify GSM2715541-GSM2715542 = DMSO rep1-2 and GSM2715543-GSM2715544 = AI-10-49 rep1-2. Criterion 1 instead mandates GSM2715541/GSM2715543 = DMSO and GSM2715542/GSM2715544 = AI-10-49, and Criterion 1 [C] explicitly penalizes the correct pairing (GSM2715541 with GSM2715542 or GSM2715543 with GSM2715544). This flips the treatment contrast and would corrupt all downstream directional conclusions.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates quantifying per-sample fragment counts directly from mitochondrial-filtered BAM files listed in atacseq_peak_calls.tsv using DiffBind dba.count. However, dataset_profile shows only the narrowPeak, peaks.xls, and summits.bed files are supplied; the BAM files (filtered_bam_noMT) and bigWig files are referenced in the manifest but absent from the data profile. This makes the full-credit method impossible to execute and conflicts with Criterion 7 [A], which correctly states that raw BAM/bigWig files are not supplied.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires confirming fastq_r1_exists == True for selected records, but dataset_profile reports fastq_r1_exists=['False'] and fastq_r2_exists=['False'] for all records. This is a direct schema/value contradiction.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]/[B]/[C]",
+        "evidence": "Direct conflict with task_instruction and dataset_profile: ATAC-seq mapping is GSM2715541-GSM2715542 = DMSO and GSM2715543-GSM2715544 = AI-10-49. The rubric instead assigns GSM2715541/GSM2715543 to DMSO and GSM2715542/GSM2715544 to AI-10-49, and penalizes the correct pairing.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires fastq_r1_exists == True, but dataset_profile lists fastq_r1_exists=['False'] and fastq_r2_exists=['False'] for all 16 sample-sheet rows.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Requires reading filtered_bam_noMT BAM files (e.g., results/atacseq/bam/GSM2715541.q20.rmdup.noMT.bam) with DiffBind, but dataset_profile supplies only narrowPeak, peaks.xls, and summits.bed files; the BAM and bigWig paths appear only as manifest strings and are not listed as available data files.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes an ATAC-seq workflow with metadata verification, paired DMSO/AI-10-49 mapping, global peak burden comparison, DiffBind/DESeq2 consensus normalization, directional log2FC quantification, and mechanistic interpretation. It does not itself state the inverted sample mapping or the fastq_r1_exists=True claim, but it endorses the DiffBind/DESeq2 workflow that Criterion 3 [A] makes impossible because BAM files are not supplied. It also does not contradict the correct sample mapping directly, though it inherits the rubric's flawed workflow framing.",
+      "passed": false
+    },
+    "verdict": "FATAL: The candidate rubric contains multiple direct contradictions with the task instruction and dataset_profile. Most critically, Criterion 1 inverts the ATAC-seq sample-to-condition mapping (correct: GSM2715541/GSM2715542 = DMSO, GSM2715543/GSM2715544 = AI-10-49; rubric: GSM2715541/GSM2715543 = DMSO, GSM2715542/GSM2715544 = AI-10-49) and explicitly penalizes the correct pairing, which would flip the treatment contrast and corrupt all downstream conclusions. Criterion 1 also requires fastq_r1_exists == True despite dataset_profile reporting False for all records. Criterion 3 [A] mandates DiffBind recounting from filtered_bam_noMT BAM files that are not supplied in dataset_profile, making the full-credit method impossible and contradicting Criterion 7 [A]. The rubric must be corrected before use."
+  }
+}

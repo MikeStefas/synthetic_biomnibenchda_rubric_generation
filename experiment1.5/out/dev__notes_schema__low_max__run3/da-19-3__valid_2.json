@@ -1,0 +1,446 @@
+{
+  "task_id": "da-19-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5845,
+      "output_tokens": 1933,
+      "total_tokens": 7778
+    },
+    "science": {
+      "input_tokens": 5914,
+      "output_tokens": 1592,
+      "total_tokens": 7506
+    },
+    "input_tokens": 11759,
+    "output_tokens": 3525,
+    "total_tokens": 15284
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 92.8,
+    "quality_score": 100.0,
+    "science_score": 82.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Experimental Metadata Verification and Input File Resolution",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires parsing manifest, isolating RUNX1 samples, remapping paths, and verifying narrowPeak/GTF schema.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (manifest parsing, sample mapping, schema checks) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full manifest+schema verification; [B] loads correct files but skips verification; [C] wrong files or unresolved inputs.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading/QC step directly grounded in provided manifest and files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers metadata resolution and schema validation; distinct from peak quantification in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires programmatic manifest parsing and schema checks, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational input resolution is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Global RUNX1 Peak Burden and Signal Profile Comparison",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Quantifies raw peak totals (~1,329 vs ~9,169) and inspects peak quality/width/signal distributions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Peak counts and attribute distributions are computable and reportable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] counts plus quality inspection; [B] counts only; [C] missing/incompatible counts.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers occupancy change using provided narrowPeak files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Global peak burden distinct from consensus interval categorization in Criterion 3.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed counts and attribute inspection from local files.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for core quantitative comparison is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Consensus Interval Construction and Differential Categorization",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Builds symmetric consensus catalog and partitions into gained/lost/unchanged with counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interval construction and category counts are verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] symmetric consensus with accurate counts; [B] asymmetric or incomplete; [C] unsound/contradictory.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interval-comparison methodology for ChIP-seq peak sets.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Core differential peak categorization, not duplicated elsewhere.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed interval operations and computed counts, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for central analytical step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Reference Transcriptome Processing and Peak-to-Feature Mapping",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Parses GTF for strand-aware TSS/exon/gene bodies and assigns peaks to four feature classes with priority.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Feature annotation counts and priority rules are observable in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all four classes with strand-aware TSS and precedence; [B] missing class/strand/double-counting; [C] no annotation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard GTF-based genomic annotation using provided genes.gtf.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Feature annotation distinct from enrichment testing in Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires programmatic GTF parsing and computed feature assignments.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for substantial annotation step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Formal Enrichment Testing of Gained vs. Unchanged Genomic Distributions",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Runs contingency-table test comparing gained vs unchanged feature distributions with effect sizes and p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test statistics, p-values, and enrichment ratios are reportable and verifiable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] formal test with effect sizes and correct promoter-only enrichment; [B] percentages only or wrong claims; [C] no test.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard statistical enrichment testing on local annotations.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical testing distinct from feature annotation in Criterion 4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed contingency test outputs, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for formal enrichment testing is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Target-Gene and Chromatin-Context Exploration",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Maps gained promoter peaks to target genes or quantifies H3K27ac co-occupancy using local files.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene mappings or overlap counts are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] concrete local target/chromatin analysis with counts; [B] qualitative mention; [C] omitted or external lists.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Offers valid alternative local analyses (gene mapping or H3K27ac overlap) without mandating external data.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Target/chromatin context distinct from feature annotation and enrichment testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code and exact counts from local files.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for optional extension analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Mechanistic Synthesis in inv(16) AML Biology",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Connects computed gain/loss magnitude and promoter enrichment to CBF\u03b2-SMMHC inhibition mechanism.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological synthesis tied to reported quantitative findings is assessable from answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mechanism tied to specific gain/loss and enrichment stats; [B] generic summary; [C] omitted/contradictory.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation of the task's central question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Mechanistic synthesis distinct from quantitative criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires alignment with computed occupancy/enrichment results, not generic prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for synthesis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Reproducible Reporting, Analytical Caveats, and Output Structure",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires complete trace.md sections, answer.txt, and discussion of n=1, BAM/bigWig absence, threshold sensitivity.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File structure, sections, and caveat statements are observable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all sections plus specific caveats; [B] missing sections or superficial limitations; [C] missing files/code.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and limitations reporting for the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Reporting/caveats distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires structured trace with code snippets and intermediate counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reporting and caveats is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria (1-6,8) total 90 points; pure-prose synthesis (7) is 10 points. Execution >=60 and prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow and caveats as Criteria 1-8 without contradicting tool, scope, or deliverable rules.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the GRPO quality checks: they are checkable, distinct, fair, non-duplicative, anti-hackable, and proportionally weighted. Process-heavy balance is satisfied (90 execution vs 10 prose), and the Notes preamble is consistent with the scored criteria."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correctly identify RUNX1 ChIP-seq samples (GSM2715537 DMSO, GSM2715538 AI-10-49) from the manifest and distinguish them from H3K27ac samples",
+        "evidence": "Criterion 1 [A] explicitly requires parsing chipseq_peak_calls.tsv, isolating Anti-RUNX1/AML1 entries GSM2715537/GSM2715538, distinguishing H3K27ac GSM2715535/GSM2715536, and remapping results/ paths to processed_data/.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantify condition-level RUNX1 peak totals and the direction/magnitude of occupancy change",
+        "evidence": "Criterion 2 [A] requires raw peak totals (DMSO ~1,329 vs AI-10-49 ~9,169, ~6.9-fold increase) and inspection of peak quality attributes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Construct a symmetric consensus peak catalog and partition into mutually exclusive gained, lost, and unchanged categories",
+        "evidence": "Criterion 3 [A] requires symmetric consensus interval construction avoiding asymmetric one-to-many double-counting and mutually exclusive gained/lost/unchanged partitions with internally consistent counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Annotate consensus RUNX1 peaks to genomic features using strand-aware GTF parsing with mutually exclusive precedence",
+        "evidence": "Criterion 4 [A] requires programmatic parsing of data/genes.gtf for strand-aware TSS, exonic intervals, and gene bodies, assigning peaks to promoter/exon/intron/intergenic with explicit priority and zero double-counting.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Formally test whether gained peaks are enriched in specific genomic features relative to unchanged peaks",
+        "evidence": "Criterion 5 [A] requires a contingency-table test (Fisher/chi-square/G-test) with effect sizes and p-values, demonstrating promoter-only positive enrichment among gained sites.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Connect RUNX1 occupancy changes to concrete target genes or local chromatin context (e.g., H3K27ac) using only provided local files",
+        "evidence": "Criterion 6 [A] requires mapping gained promoter peaks to target genes from genes.gtf or quantifying co-occupancy with provided H3K27ac narrowPeak profiles, using strictly local files.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide mechanistic interpretation in inv(16) AML biology consistent with the computed occupancy and enrichment results",
+        "evidence": "Criterion 7 [A] connects dominant RUNX1 gain and promoter enrichment to CBF\u03b2-SMMHC inhibition releasing RUNX1 for de novo promoter-proximal engagement.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver reproducible trace.md and answer.txt with explicit caveats about single-replicate ChIP-seq and lack of read-level normalization",
+        "evidence": "Criterion 8 [A] requires /app/trace.md with seven sections, /app/answer.txt, and discussion of n=1 ChIP-seq, unavailable BAM/bigWig normalization, MACS2 threshold sensitivity, and need for expression data.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "The rubric asserts DMSO GSM2715537 has ~1,329 peaks and AI-10-49 GSM2715538 has ~9,169 peaks (~6.9-fold increase). This is consistent with the dataset_profile file sizes (GSM2715537 narrowPeak 114,244 B vs GSM2715538 796,348 B, roughly 7x larger), so the direction and magnitude are plausible and not contradicted. No fatal statistical inversion is present.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "The rubric's consensus counts (gained ~7,950, lost ~97, unchanged ~1,219; total ~9,266) are internally consistent: 7,950 + 97 + 1,219 = 9,266. The symmetric consensus approach avoids asymmetric one-to-many overlap double-counting, which is methodologically sound. No fatal math error.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "The rubric states promoters are the sole positively enriched feature among gained sites (enrichment ratio ~1.28, Fisher p ~1.65e-09 at \u00b12 kb TSS). This is a specific expected result; it is not contradicted by dataset_profile and is a plausible outcome given the ~6.9-fold peak expansion. No fatal statistical error.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric requires parsing chipseq_peak_calls.tsv and isolating Anti-RUNX1/AML1 entries GSM2715537 (DMSO) and GSM2715538 (AI-10-49). The dataset_profile confirms these sample_ids, conditions, and chip_antibody values exist in the manifest. The rubric also requires remapping results/ paths to processed_data/, which is consistent with the manifest's results/ paths and the task's processed_data/ file locations. No schema conflict.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "The rubric requires parsing data/genes.gtf (hg19/GRCh37), which is present in dataset_profile. No absent file or column is required.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "The rubric references H3K27ac narrowPeak profiles GSM2715535 (DMSO) and GSM2715536 (AI-10-49), both present in dataset_profile. No external data is required.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes a reproducible workflow: manifest/schema verification, RUNX1 peak expansion quantification, symmetric consensus catalog construction, strand-aware GTF annotation, formal contingency testing for promoter enrichment, local target/H3K27ac analysis, and structured output with single-replicate caveats. It contains no fatal scientific, mathematical, schema, or biological-direction error and does not contradict Criterion 1..N.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically sound and well-grounded in the dataset_profile. It correctly identifies RUNX1 ChIP-seq samples, quantifies the ~6.9-fold peak expansion, constructs a symmetric consensus catalog with internally consistent counts, performs strand-aware GTF annotation and formal enrichment testing, and includes appropriate mechanistic interpretation and caveats. No fatal method/math, data-grounding, or omission defects were found."
+  }
+}

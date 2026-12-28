@@ -1,0 +1,414 @@
+{
+  "task_id": "da-17-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4346,
+      "output_tokens": 2164,
+      "total_tokens": 6510
+    },
+    "science": {
+      "input_tokens": 4415,
+      "output_tokens": 654,
+      "total_tokens": 5069
+    },
+    "input_tokens": 8761,
+    "output_tokens": 2818,
+    "total_tokens": 11579
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Efficient h5ad Parsing and Cohort Metadata Audit",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires parsing h5ad metadata, confirming 1,263,676 cells/30,172 genes, 11 cell types, 261 donors (162 SLE/99 HC), and auditing missing/duplicate labels.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All counts and metadata audits are reportable in trace.md/answer.txt from the provided h5ad.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full dimension+cohort+QC audit; [B] reads file and groups but omits dimensions/QC; [C] fails parse or miscounts cohorts.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard metadata audit directly required by the task's dataset and cohort description.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers initial data loading and cohort metadata audit; distinct from donor matrix construction in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete counts (1,263,676 cells, 261 donors, 11 types) from actual parsing, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data parsing/QC is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Donor-Level Composition Matrix Construction",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires building a 261x11 donor-by-cell-type count/proportion matrix with donor-level replication and zero/low-count handling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Matrix dimensions, filtering logs, and transformation choices are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] complete matrix with justified zero/low-count handling and logged counts; [B] aggregates but omits systematic handling/logging; [C] pools cells or uses raw counts.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Donor-level aggregation is the standard, necessary approach for compositional scRNA-seq analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 metadata audit and Criterion 3 statistical testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires an actual constructed matrix with logged donor/observation counts, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the core composition matrix is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Primary Differential Abundance Statistical Framework",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires a donor-level differential abundance test across 11 cell types with multiple-testing correction and reported statistics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test statistics, raw p-values, and adjusted p-values are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] appropriate donor-level test + MTC + full stats; [B] test without MTC or missing stats; [C] no testing or cell-level pseudoreplication.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Lists multiple valid standard methods (Wilcoxon, WLS, beta-binomial, CLR/scCODA) without mandating one.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical testing is distinct from matrix construction (C2) and effect-size/sensitivity (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed test statistics and adjusted p-values for all 11 populations, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the central inferential analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Effect-Size Quantification and Sensitivity Assessment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires group means/medians, fold changes, dispersion/uncertainty, and at least one sensitivity check.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Effect sizes, uncertainty metrics, and sensitivity comparisons are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] effect sizes + uncertainty + sensitivity check; [B] means/fold changes but no dispersion or sensitivity; [C] p-values only.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard effect-size and robustness reporting; sensitivity examples are flexible.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Effect magnitude and sensitivity are distinct from primary testing in C3.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed fold changes, dispersion metrics, and an executed sensitivity comparison.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for effect sizes and sensitivity is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Accurate Recovery of Significantly Altered Cell Populations",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires recovering at least 7 of 8 altered author_cell_type populations with correct directions and supporting stats.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cell-type lists, directions, adjusted p-values, and effect sizes are reportable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] >=7/8 correct with directions and stats; [B] 4-6 correct or >=7 with reversals; [C] <4 correct or systematic inversion.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Expected populations and directions derive from the provided dataset and are standard analytical targets.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades the substantive biological result, distinct from the statistical framework in C3.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific named populations with directions and supporting adjusted p-values/effect sizes, not generic lists.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core answer to the research question is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Mechanistic SLE Context and Diagnostic Biomarker Evaluation",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires interpreting altered frequencies in SLE biology and evaluating biomarker trade-offs across rare vs abundant subsets.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological interpretation and biomarker trade-off discussion are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] lineage-specific mechanistic links plus biomarker trade-offs; [B] plausible context for some types but lacks depth/trade-offs; [C] no interpretation or mischaracterization.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard SLE immunology interpretation directly tied to the task's biomarker question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Mechanistic synthesis is distinct from statistical recovery (C5) and limitations (C7).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounded interpretation of the specific recovered populations and their fold changes, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for biological synthesis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Study Limitations and Compositional Caveats",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires discussing compositional closure, clinical confounders, cross-sectional causality limits, and external validation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitations discussion is visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] closure + confounders + causality + specificity; [B] generic limitations only; [C] no limitations or overclaims.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard compositional-data and clinical-epidemiology caveats relevant to the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Limitations are distinct from mechanistic interpretation (C6) and deliverable structure (C8).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific caveats (closure, medications, disease activity) rather than generic 'need more samples' prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Deliverable Structure, Code Transparency, and Numerical Consistency",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven headings and code snippets plus answer.txt with numerically consistent statistics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, headings, code snippets, and numerical consistency are checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files, all headings, code, consistent numbers; [B] minor omissions but consistent; [C] missing files or major discrepancies.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deliverable structure and code transparency are standard and consistent with the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades deliverable structure and consistency, distinct from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires code snippets and numerical consistency between trace and answer, preventing fabricated results.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for deliverable structure and transparency is reasonable.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(12)+C2(14)+C3(16)+C4(10)+C5(20)+C8(10)=82 points; pure-prose criteria: C6(10)+C7(8)=18 points. 82>=60 and 18<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (261 donors, 11 populations, donor-level matrix, MTC testing, effect sizes, sensitivity, mechanistic context, limitations, consistent deliverables) without contradicting any criterion or adding unfair rules.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the 7 quality checks; process-heavy balance is 82 execution vs 18 prose points, and the Notes preamble is consistent and fair."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Donor-level aggregation (avoid pseudoreplication)",
+        "evidence": "Criterion 2 [A] explicitly requires donor-by-cell-type matrix with each donor as one biological replicate; Criterion 3 [C] penalizes treating cells as independent.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Multiple-testing correction across 11 cell types",
+        "evidence": "Criterion 3 [A] requires BH FDR or Holm/Bonferroni; [B] partial credit for no correction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Effect sizes and uncertainty alongside p-values",
+        "evidence": "Criterion 4 [A] requires group means/medians, fold changes, spread/CI, and a sensitivity check.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Recovery of significantly altered populations with correct directions",
+        "evidence": "Criterion 5 [A] lists 8 populations with directions and fold changes (Prolif, cM, PB, ncM, B, T8 elevated; pDC, T4 reduced).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compositional closure caveat",
+        "evidence": "Criterion 7 [A] explicitly discusses compositional closure and T4 depletion inflating relative frequencies.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Clinical confounders (medications, disease activity, demographics, batch)",
+        "evidence": "Criterion 7 [A] lists immunosuppressive therapy, glucocorticoids, disease activity, demographics, batch effects.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliverables /app/trace.md with seven headings and /app/answer.txt",
+        "evidence": "Criterion 8 [A] requires both files with all seven headings and numerical consistency.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Metadata audit of h5ad (donors, cell types, disease groups)",
+        "evidence": "Criterion 1 [A] requires parsing obs columns, confirming 11 cell types and 261 donors (162 SLE/99 HC), and auditing missing/duplicate labels.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes summarize the expected workflow (261 donors, 11 cell populations, donor-level composition matrix, multiple-testing-corrected differential abundance, effect sizes, sensitivity checks, mechanistic context, compositional closure, confounders, consistent deliverables) and are fully consistent with Criterion 1..8 and the dataset profile; no fatal scientific, mathematical, or schema error.",
+      "passed": true
+    },
+    "verdict": "Candidate rubric is scientifically sound and data-grounded. It correctly enforces donor-level aggregation to avoid pseudoreplication, multiple-testing correction, effect-size and sensitivity reporting, recovery of the 8 altered populations with directions, compositional-closure and confounder caveats, and the required trace/answer deliverables. No fatal method, math, schema, or omission defects found; Notes preamble is consistent with the criteria."
+  }
+}

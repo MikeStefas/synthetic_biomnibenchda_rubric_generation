@@ -1,0 +1,424 @@
+{
+  "task_id": "da-13-6",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4553,
+      "output_tokens": 2068,
+      "total_tokens": 6621
+    },
+    "science": {
+      "input_tokens": 4622,
+      "output_tokens": 1706,
+      "total_tokens": 6328
+    },
+    "input_tokens": 9175,
+    "output_tokens": 3774,
+    "total_tokens": 12949
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 50.6,
+    "quality_score": 84.3,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 71.4,
+        "failed_checks": [
+          "fair",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 71.4,
+        "failed_checks": [
+          "distinct_levels",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 42.9,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "quality_score 84.3 < 85.0",
+      "C4 failed fair",
+      "C4 failed 2 checks",
+      "C5 failed 2 checks",
+      "C7 failed fair",
+      "C7 failed 4 checks",
+      "3 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading, Header Handling, and Schema Verification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading both CSVs with row-2 header, verifying dimensions, sample-size and GAHT_proteins columns, missing values, and reproducible code.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (header handling, dimensions, column inspection, code snippets) are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full schema verification and code; [B] loads correctly but omits schema checks; [C] fails loading or misparses.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading and schema verification for the two provided tables; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data ingestion/schema only; distinct from filtering, concordance, and interpretation criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented dimensions, column values, and code snippets, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data loading and schema verification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Regimen-Specific Significance Filtering and Protein Matching",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies pooling CPA/SPIRO effects, nominal p<0.05 filtering, identifier normalization, and logging intermediate counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering thresholds, pooled effect/p-value computation, and intermediate counts are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] pooling + nominal threshold + normalization + counts; [B] pooling but FDR or missing counts; [C] no pooling or unreliable matching.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Pooling small n=20 cohorts and using nominal thresholds is a defensible analytical choice for this open-ended task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on filtering and cross-table protein matching, separate from loading and concordance.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed pooled effects, p-values, and logged counts rather than keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central filtering/matching step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Directional Concordance with MHT and Menopause",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires extracting effect signs for CPA, SPIRO, MHT, menopause and quantifying same/opposite-direction overlap with denominators.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Directional counts, percentages, and denominators are directly checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both MHT and menopause with explicit denominators; [B] one comparison or ambiguous denominators; [C] sign errors or no quantification.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the core question using standard directional concordance analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades directional concordance specifically; distinct from filtering and statistical correlation criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed overlap counts and percentages from the tables, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core concordance question is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Statistical Strength and Effect-Size Correlation Analysis",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires R limma::roast and fgsea against externally downloaded MSigDB Hallmark sets and benchmarking against published figures.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Rotation p-values, NES, and replication claims are visible in trace.md/answer.txt, though external MSigDB download is not verifiable from text alone.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific R roast/fgsea + MSigDB + manuscript replication; [B] standard Python/R tests without those; [C] no testing.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates a specific R/Bioconductor pipeline and externally downloaded MSigDB Hallmark sets plus replication of published figures, none requested in task_instruction and absent from dataset_profile; penalizes valid equivalent statistical tests.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers statistical testing/enrichment, distinct from directional concordance and interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed enrichment statistics and reported p-values/NES, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for an unrequested external MSigDB/roast/fgsea replication pipeline is disproportionate to the task question.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Identification of Notable Discordant and Concordant Proteins",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Grades biological narrative on immune/endothelial/reproductive pathway discordance between GAHT and MHT.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Narrative discussion is present in answer.txt, but [A] explicitly accepts conceptual overview without extracted protein symbols or counts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] insightful compelling narrative; [B] routine/less engaging narrative or basic list; [C] no discussion. Boundaries rely on subjective quality adjectives.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Biological discussion of discordance is on-topic and standard for the open-ended question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on discordant/concordant protein narrative, distinct from overall interpretation/limitations criterion.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] explicitly grants full credit for a conceptual overview even when specific protein symbols, magnitudes, or discordant counts are not extracted from the tables, allowing generic prose to earn 15 points.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "15 points for a narrative that can be satisfied without table-grounded extraction is somewhat high but not off-topic.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation, Regimen Comparison, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires synthesis of GAHT-MHT similarity, SPIRO vs CPA pharmacology, and specific study limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and limitations are text-visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific mechanisms and enumerated limitations; [B] brief/generic treatment; [C] no interpretation or contradictory conclusions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation and limitations for the open-ended question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers synthesis/limitations; overlaps thematically with Criterion 5 but focuses on regimen pharmacology and study limitations rather than discordant protein narrative.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires study-specific limitations (n=20, overlap, follow-up) and mechanistic synthesis; generic prose would not satisfy [A].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation and limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Structure and Final Answer Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md, answer.txt, interactive HTML dashboard, five Git commits, and <10s runtime.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Dashboard HTML, Git history, and runtime are not visible in trace.md/answer.txt text artifacts.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] all artifacts including dashboard/Git/runtime; [B] trace+answer but missing dashboard/Git/runtime; [C] missing trace/answer.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Interactive HTML dashboard, five Git commits, and runtime benchmark are never requested in task_instruction and are arbitrary side deliverables.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers deliverable packaging, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Core trace/answer reproducibility is checkable, but dashboard/Git/runtime components are unverifiable from text outputs.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points partly devoted to unrequested dashboard/Git/runtime side-tasks.",
+          "passed": false
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 15 + C3 15 + C4 20 = 65 points. Pure-prose criteria: C5 15 + C6 10 = 25 points; C7 10 is mixed packaging. Execution points (65) >= 60 and pure prose (25) <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes preamble mirrors criteria but endorses the unrequested R limma roast/fgsea Hallmark replication and dashboard/Git/runtime artifacts, which are unfair/uncheckable overrides.",
+      "passed": false
+    },
+    "verdict": "Rubric has solid core analytical criteria (C1-C3, C6) but fails fairness/checkability on C4 (mandated external MSigDB/roast/fgsea replication), C5 (subjective tiers and prose-only full credit), and C7 (unrequested dashboard/Git/runtime artifacts); Notes inherits the same unfair overrides."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct CSV parsing with row-2 header for both supplementary tables",
+        "evidence": "Criterion 1 [A] explicitly requires skipping row 1 title line and using row 2 as header, verifying dimensions and schema.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Regimen-specific GAHT protein selection and cross-table protein matching",
+        "evidence": "Criterion 2 covers pooling CPA/SPIRO, significance filtering, and protein identifier alignment across Table 1 and Table 7.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Directional concordance of GAHT effects with MHT and menopause",
+        "evidence": "Criterion 3 covers effect-direction extraction and same/opposite-direction overlap for MHT and menopause.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Statistical testing of concordance/enrichment",
+        "evidence": "Criterion 4 covers statistical testing and enrichment analysis, though it mandates limma::roast/fgsea and manuscript replication.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation of concordant/discordant pathways and regimen differences",
+        "evidence": "Criteria 5 and 6 cover discordant protein biology, regimen pharmacology, and limitations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace and final answer deliverables",
+        "evidence": "Criterion 7 covers /app/trace.md and /app/answer.txt, though it adds dashboard/Git/runtime requirements.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] mandates pooling CPA and SPIRO into a single mean GAHT effect size and composite p-value and selecting proteins at unadjusted p < 0.05 without multiple-testing correction. This is statistically invalid: CPA and SPIRO are distinct antiandrogen regimens with potentially different effects, and pooling them without a formal interaction/meta-analytic model can mask regimen-specific signals. More importantly, screening ~5,280 proteins at nominal p < 0.05 without any multiple-testing control yields ~264 false positives by chance and inflates downstream concordance estimates. Criterion 2 [B] explicitly penalizes FDR adjustment as 'conservative' and discards nominally significant hits, creating an inverted incentive against standard multiple-testing correction.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] requires R limma::roast and fgsea against externally downloaded MSigDB Hallmark gene sets and benchmarking against published Nature Medicine 2025 main-text figures to verify exact replication. Neither the task instruction nor the dataset profile provides MSigDB Hallmark sets, published figure values, or any requirement for R/limma/fgsea. This is an ungrounded, over-specified methodological mandate that cannot be satisfied from the provided data alone and is not required to answer the question. Criterion 4 [B] penalizes standard valid statistical tests (binomial, Fisher, correlation) that are appropriate for the provided tables.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] asserts that MHT concordance is 'predominantly same-direction for both regimens, with SPIRO higher than CPA' as a required finding. This is an unverified empirical claim not established by the task instruction or dataset profile; the rubric should require accurate computation rather than mandating a specific directional result. If the data do not support SPIRO > CPA, the criterion would penalize a correct analysis.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] awards full credit for a conceptual biological narrative 'even when specific protein symbols, exact effect magnitudes, or per-regimen discordant counts are not extracted from the tables.' This permits a purely speculative answer without data-grounded identification of discordant/concordant proteins, undermining the analytical requirement.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] states Table 1 has ~5,280 protein rows x 7 columns and Table 7 has ~2,923 protein rows x 22 columns. The dataset profile reports 5,281 data rows x 7 cols and 2,924 data rows x 22 cols. The '~' approximations are close enough and not a direct conflict, but the rubric also claims sample-size columns n_CPA = 20 and n_SPIRO = 20; the dataset profile only shows categorical values ['20','n_CPA'] and ['20','n_SPIRO'], which is consistent. No fatal conflict.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 7 [A]",
+        "evidence": "Criterion 7 [A] requires an interactive HTML dashboard (/app/dashboard.html), at least five Git commits, and verified runtime under 10 seconds. None of these deliverables are stated in the task instruction or dataset profile. This is an ungrounded deliverable requirement that could cause a correct answer to fail.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 2",
+        "evidence": "The task asks whether GAHT-induced protein changes are consistent with menopause or MHT. The rubric never requires explicit handling of the fact that Table 7 contains multiple distinct models (MHT, Menopause, Hysterectomy, Oophorectomy, sex hormones) and that the relevant comparison columns must be identified and separated. Criterion 3 mentions MHT and menopause but does not require verifying which Table 7 columns correspond to which model or handling the 22-column structure.",
+        "severity": "minor"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow should 'pool CPA and SPIRO effects at nominal significance' and 'run R limma roast and fgsea Hallmark analyses replicating published figures.' This repeats the fatal methodological errors in Criteria 2 and 4: pooling distinct regimens at nominal p < 0.05 without multiple-testing correction, and mandating ungrounded R/MSigDB/manuscript-replication analyses not required by the task. It also omits any mention of multiple-testing safeguards or the need to separate Table 7's multiple models.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains fatal scientific and data-grounding defects. Criterion 2 [A] mandates pooling CPA and SPIRO into a single effect and screening ~5,280 proteins at unadjusted p < 0.05 without multiple-testing correction, while [B] penalizes FDR adjustment\u2014an inverted incentive that guarantees inflated false positives. Criterion 4 [A] requires R limma::roast/fgsea against externally downloaded MSigDB Hallmark sets and exact replication of published figures, none of which are provided or required by the task, and [B] penalizes standard valid statistical tests. Criterion 7 [A] adds ungrounded deliverables (HTML dashboard, five Git commits, <10s runtime). Criterion 3 [A] hard-codes an unverified empirical claim that SPIRO concordance exceeds CPA. The Notes preamble repeats the fatal pooling/nominal-significance and R/MSigDB mandates. The rubric is not safe for RL training without substantial revision."
+  }
+}

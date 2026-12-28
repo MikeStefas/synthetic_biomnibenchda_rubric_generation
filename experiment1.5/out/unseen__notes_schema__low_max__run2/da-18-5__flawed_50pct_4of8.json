@@ -1,0 +1,455 @@
+{
+  "task_id": "da-18-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6531,
+      "output_tokens": 2002,
+      "total_tokens": 8533
+    },
+    "science": {
+      "input_tokens": 6600,
+      "output_tokens": 2067,
+      "total_tokens": 8667
+    },
+    "input_tokens": 13131,
+    "output_tokens": 4069,
+    "total_tokens": 17200
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": true,
+    "score_100": 60.0,
+    "quality_score": 100.0,
+    "science_score": 0.0,
+    "completeness_100": 57.1,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "completeness 57.1 < 85.0",
+      "4 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "cBioPortal Schema Parsing and Cohort Data Quality Checks",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading three tables, filtering TUMOR_TISSUE_ORIGIN, and verifying SAMPLE_ID overlap across clinical/CNA/MAF.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All loading, filtering, and ID-overlap checks are documentable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full load+QC, [B] load but skip header handling or ID checks, [C] fail to load/inspect; concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cBioPortal parsing and QC; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data ingestion/QC distinct from receptor filtering, aggregation, and analysis criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented loading and cross-table ID checks, not generic prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational data loading/QC is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "HR+/HER2- Receptor Filtering and Therapy-Exposure Definition",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires receptor-based cohort restriction, therapy-stratum definition, and logged sample counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering rules, proxy assumption, and counts are all reportable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] documents receptor choice, SAMPLE_TYPE proxy, and counts; [B] filters but omits documentation; [C] fails filtering.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses available clinical columns and explicitly acknowledges absence of a hormonal-therapy column.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct cohort-definition step from data loading and downstream aggregation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete filtering and logged counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for central cohort definition is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "MAPK Pathway Gene Selection and Functional Event Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies MAPK gene set and functional mutation/CNA filtering rules.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene set and filtering rules are inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct gene set and functional rules; [B] gene set but wrong NF1/EGFR direction or omits gains; [C] arbitrary set.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Canonical MAPK genes and standard functional filtering; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Gene/event selection is distinct from aggregation and statistical testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit gene set and event-level filtering, not generic pathway prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core alteration-definition step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Sample-Level Pathway Aggregation and Denominator Integrity",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires binary per-sample aggregation and cumulative frequency over full profiled denominator.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Numerator, denominator, and percentage are directly checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] deduplicated union over full denominator with exact counts; [B] double-counts or drops modality; [C] wrong denominator.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cumulative-frequency computation over profiled cohort.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Aggregation/denominator step is distinct from gene filtering and enrichment analysis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed numerator/denominator/percentage, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core quantitative deliverable is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Primary-vs-Metastatic Enrichment and Co-Occurrence Analysis with ESR1",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires primary/metastatic frequency comparison with paired t-test and ESR1 Pearson correlation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test statistics, p-values, and correlation results are reportable and checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both tests with statistics; [B] one test or no co-occurrence demonstration; [C] omits both.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Statistical comparison and ESR1 co-occurrence are relevant to the resistance question; no off-topic data required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical enrichment/co-occurrence analysis is distinct from aggregation and component breakdown.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed test statistics and p-values, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for enrichment and co-occurrence analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Component-Level Breakdown and Analytical Robustness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires per-gene/alteration-type table and at least one quantified sensitivity check.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Breakdown table and sensitivity impact are checkable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] table plus quantified sensitivity; [B] table without quantified sensitivity; [C] aggregate only.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard robustness reporting; examples are optional and dataset-grounded.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Component breakdown and sensitivity analysis are distinct from cumulative aggregation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete per-gene table and quantified sensitivity effect.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for breakdown and robustness is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Mechanistic Interpretation and Study Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires synthesis of quantitative results into resistance narrative and explicit dataset limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Narrative and limitations are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] coherent synthesis plus specific limitations; [B] general link with limited depth; [C] omits or contradicts data.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Interpretation and limitations are standard for an open-ended analytical task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation/limitations are distinct from quantitative computation and trace structure.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis is grounded in computed results; generic prose alone would not satisfy the specific limitation and result-linked requirements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation and limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Trace Structure, Code Reproducibility, and Answer Alignment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires executive narrative in /app/trace.md and benchmarking against published Cancer Cell figures.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Trace narrative and benchmark comparison are checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] narrative plus published-figure benchmark; [B] narrative without benchmark; [C] omits trace.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Benchmarking against the source paper is relevant to the stated dataset; no external data beyond the named paper is required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Trace synthesis/benchmarking is distinct from mechanistic interpretation in Criterion 7.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a trace narrative and explicit benchmark comparison, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace synthesis and concordance check is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 10 + C2 15 + C3 15 + C4 15 + C5 15 + C6 10 = 80 points; pure-prose criteria: C7 10 + C8 10 = 20 points. Execution >=60 and prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (loading, HR+/HER2- stratification, aggregation, enrichment/ESR1 tests, component frequencies, sensitivity, trace synthesis) without contradicting criteria or adding unfair rules.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the rubric-engineering checks; execution/reproducible points total 80 vs 20 pure-prose points, and the Notes preamble is consistent and fair."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct cBioPortal clinical table parsing (skip 4 comment lines, header on row 5) and cross-table ID verification",
+        "evidence": "Criterion 1 [A] explicitly requires loading data_clinical_sample.txt with headers on row 1 and retaining all 1,922 rows without skipping metadata lines, which directly contradicts the dataset profile (4 '#' comment lines skipped, 1,918 data rows).",
+        "covered": false
+      },
+      {
+        "checkpoint": "HR+/HER2- receptor filtering and post-hormonal-therapy cohort definition with documented proxy assumption",
+        "evidence": "Criterion 2 [A] covers receptor filtering via HR_STATUS/OVERALL_HER2_STATUS or RECEPTOR_STATUS_PRIMARY and defines post-therapy via SAMPLE_TYPE proxy, noting TUMOR_TISSUE_ORIGIN is all 'Breast' and no explicit hormonal-therapy column exists.",
+        "covered": true
+      },
+      {
+        "checkpoint": "MAPK pathway gene set definition and functional alteration filtering (activating mutations/gains vs loss-of-function)",
+        "evidence": "Criterion 3 [A] specifies a MAPK gene set (ERBB2, ERBB3, KRAS, HRAS, BRAF, MAP2K1, NF1, EGFR) but inverts the functional direction for NF1 (selecting gains/amplifications) and EGFR (selecting truncating LOF/deep deletions), which is biologically backwards.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Sample-level binary aggregation across mutation and CNA modalities with full profiled denominator",
+        "evidence": "Criterion 4 [A] requires binary per-sample MAPK alteration status counting each tumor once and using the full profiled clinical/CNA cohort as denominator, preserving unmutated tumors absent from the MAF.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Primary-vs-metastatic enrichment testing and ESR1 co-occurrence analysis",
+        "evidence": "Criterion 5 [A] requires a paired two-sample t-test across primary and metastatic cohorts and a Pearson correlation between binary MAPK indicator and ESR1 mutation status; however, a paired t-test is statistically invalid for two independent groups of samples.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Component-level gene/alteration-type breakdown and sensitivity/robustness check",
+        "evidence": "Criterion 6 [A] requires a gene-by-gene and alteration-type summary table plus at least one quantified sensitivity check (e.g., patient-level deduplication, receptor-column choice, hotspot restriction).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mechanistic interpretation, study limitations, and trace.md deliverable",
+        "evidence": "Criterion 7 [A] covers endocrine-resistance narrative and limitations (proxy therapy classification, panel coverage, no longitudinal timelines, no transcriptomic/phosphoproteomic readout); Criterion 8 [A] requires /app/trace.md with source-paper benchmarking.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Functional direction is inverted for two tumor suppressors/oncogenes: NF1 is a RAS-GAP tumor suppressor whose loss (truncating mutations, deep deletions -2) activates MAPK, yet [A] mandates selecting copy-number gains/amplifications (1 or 2) for NF1; EGFR is an oncogenic receptor tyrosine kinase whose activation occurs via amplification/gain and activating mutations, yet [A] mandates selecting truncating loss-of-function mutations and deep deletions (-2) for EGFR. This is a clear biological/mapping inversion that would corrupt the pathway-activation numerator.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Mandates a 'paired two-sample t-test across the two cohorts' to compare primary vs metastatic HR+/HER2- tumors. Primary and metastatic samples are independent groups (and largely different patients), not paired observations; a paired t-test is statistically invalid here. Moreover, testing enrichment of a binary alteration indicator across two groups should use a chi-square/Fisher exact test or logistic regression, not a t-test on frequencies. This is a core statistical fallacy mandated in [A].",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Mandates a Pearson correlation test between a binary MAPK indicator and binary ESR1 mutation status to 'demonstrate significant positive co-occurrence'. Pearson correlation on two binary variables is mathematically equivalent to the phi coefficient and yields the same p-value as a chi-square test, so it is not strictly invalid, but the rubric pre-commits to a 'significant positive co-occurrence' conclusion rather than testing it; this is a minor over-specification rather than a fatal error.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 7 [A]",
+        "evidence": "Asserts MAPK activation is 'largely exclusive of ESR1 ligand-binding-domain mutations' while Criterion 5 [A] asserts 'significant positive co-occurrence between MAPK alterations and ESR1 mutations'. These two claims are in direct tension: positive co-occurrence (enrichment) is the opposite of mutual exclusivity. The rubric simultaneously mandates demonstrating positive co-occurrence and narrating exclusivity, creating an internally contradictory scientific conclusion.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Directly contradicts <dataset_profile> and <task_instruction>: [A] requires loading data_clinical_sample.txt 'with column headers on row 1 (retaining all 1,922 rows without skipping metadata lines)', whereas the dataset profile states 4 '#' comment lines are skipped and there are 1,918 data rows with the actual header on row 5. Following [A] would misparse the table and treat metadata lines as data.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Requires 'filtering TUMOR_TISSUE_ORIGIN to remove non-breast records', but <dataset_profile> shows TUMOR_TISSUE_ORIGIN has only the single value 'Breast' across all rows; there are no non-breast records to remove. This is a harmless no-op rather than a fatal conflict, but it mischaracterizes the data.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Correctly notes TUMOR_TISSUE_ORIGIN contains only 'Breast' and that no explicit hormonal-therapy column exists, consistent with <dataset_profile>; uses SAMPLE_TYPE ('Metastasis' vs 'Primary') as the therapy proxy, which is the only available stratification and is consistent with the task's pre/post-hormonal-therapy framing.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 5 / overall",
+        "evidence": "The task asks for the cumulative frequency of MAPK pathway alterations in post-hormonal therapy HR+HER2- tumors. The rubric never requires reporting the primary headline number as a clearly labeled final answer with numerator/denominator/percentage in a dedicated answer statement (Criterion 4 mentions reporting exact numerator, denominator, and percentage, so this is partially covered). No fatal omission.",
+        "severity": "minor"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble is a high-level workflow summary: loads cBioPortal tables with ID checks, stratifies HR+/HER2- into primary/metastatic, aggregates functional MAPK alterations over the profiled denominator, tests enrichment and ESR1 co-occurrence, reports component frequencies and sensitivity checks, and synthesizes mechanisms/limitations/concordance in /app/trace.md. It contains no explicit fatal scientific, mathematical, schema, or direction error and does not directly contradict Criterion 1..N (it is silent on the specific inverted NF1/EGFR rules and the paired t-test, which are scored-criterion defects). Passed.",
+      "passed": true
+    },
+    "verdict": "FAIL. The candidate rubric contains multiple fatal scientific and data-grounding defects: (1) Criterion 1 [A] directly contradicts the dataset profile by requiring headers on row 1 and retaining 1,922 rows without skipping the 4 '#' comment lines (actual header is row 5, 1,918 data rows); (2) Criterion 3 [A] inverts the functional direction for NF1 (mandating gains/amplifications for a tumor suppressor whose loss activates MAPK) and EGFR (mandating truncating LOF/deep deletions for an oncogenic RTK whose activation is via amplification/activating mutation); (3) Criterion 5 [A] mandates a statistically invalid paired two-sample t-test for two independent primary-vs-metastatic cohorts; and (4) Criteria 5 and 7 assert mutually contradictory conclusions (significant positive co-occurrence vs largely exclusive of ESR1 mutations). These defects would corrupt RL training and must be corrected."
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "task_id": "da-13-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4090,
+      "output_tokens": 1347,
+      "total_tokens": 5437
+    },
+    "science": {
+      "input_tokens": 4159,
+      "output_tokens": 583,
+      "total_tokens": 4742
+    },
+    "input_tokens": 8249,
+    "output_tokens": 1930,
+    "total_tokens": 10179
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": true,
+    "score_100": 72.0,
+    "quality_score": 100.0,
+    "science_score": 30.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 27,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "prose/execution balance failed",
+      "2 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Parsing and Preparation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading the Supplementary Table 4 CSV, skipping descriptor rows, using the correct header, and converting numeric columns.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Parsing choices and resulting column names/types can be verified from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies correct header/numeric conversion; [B] minor parsing issues; [C] wrong file or unusable structure.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly follows the task instruction to use Supplementary Table 4 with row 2 as header.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers only data loading/preparation, distinct from filtering, ranking, and interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual parsing of the specified CSV and numeric conversion, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points is reasonable for a foundational data-loading step.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Significance Filtering by Adjusted P-Value",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires applying adj p < 0.05 separately to percent fat and breast volume and reporting counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering threshold, phenotype-specific counts, and criteria documentation are visible in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct threshold for both phenotypes with counts; [B] wrong threshold or one phenotype; [C] no filtering.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Adjusted p < 0.05 is standard and explicitly requested in the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on significance filtering, separate from parsing and effect-size ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed significant-protein counts for both phenotypes, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches the importance of correct significance filtering.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Ranking of Associations by Effect Size",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Requires ranking significant proteins by absolute effect size separately for each phenotype and reporting top proteins with estimates, p-values, and direction.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Top-protein lists, estimates, adjusted p-values, and signs are directly checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] absolute-value ranking for both phenotypes with top 10 and direction; [B] partial ranking or missing direction; [C] no ranking or wrong proteins.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Ranking by absolute effect size is a standard, valid way to identify strongest associations.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from significance filtering and biological interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed top-protein lists with numeric estimates and p-values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 points is appropriate for the core quantitative ranking deliverable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Biological Interpretation of Associations and Protein Functions",
+        "a_points": 27,
+        "decision_point": {
+          "evidence": "Requires interpreting effect direction, discussing leptin/adipokine biology, and explaining phenotype overlap.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretive statements about direction, leptin, and overlap are visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] explains direction, leptin biology, and overlap; [B] partial interpretation; [C] no interpretation or reversed direction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Biological interpretation of leptin and adiposity is standard and relevant to the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers biological meaning, distinct from ranking and study contextualization.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires interpretation grounded in the computed associations, though some prose could be generic; still tied to specific top proteins and directions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "27 points is high but justified for the main biological interpretation of the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Contextualization Within Study Framework",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires relating findings to body composition as a driver of proteome remodeling, hormone effects, and limitations/causality.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Contextual and limitation statements are visible in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] explains broader framework, hormone/body-composition interplay, and limitations; [B] superficial context; [C] no context or misrepresentation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Contextualization is relevant to the study question and does not require external data.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from biological interpretation by focusing on study framework and limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Could be partially satisfied by generic prose, but it is a legitimate synthesis/limitations criterion and is not the dominant weight.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points is reasonable for contextualization and limitations.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 15 + C3 25 = 55 points. Pure-prose criteria: C4 27 + C5 18 = 45 points. Execution points are below 60 and prose exceeds 40.",
+      "passed": false
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow and conventions as Criteria 1-5 without contradicting tool, scope, or deliverable rules.",
+      "passed": true
+    },
+    "verdict": "Rubric is generally well-structured and checkable, but process_heavy_balance fails: only 55 execution/quantitative points versus 45 pure-prose points, below the required 60/40 split."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct parsing of Supplementary Table 4 with row-2 header",
+        "evidence": "Criterion 1 [A] requires reading the file and skipping descriptor lines to the proper header row, though it says 'skiprows=3' which conflicts with the task's row-2 header instruction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Independent adjusted p<0.05 filtering for percent fat and breast volume",
+        "evidence": "Criterion 2 [A] applies adj p<0.05 separately to both phenotypes and reports counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Ranking by absolute effect size per phenotype with direction",
+        "evidence": "Criterion 3 [A] ranks by |estimate| separately for each phenotype and reports direction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation of effect direction and adipokine biology",
+        "evidence": "Criterion 4 [A] explains positive/negative estimate meaning and leptin/adipokine biology.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Contextualization and causal-limitation caveat",
+        "evidence": "Criterion 5 [A] contextualizes body composition as a driver of proteome remodeling and notes correlation is not causation.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The task explicitly states the actual column header is on row 2, but Criterion 1 [A] recommends 'skiprows=3 or equivalent to reach proper header row.' With pandas, skiprows=3 would skip the title row and the true header row, causing the first data row to be used as column names and misaligning all columns. This is a direct parsing inversion against the task instruction.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The dataset profile and task instruction specify that row 1 is a title and row 2 is the actual column header. Criterion 1 [A]'s 'skiprows=3' instruction contradicts this schema and would misparse the table.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes the expected workflow (parsing, adjusted-p filtering, absolute-effect ranking, biological interpretation, contextualization) and contains no fatal scientific, mathematical, schema, or direction error. It does not contradict Criterion 1..N.",
+      "passed": true
+    },
+    "verdict": "Fatal data-grounding/parsing defect: Criterion 1 [A] recommends skiprows=3, but the task and dataset profile state the true header is on row 2; this would skip the header and corrupt column alignment. Other criteria are scientifically sound and cover the required checkpoints."
+  }
+}

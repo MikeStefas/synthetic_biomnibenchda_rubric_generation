@@ -1,0 +1,478 @@
+{
+  "task_id": "da-10-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5915,
+      "output_tokens": 2217,
+      "total_tokens": 8132
+    },
+    "science": {
+      "input_tokens": 5984,
+      "output_tokens": 1803,
+      "total_tokens": 7787
+    },
+    "input_tokens": 11899,
+    "output_tokens": 4020,
+    "total_tokens": 15919
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 52.1,
+    "quality_score": 86.9,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 18,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 57.1,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 16,
+        "score_100": 71.4,
+        "failed_checks": [
+          "fair",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "C1 failed fair",
+      "C4 failed fair",
+      "C5 failed fair",
+      "C5 failed 3 checks",
+      "C6 failed fair",
+      "C6 failed 2 checks",
+      "7 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Workbook Parsing, Schema Reconciliation, and Human Proteome Integration",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires parsing both workbooks, merging on Gene name, duplicate checks, and logging retention counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All parsing/merge/retention details are observable in trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full parse+merge+duplicate checks+counts; [B] merge but missing checks/counts; [C] header/merge failure.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-integration step; however [A] mandates merging on 'Gene name' while the MLO workbook's key is UniprotEntry, and forbids sequence_prediction.xlsx which is a provided file.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 2 cohort construction and Criterion 3 predictor audit.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete parsing, merge, duplicate checks, and logged counts in trace.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for core data integration is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Leakage-Aware Cohort Construction and Positive/Negative Set Hygiene",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Defines MLO vs control sets, fixed hNoPS background, overlap removal, and n_pos/n_neg counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cohort definitions and counts are reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] leakage-controlled cohort+overlap removal+counts; [B] partial; [C] mixed sets or changing background.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard leakage-aware cohort design grounded in the provided flags.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Cohort construction is distinct from Criterion 1 parsing and Criterion 4 metrics.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit overlap removal and reported counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for central cohort-hygiene step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Predictor Inventory, Missingness Audit, and Score Integrity",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Audits all predictors, polarity, rank consistency, and pairwise missing-value filtering.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Missingness rates and filtering choices are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all predictors+pairwise filtering+missingness; [B] minor omissions; [C] zero-imputation or inverted polarity.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard predictor QC; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 integration and Criterion 4 metric computation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented missingness and filtering, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for predictor QC is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Discrimination Metrics Computation Across All Dataset-Predictor Pairs",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Computes accuracy and binary ROC-AUC at a uniform 0.5 threshold across all pairs with reproducible code.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Metrics and code are in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all pairs+accuracy+binary AUC+code; [B] partial; [C] no uniform threshold or out-of-range metrics.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, mandating a uniform 0.5 cutoff on raw scores of heterogeneous predictors (e.g., PLAAC, PScore, catGRANULE) is scientifically invalid and penalizes standard ROC-AUC/threshold-free evaluation; binary ROC-AUC on thresholded 0/1 predictions is degenerate.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct metric-computation criterion.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed metrics and reproducible code, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the central quantitative evaluation is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Leakage Sensitivity and Predictor-Class Stratification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires retraining SaPS/PdPS via 10-fold CV on freshly downloaded UniProt/PhaSepDB sequences plus 15s runtime and flake8.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Retraining and runtime/flake8 compliance are not verifiable from trace.md/answer.txt alone; runtime and style are invisible in text artifacts.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] retrain+download+15s+flake8; [B] partial; [C] no retraining. Boundaries are concrete but hinge on uncheckable runtime/style.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates downloading external UniProt/PhaSepDB data never requested in the task, plus arbitrary 15-second runtime and flake8 PEP-8 constraints unrelated to analytical correctness.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Retraining/leakage audit is distinct from other criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Retraining requirement is substantive, though runtime/style add-ons are unverifiable.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for an unrequested external-data retraining side-task is disproportionate.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Direct Quantitative Contrast of MLO Participants vs. Membrane-Bound Organelle Controls",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires t-tests and synthesis confirming universal MLO superiority.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "p-values and synthesis are in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] p<0.001 for all predictors+decisive synthesis; [B] some p>=0.001 or exceptions; [C] fails to establish superiority.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] explicitly allows full credit with a persuasive narrative even when mean/median tables or numeric deltas are omitted, and demands universal superiority with p<0.001 for every predictor\u2014an arbitrary, likely false empirical mandate that penalizes honest reporting of exceptions.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct comparative-inference criterion.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] can be earned by a persuasive narrative without computed tables or numeric deltas, enabling prose-only credit.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the central comparison is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Structured Tabular Summary and Reproducible Trace Organization",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires summary tables with n_pos/n_neg and seven trace.md sections plus answer.txt synthesis.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tables and trace sections are directly observable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] complete tables+all seven sections+code; [B] minor omissions; [C] unstructured or missing sections.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reporting deliverable; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Presentation/organization criterion distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete tables, counts, and code snippets, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for structured reporting is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Mechanistic Biological Synthesis and Methodological Caveats",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Connects screening patterns to PS biology and articulates substantive limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Narrative synthesis and limitations are in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific mechanistic links+limitations; [B] high-level; [C] absent or erroneous.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation grounded in the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 6 quantitative contrast and Criterion 7 reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Pure-prose synthesis criterion; acceptable under process_heavy_balance governance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for biological synthesis is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(12)+C2(14)+C3(10)+C4(18)+C5(10)+C6(16)=80; pure-prose: C7(10)+C8(10)=20. Execution 80>=60 and prose 20<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes restate the criteria but endorse retraining SaPS/PdPS on UniProt/PhaSepDB sequences and universal MLO superiority, mirroring the unfair/uncheckable overrides in C5 and C6.",
+      "passed": false
+    },
+    "verdict": "Rubric has solid core structure but fails on several engineering defects: C1 mandates merging on Gene name despite UniprotEntry being the shared key and forbids a provided file; C4 mandates a scientifically invalid uniform 0.5 cutoff and degenerate binary ROC-AUC; C5 imposes unrequested external downloads, an arbitrary 15s runtime, and flake8 style checks that are uncheckable from text outputs; C6 demands universal p<0.001 superiority while allowing prose-only full credit; and the Notes preamble echoes these unfair overrides."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct workbook parsing and schema reconciliation (row-2 header, merge on shared identifier, duplicate handling)",
+        "evidence": "Criterion 1 covers row-2 header parsing and merging, but mandates merging on `Gene name` even though `List_of_proteins_for_comparing_MLO_enrichment.xlsx` contains only `UniprotEntry` and no `Gene name` column.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Leakage-aware cohort construction separating MLO participant sets from membrane-bound and amyloid controls with a fixed hNoPS background",
+        "evidence": "Criterion 2 covers separation of the four MLO datasets from mitochondrial and amyloid controls, use of `Training proteins removed`, fixed `hNoPS` background, overlap removal, and n_pos/n_neg reporting.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Predictor inventory, score polarity verification, and pairwise missingness handling",
+        "evidence": "Criterion 3 covers the core predictor list, polarity checks, rank consistency, pairwise missing-value filtering, and missingness reporting.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Discrimination evaluation across dataset-by-predictor pairs using appropriate continuous-score metrics",
+        "evidence": "Criterion 4 requires binarizing every raw predictor score at 0.5 and computing accuracy plus binary ROC-AUC on thresholded predictions, which is a statistically invalid evaluation of continuous predictors.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Direct quantitative comparison of MLO participant datasets against membrane-bound organelle controls",
+        "evidence": "Criterion 6 addresses the MLO-versus-control comparison, but mandates universal significance and allows omitting group-level numeric tables and per-predictor deltas.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Structured dataset-by-predictor summary tables and reproducible trace/answer deliverables",
+        "evidence": "Criterion 7 covers summary tables with n_pos/n_neg, the seven trace.md sections, and answer.txt.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mechanistic biological synthesis and methodological caveats",
+        "evidence": "Criterion 8 covers phase-separation biology, mitochondrial and amyloid behavior, and limitations such as BioID false positives, hNoPS imperfection, class imbalance, and dataset overlap.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 mandates binarizing every continuous predictor score at a uniform 0.5 cutoff and computing ROC-AUC on those thresholded 0/1 predictions. ROC-AUC on a single thresholded binary prediction is degenerate and cannot rank continuous predictors; the standard screening evaluation is continuous-score ROC-AUC (or PR-AUC) across all thresholds. This is a fatal statistical-method error.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 requires retraining SaPS-8fea and PdPS-10fea from scratch via 10-fold cross-validation using freshly downloaded current UniProt and PhaSepDB sequences, and requires the entire analysis to finish in under 15 seconds with zero flake8 warnings. This is an ungrounded, infeasible methodological mandate unrelated to the task's provided-data screening question and creates an inverted incentive against valid analysis of the supplied benchmark tables.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Criterion 6 requires every predictor to achieve statistically significant superiority (p < 0.001) over both mitochondrial and amyloid controls and explicitly allows full credit even when group-level mean/median tables or per-predictor numeric deltas are omitted. This mandates a predetermined conclusion rather than evidence-based evaluation and penalizes valid findings of predictor-specific or control-specific exceptions.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "The required two-sample t-test compares raw predictor scores across MLO and control groups without addressing the non-independence and overlap among MLO membership indicator columns or the non-normal, bounded, and heterogeneous score distributions. A t-test on overlapping membership sets and raw scores is not a valid universal significance test.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 mandates merging dataset labels and predictor scores on the shared `Gene name` column. The dataset profile shows `List_of_proteins_for_comparing_MLO_enrichment.xlsx` has columns `UniprotEntry` plus six 0/1 flags and no `Gene name` column; `h_combined_with_flags.xlsx` has both `UniprotEntry` and `Gene name`. The shared identifier is `UniprotEntry`, so merging on `Gene name` is a direct schema contradiction.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 requires extracting `SaPS-8fea`, `SaPS-10fea`, `PdPS-8fea`, and `PdPS-10fea` directly from `h_combined_with_flags.xlsx` while excluding `sequence_prediction.xlsx`. The dataset profile shows `h_combined_with_flags.xlsx` has 18 columns including `PScore`, `PLAAC`, `catGRANULE`, `DeepCoil`, `Phos freq`, and `DeepPhase`, but no SaPS/PdPS columns; those scores exist only in `sequence_prediction.xlsx`. This is a direct column-availability contradiction.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 refers to a `mitochondrial proteomics` control, while the dataset profile column is `Proteomics of human mitochondri` (truncated header). This is a minor naming mismatch rather than a substantive schema conflict.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 4",
+        "evidence": "The rubric omits continuous-score ROC-AUC/PR-AUC evaluation across thresholds, which is the core screening-performance metric needed to compare predictors on the provided score columns.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1",
+        "evidence": "The rubric omits a valid integration path using the actual shared `UniprotEntry` identifier and omits handling the fact that SaPS/PdPS scores must come from `sequence_prediction.xlsx` rather than `h_combined_with_flags.xlsx`.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble repeats the fatal methodological errors: it endorses accuracy and binary ROC-AUC at a 0.5 threshold, retraining SaPS-8fea and PdPS-10fea on UniProt/PhaSepDB sequences, and universal MLO superiority. It also says the workflow merges workbooks on Gene name, contradicting the dataset profile where the MLO workbook has only UniprotEntry.",
+      "passed": false
+    },
+    "verdict": "Fatal defects: Criterion 1 contradicts the dataset schema by requiring a Gene name merge and by requiring SaPS/PdPS columns from h_combined_with_flags.xlsx when those columns exist only in sequence_prediction.xlsx. Criterion 4 mandates thresholding continuous scores at 0.5 and computing ROC-AUC on binary predictions, which is statistically invalid. Criterion 5 imposes an infeasible, ungrounded retraining and runtime/style mandate. Criterion 6 mandates a predetermined universal-superiority conclusion and allows omitting quantitative tables. The Notes preamble repeats these fatal errors."
+  }
+}

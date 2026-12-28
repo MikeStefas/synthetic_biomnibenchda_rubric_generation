@@ -2,14 +2,8 @@
 
 from __future__ import annotations
 
-import json
-import re
 import subprocess
 from pathlib import Path
-
-from rubrics.evals.llm_scorer_rubric import score_rubric_comparison
-from rubrics.prompts.rubric_judge_prompt import build_rubric_comparison_messages
-from rubrics.schemas.rubric_comparison import RubricComparison
 
 
 class AgyCLI:
@@ -66,69 +60,3 @@ class AgyCLI:
 
         out_file.write_text(content + "\n", encoding="utf-8")
         return out_file
-
-    def judge_rubric(
-        self,
-        instruction_md: str,
-        real_rubric_txt: str,
-        synth_rubric_txt: str,
-        out_path: Path | str | None = None,
-        cwd: Path | str | None = None,
-        dataset_profile: str | None = None,
-        task_id: str | None = None,
-    ) -> tuple[RubricComparison, dict]:
-        """Run `agy` with the 8-check binary-checklist judge and return `(comparison, score)`."""
-        msgs = build_rubric_comparison_messages(
-            instruction_md=instruction_md,
-            real_rubric_txt=real_rubric_txt,
-            synth_rubric_txt=synth_rubric_txt,
-            task_id=task_id,
-            dataset_profile=dataset_profile,
-        )
-        schema_json = json.dumps(RubricComparison.model_json_schema(), indent=2)
-        prompt = (
-            f"{msgs[0]['content']}\n\n"
-            f"{msgs[1]['content']}\n\n"
-            "Respond with ONLY a raw JSON object (no markdown fences, no commentary) matching this exact schema:\n"
-            f"{schema_json}"
-        )
-
-        work_dir = Path(cwd) if cwd is not None else (Path(out_path).parent if out_path else None)
-        if work_dir is not None:
-            work_dir.mkdir(parents=True, exist_ok=True)
-
-        res = self.call(prompt, cwd=work_dir)
-        if res.returncode != 0:
-            raise RuntimeError(f"agy judge failed (rc={res.returncode}): {res.stderr.strip()}")
-
-        raw = res.stdout.strip()
-        # Strip optional ```json ... ``` fences if the CLI wraps its output
-        m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", raw, flags=re.DOTALL)
-        if m:
-            raw = m.group(1).strip()
-        elif "{" in raw and "}" in raw:
-            raw = raw[raw.index("{") : raw.rindex("}") + 1]
-
-        if not raw:
-            raise RuntimeError("agy judge returned empty output.")
-
-        comparison = RubricComparison.model_validate_json(raw)
-        score = score_rubric_comparison(comparison)
-
-        if out_path is not None:
-            out_file = Path(out_path)
-            out_file.parent.mkdir(parents=True, exist_ok=True)
-            out_file.write_text(
-                json.dumps(
-                    {
-                        "task_id": task_id,
-                        "judge_model": self.model,
-                        "score": score,
-                        "comparison": comparison.model_dump(),
-                    },
-                    indent=2,
-                ),
-                encoding="utf-8",
-            )
-
-        return comparison, score

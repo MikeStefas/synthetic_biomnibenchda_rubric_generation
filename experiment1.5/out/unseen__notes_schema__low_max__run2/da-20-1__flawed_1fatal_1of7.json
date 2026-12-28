@@ -1,0 +1,384 @@
+{
+  "task_id": "da-20-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5035,
+      "output_tokens": 1888,
+      "total_tokens": 6923
+    },
+    "science": {
+      "input_tokens": 5104,
+      "output_tokens": 889,
+      "total_tokens": 5993
+    },
+    "input_tokens": 10139,
+    "output_tokens": 2777,
+    "total_tokens": 12916
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 60.0,
+    "quality_score": 100.0,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "2 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Baseline Control Cohort Isolation and Matrix Alignment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading metadata/h5, retaining all sample types, checking duplicates, aligning 17,712 sample_ids, and reporting per-cell-line counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All actions and reported counts are observable in trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all sample types + alignment + counts; [B] library+DMSO only + alignment + counts; [C] DMSO-only or no alignment. Concrete and non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Cohort isolation and ID alignment are standard, task-grounded steps; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers cohort selection and matrix alignment; QC, normalization, and clustering are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete sample counts and alignment evidence in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational cohort/matrix setup is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Sequencing Quality Control and Technical Confounder Assessment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires inspecting at least three QC metrics across cell lines, evaluating container_id/is_edge effects, and documenting outlier handling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "QC summaries, outlier flags, and confounder assessment are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] cross-cell-line QC + plate/edge effects + quantitative stats; [B] overall QC only or missing plate/edge; [C] omitted or arbitrary removals. Clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard RNA-seq QC and batch/plate assessment directly support baseline validation.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from cohort alignment and normalization; focuses on QC and technical confounders.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative QC summaries and explicit confounder evaluation, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is modest and appropriate for QC support.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Count Normalization and Informative Feature Selection",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires library-size normalization, low-expression/variance filtering, documented thresholds, and before/after gene counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Normalization method, filtering thresholds, and gene-count transitions are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] normalization + filtering + documented transitions; [B] one of filtering/normalization omitted; [C] raw counts used downstream. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Lists multiple standard normalization options and does not force a single tool.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Separate from QC and dimensionality reduction; covers normalization/feature selection only.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires code and gene-count transitions, preventing generic prose credit.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches the centrality of normalization/filtering to expression comparison.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Unsupervised Dimensionality Reduction and Cluster Separation",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires dimensionality reduction with variance explained, clustering/separability assessment, and quantitative cluster-by-cell-line evidence.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Variance explained, clustering outputs, and ARI/confusion/silhouette metrics are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] DR + clustering + quantitative separability; [B] separation shown but missing quantitative metrics or variance explained; [C] no DR/clustering or unseparated without diagnosis. Clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows PCA/SVD/MDS and multiple clustering methods; standard for the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers unsupervised structure and separability; pairwise similarity is Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed variance explained and quantitative separability metrics, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points reflects this being the core evidence for distinct vs overlapping signatures.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Inter-Cell-Type Transcriptional Similarity Analysis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires pairwise similarity/distance across all six cell-type pairs and quantitative identification of the most similar pair.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pairwise matrix/ranked values and stated most-similar pair are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full quantitative six-pair comparison and supported pairing; [B] qualitative identification only; [C] no answer or unsupported pairing. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows multiple rigorous metrics and directly answers the second part of the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from clustering/separability in Criterion 4; focuses on pairwise similarity ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed pairwise values across all six pairs, not qualitative claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches the importance of the similarity question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Marker-Gene Verification and Lineage Biology Interpretation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires data-driven marker genes with quantitative expression/fold-change evidence and lineage interpretation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene symbols, quantitative marker statistics, and biological interpretation are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] computed markers + quantitative evidence + lineage link; [B] lineage discussion with plausible markers but no computed stats or no similarity link; [C] none or contradictory. Clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Marker examples are illustrative and standard for these cell types; no external data required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Adds marker-gene and biological interpretation beyond statistical clustering/similarity criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires marker statistics computed from the dataset, preventing generic biology prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points is appropriate for biological validation of the statistical result.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Trace Completeness, Assumptions, and Study Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires complete trace sections, responsive answer.txt, and at least two dataset-specific limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Trace sections, answer responsiveness, and stated limitations are visible in the text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all seven sections + two substantive limitations; [B] missing sections/generic limitations/incomplete answer; [C] missing files or no assumptions/limitations. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reporting and limitations requirement; examples are dataset-grounded.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers deliverable completeness and limitations, not analytical steps already graded.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific trace sections and dataset-tied limitations; generic prose alone would not satisfy [A].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is appropriate for reporting completeness and limitations.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 10 + C3 15 + C4 20 + C5 15 + C6 15 = 90 points. Pure-prose/reporting criterion: C7 10 points. Execution points 90 >= 60 and pure prose 10 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow and deliverables as Criteria 1-7 without adding conflicting tools, scope, or uncheckable requirements.",
+      "passed": true
+    },
+    "verdict": "All seven criteria are concrete, checkable, distinct, fair, non-duplicative, and anti-hacking; execution-heavy balance is 90/10 and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Baseline cohort isolation and sample_id alignment between Metadata.csv and GDPx2-GeneCounts.h5",
+        "evidence": "Criterion 1 covers cohort selection, duplicate checks, sample_id alignment, and per-cell_line counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Sequencing QC and technical confounder assessment across cell types",
+        "evidence": "Criterion 2 covers QC metrics, container_id/is_edge plate effects, and verification that QC does not drive separation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Library-size normalization and low-expression/variable-gene filtering",
+        "evidence": "Criterion 3 covers normalization, gene filtering, and documented gene-count transitions.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Unsupervised dimensionality reduction and quantitative cluster separability",
+        "evidence": "Criterion 4 covers PCA/SVD/MDS, clustering, variance explained, and separability metrics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantitative pairwise inter-cell-type similarity across all six pairs",
+        "evidence": "Criterion 5 covers pairwise similarity/distance metrics, full matrix, and identification of the most similar pair.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Data-driven marker-gene verification and lineage interpretation",
+        "evidence": "Criterion 6 covers marker extraction from the count matrix, quantitative evidence, and lineage biology.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Trace and answer deliverables with assumptions and limitations",
+        "evidence": "Criterion 7 covers /app/trace.md sections, /app/answer.txt, and substantive limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] mandates retaining all sample_type categories, including positive controls (Brefeldin-A, Dexamethasone, Trichostatin A), to estimate each cell_line baseline transcriptional signature. Positive-control compounds are strong transcriptional perturbagens and are not baseline controls; pooling them with DMSO/library samples can distort baseline centroids and cell-type similarity estimates. The task asks about baseline transcriptional signatures, so the statistically defensible baseline cohort is DMSO/negative-control samples (or at minimum library/DMSO samples), not all treated positive controls. Criterion 1 [B] correctly retains library and DMSO while excluding positive controls, yet [A] rewards the contaminated cohort.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [C]",
+        "evidence": "Criterion 1 [C] assigns 0 points to restricting the analysis to `Ginkgo Neg Control - DMSO` (`is_neg_control == 'TRUE'`) samples, calling this a discard of over 95% of the screening cohort. For a baseline transcriptional signature question, DMSO negative controls are the cleanest baseline cohort; penalizing their use as a zero-point failure is an inverted methodological incentive. The rubric should not treat the most defensible baseline-only analysis as invalid.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble says a full-score answer aligns all 17,712 samples across every sample type and uses them to establish baseline signatures. This repeats Criterion 1 [A]'s scientifically problematic inclusion of positive-control perturbagen samples in the baseline cohort, so the preamble contains the same fatal methodological error.",
+      "passed": false
+    },
+    "verdict": "Fatal methodological inversion in Criterion 1: [A] mandates pooling positive-control perturbagen samples into the baseline transcriptional signature, while [C] assigns zero points to the clean DMSO negative-control baseline analysis. This can corrupt RL training by rewarding a contaminated baseline cohort and penalizing the statistically appropriate baseline-only analysis."
+  }
+}

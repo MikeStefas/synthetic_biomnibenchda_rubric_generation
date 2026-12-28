@@ -1,0 +1,375 @@
+{
+  "task_id": "da-26-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5422,
+      "output_tokens": 2017,
+      "total_tokens": 7439
+    },
+    "science": {
+      "input_tokens": 5491,
+      "output_tokens": 705,
+      "total_tokens": 6196
+    },
+    "input_tokens": 10913,
+    "output_tokens": 2722,
+    "total_tokens": 13635
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Multi-Modal Data Ingestion and Schema Handling",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading all five files with specific parsing (unnamed index, orientation, RData extraction) and documenting dimensions/missingness in trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (parsing, dimensions, missing-value profiles) are documented in trace.md and verifiable from text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all five files parsed correctly; [B] omits expression files or minor parsing issues; [C] fails core loading. Concrete and non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading requirements directly tied to the five provided files; no off-topic or arbitrary tool mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data ingestion/schema parsing; distinct from cohort filtering (C2) and gene harmonization (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented dimensions and missing-value profiles from actual loaded files, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational multi-modal ingestion of five heterogeneous files is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Breast Cancer Cohort Filtering and Sample Partitioning",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires filtering to BRCA, partitioning CL vs tumor, subsetting matrices, and reporting exact sample counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering logic and reported BRCA sample counts are verifiable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] strict BRCA filter + CL/tumor partition + counts; [B] partial filtering or lost matches; [C] no filtering or no CL/tumor distinction. Clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly follows task focus on BRCA cohort; uses provided metadata columns.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion (C1) and gene alignment (C3); cohort filtering is its own step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact BRCA sample counts per cohort, grounding the filtering in computed results.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for cohort isolation central to the BRCA-focused task is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Gene Identifier Harmonization and Cross-Cohort Alignment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires stripping Entrez suffixes, aligning gene symbols across four matrices, handling NAs, and documenting intersection sizes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene intersection sizes and alignment handling are documented in trace.md and verifiable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full harmonization + documented intersection; [B] partial alignment or unresolved duplicates; [C] empty/misaligned intersection. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Necessary technical step given the ..ENTREZID. column format in the provided data.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Gene-level alignment is distinct from sample-level filtering (C2) and data loading (C1).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented exact gene intersection sizes, not just claims of alignment.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for identifier harmonization is proportionate to its supporting role.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Statistical Identification of Significant BRCA Patient Biomarkers",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires formal hypothesis testing with multiple-testing correction and reported test statistics/adjusted p-values on TCGA BRCA DepMap scores.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test statistics, adjusted p-values, and FDR method are reported in trace.md/answer.txt and verifiable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] rigorous test + FDR + reported stats; [B] test but no FDR or ad hoc cutoff; [C] no formal testing. Clear tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Accepts multiple equivalent sound approaches (skewness/LRT, regression/correlation), avoiding paradigm lock-in.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Patient-cohort statistical testing is distinct from CCLE comparison (C5) and effect-size ranking (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative test statistics and adjusted p-values from executed analysis, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core statistical identification step matches task centrality.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Patient-Specific Discordance Analysis Against CCLE Cell Lines",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires parallel statistical evaluation on CCLE cell lines and explicit comparative logic isolating patient-only significant biomarkers.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Comparative significance lists and discordance logic are reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] parallel evaluation + explicit discordance + sign convention + power consideration; [B] contrast but inconsistent thresholds/power ignored; [C] no comparison or inverted direction. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly implements the task's core 'present in patients but not cell lines' focus; sign convention is standard DepMap knowledge.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Discordance comparison is distinct from patient-only testing (C4) and effect-size ranking (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual parallel CCLE statistical results and comparative logic, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central discordance analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Effect-Size Quantification and Biomarker Prioritization",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires quantifying effect sizes/variability for both cohorts, transparent ranking, and numerical evidence for top candidates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Effect-size metrics, rankings, and numerical evidence are reported in answer.txt and verifiable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantified effect sizes + transparent ranking + numerical evidence; [B] basic p-values/ranks without effect-size comparison; [C] no ranked list or unsubstantiated names. Clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard prioritization step; allows any effect-size metric and does not mandate a specific gene.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Effect-size quantification and ranking is distinct from significance testing (C4/C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed numerical metrics for both cohorts, not unsubstantiated gene names.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for prioritization/synthesis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Methodological Assumptions, Caveats, and Deliverable Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires reproducible documentation of code steps, counts, thresholds, and discussion of domain caveats in both output files.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Both /app/trace.md and /app/answer.txt contents are text-verifiable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files + reproducible docs + caveats; [B] both files but missing diagnostics/caveats; [C] missing files or contradictory outputs. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable and caveat requirements aligned with the task; caveats are domain-relevant.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Caveats and deliverable completeness are distinct from analytical criteria; no double-counting of statistical steps.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible documentation and quantitative conclusions tied to executed analysis; caveats are grounded in the workflow.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for documentation and caveats is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (15) + C2 (15) + C3 (10) + C4 (20) + C5 (20) + C6 (10) = 90 points. Pure-prose criteria: C7 (10) for documentation/caveats. Execution 90 >= 60 and prose 10 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same five-file ingestion, BRCA isolation, FDR modeling, CCLE comparison, ranking, and trace/answer documentation as Criteria 1-7; no contradictions or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the GRPO quality checks: concrete decision points, text-verifiable outputs, distinct tier boundaries, fair and non-duplicative scope, anti-hacking grounding in computed results, and proportionate weights. Process-heavy balance is 90 execution vs 10 prose, and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load all five datasets with correct orientation and parsing",
+        "evidence": "Criterion 1 [A] explicitly requires loading all five files, handling the unnamed index column, cell-line-by-gene orientation of sub_CCLE_depmapscore.txt, hyphenated TCGA headers, RData extraction, and Gene column parsing.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Filter to BRCA cohort and separate CCLE cell lines from TCGA tumors",
+        "evidence": "Criterion 2 [A] requires filtering lineage=='breast' or disease=='Breast Cancer', partitioning type=='CL' vs type=='tumor', and subsetting matrices to matched BRCA IDs.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Harmonize gene identifiers across CCLE and TCGA matrices",
+        "evidence": "Criterion 3 [A] requires stripping ..ENTREZID. suffixes, aligning overlapping gene symbols across all four matrices, and documenting intersection sizes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply formal statistical testing with multiple-testing correction on TCGA BRCA patient DepMap scores",
+        "evidence": "Criterion 4 [A] requires a rigorous statistical framework with properly formulated hypothesis tests, BH FDR correction, and reported test statistics/adjusted p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compare patient results against CCLE cell lines to isolate patient-only significant biomarkers",
+        "evidence": "Criterion 5 [A] requires parallel statistical evaluation of BRCA CCLE cell lines and explicit comparative logic to isolate patient-significant but cell-line-non-significant biomarkers.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Respect DepMap essentiality sign convention and account for sample-size asymmetry",
+        "evidence": "Criterion 5 [A] explicitly states more negative scores indicate stronger dependency and requires evaluating whether discordance reflects genuine effect-size differences rather than sample-size asymmetry.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantify effect sizes and rank patient-specific biomarkers with biological context",
+        "evidence": "Criterion 6 [A] requires effect-size/dependency variability quantification for both cohorts, transparent ranking, and biologically coherent BRCA targets with numerical evidence.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Document caveats including predicted TCGA scores, power differences, and gene coverage",
+        "evidence": "Criterion 7 [A] requires discussion of model-predicted TCGA DepMap scores, statistical power differences, and gene-coverage differences, plus both trace.md and answer.txt.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes summarize the expected workflow: ingest five datasets, isolate BRCA tumor and cell-line cohorts, harmonize gene symbols, apply FDR-adjusted modeling alongside CCLE evaluations respecting DepMap sign conventions and sample-size asymmetry, rank by effect size, and document diagnostics/caveats in trace.md and answer.txt. This is consistent with Criteria 1-7 and contains no fatal scientific, mathematical, schema, or direction error.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically sound and data-grounded. It correctly handles the five-file schema, BRCA cohort filtering, gene identifier harmonization, formal multiple-testing-corrected statistics, patient-versus-cell-line discordance with DepMap sign convention and power caveats, effect-size prioritization, and deliverable completeness. No fatal methodological, mathematical, schema, or omission defects were identified."
+  }
+}

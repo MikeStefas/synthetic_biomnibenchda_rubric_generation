@@ -1,0 +1,375 @@
+{
+  "task_id": "da-4-7",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5874,
+      "output_tokens": 2075,
+      "total_tokens": 7949
+    },
+    "science": {
+      "input_tokens": 5943,
+      "output_tokens": 633,
+      "total_tokens": 6576
+    },
+    "input_tokens": 11817,
+    "output_tokens": 2708,
+    "total_tokens": 14525
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading, Integrity Checks, and Expanded Terminal Tex Identification",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires loading both files, verifying key columns, reporting dataset summaries, and subsetting T_new_name=='expanded_terminal_Tex' with per-patient totals.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (row counts, patient counts, subsetting rule, per-patient totals) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full load+verification+correct subset; [B] loads but omits checks or includes non-expanded/non-terminal Tex; [C] fails to load or uses unrelated population \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading and subsetting step directly requested by the task; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data loading and source-population identification; distinct from clonotype definition (C2), expansion filter (C3), and public search (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported row/patient counts and explicit subsetting of expanded_terminal_Tex, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the foundational data-loading and population-selection step, central to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Clonotype Definition Using Paired TRA/TRB Chains",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires constructing a sequence-based paired TRA/TRB clonotype key independent of patient-specific clonotype IDs.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Clonotype key construction and justification are documented in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full paired TRA+TRB CDR3+V+J sequence key; [B] partial (TRB-only or CDR3-only or partial patient-ID reliance); [C] no sequence-based definition \u2014 clear tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Paired TRA/TRB sequence-based clonotype definition is a standard, scientifically valid approach for cross-patient public TCR search.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C1 (loading/subsetting) and C4 (cross-patient aggregation); defines the key used later.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit construction of a sequence-based key, not merely mentioning 'clonotype'.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for a core methodological step enabling public TCR identification.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Expansion Quantification and \u226510 Cells Per Patient Filter",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires per-patient clonotype cell counts and exact application of the \u226510 cells per patient threshold.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Per-patient counts and threshold application are numeric and visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact \u226510 per-patient filter with reported metrics; [B] wrong threshold or wrong granularity; [C] no quantification/filter \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "The \u226510 cells per patient threshold is explicitly specified in the task question; standard expansion metric.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades expansion quantification and threshold filtering, separate from clonotype definition (C2) and sharing (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed per-patient cell counts demonstrating \u226510, not prose claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for a central quantitative filter explicitly named in the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Public TCR Search Across \u22652 Patients",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires aggregating clonotypes across the cohort and filtering to those present in \u22652 unique patients with reported sharing counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Patient-sharing counts and candidate lists are observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] \u22652 unique-patient aggregation with counts; [B] miscounts or includes single-patient clonotypes; [C] no cross-patient search \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Cross-patient public TCR search with \u22652 threshold is directly requested by the task question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C2 (key definition) and C3 (expansion filter); this is the cross-patient aggregation step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual cross-patient aggregation and reported sharing counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core public-TCR identification step central to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Complete Reporting of Candidate TCR Sequences and Metrics",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires per-candidate paired TRA/TRB CDR3+V+J, per-patient expansion counts, and sharing counts in structured form.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All reported sequences, counts, and tables are directly inspectable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all fields present and traceable; [B] missing one major element (V/J, expansion metrics, or sharing counts); [C] no candidate details \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting complete TCR specifications and metrics is explicitly requested in the task question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades completeness of candidate reporting, distinct from the filtering steps in C3/C4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires verifiable sequences traceable to source data plus numeric metrics, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the primary deliverable of candidate TCR specifications.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Clinical Prioritization and Biological Interpretation",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires integrating MPR/pCR response labels into candidate prioritization and providing antigen-driven Tex rationale.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Response breakdown per candidate and rationale text are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] response integration+prioritization+coherent rationale; [B] mentions response without prioritization or shallow rationale; [C] none/incorrect \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "MPR/pCR prioritization and Tex biology rationale are explicitly requested in the task question and supported by mmc1.csv.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades clinical integration and biological interpretation, distinct from sequence reporting (C5) and limitations (C7).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires per-candidate response breakdown tied to actual sharing patients, not generic biology prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for clinical prioritization and interpretation, a substantive part of the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Assumptions, Limitations, and Preclinical Validation Criteria",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires explicit assumptions/limitations and concrete preclinical validation criteria (HLA, specificity, safety, potency, in vivo, manufacturability).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Assumptions, limitations, and validation criteria are textually present in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific assumptions+limitations+actionable validation criteria; [B] vague or missing major criteria; [C] omitted/irrelevant \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Discussion of preclinical validation criteria is explicitly requested in the task question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades limitations and validation roadmap, distinct from biological interpretation in C6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "This is a legitimate synthesis/limitations criterion; it requires specific named validation criteria rather than generic 'need more validation' prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points, appropriately modest for a discussion component relative to the quantitative core.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (20) + C2 (12) + C3 (15) + C4 (15) + C5 (16) = 78 points. Pure-prose criteria: C6 (14) + C7 (8) = 22 points. 78 >= 60 and 22 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": false,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "<rubric_notes> is NONE; no preamble to contradict or override the criteria.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering checks: each grades a substantive, checkable analytical step with concrete non-overlapping tiers, is fair and grounded in the task, is non-duplicative, and resists prose-only hacking. Execution/reproducible points (78) exceed the 60-point threshold while pure-prose points (22) stay under 40. Notes preamble is absent. Rubric is well-balanced and acceptable."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load both GSE243013_T_with_TCR_annotation.csv.gz and mmc1.csv and verify key columns",
+        "evidence": "Criterion 1 [A] requires loading both files and verifying key columns (sampleID, sub_cell_type, TRA/TRB V/J/CDR3, clonotype/expansion).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Identify expanded terminal Tex source population (T_new_name == 'expanded_terminal_Tex')",
+        "evidence": "Criterion 1 [A] explicitly subsets T_new_name == 'expanded_terminal_Tex' and confirms terminal exhaustion biology.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Define clonotypes from paired TRA/TRB CDR3 + V/J sequences independent of patient-specific clonotype IDs",
+        "evidence": "Criterion 2 [A] requires paired TRA/TRB CDR3 and V/J gene usage, explicitly rejecting patient-specific clonotype IDs.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantify per-patient expansion and apply \u226510 cells per patient threshold",
+        "evidence": "Criterion 3 [A] requires per-patient clonotype cell counts and exact \u226510 cells per patient filter.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Identify public TCRs shared across \u22652 unique patients",
+        "evidence": "Criterion 4 [A] requires grouping across cohort, \u22652 unique patient threshold, and patient-sharing counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report complete TCR specifications (CDR3, V/J genes) and expansion metrics per candidate",
+        "evidence": "Criterion 5 [A] requires paired TRA/TRB CDR3, V/J genes, per-patient cell counts, and patient-sharing counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Integrate MPR/pCR clinical response metadata to prioritize candidates",
+        "evidence": "Criterion 6 [A] integrates MPR/pCR status from mmc1.csv and prioritizes responder-derived candidates.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Discuss limitations and concrete preclinical validation criteria (HLA restriction, specificity, safety, potency, in vivo, manufacturability)",
+        "evidence": "Criterion 7 [A] lists assumptions, limitations, and concrete validation criteria including HLA, specificity, safety, potency, in vivo, manufacturability.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": false,
+      "evidence": "No Notes section provided (NONE); nothing to audit.",
+      "passed": true
+    },
+    "verdict": "Candidate rubric is scientifically sound and data-grounded. All 8 essential checkpoints are covered with appropriate criteria. No fatal methodological, mathematical, schema, or omission defects found. The rubric correctly specifies expanded_terminal_Tex subsetting, paired TRA/TRB sequence-based clonotype definition, per-patient \u226510 cell expansion threshold, \u22652 unique patient public TCR search, complete TCR reporting, MPR/pCR prioritization, and preclinical validation criteria. No Notes preamble to audit."
+  }
+}

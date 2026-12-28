@@ -1,0 +1,414 @@
+{
+  "task_id": "da-3-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5719,
+      "output_tokens": 2449,
+      "total_tokens": 8168
+    },
+    "science": {
+      "input_tokens": 5788,
+      "output_tokens": 745,
+      "total_tokens": 6533
+    },
+    "input_tokens": 11507,
+    "output_tokens": 3194,
+    "total_tokens": 14701
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Input Parsing, Header Handling, and Cohort Verification",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading S1A/S1B/S1D with skip=2, CGAN S2A header row 2, Hodis skip=1, verifying dimensions/columns/missingness/patient counts, and deriving enrichment from S1D not S1E.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All parsing, header, dimension, missingness, and S1D-vs-S1E choices are observable in trace.md/answer.txt code and reported counts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full parsing+QC+derivation from S1D; [B] core load but missing QC or one auxiliary under-inspected; [C] wrong headers/sheets or S1E substitution.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading and QC steps directly tied to the provided files and task instruction.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers input parsing/QC only; response mapping, background construction, and testing are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual loading and verification of specified sheets/files with reported dimensions and counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data ingestion/QC is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Clinical Response Mapping and Mutation Harmonization",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires linking S1D Sample IDs to S1A irRECIST/S1B Response, harmonizing non-synonymous mutation classes across S1D and Hodis, and deduplicating to unique patients per gene.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Response assignments, mutation-class handling, and patient-per-gene deduplication are inspectable in trace.md code and reported counts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] programmatic mapping+harmonization+dedup; [B] correct labels/dedup but hardcoded lists or unresolved edge cases; [C] misassigned groups, synonymous retained, or raw-row aggregation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard clinical grouping and mutation harmonization directly required by the task and data description.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from input parsing (Criterion 1) and background construction (Criterion 3); focuses on response mapping and mutation harmonization.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires programmatic linkage and deduplication with observable patient counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the central response-mapping and mutation-harmonization step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Melanoma Background Reference Construction",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires integrating CGAN S2A npat and Hodis distinct Tumor_Sample_Barcode per Hugo_Symbol via outer join, zero-imputation, and combined background frequency.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Join strategy, zero-imputation, gene-symbol cleaning, and background denominator are observable in code and reported counts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both cohorts outer-joined with zero-imputation and verified denominator; [B] one cohort or minor denominator/zero-imputation issue; [C] no background, inner join, or raw counts.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses the two auxiliary melanoma cohorts explicitly provided for background frequency estimation.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Separate from response mapping and statistical testing; specifically covers background reference construction.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed patient counts and combined denominator from both external files, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for background construction is proportionate to its role in the enrichment analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Statistical Enrichment Framework (Direct and Background-Anchored Testing)",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires exact Fisher/hypergeometric/binomial testing with accurate 2x2 contingency tables and justified recurrence/specificity filtering.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test choice, contingency-table construction, and filter justification are visible in trace.md code and reported results.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact testing with background or direct+background comparison and justified filter; [B] exact testing but only direct comparison or undocumented filter; [C] unsuitable test, wrong margins, or no reproducible testing.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Exact tests for sparse 2x2 tables are standard and appropriate; allows either background-anchored or direct+background approaches.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Core statistical testing criterion, distinct from FDR/effect sizes (Criterion 5) and background construction (Criterion 3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed exact tests with contingency tables and reproducible code, not prose or shortcuts.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the central statistical enrichment framework is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Multiple-Testing Control and Effect-Size Quantification",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires BH FDR or equivalent across tested genes, nominal p vs q distinction, and quantitative effect sizes with per-group counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "FDR method, q-values, effect sizes, and counts are all observable in trace.md/answer.txt outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] FDR+q-values+effect sizes+counts; [B] correction and p-values but missing effect sizes or ambiguous denominator; [C] no correction or no quantitative evidence.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard multiple-testing correction and effect-size reporting for enrichment analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from the testing framework itself; focuses on correction and effect-size quantification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed q-values, effect sizes, and counts, not generic claims of significance.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for FDR control and effect sizes is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Confounding Assessment and Robustness Checks",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires evaluating TMB, mutation-class, or recurrence-threshold confounding with at least one concrete quantitative sensitivity/confounding check.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Quantitative confounding/sensitivity observations and use of TotalNonSyn or per-patient counts are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] concrete quantitative check on TMB/class/threshold; [B] qualitative mention only; [C] ignores confounding entirely.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "TMB confounding is a standard, relevant robustness check for mutation enrichment in immunotherapy cohorts.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from statistical testing and biological interpretation; specifically covers confounding/sensitivity.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires concrete quantitative observations from a sensitivity/confounding check, not just mentioning TMB.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for robustness/confounding assessment is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Context and Study Caveats",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires placing top genes in melanoma immunotherapy context and discussing cohort size, pipeline heterogeneity, and power limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological interpretation and stated limitations are directly readable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific mechanistic context plus cross-cohort/sample-size caveats; [B] brief context and general limitations; [C] no interpretation or overstatement.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Biological context and caveats are standard for an open-ended enrichment analysis report.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from confounding checks (Criterion 6) and presentation (Criterion 8); focuses on biological interpretation and study caveats.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; [A] requires gene-specific mechanistic context and explicit study caveats, though it could be partly prose-based.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for biological context and caveats is proportionate and not a high-weight side task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Reproducible Analysis Trace and Final Answer Presentation",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven mandated headings, reproducible code, intermediate counts, and answer.txt naming significant genes with statistics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Headings, code snippets, intermediate counts, and answer.txt content are all directly inspectable in the text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all headings+code+counts+clear answer; [B] both files but missing headings/counts or vague p-values; [C] missing files, no code, or no clear answer.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deliverable format and reproducibility requirements are standard and consistent with the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers final deliverable structure and reproducibility, distinct from analytical criteria 1-7.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code, intermediate counts, and explicit significant genes/statistics in the output files.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for reproducible trace and final answer presentation is appropriate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible-code criteria: C1(12)+C2(14)+C3(12)+C4(18)+C5(12)+C6(10)+C8(12)=90 points. Pure-prose criterion: C7(10) only. Execution points 90 >= 60 and pure prose 10 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow and deliverables as Criteria 1-8 (load three files, map S1D to response, build background, exact testing with FDR/effect sizes, confounding checks, biology/caveats, trace.md and answer.txt) with no contradictions or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the rubric-engineering checks: they are checkable from trace.md/answer.txt, have concrete non-overlapping tiers, are fair and task-grounded, and are not gameable by generic prose. Execution/reproducible-code weight is 90 vs 10 pure-prose, satisfying process-heavy balance. Notes are consistent and introduce no unfair rules."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Parse S1D with skip=2 and derive per-patient mutations directly from S1D (not S1E)",
+        "evidence": "Criterion 1 [A] requires loading S1A/S1B/S1D with skip=2 and deriving enrichment directly from S1D rather than copying S1E.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Map S1D Sample IDs to irRECIST response groups (CR/PR=Responder, PD/SD=Non-Responder)",
+        "evidence": "Criterion 2 [A] links S1D Sample to S1A irRECIST, classifying CR/PR as Responders and PD/SD as Non-Responders, cross-verified with S1B Response.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deduplicate to unique mutated patients per gene and restrict to non-synonymous somatic mutations",
+        "evidence": "Criterion 2 [A] harmonizes non-synonymous classifications and deduplicates to unique mutated patients per gene; [C] penalizes raw row aggregation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Construct melanoma background reference from CGAN S2A npat and Hodis unique Tumor_Sample_Barcode per Hugo_Symbol",
+        "evidence": "Criterion 3 [A] integrates CGAN S2A npat and Hodis distinct Tumor_Sample_Barcode per Hugo_Symbol via outer join with zero-imputation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply exact enrichment testing (Fisher/hypergeometric) with correct 2x2 contingency tables",
+        "evidence": "Criterion 4 [A] mandates Fisher's exact or equivalent exact hypergeometric/binomial test with accurate 2x2 mutated vs unmutated tables.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply multiple-testing correction (BH FDR) and report effect sizes with per-group counts",
+        "evidence": "Criterion 5 [A] requires BH FDR across tested genes, distinguishes nominal p from q-values, and reports odds ratios/frequency ratios with counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Assess tumor mutational burden confounding and sensitivity to mutation-class/recurrence thresholds",
+        "evidence": "Criterion 6 [A] evaluates TMB confounding via S1B TotalNonSyn or S1D counts and mutation-class/recurrence-threshold sensitivity.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver reproducible trace.md with mandated headings and answer.txt naming significant genes with statistics",
+        "evidence": "Criterion 8 [A] requires /app/trace.md with seven headings, code snippets, intermediate counts, and /app/answer.txt naming significant genes and significance.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes summarize loading the three files, mapping S1D to response groups, building a combined melanoma background, exact testing with FDR, effect sizes, confounding checks, biological interpretation, and delivering trace.md/answer.txt. No fatal scientific, mathematical, schema, or direction error; consistent with Criteria 1-8.",
+      "passed": true
+    },
+    "verdict": "Candidate rubric is scientifically sound and data-grounded. It correctly requires S1D-based derivation (not S1E copying), proper irRECIST response mapping, unique-patient deduplication, combined CGAN/Hodis background construction, exact 2x2 enrichment testing, BH FDR with effect sizes, TMB confounding checks, and reproducible deliverables. No fatal methodological, mathematical, schema, or omission defects found."
+  }
+}

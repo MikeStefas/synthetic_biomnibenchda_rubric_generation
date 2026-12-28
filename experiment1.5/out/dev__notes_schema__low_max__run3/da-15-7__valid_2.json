@@ -1,0 +1,414 @@
+{
+  "task_id": "da-15-7",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 7599,
+      "output_tokens": 2525,
+      "total_tokens": 10124
+    },
+    "science": {
+      "input_tokens": 7668,
+      "output_tokens": 580,
+      "total_tokens": 8248
+    },
+    "input_tokens": 15267,
+    "output_tokens": 3105,
+    "total_tokens": 18372
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Multi-Region Data Audit and Cohort Curation",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires auditing all three count/TPM matrices and metadata, verifying rna_id alignment and dna_id overlap, filtering to ALS with numeric disease_duration, and summarizing duration distribution and sample sizes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required checks (row/sample counts, rna_id alignment, dna_id overlap, filtering, duration summaries) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies all three regions, alignment, dna_id overlap, ALS filtering, and summaries; [B] names concrete omissions (one region, dna_id check, or summaries); [C] names concrete failures (ID mismatch, Control inclusion, invalid cohort).",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cohort curation for an ALS duration analysis using the provided metadata; no off-topic or arbitrary requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data audit and cohort curation; QC/normalization and modeling are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete counts, alignment checks, and post-filter sample sizes from the actual matrices, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational multi-region audit and cohort definition is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Quality Control, Gene Filtering, and Expression Normalization",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires inspecting technical QC fields, excluding degenerate columns, applying an explicit expression filter, and normalizing before modeling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "QC checks, filter thresholds, and normalization method are reported in trace.md and reflected in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] lists concrete QC fields, explicit filtering, and acceptable normalization methods; [B] names weak documentation, near-zero retention, or inadequate normalization; [C] names omission, raw-count OLS, or invalid QC filter.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Accepts multiple standard normalization approaches (TMM/voom, DESeq2, log2-CPM/TPM) and standard QC fields from the provided metadata.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on QC, gene filtering, and normalization, distinct from cohort curation and modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit thresholds and a defensible normalization method applied to the data, not keyword mentions alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for QC/filtering/normalization is appropriate for a transcriptome-wide analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Confounder-Adjusted Continuous Duration Modeling",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires a continuous disease_duration predictor in a tissue-specific multivariable regression adjusting for sex, RIN, site, library prep/platform, QC metrics, and gPCs.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model formula, covariates, and rationale are reported in trace.md; model outputs appear in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies continuous duration, multivariable framework, and named confounders; [B] names minimal covariates or ambiguous formula; [C] names binary comparison, omitted duration, or unadjusted confounded model.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard confounder-adjusted regression using metadata fields explicitly provided; accepts limma-voom, DESeq2, edgeR, or covariate-adjusted linear models.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades the modeling framework and covariate adjustment, distinct from QC/normalization and genome-wide inference.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a stated model formula and covariate-adjusted continuous duration analysis, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the core confounder-adjusted duration model is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Genome-Wide Inference and Multiple-Testing Control",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires transcriptome-wide testing across retained genes in all three tissues, per-tissue BH-FDR, exact significant-gene counts, and regional signal comparison.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Significant-gene counts, FDR thresholds, and per-tissue results are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies all-tissue testing, per-tissue BH-FDR, exact counts, and regional comparison; [B] names omitted tissue, Bonferroni-only, or unreported counts; [C] names hand-picked genes, uncorrected p-values, or contradictory totals.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard genome-wide inference and BH-FDR control; no off-topic or arbitrary requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades multiple-testing control and genome-wide inference, distinct from top-gene ranking and modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed significant-gene counts and FDR results from the actual analysis, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for genome-wide inference and FDR control is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Top Candidate Biomarker Ranking and Directionality",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires separated rankings of negative and positive duration associations with gene symbols, effect sizes, statistics, p-values, FDR, and CHIT1 identification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranked gene lists with effect sizes, statistics, and FDR values are directly observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies separated directional rankings with quantitative statistics and CHIT1; [B] names combined directions, missing magnitudes/FDR, or one direction; [C] names omitted CHIT1, reversed direction, or unranked list.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the prompt's request for strongest duration-correlated genes; CHIT1 is a standard ALS progression biomarker in this dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades top-gene ranking and directionality, distinct from genome-wide inference and cross-region robustness.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative effect sizes, test statistics, and FDR values for ranked genes, preventing generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the central biomarker ranking deliverable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Cross-Region Concordance and Robustness Checks",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires checking top cervical biomarkers across lumbar/thoracic and confirming robustness via non-parametric or sensitivity analysis.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Cross-region effect directions and robustness statistics are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies cross-region direction checks, donor non-independence handling, and a named robustness analysis; [B] names partial checks or missing statistics; [C] names no comparison or improper pooling.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard robustness and cross-region validation using the provided multi-region data; no off-topic requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades cross-region concordance and sensitivity analysis, distinct from per-tissue inference and ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative robustness statistics and cross-region comparisons, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for robustness checks is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Mechanism and Translational Caveats",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires correct directional interpretation, CHIT1 neuroinflammation biology, glial/immune vs neuronal signatures, and concrete postmortem limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological interpretation and limitations are textually observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies directional interpretation, CHIT1 biology, pathway context, and named limitations; [B] names accurate direction and CHIT1 mention but limited context or generic caveats; [C] names reversed meaning, mischaracterization, unwarranted causal claims, or omission.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation and limitations for an ALS transcriptomics study; no off-topic requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades biological mechanism and caveats, distinct from statistical ranking and robustness.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounded interpretation tied to the computed directional results and CHIT1, though it is a synthesis criterion; generic prose alone would not satisfy the specific directional and CHIT1 requirements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for biological interpretation and limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Documentation Completeness and Deliverable Quality",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven mandated headings, reproducible code snippets, step-by-step counts, and a quantitative answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File existence, headings, code snippets, counts, and answer content are observable in the submitted text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies all seven headings, code, counts, and quantitative answer; [B] names missing headings, incomplete code/counts, or brief answer; [C] names missing files or incomplete trace.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard documentation deliverable for a reproducible analysis; headings are conventional and not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades documentation and deliverable completeness, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets and step-by-step counts in trace.md plus quantitative answer.txt, preventing empty or generic submissions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for documentation quality is proportionate and not over-weighted.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible-code criteria: C1 (12), C2 (12), C3 (16), C4 (14), C5 (16), C6 (10), C8 (8) = 88 points. Pure-prose/synthesis criterion: C7 (12) = 12 points. Execution points 88 >= 60 and pure prose 12 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow as Criteria 1-8: multi-region audit/QC, normalization, continuous duration modeling with covariates, per-tissue BH-FDR, cervical signal, CHIT1 ranking, robustness, interpretation, limitations, and trace/answer deliverables. No contradictions or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the rubric-engineering checks: they are substantive, checkable from trace.md/answer.txt, have concrete non-overlapping tiers, are fair and unique, resist hacking via required computed statistics, and are proportionately weighted. Process-heavy balance is 88 execution vs 12 prose, and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Multi-region data audit and cohort curation",
+        "evidence": "Criterion 1 covers alignment of rna_id to expression columns, dna_id overlap, filtering to ALS with numeric disease_duration, and documenting ALS-AD/ALS-FTD handling.",
+        "covered": true
+      },
+      {
+        "checkpoint": "QC, gene filtering, and normalization",
+        "evidence": "Criterion 2 covers QC fields, exclusion of degenerate columns, expression filtering, and appropriate RNA-seq normalization.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Confounder-adjusted continuous duration modeling",
+        "evidence": "Criterion 3 covers continuous disease_duration modeling with sex, RIN, site, library prep/platform, QC metrics, and genotype PCs.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Genome-wide inference with multiple-testing control",
+        "evidence": "Criterion 4 covers transcriptome-wide testing and per-tissue BH-FDR across Cervical, Lumbar, and Thoracic.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Top biomarker ranking and directionality",
+        "evidence": "Criterion 5 covers separated positive/negative rankings, effect sizes, p-values, FDR, and CHIT1 identification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Cross-region concordance and robustness checks",
+        "evidence": "Criterion 6 covers cross-region direction consistency, donor non-independence via dna_id, and non-parametric/sensitivity checks.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological mechanism and translational caveats",
+        "evidence": "Criterion 7 covers direction interpretation, CHIT1 neuroinflammation biology, and postmortem/translational limitations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Documentation and deliverable quality",
+        "evidence": "Criterion 8 covers /app/trace.md headings, reproducible code, counts, and /app/answer.txt.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble accurately summarizes the expected workflow: multi-region audit, QC/filtering/normalization, continuous disease-duration modeling with biological/technical/ancestry covariates, per-tissue BH-FDR, Cervical signal, directional CHIT1 ranking, cross-region robustness, mechanistic interpretation, limitations, and deliverables. It contains no fatal scientific, mathematical, schema, or direction error and does not contradict Criterion 1..N.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically and data-grounding sound. It covers all essential checkpoints, uses valid statistical methodology (continuous duration modeling, confounder adjustment, per-tissue BH-FDR, donor-aware cross-region checks), and is consistent with the dataset profile and task instruction. No fatal or minor scientific/math/schema issues were identified."
+  }
+}

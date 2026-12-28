@@ -1,0 +1,470 @@
+{
+  "task_id": "da-15-8",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5055,
+      "output_tokens": 2132,
+      "total_tokens": 7187
+    },
+    "science": {
+      "input_tokens": 5124,
+      "output_tokens": 1549,
+      "total_tokens": 6673
+    },
+    "input_tokens": 10179,
+    "output_tokens": 3681,
+    "total_tokens": 13860
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 51.8,
+    "quality_score": 86.3,
+    "science_score": 0.0,
+    "completeness_100": 71.4,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 13,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 18,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 13,
+        "score_100": 71.4,
+        "failed_checks": [
+          "fair",
+          "proportional_weight"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 42.9,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "C1 failed fair",
+      "C4 failed fair",
+      "C6 failed fair",
+      "C6 failed 2 checks",
+      "C8 failed fair",
+      "C8 failed 4 checks",
+      "completeness 71.4 < 85.0",
+      "7 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Transcriptomic and Proteomic File Parsing and QC",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires importing/pooling three spinal cord DE tables and both proteomics workbooks, verifying missingness/numeric types, logging dimensions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Outputs and logged dimensions in /app/trace.md are checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] pools all three regions and uses Tabelle3; [B] cervical-only or Tabelle1; [C] no ingestion/corrupted headers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "But [A] mandates Lumbar and Thoracic files that are NOT in the dataset_profile (only Cervical_Spinal_Cord_DE_results.tsv exists) and mandates Tabelle3 which has 0 rows.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct data-ingestion/QC step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual file loading and logged dimensions, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for ingestion/QC is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Scale Conversion and Multiple-Testing Control",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires converting -log10 p-values and applying FDR/BH control with documented thresholds and counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Thresholds and counts are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] converts and applies BH; [B] converts but nominal p-values; [C] treats -log10 as linear or no control.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard statistical practice; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from parsing (C1) and intersection (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed thresholds/counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 points appropriate for statistical control.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Gene Symbol Standardization and Isoform Mapping",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires symbol normalization, multi-gene/duplicate handling, and reported counts for 1:1 joins.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Counts and strategy are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] handles both multi-gene and duplicates with counts; [B] leaves one edge case; [C] merges uncleaned strings.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard bioinformatics practice.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C1 ingestion and C4 intersection.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported before/after counts, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Three-Modality Intersection and Sign-Consistent Dysregulation",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires cross-modal merge with sign concordance and stage overlap counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Overlap counts and candidate list are checkable in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] two-of-three rule recovering CHIT1/GPNMB/SERPINA3; [B] strict three-way dropping CHIT1; [C] no merge or no directionality.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "But [A] mandates a specific two-out-of-three rule and hard-codes CHIT1/GPNMB/SERPINA3 as required hits, which is a specific analytical choice not dictated by the open-ended question; also Tabelle1 vs Tabelle3 inconsistency with C1.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Core intersection step, distinct from C5 sensitivity.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed overlaps and sign checks, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the central intersection is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Partial-Concordance Comparison and Sensitivity Analysis",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires contrasting triple vs two-modality concordance and threshold sensitivity.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Quantitative two-way overlaps and sensitivity results are reportable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative two-way breakdowns plus threshold sensitivity; [B] qualitative only; [C] misclassifies or none.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reasonable sensitivity analysis for open-ended task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C4 intersection; focuses on partial concordance/sensitivity.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative overlap breakdowns, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Composite Scoring and Candidate Prioritization",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires composite ranking with per-modality log2FC and p-values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranked table and scores are checkable in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] RobustRankAggreg + HPA weights + Oeckl cross-check; [B] Python/base R ranking without those; [C] no ranking.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] exclusively mandates the R RobustRankAggreg package and Human Protein Atlas API querying plus Oeckl figure cross-checks \u2014 none requested in task_instruction and absent from dataset_profile; arbitrarily forbids valid equivalent ranking methods.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct prioritization step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed ranked table with p-values, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 points for an unrequested external-API/package-specific ranking is disproportionate.",
+          "passed": false
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Pathway Context and Translational Biomarker Utility",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires biological interpretation and translational caveats tied to results.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Narrative interpretation is checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mechanistic depth plus caveats; [B] limited depth/omits limitations; [C] inaccurate/generic or overclaims.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation for open-ended biomarker question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct synthesis step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; governed by process_heavy_balance, grounded in computed candidates.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points appropriate for interpretation.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Reproducible Trace Documentation and Final Answer Synthesis",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md and answer.txt deliverables with workflow narrative.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "But 300-DPI figure exports, PEP 8 docstring coverage across helper scripts, and <5s runtime are not verifiable from trace.md/answer.txt text alone.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] 300-DPI figures + PEP8 + <5s runtime + concise summaries; [B] omits figures/runtime or verbose code; [C] missing files.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates cosmetic/formatting and runtime constraints (300-DPI, PEP8 docstrings, <5s) never requested in task_instruction, and prefers concise summaries over numerical attrition logs, conflicting with C1/C3 count-logging requirements.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct deliverable/documentation step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] can be satisfied by prose summaries plus cosmetic formatting without executed analysis; runtime/PEP8 are unverifiable.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points largely devoted to unrequested formatting/runtime mandates.",
+          "passed": false
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(12)+C2(13)+C3(12)+C4(18)+C5(12)+C6(13)=80; pure-prose: C7(10)+C8(10)=20. Execution 80>=60 and prose 20<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes reiterate RobustRankAggreg + HPA weights and CHIT1/GPNMB/SERPINA3, matching criteria, but embed the unrequested external-API/package mandate and specific hit list as global framing.",
+      "passed": false
+    },
+    "verdict": "Rubric has serious fairness/checkability defects: C1 mandates Lumbar/Thoracic files and Tabelle3 (0 rows) absent from dataset_profile; C4 hard-codes a two-of-three rule and specific hits; C6 exclusively mandates unrequested RobustRankAggreg + HPA API; C8 grades unverifiable 300-DPI/PEP8/<5s runtime and prose-only summaries. Process-heavy balance passes (80 vs 20). Notes inherit the unrequested external mandates."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Parse the available spinal cord transcriptome and both Oeckl proteomics workbooks with correct header handling and sheet selection",
+        "evidence": "Criterion 1 requires importing the transcriptomic and proteomics files, but it mandates absent lumbar/thoracic transcriptomic files and selects the wrong spinal-cord proteomics sheet (`Tabelle3` instead of `Tabelle1`).",
+        "covered": false
+      },
+      {
+        "checkpoint": "Convert negative log10 proteomics p-values and apply appropriate multiple-testing control",
+        "evidence": "Criterion 2 explicitly requires converting `-Log Student's t-test p-value (ALS vs Con)` via `10^(-x)` and controlling FDR with `adj_p_val` plus BH correction for proteomics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Standardize gene symbols and resolve semicolon-delimited multi-gene protein groups and duplicates before joining",
+        "evidence": "Criterion 3 requires case/whitespace normalization, removal of blank/NA symbols, explicit handling of semicolon-delimited multi-gene entries, deduplication, and reporting counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Integrate all three modalities and require concordant dysregulation direction across spinal cord transcriptome, spinal cord proteome, and CSF proteome",
+        "evidence": "Criterion 4 addresses three-modality integration and sign consistency, but its two-out-of-three rule contradicts the task's requirement for concordance across all three levels.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Report the triple-concordant candidate genes and distinguish them from partial-concordance candidates",
+        "evidence": "Criteria 4 and 5 require reporting `CHIT1`, `GPNMB`, and `SERPINA3`, contrasting triple- versus two-modality concordance, and explaining `CHIT1`'s partial-concordance status.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide a defensible candidate prioritization and biological/translational interpretation with caveats",
+        "evidence": "Criteria 6 and 7 require candidate ranking, ALS biological interpretation, clinical-trial biomarker relevance, and caveats about postmortem tissue, CSF, detection limits, and replication.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver reproducible trace documentation and a final answer",
+        "evidence": "Criterion 8 requires `/app/trace.md` and `/app/answer.txt` with workflow and biomarker summaries, though it adds unsupported runtime and figure requirements.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "The task asks which genes show concordant dysregulation across all three levels, but Criterion 4 [A] mandates a two-out-of-three rule that retains genes significant in transcriptome plus either proteome. This changes the estimand from triple concordance to partial concordance and can admit genes with no CSF-protein evidence, directly undermining the non-invasive CSF biomarker objective.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [B]",
+        "evidence": "Criterion 4 [B] explicitly downgrades a strict three-way intersection because it would drop `CHIT1`, even though the task explicitly requires concordance across all three levels. This creates an inverted incentive against the statistically and definitionally correct triple-concordance analysis.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Criterion 6 [A] mandates `RobustRankAggreg`, Human Protein Atlas API weighting, and cross-checking against Oeckl et al. figures as the only full-credit ranking method. These are not required by the task and are not established as necessary for a valid composite ranking; the criterion also requires external API access and published-figure matching rather than a reproducible analysis of the supplied data.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] unconditionally requires `Lumbar_Spinal_Cord_DE_results.tsv` and `Thoracic_Spinal_Cord_DE_results.tsv`, but `<dataset_profile>` lists only `Cervical_Spinal_Cord_DE_results.tsv` as the transcriptomic file. The required files are absent.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires loading `401_2019_2093_MOESM5_ESM.xlsx` sheet `Tabelle3` for quantitative spinal cord protein ratios, but `<dataset_profile>` shows `Tabelle3` has 0 rows and identifies `Tabelle1` as the main spinal-cord result table with 295 rows and the ALS-vs-control ratio column.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [B]",
+        "evidence": "Criterion 1 [B] treats use of `Tabelle1` instead of `Tabelle3` as a partial-credit deficiency, directly contradicting the dataset profile in which `Tabelle1` is the populated quantitative spinal-cord proteomics table and `Tabelle3` is empty.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 4",
+        "evidence": "The rubric never requires the actual three-way intersection of spinal cord transcriptome, spinal cord proteome, and CSF proteome as the primary result; instead it replaces that required analysis with a two-out-of-three rule.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble repeats the rubric's two-out-of-three framing indirectly by saying it recovers `CHIT1`, `GPNMB`, and `SERPINA3` as concordant biomarkers, and it endorses `RobustRankAggreg` with Human Protein Atlas weights. It also says the workflow pools spinal cord transcriptomics, which is not supported by the single cervical transcriptomic file in `<dataset_profile>`. These are active scientific/schema errors rather than mere brevity.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric has fatal data-grounding and methodological defects. It requires absent lumbar and thoracic transcriptomic files, selects the empty `Tabelle3` sheet instead of the populated `Tabelle1` spinal-cord proteomics table, and replaces the task's required three-level concordance with a two-out-of-three rule that can admit genes lacking CSF-protein evidence. It also imposes unsupported `RobustRankAggreg` and Human Protein Atlas requirements as the only full-credit ranking approach."
+  }
+}

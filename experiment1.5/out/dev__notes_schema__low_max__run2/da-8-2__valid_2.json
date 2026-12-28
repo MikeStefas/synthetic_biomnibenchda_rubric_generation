@@ -1,0 +1,414 @@
+{
+  "task_id": "da-8-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5105,
+      "output_tokens": 2255,
+      "total_tokens": 7360
+    },
+    "science": {
+      "input_tokens": 5174,
+      "output_tokens": 682,
+      "total_tokens": 5856
+    },
+    "input_tokens": 10279,
+    "output_tokens": 2937,
+    "total_tokens": 13216
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Ingestion and Quality Screening",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading/profiling CGM and meta files, auditing missingness/duplicates/ranges, and documenting why olink is not needed.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (row/col counts, NA audits, range checks, olink rationale) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full profiling+olink rationale; [B] loads but superficial checks or omits olink; [C] misstates schema or skips screening.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data ingestion/QC for the provided files; olink exclusion is a reasonable documented decision.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/QC only; filtering is Criterion 2, peak processing Criterion 3.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete counts, missingness audits, and range checks in trace, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data loading/QC is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Rice Mitigator Filtering and Subject Matching",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Specifies exact food/mitigator filters, merge keys, paired completeness, and attrition counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering logic, merge keys, and attrition counts are all visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] strict filter+merge+paired completeness+counts; [B] filters/joins but omits counts or pairing check; [C] includes Fat/non-Rice or wrong keys.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly implements the question's protein-vs-fiber rice comparison using provided columns.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 ingestion and Criterion 3 peak computation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported row/subject attrition counts at each step, verifiable in trace.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for the core cohort-selection step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Glycemic Trajectory Processing and Peak Metric Definition",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Defines peak glucose per trajectory, replicate handling, and time-window alignment.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Peak definition, replicate aggregation, and window checks are observable in code/trace.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] explicit peak definition+replicate handling+window check; [B] computes peaks but under-specified boundaries/inconsistent replicates; [C] uses average/cumulative or treats reps as independent.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows either absolute or baseline-subtracted peak and multiple valid replicate-handling approaches.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Peak metric computation is distinct from filtering (C2) and modeling (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed peak values and replicate handling in code/trace, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the central glycemic metric is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Clinical Phenotyping of Baseline Insulin Resistance",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires defining IR status from an accepted index with correct directionality and documented cutoff/missing handling.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "IR variable choice, directionality, cutoff rationale, and group sizes are visible in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] accepted index+correct direction+justified cutoff+group counts; [B] appropriate variable but weak rationale or omits counts; [C] reversed direction or arbitrary variable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Accepts SSPG, DI, Hepatic IR, or HOMA-IR \u2014 multiple valid clinical indices.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "IR phenotyping is a distinct step from peak computation and interaction modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented index, directionality, cutoff, and group counts grounded in data_meta.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for baseline IR classification is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Paired Reduction Computation and Interaction Modeling",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires paired reduction with sign convention, interaction model, DiD estimate, test statistic, df, p, and 95% CI.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Model specification, DiD estimate, statistic, df, p-value, and CI are all in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full model+DiD+stat+df+p+CI; [B] paired reductions but omits CI/df or aggregates before pairing; [C] no formal interaction test or misinterpreted sign.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows LMM, RM-ANOVA, paired-difference regression, or two-way ANOVA \u2014 multiple valid paradigms.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interaction modeling is distinct from effect-size estimation (C6) and peak computation (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed DiD, test statistic, df, p, and CI \u2014 cannot be satisfied by generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the core interaction estimate is the highest weight, appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Standardized Effect Size Estimation and Sensitivity Assessment",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires standardized interaction effect size, magnitude classification, and at least one sensitivity check.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Effect size value, benchmark classification, and sensitivity result are observable in trace/answer.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] standardized ES+benchmark+sensitivity with reported result; [B] ES but no sensitivity or unreported result; [C] no ES or erroneous formula.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Accepts partial/generalized eta-squared, Cohen's f, d, or Hedges' g and multiple sensitivity options.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Effect size and sensitivity are distinct from the raw interaction test in C5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed standardized ES and quantitative sensitivity result, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for effect size plus robustness is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Mechanistic Grounding and Study Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires linking interaction direction/magnitude to incretin/gastric-emptying/fiber physiology and discussing power/cutoff/causal limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Mechanistic discussion and limitation statements are visible in trace/answer text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific mechanism tied to observed IR-group difference plus power/sample/cutoff/causal limits; [B] generic biology or one limitation; [C] none or unsupported causal claims.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard physiological interpretation and limitations for this crossover study.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Mechanistic/limitations synthesis is distinct from statistical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; governed by process_heavy_balance, and [A] requires tying mechanism to the observed IR-group difference.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation/limitations is modest and proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Reproducible Code Trace and Final Answer Alignment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven headings, executable code, intermediate counts, summary tables, and matching answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Both files' structure, code snippets, and numeric agreement are directly inspectable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all seven headings+code+counts+tables+matching answer; [B] both files but missing headings/sparse code/minor discrepancies; [C] missing file, no code, or contradictory numbers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility deliverable for a computational analysis task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades artifact structure and cross-file consistency, distinct from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executable code snippets and matching numbers across two files, preventing prose-only credit.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducible trace/answer alignment is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(12)+C2(12)+C3(14)+C4(12)+C5(16)+C6(14)+C8(10)=90 points; pure-prose synthesis C7=10 points. 90>=60 and 10<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (screening, paired rice filtering, IR grouping, replicate-adjusted peaks, interaction with CI/effect sizes/sensitivity, mechanisms, reproducible code) and align with Criteria 1-8 without contradiction or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the 7 rubric-engineering checks: they grade substantive, checkable analytical steps with concrete non-overlapping tiers, allow multiple valid methods, avoid double-counting, resist prose-only hacking, and carry proportionate weights. Execution/reproducible points total 90 vs 10 pure-prose, satisfying process_heavy_balance. The Notes preamble is consistent and introduces no unfair or uncheckable rules."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Dataset ingestion and quality screening",
+        "evidence": "Criterion 1 covers loading data_cgm.csv and data_meta.csv, missingness/duplicate/range checks, and documenting why data_olink.csv is not required.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Rice protein vs fiber filtering and subject matching",
+        "evidence": "Criterion 2 filters food == 'Rice' and mitigator in ['Protein','Fiber'], excludes Fat/non-Rice foods, merges subject to id, and enforces paired availability.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Peak glucose metric and replicate handling",
+        "evidence": "Criterion 3 defines postprandial peak per (subject, mitigator, rep), handles replicates without pseudoreplication, and checks time-window alignment.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Baseline insulin resistance phenotyping",
+        "evidence": "Criterion 4 defines IR status from SSPG/DI/Hepatic IR/HOMA-IR with correct directionality and documents cutoff and group sizes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Paired reduction and interaction model",
+        "evidence": "Criterion 5 computes within-subject protein-vs-fiber reduction, fits a paired/repeated-measures interaction model, and reports difference-in-differences, test statistic, df, p-value, and 95% CI.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Standardized interaction effect size and sensitivity check",
+        "evidence": "Criterion 6 computes partial/generalized eta-squared, Cohen's f, or d/g alongside raw mg/dL magnitude, classifies magnitude, and runs a sensitivity/robustness check.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mechanistic grounding and limitations",
+        "evidence": "Criterion 7 links protein/fiber physiology to IR phenotypes and discusses small paired sample size, power, cutoff sensitivity, and non-causal scope.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace and answer alignment",
+        "evidence": "Criterion 8 requires /app/trace.md with seven headings and executable code plus /app/answer.txt with matching numbers and conclusions.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes screening CGM and clinical metadata, filtering paired protein/fiber rice trials, defining IR groups, computing replicate-adjusted peak reductions, modeling the interaction with CIs, standardized effect sizes, sensitivity checks, physiological mechanisms, and reproducible trace/answer alignment. It contains no fatal scientific, mathematical, schema, or direction error and is consistent with Criteria 1-8.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically sound and data-grounded. It correctly restricts the analysis to Rice with Protein vs Fiber preloads, handles repeated CGM replicates without pseudoreplication, defines baseline insulin resistance with correct physiological directionality, models the paired interaction with appropriate uncertainty reporting, and requires standardized effect sizes, sensitivity checks, mechanistic discussion, and reproducible deliverables. No fatal method, math, schema, or omission defects were found."
+  }
+}

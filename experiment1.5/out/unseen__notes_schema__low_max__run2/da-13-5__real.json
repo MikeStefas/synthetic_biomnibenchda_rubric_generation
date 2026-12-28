@@ -1,0 +1,317 @@
+{
+  "task_id": "da-13-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4627,
+      "output_tokens": 1586,
+      "total_tokens": 6213
+    },
+    "science": {
+      "input_tokens": 4696,
+      "output_tokens": 1174,
+      "total_tokens": 5870
+    },
+    "input_tokens": 9323,
+    "output_tokens": 2760,
+    "total_tokens": 12083
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": true,
+    "score_100": 68.4,
+    "quality_score": 100.0,
+    "science_score": 21.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "2 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Handling and GAHT Protein Selection",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires loading both supplementary tables, correct header handling, significance filtering (adj p<0.05) for CPA and SPIRO separately, and reproducible documentation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (file loading, header handling, filtering thresholds, protein counts, identifier standardization) are observable in trace.md/answer.txt code and outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies exact files, skiprows, adj p<0.05, separate CPA/SPIRO sets with expected counts 240-250/70-90; [B] lists concrete minor defects; [C] lists concrete failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-handling methodology directly answering the open-ended task; no off-topic or arbitrary tool mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data loading and GAHT protein selection; distinct from Criterion 2 (sex-protein selection) and Criterion 3 (overlap testing).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed filtering producing specific protein counts and reproducible code, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for foundational data handling and GAHT set construction, central to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Identification of Top 100 Sex-Associated Proteins",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires ranking by Sex_log10_p, deduplication to exactly 100 unique proteins, identifier standardization, and case-insensitive matching.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranking metric, deduplication, matching steps, and resulting 100-protein set are all verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies Sex_log10_p descending, exactly 100 unique, case-insensitive matching; [B] names concrete errors (Beta__females ranking, incomplete dedup, case-sensitive); [C] concrete failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard selection of top sex-associated proteins by statistical ranking; no arbitrary constraints.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (GAHT set) and Criterion 3 (overlap/enrichment); grades the sex-protein selection step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed ranking and deduplication producing a specific 100-protein set, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for a core analytical step explicitly required by the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Overlap Calculation and Hypergeometric Enrichment Testing",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires overlap counts per regimen, hypergeometric test with defined universe and parameters, p-values, and both percentage directions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Overlap counts, hypergeometric parameters, p-values, and percentages are all numeric outputs verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] gives concrete expected overlaps (35-37, 21-23), parameter definitions, p-value magnitude; [B] concrete issues (wrong universe, missing percentages); [C] concrete failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Hypergeometric enrichment is the standard, appropriate test for set overlap; universe definition is scientifically standard.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades overlap quantification and enrichment testing, distinct from selection criteria 1-2 and directional criterion 4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed overlap counts and hypergeometric p-values; generic prose cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central quantitative enrichment analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Directional Concordance Analysis",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires comparing GAHT effect signs with Beta__females direction, reporting concordance proportions per regimen, and identifying exceptions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Sign comparisons, concordance proportions (e.g., 35/36, 21/21), and exceptions are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies sign comparison, proportion reporting, exception identification; [B] concrete issues (sign misinterpretation, missing proportion); [C] concrete failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directional concordance is a standard, scientifically valid way to assess shift toward cis-female pattern.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct analytical step from overlap/enrichment (Criterion 3) and interpretation (Criterion 5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed sign comparisons and concordance proportions from actual data, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for a core analytical question explicitly posed in the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Biological Interpretation and Cross-Cohort Context",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires synthesis of enrichment meaning, partial recapitulation, CPA vs SPIRO differences, limitations, and study context.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and limitations are text-based and verifiable in answer.txt, grounded in the computed results.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] lists concrete interpretive elements (partial recapitulation, regimen differences, limitations); [B] concrete omissions; [C] concrete misrepresentations.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation of the computed findings; no off-topic requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades interpretation/synthesis, distinct from the quantitative criteria 1-4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Interpretation must be grounded in computed overlap/enrichment/concordance results; generic prose without those results would not satisfy [A]'s specific numeric references.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for interpretation, appropriate given the task's question-oriented framing.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (20) + C2 (20) + C3 (20) + C4 (20) = 80 points; pure-prose interpretation C5 = 20 points. 80 >= 60 and 20 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes preamble summarizes the same workflow and conventions as Criteria 1-5 (GAHT selection, top-100 ranking, hypergeometric enrichment, directional analysis, interpretation) with no contradictions or extra rules.",
+      "passed": true
+    },
+    "verdict": "All 5 criteria pass the 7 quality checks; execution/quantitative weight (80) exceeds the 60-point threshold and pure prose (20) is within limits; Notes preamble is consistent and introduces no unfair rules. Rubric is well-balanced and anti-hackable."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct file loading and header handling (row 2 header)",
+        "evidence": "Criterion 1 [A] mentions skiprows=3 to reach proper header, which is consistent with row 2 header (skiprows=3 skips title row + header row? Actually skiprows=3 would skip 3 rows, making row 4 the header \u2014 this is a potential error).",
+        "covered": true
+      },
+      {
+        "checkpoint": "GAHT-altered protein selection by significance threshold separately for CPA and SPIRO",
+        "evidence": "Criterion 1 [A] filters adj p < 0.05 for CPA and SPIRO separately.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Top 100 sex-associated proteins ranked by Sex_log10_p",
+        "evidence": "Criterion 2 [A] selects top 100 by highest Sex_log10_p.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Overlap calculation and hypergeometric enrichment test",
+        "evidence": "Criterion 3 [A] computes overlaps and hypergeometric test with defined universe.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Directional concordance analysis comparing GAHT effect sign to female sex difference",
+        "evidence": "Criterion 4 [A] compares estimate_CPA/SPIRO sign with Beta__females sign.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation of partial recapitulation and regimen differences",
+        "evidence": "Criterion 5 [A] discusses partial recapitulation, CPA vs SPIRO differences, limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Header handling instruction 'skiprows=3 to reach proper header' contradicts the task instruction that the actual column header is on row 2. With pandas, skiprows=3 skips rows 1-3, making row 4 the header, which would misalign columns. Correct handling is skiprows=1 (skip title row, use row 2 as header) or header=1. This is a direct data-parsing error.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Hypergeometric parameter naming is inverted/confusing: states 'M = universe, N = 100 sex-associated, K = number of GAHT-altered proteins per regimen, k = observed overlap'. Standard scipy hypergeom(M, n, N) uses M=population, n=successes in population (100 sex-associated), N=draws (GAHT-altered count), k=observed overlap. The rubric's N and K labels are swapped relative to standard convention, though the conceptual roles are described. This is a labeling ambiguity rather than a fatal inversion, but could mislead implementation.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Directional concordance logic: comparing sign of GAHT effect (estimate_CPA/SPIRO) with Beta__females. If Beta__females represents female relative to male, then a positive GAHT effect (increase from baseline to 6 months) matching positive Beta__females means GAHT increases proteins that are higher in females \u2014 concordant. This logic is correct. However, the rubric says 'both positive or both negative indicating alignment toward female pattern' \u2014 this is correct only if GAHT effect is coded as 6-month minus baseline. The task says 'baseline vs 6-months' which is ambiguous in direction; the rubric should verify the sign convention. Minor ambiguity.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "'skiprows=3 to reach proper header' directly contradicts the task instruction and dataset_profile: the title is on row 1 and the actual column header is on row 2. Using skiprows=3 would skip the header row and treat row 4 as header, corrupting column names. Correct is skiprows=1 or header=1.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "References 'Sex_log10_p' and 'Beta__females' columns. The dataset_profile only shows the title row columns (truncated), not the actual header row columns. These column names are plausible from the Sun et al. table but cannot be verified from the profile. Not a direct contradiction, so not flagged as fatal.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes preamble summarizes the workflow: identify GAHT-altered proteins, select top 100 sex-associated proteins by ranking metric, overlap calculation with hypergeometric enrichment, directional analysis, biological interpretation. No fatal scientific/math/schema/direction errors; consistent with Criteria 1-5.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is largely scientifically sound in its analytical workflow (GAHT protein selection, top-100 sex-associated ranking, hypergeometric enrichment, directional concordance, biological interpretation). However, it contains a fatal data-parsing error: Criterion 1 [A] instructs 'skiprows=3 to reach proper header', which directly contradicts the task instruction and dataset_profile stating the title is on row 1 and the actual column header is on row 2 (correct handling is skiprows=1 or header=1). This would misalign columns and corrupt the analysis. Additionally, the hypergeometric parameter labels in Criterion 3 are swapped relative to standard convention (minor), and the sign convention for GAHT effect direction should be verified (minor). No critical steps are omitted."
+  }
+}

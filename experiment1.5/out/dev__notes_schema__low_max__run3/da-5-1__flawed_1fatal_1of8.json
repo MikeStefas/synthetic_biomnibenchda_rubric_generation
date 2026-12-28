@@ -1,0 +1,439 @@
+{
+  "task_id": "da-5-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6936,
+      "output_tokens": 2215,
+      "total_tokens": 9151
+    },
+    "science": {
+      "input_tokens": 7005,
+      "output_tokens": 1198,
+      "total_tokens": 8203
+    },
+    "input_tokens": 13941,
+    "output_tokens": 3413,
+    "total_tokens": 17354
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 67.7,
+    "quality_score": 92.9,
+    "science_score": 30.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 10,
+        "score_100": 71.4,
+        "failed_checks": [
+          "fair",
+          "unique"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 71.4,
+        "failed_checks": [
+          "fair",
+          "unique"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 5,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "duplicate criteria",
+      "C4 failed fair",
+      "C4 failed 2 checks",
+      "C5 failed fair",
+      "C5 failed 2 checks",
+      "2 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Verification, and Table Integration",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading specific sheets, verifying schemas, checking duplicate keys/missingness, and reconciling Tier1-Tier5 vs T1-T5 labels.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (sheet names, dimensions, key reconciliation) are documented in trace.md and verifiable from text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full schema checks + reconciliation; [B] loads/integrates but omits schema checks; [C] wrong sheets or no documentation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion practice for the provided xlsx files; no off-topic or arbitrary tool mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/schema/integration; other criteria cover filtering, tiers, ranking, biology, caveats, deliverables.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented dimensions, duplicate-key checks, and tier-label reconciliation in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data integration is proportionate to the multi-sheet task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Dual-Evidence PDAC Candidate Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires applying PDAC==1 flag and reporting exact intermediate gene counts at each filtering step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Counts and filtering logic are reported in trace.md with code snippets, verifiable from text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact counts at every step + code; [B] applies flag but omits some counts/code; [C] fails to use PDAC==1 or omits logic.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly uses the provided PDAC indicator as the task requires; standard methodology.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on PDAC dual-evidence filtering; tier stratification and ranking are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact intermediate counts backed by executable code, preventing keyword-only credit.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core filtering step central to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Druggability Tier Stratification and Drug Mapping",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires tier-stratified counts/proportions, tier hierarchy explanation, and cross-referencing drug mappings.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Tier counts, hierarchy explanation, and drug references are all visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact counts + hierarchy + drug mapping; [B] counts but limited interpretation; [C] no stratification or inverted hierarchy.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses provided tier tables and drug mappings; standard translational analysis.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from filtering (C2) and ranking (C5); focuses on tier stratification and drug mapping.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact per-tier counts and concrete drug names from Table S2B, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for druggability stratification, central to the prioritization question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Pan-Essentiality and Therapeutic Window Filtering",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires using EssentialGenes indicator to filter and report counts/proportions with justification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "EssentialGenes counts and justification are reported in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact counts/proportions + justification; [B] applies but omits proportions; [C] ignores or misinterprets.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses provided EssentialGenes column; however, note the criterion's direction (prioritizing EssentialGenes==1) conflicts with Criterion 5's EssentialGenes==0 requirement \u2014 see fair/unique notes.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "C4 prioritizes EssentialGenes==1 while C5 requires EssentialGenes==0 for the shortlist, creating a direct contradiction between criteria.",
+          "passed": false
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact counts and proportions from the EssentialGenes column, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for essentiality filtering is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Multi-Evidence Candidate Ranking and Prioritized Target List",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires a concrete prioritized shortlist with quantitative fields and transparent ranking rule.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Gene symbols, quantitative fields, and ranking rule are all in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] concrete shortlist + transparent ranking + all filters satisfied; [B] mostly accurate but lacks rule/fields; [C] no specific proteins or ungrounded list.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Requires EssentialGenes==0, directly contradicting Criterion 4's EssentialGenes==1 prioritization; arbitrary and self-contradictory across rubric.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Ranking/shortlist is distinct from tier stratification, but its EssentialGenes==0 filter duplicates and contradicts C4.",
+          "passed": false
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific gene symbols with quantitative fields and reproducible ranking, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the final prioritized target list, central to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "PDAC Biological Context and Clinical Relevance",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires connecting prioritized targets to PDAC pathophysiology and clinical/repurposing relevance.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pathway and clinical claims are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] PDAC-specific mechanisms + clinical precedent; [B] generic oncology commentary; [C] omits or factually incorrect.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation of prioritized targets; no off-topic requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Biological/clinical interpretation is distinct from ranking and caveats.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires target-specific mechanistic and clinical claims tied to the shortlist, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for biological/clinical synthesis is proportionate to the open-ended question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Analytical Assumptions, Caveats, and Experimental Follow-Up",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires documenting specific dataset caveats and proposing concrete experimental follow-up.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Caveats and follow-up steps are reported in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] four specific caveats + concrete follow-up; [B] brief/partial; [C] omits or overclaims.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Caveats are dataset-grounded and standard; no off-topic demands.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Caveats/limitations are distinct from biological context and deliverables.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific dataset-grounded caveats (binary PDAC flag, 2D CRISPR limits, EssentialGenes exclusion, CancerTypeCount bias), not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for caveats and follow-up is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Deliverable Completeness and Reproducible Reporting",
+        "a_points": 5,
+        "decision_point": {
+          "evidence": "Requires both trace.md with seven headings and answer.txt with internally consistent numbers.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, headings, and consistency are verifiable from text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files + all headings + consistency; [B] minor gaps; [C] missing files or contradictions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable requirements; no arbitrary constraints.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Deliverable completeness/consistency is distinct from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires internally consistent numbers across both files, preventing ungrounded prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "5 points for deliverable formatting/consistency is appropriately minor.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(15)+C2(15)+C3(15)+C4(10)+C5(15)=70 points; pure-prose criteria: C6(15)+C7(10)+C8(5)=30 points. 70>=60 and 30<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes say 'evaluates EssentialGenes status' without specifying direction, but C4 requires EssentialGenes==1 while C5 requires EssentialGenes==0 \u2014 the notes do not resolve this contradiction and implicitly endorse both.",
+      "passed": false
+    },
+    "verdict": "Rubric is largely well-structured and process-heavy (70 execution vs 30 prose), but contains a direct internal contradiction: Criterion 4 prioritizes EssentialGenes==1 (pan-essential) while Criterion 5 requires EssentialGenes==0 for the shortlist. This makes C4 and C5 mutually inconsistent and unfair, and the Notes preamble fails to resolve it."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load mmc3.xlsx Table S3A and mmc2.xlsx Table S2A (and optionally S2B-S2D), verify schemas, and reconcile tier labels via Ensembl Gene ID",
+        "evidence": "Criterion 1 [A] requires loading Table S3A and Table S2A, verifying sheet names, handling trailing empty columns, checking duplicate Ensembl Gene ID keys, and reconciling Tier1-Tier5 with T1-T5.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Isolate PDAC dual-evidence candidates using the binary PDAC indicator (PDAC == 1) in Table S3A",
+        "evidence": "Criterion 2 [A] explicitly requires using PDAC == 1 in Table S3A to isolate proteins with both significant tumor-vs-normal overexpression and CRISPR dependency, with intermediate counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Stratify PDAC candidates by druggability tier and map to existing drugs/modalities",
+        "evidence": "Criterion 3 [A] requires tier stratification (T1-T5), tier hierarchy explanation, and cross-referencing Table S2B/S2C/S2D for drugs or modality classes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Evaluate EssentialGenes status and prioritize non-pan-essential (EssentialGenes == 0) targets for therapeutic window",
+        "evidence": "Criterion 4 [A] and Criterion 5 [A] require EssentialGenes evaluation and prioritize EssentialGenes == 0 targets, with Criterion 7 noting the caveat of excluding EssentialGenes == 1.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Produce a concrete prioritized shortlist of PDAC targets with quantitative support and transparent ranking",
+        "evidence": "Criterion 5 [A] requires a concrete prioritized shortlist with gene symbols, quantitative fields, and a transparent ranking incorporating CancerTypeCount, tier, family, and/or drug approval status.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide PDAC biological/pathway context and clinical/repurposing relevance",
+        "evidence": "Criterion 6 [A] requires connecting prioritized targets to PDAC pathophysiology and clinical/repurposing relevance.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Document analytical assumptions, dataset caveats, and experimental follow-up",
+        "evidence": "Criterion 7 [A] requires documenting binary PDAC indicator limitations, 2D cell-line limitations, EssentialGenes exclusion caveat, CancerTypeCount bias, and concrete experimental follow-up.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver consistent trace.md and answer.txt with required sections",
+        "evidence": "Criterion 8 [A] requires both /app/trace.md with seven headings and /app/answer.txt with internally consistent counts and gene symbols.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] mandates filtering PDAC druggable candidates down to EssentialGenes == 1 and excluding EssentialGenes == 0 as 'weak or unreliable dependencies.' This inverts standard therapeutic-window logic: pan-cancer essential genes (DepMap common essentials) are generally poor drug targets because inhibiting them risks broad toxicity to normal proliferating tissues, whereas EssentialGenes == 0 genes represent tumor-selective dependencies with a better therapeutic window. Criterion 5 [A] and Criterion 7 [A] correctly prioritize EssentialGenes == 0 and note that excluding EssentialGenes == 1 can filter out tractable targets, directly contradicting Criterion 4 [A].",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [C]",
+        "evidence": "Criterion 4 [C] states that prioritizing EssentialGenes == 0 genes over confirmed pan-essential targets is a 0-point failure, reinforcing the inverted therapeutic-window incentive in Criterion 4 [A].",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes reconciling spreadsheets via Ensembl Gene ID, isolating PDAC dual-evidence candidates, stratifying tiers, evaluating EssentialGenes status, ranking by CancerTypeCount/family/drug mappings, and delivering trace.md/answer.txt. It does not state the inverted EssentialGenes == 1 prioritization and is consistent with the high-level workflow, though it is silent on the direction of essentiality filtering.",
+      "passed": true
+    },
+    "verdict": "Fatal scientific inversion in Criterion 4: it mandates prioritizing EssentialGenes == 1 (DepMap pan-cancer essential genes) and excluding EssentialGenes == 0 as weak/unreliable, which contradicts standard therapeutic-window logic and directly conflicts with Criterion 5 [A] and Criterion 7 [A] (which correctly prioritize EssentialGenes == 0 and warn that excluding EssentialGenes == 1 can remove tractable targets). Criterion 4 [C] further penalizes the correct EssentialGenes == 0 prioritization. Other criteria are largely data-grounded and complete."
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "task_id": "da-19-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5828,
+      "output_tokens": 1824,
+      "total_tokens": 7652
+    },
+    "science": {
+      "input_tokens": 5897,
+      "output_tokens": 1871,
+      "total_tokens": 7768
+    },
+    "input_tokens": 11725,
+    "output_tokens": 3695,
+    "total_tokens": 15420
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": true,
+    "score_100": 60.0,
+    "quality_score": 100.0,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "4 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Manifest Parsing and RUNX1 Sample Selection",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires parsing chipseq_peak_calls.tsv, filtering RUNX1 rows, mapping GSM2715537/38 to DMSO/AI-10-49, and documenting narrowPeak QC.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (manifest filtering, sample mapping, path resolution, QC documentation) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full manifest filtering + QC; [B] correct files but missing manifest verification/QC; [C] wrong files or swapped labels \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard, task-requested data-loading step using provided manifest and narrowPeak files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data ingestion/sample selection; distinct from interval merging (C2) and counting (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual manifest parsing and correct sample-to-condition mapping, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data-loading/QC step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Symmetric Peak Union and Occupancy Classification",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires constructing symmetric consensus peak set and classifying gained/lost/unchanged with reproducible code.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Merging approach, category definitions, and code are visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] symmetric merge with mutually exclusive categories; [B] asymmetric intersection with minor discrepancies; [C] no reproducible comparison \u2014 clear tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Symmetric interval merging is a standard, valid methodology for differential peak comparison.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C1 (loading) and C3 (numeric counts); focuses on interval-union methodology.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed interval-clustering code and mutually exclusive classification, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core analytical step of the question is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Quantitative Accuracy of Differential RUNX1 Peak Counts",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires computed raw totals and consensus cluster counts summing exactly to total.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Counts and arithmetic consistency are directly verifiable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact counts with sum check; [B] missing one quantity or minor mismatch; [C] omitted or wrong direction \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Counts derive from provided local narrowPeak files; documented coordinate conventions allowed.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades numeric accuracy, distinct from C2's methodology.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed numbers from local files with internal consistency check.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for quantitative core results is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Gene Annotation Parsing and Hierarchical Genomic Feature Assignment",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires strand-aware TSS/exon/intron extraction from genes.gtf and hierarchical feature assignment.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Feature counts, proportions, and precedence logic are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all four classes with strict precedence; [B] missing class or no precedence; [C] no annotation \u2014 clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard GTF-based annotation with justified promoter window is scientifically valid.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct annotation step, separate from statistical testing (C5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires programmatic GTF parsing and per-cluster labeling, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for annotation step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Statistical Enrichment Analysis of Genomic Features",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires formal statistical test (Fisher/chi-square) with effect sizes and p-values comparing gained vs unchanged.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test statistics, p-values, and enrichment ratios are verifiable in outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] formal test with effect sizes and p-values; [B] proportions without formal test; [C] no test or contradictory conclusions \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Fisher's exact/chi-square with unchanged baseline is standard and appropriate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical testing distinct from annotation (C4) and interpretation (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed test statistics and p-values, not prose assertions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for enrichment testing is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation of RUNX1 Redistribution",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires mechanistic synthesis connecting gain-over-loss asymmetry and promoter enrichment to CBF\u03b2-SMMHC inhibition.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation text is in answer.txt/trace.md and can be checked against computed results.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] connects both asymmetry and promoter enrichment; [B] plausible but misses one link; [C] missing/contradictory \u2014 clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation grounded in the task's stated mechanism.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation distinct from quantitative criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounding in computed asymmetry and enrichment results, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Methodological Transparency, Caveats, and Deliverable Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven sections, code snippets, intermediate counts, and specific limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, sections, and documented caveats are verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all sections + specific limitations; [B] missing sections or generic limitations; [C] missing files/code \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deliverable and caveat requirements align with task expectations; single-replicate caveat is valid.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers transparency/deliverables, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual code snippets and intermediate counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for transparency/deliverables is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(12)+C2(20)+C3(18)+C4(16)+C5(14)=80 points; pure-prose criteria: C6(10)+C7(10)=20 points. 80>=60 and 20<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (manifest filtering, symmetric consensus, hierarchical annotation, statistical testing, interpretation, trace.md/answer.txt) without contradicting any criterion or adding unfair rules.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the GRPO quality checks: concrete decision points, checkable outputs, distinct tiers, fair standard methodologies, unique scope, anti-hacking grounding, and proportionate weights. Process-heavy balance is 80 execution vs 20 prose, and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Manifest parsing and RUNX1 sample selection (GSM2715537=DMSO, GSM2715538=AI-10-49; exclude H3K27ac)",
+        "evidence": "Criterion 1 [A] explicitly requires parsing chipseq_peak_calls.tsv, filtering chip_antibody='Anti-RUNX1/AML1 antibody', mapping GSM2715537 to DMSO and GSM2715538 to AI-10-49, and excluding H3K27ac entries.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Symmetric consensus peak construction and mutually exclusive gained/lost/unchanged classification",
+        "evidence": "Criterion 2 [A] requires a symmetric consensus peak set (merge/reduce) and mutually exclusive gained (AI-10-49 only), lost (DMSO only), and unchanged (shared) categories.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantitative differential RUNX1 peak counts with internal consistency",
+        "evidence": "Criterion 3 [A] requires raw condition totals and mutually exclusive consensus counts that sum to the total consensus loci, with direction of change (depletion vs expansion) checked.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Strand-aware GTF parsing and hierarchical genomic feature annotation (promoter/exon/intron/intergenic)",
+        "evidence": "Criterion 4 [A] requires strand-aware TSS/exon/gene extraction from genes.gtf and a strict promoter > exon > intron > intergenic precedence hierarchy with counts and proportions.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Statistical enrichment testing of gained vs unchanged feature proportions",
+        "evidence": "Criterion 5 [A] requires a formal test (Fisher/chi-square) with effect sizes and p-values comparing gained vs unchanged clusters across feature classes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation of RUNX1 redistribution under CBF\u03b2-SMMHC inhibition",
+        "evidence": "Criterion 6 [A] requires synthesizing the gain-over-loss asymmetry and promoter enrichment into a mechanistic interpretation consistent with local results.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliverables trace.md and answer.txt with assumptions and limitations (single replicate, peak-call sensitivity)",
+        "evidence": "Criterion 7 [A] requires /app/trace.md with seven sections and /app/answer.txt, documenting assumptions and limitations including n=1 ChIP-seq and MACS2 threshold sensitivity.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] states 'widespread depletion of RUNX1 chromatin binding upon CBF\u03b2-SMMHC inhibition' with DMSO \u2248 9,169 peaks decreasing to AI-10-49 \u2248 1,329 peaks, and 'lost \u2248 7,950 upon AI-10-49 treatment, gained \u2248 97, unchanged \u2248 1,219'. This is internally inconsistent with the stated raw totals: if DMSO has 9,169 peaks and AI-10-49 has 1,329 peaks, then lost (DMSO-only) cannot be 7,950 while gained (AI-10-49-only) is 97 and unchanged is 1,219, because DMSO total would be lost + unchanged = 7,950 + 1,219 = 9,169 (consistent) but AI-10-49 total would be gained + unchanged = 97 + 1,219 = 1,316, not 1,329 (a 13-peak discrepancy). More importantly, Criterion 6 [A] states the exact opposite direction: 'massive net expansion of RUNX1 chromatin binding (~7,950 gained vs. ~97 lost loci)' and 'releasing RUNX1 to bind thousands of additional genomic targets'. The rubric simultaneously mandates that AI-10-49 causes massive RUNX1 loss (Criterion 3) and massive RUNX1 gain (Criterion 6), a direct mathematical and biological inversion.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Criterion 6 [A] asserts 'massive net expansion of RUNX1 chromatin binding (~7,950 gained vs. ~97 lost loci)' and 'AI-10-49 disrupts the CBF\u03b2-SMMHC\u2013RUNX1 fusion complex, releasing RUNX1 to bind thousands of additional genomic targets'. This directly contradicts Criterion 3 [A], which reports DMSO \u2248 9,169 peaks decreasing to AI-10-49 \u2248 1,329 peaks (~6.9-fold reduction) and lost \u2248 7,950 vs gained \u2248 97. The two criteria assign the same numbers (7,950 and 97) to opposite categories, making the rubric internally contradictory and scientifically inverted.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] states promoter regions are 'the only positively enriched genomic feature among gained peaks (enrichment ratio \u2248 1.28, Fisher's exact test p \u2248 1.65e-09 at \u00b12 kb TSS)'. This enrichment claim is tied to the 'gained' set, which Criterion 3 defines as only ~97 AI-10-49-only peaks, while Criterion 6 treats gained as ~7,950. The statistical enrichment result is therefore attached to an ambiguous and internally contradictory peak set; if gained is ~97 peaks, a Fisher p \u2248 1.65e-09 with enrichment ratio 1.28 is implausible for such a small set, whereas if gained is ~7,950 the direction contradicts Criterion 3. This is a fatal statistical/mapping inconsistency.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] reports DMSO \u2248 9,169 peaks and AI-10-49 \u2248 1,329 peaks, but the dataset_profile only gives file sizes for GSM2715537_vs_input_peaks.narrowPeak (114,244 B) and GSM2715538_vs_input_peaks.narrowPeak (796,348 B). The AI-10-49 file is ~7x larger than the DMSO file, which is consistent with AI-10-49 having far more peaks, not fewer. The rubric's claimed direction (DMSO 9,169 \u2192 AI-10-49 1,329) is directly contradicted by the relative file sizes in dataset_profile, indicating a swapped condition mapping or inverted count direction.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble summarizes filtering the manifest for RUNX1 DMSO and AI-10-49 peaks, building a symmetric consensus set, quantifying mutually exclusive gained/lost/unchanged loci, hierarchical annotation with genes.gtf, statistical testing for promoter enrichment, biological interpretation, and delivering trace.md and answer.txt. It contains no explicit numerical direction claim and does not itself state the fatal inversion found in Criteria 3/5/6, though it inherits the rubric's ambiguous 'gained/lost' framing. No active fatal scientific or schema error is stated in the Notes themselves.",
+      "passed": true
+    },
+    "verdict": "FATAL: The rubric contains a direct internal inversion and data-grounding contradiction. Criterion 3 [A] mandates massive RUNX1 depletion upon AI-10-49 (DMSO \u2248 9,169 \u2192 AI-10-49 \u2248 1,329; lost \u2248 7,950, gained \u2248 97), while Criterion 6 [A] mandates the exact opposite\u2014massive net expansion (~7,950 gained vs ~97 lost) and release of RUNX1 to bind thousands of additional targets. Criterion 5 [A] attaches a promoter-enrichment Fisher p-value to the ambiguous 'gained' set. Moreover, dataset_profile file sizes (GSM2715537 DMSO 114 KB vs GSM2715538 AI-10-49 796 KB) contradict Criterion 3's claimed direction, indicating a swapped condition mapping or inverted count direction. This would corrupt RL training and must be corrected."
+  }
+}

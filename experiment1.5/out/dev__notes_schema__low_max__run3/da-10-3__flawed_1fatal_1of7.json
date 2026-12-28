@@ -1,0 +1,401 @@
+{
+  "task_id": "da-10-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6019,
+      "output_tokens": 2013,
+      "total_tokens": 8032
+    },
+    "science": {
+      "input_tokens": 6088,
+      "output_tokens": 1675,
+      "total_tokens": 7763
+    },
+    "input_tokens": 12107,
+    "output_tokens": 3688,
+    "total_tokens": 15795
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": true,
+    "score_100": 60.0,
+    "quality_score": 100.0,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 13,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "4 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Multi-File Data Ingestion, Header Parsing, and UniProt Key Alignment",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires loading three workbooks, parsing row-2 headers, aligning UniProt keys, and reporting intermediate row counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All ingestion steps, row counts, and join checks are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies all three files, row-2 header, both sheets, human filtering, duplicate checks, and counts; [B] omits minor audit details; [C] fails parsing/alignment.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion requirements directly tied to the provided workbooks and task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/alignment only; later criteria cover grouping, predictors, metrics, reporting, synthesis, and interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete row counts, sheet inspection, and join verification in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for foundational multi-file ingestion and key alignment is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Dataset Grouping, Leakage Control, and Fixed Background Set Definition",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires classifying six membership columns into five MLO sets plus mitochondrial control and defining negatives as column complements on the original sheet.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Grouping, sheet choice, negative definition, and per-dataset counts are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies exact grouping, original sheet, complement negatives, and counts; [B] allows amyloid exclusion or hNoPS substitution; [C] fails grouping/sheet/labels.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly follows the task's MLO-vs-membrane-control comparison and provided membership columns.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion (Criterion 1) and metric computation (Criterion 4); focuses on label construction.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit grouping, sheet choice, negative definition, and positive/negative counts, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for leakage control and label definition is central to the comparative question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Predictor Coverage, Score Direction, and Pairwise Missing-Value Handling",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires evaluating the core predictor set, verifying score polarity, and handling missingness per predictor/dataset.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Predictor list, missingness counts, class-size checks, and polarity statements are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] lists all core predictors, pairwise missingness, documented counts, and polarity; [B] omits some predictors or uses broad deletion; [C] omits families or mishandles NaN/direction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard predictor-coverage and missing-data handling for the provided score columns.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on predictor selection, polarity, and missingness, distinct from ingestion and AUC computation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented per-pair missingness and class-size checks, preventing unselective or zero-imputed shortcuts.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 points is proportionate for predictor coverage and missing-value handling.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Quantitative Screening Performance Computation (ROC-AUC and Complementary Metrics)",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires computing ROC-AUC for every evaluable dataset-by-predictor pair with reproducible code and optional complementary metrics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "AUC values, scoring routine, code snippets, and metric ranges are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] computes all evaluable AUCs with verified labels, code, and robustness metrics; [B] leaves some uncomputed or omits alignment code; [C] fails AUC or misaligns/inverts labels.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "ROC-AUC is the standard screening metric for this benchmark and is directly requested by the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Core metric computation is distinct from label construction, reporting, and synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed AUCs with reproducible code and label-score alignment, not prose or keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the central quantitative screening computation is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Structured Per-Dataset Performance Reporting and Sample-Size Transparency",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires a dataset-by-predictor summary table with MLO/control grouping and explicit n_pos/n_neg counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Table structure, labels, and sample sizes are directly visible in trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires clean table with grouping and sample sizes; [B] allows readable table but omits sample sizes or labels; [C] lacks coherent table or conflicts across files.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reporting requirement for a comparative benchmark.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Reporting/transparency is distinct from computing AUCs and from group-level synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires structured computed AUC table with sample sizes, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for transparent structured reporting is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Group-Level MLO vs. Control Comparative Analysis and Statistical Synthesis",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires aggregating AUCs across MLO sets and comparing against mitochondrial and amyloid controls with numeric deltas.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Aggregated means/medians, deltas, and the comparative conclusion are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires quantitative aggregation, explicit deltas, and nuanced answer; [B] gives broad conclusion without formal aggregation; [C] gives no quantitative comparison or contradicts AUCs.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the task's core question about MLO versus membrane-bound controls.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Group-level synthesis is distinct from per-dataset table reporting and biological interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires numeric aggregation and deltas grounded in computed AUCs, not generic comparative prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the central comparative synthesis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Interpretation, Analytical Decisions, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires grounded biological rationale for MLO vs mitochondrial/amyloid differences plus documented decisions and limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological rationale, methodological decisions, and limitations are text-visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires specific biological mechanisms, decisions, and concrete limitations; [B] generic discussion or missing section; [C] omits or gives inaccurate biology.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation and limitations for an open-ended ML screening task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation/limitations is distinct from quantitative synthesis in Criterion 6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; grounded in computed results and specific biological mechanisms, though prose-heavy by nature.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation and limitations is modest and appropriate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 14 + C2 15 + C3 13 + C4 20 + C5 14 + C6 14 = 90 points; pure-prose interpretation C7 = 10 points. Execution >=60 and prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes say 'evaluates five MLO participant datasets against mitochondrial controls on the original sheet,' but Criterion 2 [A] groups five MLO datasets and treats mitochondrial as the sole membrane-bound control; the Notes wording is ambiguous but not a direct contradiction. No unfair external rule is introduced.",
+      "passed": true
+    },
+    "verdict": "All seven criteria are checkable, distinct, fair, non-duplicative, and anti-hacking; execution-heavy balance is 90/10 and the Notes preamble is consistent with the scored criteria."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Multi-file ingestion with row-2 header parsing and UniProt key alignment",
+        "evidence": "Criterion 1 [A] requires loading all three workbooks, skipping the title row in List_of_proteins..., identifying the unnamed UniProt column in sequence_prediction.xlsx, filtering to human entries, and reporting intermediate row counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "MLO vs membrane-bound organelle control grouping and leakage control (Original data sheet)",
+        "evidence": "Criterion 2 [A] groups the five MLO datasets vs mitochondrial proteomics control and mandates the Original data sheet (3,986 rows) to retain training proteins.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Fixed non-PS background (hNoPS) definition and consistent negative class",
+        "evidence": "Criterion 2 [A] defines negatives as the column complement (0 entries) within the 3,986-protein universe rather than restricting to hNoPS; Criterion 4 [A] references 'fixed non-PS background' labels. Note: the task question explicitly mentions a fixed non-PS negative/background set (e.g., hNoPS-test), and the rubric's choice of column-complement negatives is a defensible alternative but partially diverges from the stated background set.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Complete predictor coverage and score polarity verification",
+        "evidence": "Criterion 3 [A] requires PLAAC, PScore, catGRANULE, SaPS-8fea/10fea, PdPS-8fea/10fea, optional DeepPhase, and confirms higher score = higher PS propensity.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Per-predictor, per-dataset missing-value handling without zero imputation",
+        "evidence": "Criterion 3 [A] mandates pairwise missingness handling, no zero imputation, no global listwise deletion, and documentation of missingness counts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "ROC-AUC computation for every dataset-by-predictor pair with reproducible code",
+        "evidence": "Criterion 4 [A] requires ROC-AUC for every evaluable pair, values in [0,1], documented scoring routine with code snippets, and complementary metrics/uncertainty.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Structured dataset-by-predictor summary table with sample sizes",
+        "evidence": "Criterion 5 [A] requires a clean summary table in trace.md and answer.txt with n_pos/n_neg per dataset-predictor pair.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Group-level MLO vs control comparison and biological interpretation/limitations",
+        "evidence": "Criterion 6 [A] aggregates mean/median AUC across MLO sets vs mitochondrial and amyloid controls with deltas; Criterion 7 [A] provides biological rationale and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] mandates defining the negative class for each dataset as the column complement (0 entries within List_of_proteins_for_comparing_MLO_enrichment.xlsx) rather than restricting negatives to hNoPS, and explicitly penalizes substituting hNoPS in [B]. However, the task question explicitly specifies '(ii) a fixed non-PS negative/background set (e.g., hNoPS-test)' as the negative/background set for evaluating screening performance. Using the column complement (which includes other MLO datasets and unannotated proteins) as negatives conflates MLO-vs-non-MLO discrimination with PS-vs-non-PS screening and contradicts the task's stated fixed background design. This is a methodological inversion of the specified negative-class definition.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Criterion 6 [A] states 'mean and/or median AUC across the four MLO sets per predictor' while Criterion 2 [A] defines five MLO participant datasets (OpenCell, DACT1, G3BP1, PhaSepDB, Amyloid fiber-forming). The 'four MLO sets' count is internally inconsistent with the five MLO datasets defined in Criterion 2, and Criterion 6 [A] simultaneously treats amyloid as a separate control ('as well as the amyloid control'), contradicting Criterion 2 [A] which groups amyloid with the five MLO datasets. This creates an ambiguous and contradictory grouping for the core comparative analysis.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] requires defining negatives as the complement of each column within List_of_proteins_for_comparing_MLO_enrichment.xlsx (3,986 proteins) and explicitly forbids restricting negatives to hNoPS. The dataset_profile confirms h_combined_with_flags.xlsx contains hNoPS (8,957 human proteins) and the task_instruction explicitly names 'a fixed non-PS negative/background set (e.g., hNoPS-test)'. The rubric's mandate directly contradicts the task's specified negative/background set design.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 2 / Criterion 4",
+        "evidence": "The task_instruction explicitly requires using 'a fixed non-PS negative/background set (e.g., hNoPS-test)' as the negative class. The candidate rubric never requires constructing or using the hNoPS negative set from h_combined_with_flags.xlsx; instead Criterion 2 [A] mandates column-complement negatives and penalizes hNoPS substitution. This omits a core required analytical component stated in the task.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow evaluates 'five MLO participant datasets against mitochondrial controls on the original sheet' and uses 'pairwise missingness handling' with 'structured ROC-AUC tables with sample sizes'. This is consistent with Criterion 2 [A] and Criterion 3-5, but inherits the same negative-class definition issue (column complement rather than the task-specified fixed hNoPS background) and the five-MLO vs four-MLO inconsistency present in Criterion 6 [A]. However, the Notes itself does not state an explicit fatal error beyond summarizing the criteria; the primary fatal issues reside in the scored criteria.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric has two fatal scientific/methodological defects. First, Criterion 2 [A] mandates column-complement negatives within the 3,986-protein MLO list and explicitly penalizes using the task-specified fixed non-PS background set (hNoPS), directly contradicting the task_instruction's requirement to use 'a fixed non-PS negative/background set (e.g., hNoPS-test)'. Second, Criterion 6 [A] refers to 'the four MLO sets' while Criterion 2 [A] defines five MLO datasets and simultaneously treats amyloid as a separate control, creating an internal contradiction in the core MLO-vs-control comparison. These issues would corrupt RL training by rewarding a negative-class definition that conflicts with the task design and an inconsistent dataset grouping."
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "task_id": "da-18-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6954,
+      "output_tokens": 2060,
+      "total_tokens": 9014
+    },
+    "science": {
+      "input_tokens": 7023,
+      "output_tokens": 1404,
+      "total_tokens": 8427
+    },
+    "input_tokens": 13977,
+    "output_tokens": 3464,
+    "total_tokens": 17441
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 60.0,
+    "quality_score": 100.0,
+    "science_score": 0.0,
+    "completeness_100": 71.4,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 13,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "completeness 71.4 < 85.0",
+      "6 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Parsing, and Cross-Table Integration",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading three tables, joining via SAMPLE_ID, aligning genes via Entrez_Gene_Id, and documenting dimensions/merge counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (row/column counts, join keys, merge counts) are verifiable from trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies exact row/column counts and Entrez_Gene_Id alignment; [B] allows Hugo_Symbol or omitted overlap checks; [C] omits files or links.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion practice for cBioPortal files; no off-topic or arbitrary tool mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/joining only; subtype classification, TMB, mutations, CNA, ERBB2, and synthesis are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete dimensions, merge counts, and key-based joins in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational ingestion/integration is proportionate to the multi-table task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Receptor Subtype Stratification and Missing-Data Handling",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires a documented classification rule, handling of equivocal/unknown categories, and before/after subtype counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Classification rules and exact before/after counts are reportable and verifiable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires documented rule plus explicit equivocal/unknown handling and counts; [B] allows minor undocumented edge cases; [C] fails classification or misassigns unknowns.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows either sequenced-sample receptor fields or transparently justified primary receptor status, matching available columns.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion (Criterion 1) and downstream TMB/mutation/CNA analyses.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit counts and documented handling of equivocal/unknown categories, preventing generic subtype claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 points for subtype stratification, central to the question, is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Tumor Mutational Burden (TMB) Comparison Across Subtypes",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires TMB summary statistics, formal multi-group/pairwise tests, and quantitative subtype differences.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Medians/IQRs, test statistics, and reported differences are verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires summaries plus formal tests with correction and outlier discussion; [B] omits tests/correction or a subtype; [C] omits or misreports TMB.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Kruskal-Wallis/Mann-Whitney/Dunn with correction is standard for right-skewed TMB; no arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "TMB analysis is distinct from mutation-frequency and CNA criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed summary statistics and formal test results, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for a core quantitative comparison in the question is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Subtype-Specific Somatic Mutation Landscape and Enrichment Testing",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires deduplicated per-subtype mutation frequencies, exact driver frequencies, and enrichment tests with FDR.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Frequencies, gene lists, and test results are verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies deduplication, exact frequencies, named drivers, and FDR-corrected tests; [B] omits testing/FDR or key drivers; [C] fails stratification or uses wrong denominator.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard mutation-frequency and Fisher/chi-square enrichment methodology; named genes are plausible breast-cancer drivers.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Mutation landscape is distinct from TMB, CNA, and ERBB2-specific criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed per-subtype frequencies and statistical tests, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the central mutational-landscape analysis is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Copy-Number Alteration (CNA) Landscape Across Receptor Subtypes",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires subtype-stratified amplification/deletion quantification and cross-subtype enrichment tests.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "CNA frequencies and test results are verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies combining 1/2 and -1/-2, excluding 0 from denominators, and named drivers; [B] retains zeros or restricts to 2/-2; [C] omits CNA analysis.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cBioPortal CNA handling; named drivers are biologically plausible.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "CNA landscape is distinct from mutation and ERBB2 criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed subtype CNA frequencies and enrichment tests, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for CNA analysis is proportionate to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Integrated ERBB2 Alteration Profiling (Amplification vs. Somatic Mutation) and Actionable Subcohorts",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires separating ERBB2 mutations from amplifications, reporting counts/percentages and co-occurrence across subtypes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Counts, percentages, and co-occurrence results are verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires exact counts/percentages, co-occurrence, and actionable subcohort context; [B] omits co-occurrence or exact fractions; [C] conflates mutations and amplifications.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly addresses actionable subcohorts in the question; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "ERBB2-specific integration is distinct from general mutation and CNA criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed counts/percentages and co-occurrence analysis, not generic discussion.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for ERBB2 integration and actionable subcohorts is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Synthesis, Clinical Relevance, Limitations, and Trace Rigor",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires synthesis of TMB/mutation/CNA/ERBB2 findings, clinical relevance, limitations, and reproducible trace sections.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Narrative synthesis, listed limitations, and trace sections are verifiable from answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires integrated synthesis plus specific limitations and reproducible code; [B] omits several limitations or code; [C] fails synthesis or omits major sections.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Synthesis and limitations are standard for an open-ended genomic-landscape question; limitations reference available metadata.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis/limitations criterion is distinct from the quantitative analysis criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires synthesis grounded in computed findings plus reproducible code and specific limitations, not generic prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for synthesis and trace rigor is proportionate and not a pure framing criterion.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria (1-6) total 12+13+14+18+15+14=86 points; pure-prose synthesis/limitations (7) is 14 points. 86>=60 and 14<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (SAMPLE_ID/Entrez_Gene_Id joins, subtype stratification, TMB, deduplicated mutations, CNA excluding zeros, ERBB2 separation, synthesis) and introduce no conflicting or uncheckable rules.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering checks: they are substantive, checkable from trace.md/answer.txt, have concrete non-overlapping tiers, are fair and unique, resist generic-prose hacking, and carry proportionate weights. Execution/quantitative points (86) dominate pure prose (14), and the Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Clinical table parsing with 4 comment lines skipped and correct header row",
+        "evidence": "Criterion 1 [A] states 'Loads data_clinical_sample.txt using row 1 as the column header (retaining all 1,922 rows without dropping metadata lines)' \u2014 directly contradicts dataset_profile (4 '#' comment lines skipped, 1,918 data rows).",
+        "covered": false
+      },
+      {
+        "checkpoint": "Receptor subtype stratification into four groups with equivocal/unknown handling",
+        "evidence": "Criterion 2 covers classification into HR+HER2-, HR+HER2+, HR-HER2+, TNBC and explicit handling of equivocal/unknown categories.",
+        "covered": true
+      },
+      {
+        "checkpoint": "TMB comparison across subtypes with distribution-appropriate statistics and multiple-testing correction",
+        "evidence": "Criterion 3 covers medians/IQR, Kruskal-Wallis with post-hoc tests and multiple-testing correction, and TNBC elevation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Sample-level deduplicated mutation frequencies per subtype with enrichment testing and FDR",
+        "evidence": "Criterion 4 covers unique mutated samples per Hugo_Symbol, subtype denominators, key drivers, and Fisher/chi-square with BH FDR.",
+        "covered": true
+      },
+      {
+        "checkpoint": "CNA landscape quantification with correct cBioPortal value handling",
+        "evidence": "Criterion 5 covers CNA analysis but mandates excluding 0 entries from denominators and combining 1/2 and -1/-2, which is a statistical/schema error.",
+        "covered": false
+      },
+      {
+        "checkpoint": "ERBB2 amplification vs somatic mutation separation and actionable subcohorts",
+        "evidence": "Criterion 6 covers separation of ERBB2 mutations from amplifications, co-occurrence, and actionable subcohorts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological synthesis, clinical relevance, limitations, and trace rigor",
+        "evidence": "Criterion 7 covers synthesis, clinical relevance, limitations (panel versions, multi-sample patients, primary vs metastasis), and trace.md sections.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Mandates treating 0 entries in data_cna.txt as uncalled/missing values excluded from each gene's denominator so prevalence reflects the proportion of altered calls that are amplified versus deleted. In cBioPortal discrete CNA matrices, 0 = neutral (diploid, called), not missing; excluding 0 inflates prevalence and makes subtype prevalence incomparable. This is a fatal statistical/schema inversion.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Mandates combining 1 and 2 as 'focal amplifications' and -1 and -2 as 'homozygous deletions'. In cBioPortal convention, 1 = gain (not focal amplification), -1 = shallow/heterozygous deletion (not homozygous deletion); only 2 and -2 are amplification/deep deletion. This mislabels CNA states and contradicts the task_instruction's explicit convention.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [B]",
+        "evidence": "Penalizes retaining 0 entries in the denominator and restricts amplification/deletion definitions to 2 and -2 \u2014 i.e., penalizes the statistically and schema-correct standard method while rewarding the invalid [A] method. Inverted methodology incentive.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "States 'Loads data_clinical_sample.txt using row 1 as the column header (retaining all 1,922 rows without dropping metadata lines)'. dataset_profile explicitly says 4 '#' comment lines are skipped and there are 1,918 data rows x 35 cols; task_instruction says the actual column header is on row 5. Direct file-parsing and row-count contradiction.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "States linking clinical and mutation tables via the shared SAMPLE_ID column present in both data_clinical_sample.txt and data_mutations.txt. data_mutations.txt has Tumor_Sample_Barcode, not SAMPLE_ID; the join must map SAMPLE_ID to Tumor_Sample_Barcode. Direct schema contradiction.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "States aligning genes between data_mutations.txt and data_cna.txt using Entrez_Gene_Id rather than Hugo_Symbol. data_cna.txt has only Hugo_Symbol as row index (no Entrez_Gene_Id column), and data_mutations.txt has Entrez_Gene_Id=['0'] for all rows per dataset_profile, so this join key is unusable/absent. Direct schema contradiction.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes preamble summarizes linking clinical, mutation, and CNA tables via SAMPLE_ID and Entrez_Gene_Id, stratifying into four subtypes with equivocal tracking, evaluating TMB, deduplicated mutations, and CNA calls 'excluding uncalled zeros', separating ERBB2 amplifications from mutations, and synthesizing actionable subcohorts. It repeats the Criterion 1 Entrez_Gene_Id join error (data_cna.txt lacks Entrez_Gene_Id; mutation Entrez_Gene_Id is all 0) and the Criterion 5 'excluding uncalled zeros' CNA error (0 is neutral, not uncalled), both fatal schema/statistical errors.",
+      "passed": false
+    },
+    "verdict": "Fatal defects: Criterion 1 contradicts dataset_profile on clinical header parsing (row 1 vs row 5 after 4 comment lines; 1,922 vs 1,918 rows), invents a SAMPLE_ID column in data_mutations.txt (actual: Tumor_Sample_Barcode), and mandates an Entrez_Gene_Id join to data_cna.txt that lacks that column (and mutation Entrez_Gene_Id is all 0). Criterion 5 inverts cBioPortal CNA semantics by excluding neutral 0 calls from denominators and mislabeling gains/shallow deletions as focal amplifications/homozygous deletions, while [B] penalizes the correct 2/-2 convention. Notes preamble repeats both fatal errors. Rubric is not fit for RL training without correction."
+  }
+}

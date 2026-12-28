@@ -1,0 +1,384 @@
+{
+  "task_id": "da-13-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4654,
+      "output_tokens": 2028,
+      "total_tokens": 6682
+    },
+    "science": {
+      "input_tokens": 4723,
+      "output_tokens": 1059,
+      "total_tokens": 5782
+    },
+    "input_tokens": 9377,
+    "output_tokens": 3087,
+    "total_tokens": 12464
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 72.0,
+    "quality_score": 100.0,
+    "science_score": 30.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "1 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Header Parsing, and Schema Verification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading both CSVs with row-2 headers, verifying dimensions, auditing columns, sample sizes, missing values, and duplicates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (row-2 parsing, dimensions, n_CPA/n_SPIRO, GAHT_effect, missing/duplicate audits) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full schema audit; [B] loads/extracts but omits audits; [C] wrong files/header or no load documentation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion checks directly tied to the provided CSVs and row-2 header instruction.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/schema only; set definitions and overlap are separate criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code and exact dimension/sample-size verification, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational ingestion/schema audit is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Analytical Universe and Protein Set Definitions",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Defines shared Olink universe, CPA/SPIRO GAHT-altered sets with explicit thresholds, and sex-associated set with explicit criterion.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Protein counts, thresholds, and identifier reconciliation are reportable and verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] explicit thresholds and step counts; [B] reasonable thresholds but partial reconciliation/counts; [C] arbitrary selection or no CPA/SPIRO separation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard set-definition methodology for an open-ended overlap question; allows multiple defensible thresholds.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from ingestion (Criterion 1) and overlap testing (Criterion 3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit statistical thresholds and exact counts at each filtering step, preventing arbitrary set selection.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches the centrality of defining the analytical universe.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Overlap Quantification and Enrichment Testing",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires 2x2 tables, hypergeometric test with M=20,000, odds ratios/fold enrichment, and both conditional proportions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Overlap counts, test parameters, p-values, ORs, and proportions are all numeric outputs in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] M=20,000 plus ORs and both proportions; [B] M=2,712 or missing ORs/proportions; [C] no test or wrong test.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Hypergeometric enrichment against a genome-wide background is a standard, defensible choice for this question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades overlap quantification/enrichment, distinct from set definitions and directional concordance.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed contingency tables, exact test parameters, and numeric p-values/ORs, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core quantitative overlap/enrichment analysis is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Directional Concordance and Effect-Size Alignment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Verifies sex-effect sign convention, compares GAHT vs cis-female directions per regimen, reports concordance counts, binomial test, effect correlation, and discordant proteins.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Sign convention, concordance counts/percentages, test results, correlations, and discordant protein lists are observable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] formal concordance test plus correlation and discordant audit; [B] qualitative alignment only; [C] omitted or misinterpreted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directional concordance and effect-size correlation are standard, scientifically valid analyses for this question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct analytical step from overlap counts and regimen comparison.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed concordance statistics, formal test, and correlation values, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for directional/effect-size alignment is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Regimen Comparison and Threshold Sensitivity Analysis",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Compares CPA vs SPIRO across counts, overlap, enrichment, and concordance, plus at least one alternative threshold sensitivity check.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Regimen comparisons and sensitivity results are numeric/reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative regimen contrast plus sensitivity check; [B] one of the two; [C] neither.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "CPA vs SPIRO comparison and threshold robustness are directly relevant to the two-regimen dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Adds regimen contrast and sensitivity, not duplicated by overlap or concordance criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative regimen comparisons and an executed sensitivity analysis, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for regimen contrast and sensitivity is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Methodological Limitations",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Names specific overlapping proteins with statistics, links to pathways, distinguishes partial vs full recapitulation, and lists concrete study limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Named proteins, pathway claims, recapitulation nuance, and limitations are all visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific proteins plus nuanced recapitulation and major limitations; [B] plausible summary with few proteins or missing constraints; [C] no interpretation or overclaim.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Synthesis of biology and limitations is a standard expectation for an open-ended proteomics question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct synthesis/limitations criterion, not duplicating quantitative overlap criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires named proteins with quantitative statistics and specific limitations grounded in computed results, limiting generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for biological synthesis and limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Deliverable Structure, Reproducibility, and Analytical Independence",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven headings and code/intermediate counts plus numerically consistent answer.txt, solved from provided CSVs only.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, headings, code snippets, intermediate counts, and numeric consistency are observable in the text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all headings, code, counts, consistency; [B] minor omissions/discrepancies; [C] missing files or major contradictions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Deliverable structure and reproducibility are standard and tied to the task's trace/answer outputs.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grades deliverable structure/reproducibility, distinct from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executable code snippets, intermediate counts, and cross-file numeric consistency, preventing ungrounded prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for deliverable structure and reproducibility is appropriate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1 15 + C2 15 + C3 20 + C4 15 + C5 10 + C7 10 = 85; pure-prose synthesis: C6 15. Execution 85 >= 60 and prose 15 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize row-2 parsing, schema audit, shared-universe set definitions, 20,000-gene enrichment, concordance, regimen contrasts, sensitivity, and consistent trace/answer files, matching Criteria 1-7 without contradiction or unfair override.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the rubric-engineering checks: they are substantive, checkable from trace.md/answer.txt, have distinct observable tiers, are fair and non-duplicative, resist prose-only hacking, and are proportionally weighted. Execution/reproducible points total 85 vs 15 pure-prose, satisfying process-heavy balance, and the Notes preamble is consistent and unproblematic."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct row-2 header parsing of both supplementary CSVs",
+        "evidence": "Criterion 1 [A] explicitly requires loading both CSVs with row 2 as header and verifying post-header dimensions (5,280 x 7; 2,712 x 17).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Define GAHT-altered protein sets separately for CPA and SPIRO with explicit multiple-testing threshold",
+        "evidence": "Criterion 2 [A] requires separate CPA and SPIRO GAHT-altered sets using an explicit multiple-testing threshold and reconciliation with Table 5's GAHT_effect indicator.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Define sex-associated protein set from Sun et al. statistics with explicit criterion",
+        "evidence": "Criterion 2 [A] requires a defensible statistical criterion for sex-associated proteins (e.g., top 100 or FDR/Bonferroni-significant).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantify overlap with 2x2 contingency tables and hypergeometric enrichment testing",
+        "evidence": "Criterion 3 [A] requires separate CPA and SPIRO 2x2 tables, hypergeometric testing, fold enrichment/OR, and both conditional proportions.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Assess directional concordance between GAHT effects and cis-female sex effects",
+        "evidence": "Criterion 4 [A] requires verifying the sex-effect sign convention, comparing GAHT vs sex directions, exact concordance counts, binomial test, and effect-size correlation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compare CPA vs SPIRO regimens and perform threshold sensitivity analysis",
+        "evidence": "Criterion 5 [A] requires direct CPA/SPIRO comparison across counts, overlap, enrichment, and concordance, plus at least one alternative threshold/definition sensitivity check.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation with named proteins, partial recapitulation nuance, and limitations",
+        "evidence": "Criterion 6 [A] requires naming overlapping proteins with statistics, pathway interpretation, partial vs full recapitulation, and limitations including n=20 per arm and 6-month follow-up.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver reproducible trace.md and answer.txt with required sections and consistent numbers",
+        "evidence": "Criterion 7 [A] requires /app/trace.md with seven headings and /app/answer.txt numerically consistent with the trace.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates using the full human protein-coding proteome (M = 20,000 genes) as the hypergeometric background universe and explicitly downgrades [B] for restricting M to the ~2,712 proteins present in Supplementary Table 5. This is a statistical inversion: the analyzed universe is the ~2,712 proteins measured on both Olink platforms, and the sex-associated set is defined within that measured panel. Using M = 20,000 treats ~17,288 unmeasured proteins as non-sex-associated, inflating the non-overlap cell and producing a biased, anti-conservative enrichment p-value. The standard, statistically valid background for a panel-restricted overlap test is the measured shared universe (M \u2248 2,712), not the genome-wide proteome.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow 'tests enrichment against 20,000 genes,' which repeats the same statistically invalid genome-wide background universe mandated in Criterion 3 [A] rather than the measured ~2,712-protein shared Olink universe. This is an active statistical error in the unscored grader preamble and directly contradicts the valid panel-restricted enrichment design.",
+      "passed": false
+    },
+    "verdict": "Fatal statistical inversion in Criterion 3 [A] (and repeated in the Notes preamble): the rubric mandates a genome-wide M = 20,000 hypergeometric background and explicitly penalizes the statistically correct measured-panel background (M \u2248 2,712) in [B]. Because the sex-associated protein set is defined only among proteins measured on both Olink platforms, using 20,000 unmeasured genes as non-sex-associated inflates the non-overlap cell and yields a biased, anti-conservative enrichment test. All other checkpoints, schema parsing, cohort definitions, directional concordance, and deliverables are well covered and data-grounded."
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "task_id": "da-15-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5417,
+      "output_tokens": 2111,
+      "total_tokens": 7528
+    },
+    "science": {
+      "input_tokens": 5486,
+      "output_tokens": 1303,
+      "total_tokens": 6789
+    },
+    "input_tokens": 10903,
+    "output_tokens": 3414,
+    "total_tokens": 14317
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 55.7,
+    "quality_score": 92.9,
+    "science_score": 0.0,
+    "completeness_100": 85.7,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 20,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "C3 failed fair",
+      "C4 failed fair",
+      "C5 failed fair",
+      "7 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Sample Alignment, and Quality Control",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading counts/metadata, aligning rna_id, verifying n=138/36, inspecting missingness, and sample-level QC in trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (counts, alignment, cohort counts, QC diagnostics) are documented in trace.md and verifiable from text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full ingestion+QC+counts; [B] loads/aligns but omits QC or count verification; [C] fails alignment or misidentifies cohort.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading and QC steps directly tied to the provided cervical spinal cord files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/alignment/QC; filtering and normalization are separate in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented code, exact cohort counts, and QC diagnostics in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data ingestion and QC is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Low-Expression Gene Filtering and Count Normalization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires raw-count input, principled low-expression filtering with pre/post counts, and library-size normalization.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pre/post-filter gene counts and normalization method are reported in trace.md and checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] raw counts+principled filter+reported counts+normalization; [B] normalization but arbitrary filter/unreported counts; [C] no filter/normalization or TPM in NB model.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard RNA-seq practice (filterByExpr/CPM floor, DESeq2/edgeR normalization) appropriate to the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 ingestion/QC and Criterion 4 modeling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact pre/post-filter counts and normalization details in trace.md, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for filtering and normalization is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Design Matrix Specification and Confounder Adjustment",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Specifies multivariable design matrix with disease as primary variable and demographic/technical/clinical covariates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Design matrix covariates and reference level are documented in trace.md and checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] includes sex, age, rin, site, library_prep, seq_platform, onset, duration, c9orf72; [B] omits clinical covariates; [C] unadjusted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Covariate adjustment is standard for this dataset; however, requiring c9orf72_repeat_size is questionable since dataset_profile shows c9orf72_repeat_size=['NA'] (all NA). This makes [A] potentially unattainable as written.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Design matrix specification is distinct from modeling/testing in Criterion 4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit covariate specification in the model, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for confounder adjustment is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Differential Expression Modeling and Multiple-Testing Control",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires gene-wise t-tests on log2 counts with nominal p<0.05 and |log2FC|>1, documenting code and p-value distribution.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Testing code, thresholds, and p-value distribution are documented in trace.md and checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] t-tests with nominal p and FC filter; [B] conservative FDR or missing FC filter; [C] no formal testing.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandating nominal p<0.05 and explicitly avoiding BH/Bonferroni is a scientifically questionable and non-standard requirement; it penalizes valid FDR-controlled analyses and contradicts Criterion 5 which expects FDR-adjusted p-values.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Modeling and multiple-testing control are distinct from design matrix (Criterion 3) and DEG summary (Criterion 5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed testing code and p-value distribution in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core differential expression modeling is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Quantitative Summary and Prioritization of Differentially Expressed Genes",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires exact DEG counts, directionality, top gene symbols with log2FC and adjusted p-values, and ranking rationale.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "DEG counts, gene symbols, log2FC, and adjusted p-values are reported in trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] counts+direction+effect sizes+adjusted p-values+ranking; [B] omits direction/effect sizes/adjusted p-values; [C] no quantitative counts.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard DEG reporting; however, requiring adjusted p-values conflicts with Criterion 4's mandate to avoid FDR adjustment.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "DEG summary/prioritization is distinct from modeling in Criterion 4.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific gene symbols, log2FC, and adjusted p-values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for quantitative DEG summary is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation and Pathway Context in ALS Spinal Cord",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires synthesis of top DEGs and pathway enrichment grounded in observed directionality.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological claims and pathway results are documented in trace.md/answer.txt and checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] structured pathway enrichment grounded in directionality; [B] general discussion with weak links; [C] omitted or misstated direction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation appropriate to the ALS spinal cord question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Biological interpretation is distinct from quantitative DEG summary in Criterion 5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounding every biological claim in observed directionality, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for biological interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducibility, Assumptions, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires both output files with seven trace sections and explicit discussion of postmortem RNA-seq limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File existence, trace sections, and limitation discussion are verifiable from trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files+all sections+explicit limitations; [B] both files but missing sections/sparse code/generic limitations; [C] missing files or no limitations.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and limitations requirements appropriate to the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Reproducibility/limitations are distinct from biological interpretation in Criterion 6.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual files, code snippets, intermediate counts, and specific limitations, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility and limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (15) + C2 (15) + C3 (15) + C4 (20) + C5 (15) = 80 points. Pure-prose criteria: C6 (10) + C7 (10) = 20 points. Execution points (80) >= 60 and pure prose (20) <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the expected workflow (138 ALS vs 36 control, QC, filtering, normalization, covariate adjustment, t-tests with nominal p and FC thresholds, DEG synthesis, limitations) and align with Criteria 1-7 without introducing contradictory or uncheckable rules.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured and process-heavy (80 execution points vs 20 prose), with checkable, distinct criteria. However, Criterion 3 requires adjusting for c9orf72_repeat_size, which dataset_profile shows is entirely NA, making [A] unattainable as written. Criterion 4 mandates nominal p-values and explicitly forbids FDR/Bonferroni adjustment, which is scientifically non-standard and directly conflicts with Criterion 5's requirement for adjusted p-values. These fairness/consistency defects should be corrected before use."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Sample alignment and cohort verification (138 ALS vs 36 Control)",
+        "evidence": "Criterion 1 [A] aligns count headers with rna_id and verifies exact cohort counts (138 ALS / 36 Control).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Low-expression filtering and count-based normalization",
+        "evidence": "Criterion 2 [A] requires raw counts, principled low-expression filtering with pre/post counts, and library-size/composition normalization.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Confounder-adjusted design matrix for ALS vs Control",
+        "evidence": "Criterion 3 [A] specifies disease as primary variable with demographic, technical, and clinical covariates.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Formal differential expression testing with multiple-testing control",
+        "evidence": "Criterion 4 [A] mandates nominal p<0.05 with |log2FC|>1 and explicitly avoids BH/Bonferroni adjustment, which is a fatal statistical error.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Quantitative DEG summary with directionality and effect sizes",
+        "evidence": "Criterion 5 [A] reports total/up/down DEG counts, log2FoldChange, and adjusted p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological/pathway interpretation grounded in observed directionality",
+        "evidence": "Criterion 6 [A] requires pathway enrichment and directionally grounded ALS spinal cord interpretation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible trace.md and answer.txt with limitations",
+        "evidence": "Criterion 7 [A] requires both outputs, seven trace sections, and postmortem bulk RNA-seq limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] mandates gene-wise two-sample t-tests on log2-transformed counts and explicitly forbids Benjamini-Hochberg or Bonferroni adjustment, using nominal p<0.05 with |log2FC|>1. This is a fatal statistical error: testing ~58,884 genes at nominal p<0.05 yields ~2,944 false positives by chance alone, and the rubric actively penalizes the standard multiple-testing correction required for genome-wide differential expression. It also ignores the count-based negative-binomial framework already required in Criterion 2 and the confounder-adjusted design matrix required in Criterion 3, making the testing model inconsistent with the stated normalization and covariate adjustment.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [B]",
+        "evidence": "Criterion 4 [B] downgrades answers that apply conservative FDR adjustment because it 'substantially reduces the number of detected candidate genes,' explicitly penalizing the statistically correct genome-wide multiple-testing safeguard.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] requires including `c9orf72_repeat_size` in the primary design matrix, but the dataset profile shows `c9orf72_repeat_size` is entirely `NA` (constant missing), so it cannot be a covariate in any regression model. It also requires `site_of_motor_onset` and `disease_duration`, which are undefined/`Not Applicable` for the 36 controls and therefore cannot be jointly adjusted across all 174 samples without explicit handling of structural missingness.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 5 [A]",
+        "evidence": "Criterion 5 [A] requires reporting adjusted p-values and FDR<0.05 thresholds, directly contradicting Criterion 4 [A], which forbids FDR adjustment and mandates nominal p-values. The rubric is internally inconsistent about the inferential standard.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates `c9orf72_repeat_size` as a covariate, but `<dataset_profile>` states `c9orf72_repeat_size=['NA']` for all samples; the column is entirely missing and cannot be used in a design matrix.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates `site_of_motor_onset` and `disease_duration` in a model 'across all 174 samples'; `<dataset_profile>` shows `site_of_motor_onset` includes `Not Applicable` (controls) and `Unknown`, and `disease_duration` is a case-only clinical variable, so joint adjustment across all 174 samples is not directly supported without explicit missing-data handling.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 4",
+        "evidence": "The rubric omits any requirement for genome-wide multiple-testing correction (FDR/BH) as a valid inferential safeguard; instead it explicitly forbids it, so the critical step of controlling false discoveries across ~58,884 genes is absent.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow 'runs t-tests on log2 counts using nominal p-value and fold-change thresholds,' which repeats the fatal statistical error of Criterion 4 [A] (no multiple-testing correction across ~58,884 genes) and is inconsistent with the count-based normalization and covariate-adjusted design described elsewhere.",
+      "passed": false
+    },
+    "verdict": "FATAL: Criterion 4 [A] mandates nominal p<0.05 t-tests on log2 counts while explicitly forbidding Benjamini-Hochberg/Bonferroni correction across ~58,884 genes, and Criterion 4 [B] penalizes FDR adjustment; this is a fatal multiple-testing/inference error and contradicts Criterion 5 [A]'s FDR<0.05 requirement. Criterion 3 [A] also mandates `c9orf72_repeat_size`, which is entirely `NA` in the dataset profile, and jointly adjusts case-only clinical variables across all 174 samples. The Notes preamble repeats the nominal-p-value error."
+  }
+}

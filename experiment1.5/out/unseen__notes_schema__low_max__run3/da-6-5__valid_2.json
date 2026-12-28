@@ -1,0 +1,414 @@
+{
+  "task_id": "da-6-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4506,
+      "output_tokens": 2288,
+      "total_tokens": 6794
+    },
+    "science": {
+      "input_tokens": 4575,
+      "output_tokens": 677,
+      "total_tokens": 5252
+    },
+    "input_tokens": 9081,
+    "output_tokens": 2965,
+    "total_tokens": 12046
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Workbook Parsing and Data Quality Audit",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading the sheet, verifying 279,021\u00d718 structure and exact columns, summarizing NA patterns, and inventorying assays/tissues/sexes/timepoints.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (row/column counts, column names, NA summaries, factor inventories) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full verification+missingness+inventory; [B] reads sheet and lists assays/tissues but omits verification/missingness; [C] misreads header/structure. Concrete and non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading/QC step directly required by the provided Excel file and task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers parsing and data-quality audit; filtering/dedup is Criterion 2, coverage sparsity is Criterion 3.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete counts (279,021\u00d718), exact column names, and NA-pattern summaries that cannot be faked by generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational data audit is proportionate to an open-ended multi-omic analysis task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Feature Filtering and Cross-Tissue Identifier Standardization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires training_q filtering, deduplicated (tissue, assay) feature sets keyed on feature_ID, handling non_redundant_feature_ID, and logged intermediate counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering thresholds, dedup counts, and identifier choices are all reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full filter+dedup+counts; [B] partial dedup or unclear ID handling; [C] retains uncollapsed rows or ignores training_q. Clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard, scientifically valid preprocessing for this dataset; no off-topic or arbitrary tool mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (parsing/QC) and Criterion 3 (assay coverage).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires logged intermediate reduction counts and explicit ID handling, not just a keyword mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core preprocessing that underpins all downstream comparisons is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Assessment of Multi-Omic Coverage Sparsity",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires mapping tissue-by-assay coverage, reporting shared-assay counts per tissue pair, and restricting comparisons to jointly measured assays.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Coverage tables and shared-assay denominators are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] tabulates coverage and shared-assay denominators; [B] notes variation but no tabulation; [C] ignores coverage or treats missing as zero. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly addresses a real structural property of the dataset; standard methodological safeguard.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 2 (filtering/dedup) and Criterion 4 (overlap metrics).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete coverage tabulation and shared-assay denominators, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for a genuine data-structure constraint is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Set-Based Feature Overlap Across Organs",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires global sharing distributions and pairwise normalized overlap (Jaccard/Dice/overlap coefficient) per assay with concrete numbers.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Overlap matrices and sharing distributions are numeric outputs visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both global and pairwise normalized overlap; [B] one perspective or incomplete; [C] no quantitative overlap or raw counts only. Clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard set-overlap methodology answering the core question; allows multiple equivalent metrics.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Core overlap analysis distinct from directional concordance (Criterion 5) and cross-assay synthesis (Criterion 6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed normalized metrics and concrete numbers; generic prose cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the central quantitative analysis of the question is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Directional and Temporal Concordance Analysis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires comparing timewise_logFC/zscore matched by sex and timepoint (correlation or sign concordance across 1w-8w).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Correlation coefficients, sign-concordance rates, and per-timepoint/sex breakdowns are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] matched sex/timepoint directional analysis; [B] pooled average or single-assay check; [C] ignores direction/temporal structure. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard, scientifically valid analysis; allows correlation or sign-concordance alternatives.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from set overlap (Criterion 4) and cross-assay aggregation (Criterion 6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed correlations/concordance rates from matched rows; prose alone cannot pass.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the directional/temporal dimension central to the question is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Cross-Assay Synthesis and Tissue-Pair Clustering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires integrating per-assay similarity matrices via scale-comparable aggregation to rank tissue pairs and identify clusters.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Aggregated rankings, cluster assignments, and aggregation method are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] principled scale-comparable aggregation accounting for shared-assay counts; [B] unnormalized average; [C] no synthesis. Clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers 'which tissues exhibit the most similar changes'; allows multiple valid aggregation methods.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis step distinct from per-assay overlap (Criterion 4) and directional concordance (Criterion 5).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed aggregated similarity rankings and clusters, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the final synthesis answering the core question is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Evidence-Backed Answer and Biological Context",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires a quantitative answer in answer.txt citing specific similarity metrics, shared-feature counts, and grounded physiological context.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "answer.txt content and consistency with trace.md are directly checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative answer with metrics and grounded context; [B] general trends with few pairs; [C] unanswered or contradictory. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable for an open-ended analytical question; no off-topic requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Answer synthesis distinct from trace reproducibility (Criterion 8).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific computed metrics and counts consistent with trace.md; generic prose fails [A].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for the final answer deliverable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Reproducibility, Justification of Choices, and Caveats",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires structured trace.md with reproducible code, intermediate checkpoints, justified choices, and concrete dataset limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Code snippets, checkpoints, justifications, and caveats are all visible in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full sections+code+justification+concrete limitations; [B] code but limited justification/generic limitations; [C] missing sections/code. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and limitations requirement; limitations cited are genuine properties of the dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Reproducibility/caveats distinct from the answer content in Criterion 7.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires verifiable code and intermediate counts; generic limitations alone only reach [B].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reproducibility and caveats is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(10)+C2(15)+C3(10)+C4(15)+C5(15)+C6(15)=80 points; pure-prose criteria: C7(10)+C8(10)=20 points. 80>=60 and 20<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (audit, training_q filter, feature_ID standardization, shared-assay restriction, overlap/concordance, aggregation, answer.txt with caveats) and align with Criteria 1-8 without contradiction or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the 7 quality checks: they grade substantive, checkable analytical steps with concrete non-overlapping tiers, are fair and non-duplicative, resist prose-only hacking, and carry proportionate weights. Execution/reproducible points total 80 vs 20 pure-prose, satisfying process-heavy balance. Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Workbook parsing and schema verification",
+        "evidence": "Criterion 1 [A] requires skipping 18 comment rows, confirming 279,021 x 18 structure and exact column names, and inventorying assays/tissues/sexes/timepoints.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Training-level FDR filtering and identifier deduplication",
+        "evidence": "Criterion 2 [A] requires training_q <= 0.05 filtering, feature_ID-keyed deduplicated tissue x assay sets, avoiding tissue-embedded feature strings, and collapsing sex x timepoint duplicates.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Assay coverage sparsity and shared-assay restriction",
+        "evidence": "Criterion 3 [A] requires mapping tissue-by-assay coverage, reporting shared-assay counts, and restricting pairwise comparisons to jointly measured assays.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Global and pairwise cross-organ feature overlap",
+        "evidence": "Criterion 4 [A] requires global sharing distributions and pairwise tissue overlap per assay using a size-normalized metric such as Jaccard/Dice.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Directional and temporal concordance across tissues",
+        "evidence": "Criterion 5 [A] requires comparing timewise_logFC or timewise_zscore matched by sex and training_timepoint across 1w-8w.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Cross-assay aggregation and tissue-pair ranking/clustering",
+        "evidence": "Criterion 6 [A] requires scale-comparable aggregation of per-assay similarity matrices to identify most similar tissue pairs and clusters.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Quantitative answer and biological interpretation",
+        "evidence": "Criterion 7 [A] requires a concise quantitative answer in answer.txt addressing both extent of coordination and highest-similarity organ pairs with exercise-physiology context.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducibility, methodological justification, and limitations",
+        "evidence": "Criterion 8 [A] requires trace.md sections, reproducible code, justification of choices, and concrete limitations including incomplete assay coverage and pre-filtered background.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble accurately summarizes the expected workflow: auditing paper_deg.xlsx, filtering by training_q, standardizing feature_ID sets across organs, restricting comparisons to shared assays, quantifying global sharing, normalized pairwise overlap, and matched directional concordance, then integrating per-assay similarities into tissue rankings and clusters with quantitative findings in answer.txt and reproducible code/caveats in trace.md. It contains no fatal scientific, mathematical, schema, or direction error and does not contradict Criterion 1..N.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically and data-grounded. It correctly handles the 18 comment rows and 279,021 x 18 schema, enforces training_q FDR filtering, avoids tissue-embedded feature strings, restricts comparisons to shared assays, and requires normalized overlap, matched directional/temporal concordance, cross-assay aggregation, quantitative answer.txt, and reproducible trace.md with caveats. No fatal methodological, mathematical, schema, or omission defects were found."
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "task_id": "da-19-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6197,
+      "output_tokens": 2772,
+      "total_tokens": 8969
+    },
+    "science": {
+      "input_tokens": 6266,
+      "output_tokens": 1906,
+      "total_tokens": 8172
+    },
+    "input_tokens": 12463,
+    "output_tokens": 4678,
+    "total_tokens": 17141
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 52.7,
+    "quality_score": 87.9,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 10,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 15,
+        "score_100": 42.9,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking",
+          "proportional_weight"
+        ]
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "C4 failed fair",
+      "C6 failed fair",
+      "C8 failed fair",
+      "C8 failed 4 checks",
+      "6 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Provenance and Condition Mapping",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires parsing chipseq_peak_calls.tsv, resolving sample-to-condition/antibody assignments, and documenting file sizes, peak counts, and BAM read-depth QC.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All required provenance, mapping, and QC summaries are expected in trace.md and can be checked from the text output.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires full manifest verification and QC; [B] allows correct core comparison with incomplete provenance/QC; [C] is swapped/wrong samples or no mapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses the supplied manifest and sample mapping from the task; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers provenance and condition mapping; other criteria cover interval construction, testing, annotation, reporting, MYC, RUNX1, and synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires concrete manifest parsing, path resolution, and documented QC metrics rather than generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is reasonable for foundational provenance/QC in a multi-omics ChIP-seq task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Consensus Interval Construction and Signal Normalization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires building merged consensus intervals, quantifying IP reads, subtracting matched input BAM counts, and cross-checking fe_bdg tracks.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interval construction, BAM counting, input subtraction, and fe_bdg cross-check can be verified from trace.md/answer.txt outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] includes consensus intervals, IP quantification, input BAM subtraction, and fe_bdg cross-check; [B] omits input subtraction or fe_bdg; [C] fails to construct/quantify.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard ChIP-seq normalization using supplied BAMs and manifest-listed fe_bdg tracks; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 provenance and Criterion 3 differential testing; focuses on interval construction and signal normalization.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires executed interval construction, BAM read quantification, input subtraction, and fe_bdg cross-check, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches the centrality of consensus interval construction and normalization to the H3K27ac comparison.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Differential Depletion Testing and Effect-Size Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires directional log2 fold-change, a statistical test for single-replicate counts, multiple-testing correction, and effect-size/baseline filters.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Statistical method, fold-changes, adjusted p-values, and filtering thresholds are reportable and checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires directional change, statistical test, FDR adjustment, and filters; [B] omits FDR, uses uncalibrated cutoff, or omits baseline/effect filter; [C] no quantitative depletion analysis.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows several valid single-replicate tests (Poisson, binomial, Fisher, G-test) and standard FDR; scientifically appropriate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers differential testing and filtering, distinct from interval construction and reporting criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires computed directional statistics, multiple-testing adjustment, and filtering, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points is appropriate for the core differential depletion analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Enhancer Annotation and Promoter Distinction",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires annotating intervals against genes.gtf, defining enhancers as H3K27ac peaks within \u00b12 kb of a TSS, filtering distal intergenic peaks, and reporting assignments.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Annotation, TSS-distance filtering, and enhancer-to-gene assignments are checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires hg38/GRCh38 annotation, \u00b12 kb TSS enhancer definition, distal filtering, and assignments; [B] retains distal peaks or uses hg19; [C] omits annotation or TSS filtering.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, the criterion mandates hg38/GRCh38 and defines enhancers strictly as within \u00b12 kb of a TSS, which is scientifically inverted: enhancers are typically distal regulatory elements, and the supplied genes.gtf is described as hg19/GRCh37. This penalizes a valid enhancer interpretation and contradicts the dataset profile.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers genomic annotation and enhancer/promoter distinction, distinct from interval construction and reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires executed annotation and filtering against genes.gtf with reported assignments, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is reasonable for annotation, though the criterion's scientific framing is flawed.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Genome-Wide Depleted Region Reporting",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires reporting total intervals tested, attrition counts, final depleted count/proportion, and top-region coordinates, genes, signals, fold-changes, and FDR.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All counts, coordinates, signals, fold-changes, and FDR values are checkable from trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires genome-wide counts, attrition, and detailed top-region table; [B] reports only counts or examples with missing columns; [C] fails to report coordinates/statistics.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reporting of genome-wide depletion results; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on reporting scope and tables, distinct from the testing criterion that generates the statistics.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires concrete counts, coordinates, normalized signals, fold-changes, and FDR values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is appropriate for reporting the genome-wide depletion results.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Data-Driven MYC Locus Candidate Enhancer Analysis",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires retrieving published ME1/ME2/BDME coordinates, evaluating H3K27ac at those intervals, and confirming significant depletion for all three.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "The analysis and reported significance for ME1/ME2/BDME can be checked from trace.md/answer.txt, though the literature coordinates themselves are external.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires literature ME1/ME2/BDME coordinates and significant depletion for all three; [B] uses only supplied data or reports ME2 nonsignificant; [C] merely mentions MYC or omits the three enhancers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Requires retrieving canonical ME1/ME2/BDME coordinates from the original Cancer Cell publication, an external literature resource not supplied in the dataset profile and not explicitly requested in the task instruction. This mandates external data and also hard-codes a specific significance outcome for ME2.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers MYC-locus candidate enhancer analysis, distinct from genome-wide reporting and RUNX1 integration.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires evaluating H3K27ac at exact literature-defined intervals and confirming significance, which cannot be passed by generic MYC mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points is high but MYC-associated enhancers are explicitly emphasized in the task question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Integration of RUNX1 Binding Context",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires integrating RUNX1 peak files to assess occupancy and treatment-responsive dynamics at depleted H3K27ac enhancers and MYC candidates with quantitative overlap counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "RUNX1 overlap counts and mechanistic context are reportable and checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires quantitative RUNX1 overlap at depleted/MYC enhancers and mechanistic context; [B] cursorily intersects or analyzes one condition; [C] ignores or misinterprets RUNX1 files.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses supplied RUNX1 peak files and is a reasonable mechanistic extension of the task; no off-topic external requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers RUNX1 binding context, distinct from H3K27ac depletion and MYC enhancer analysis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] requires quantitative overlap counts and data-grounded mechanistic context, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points is reasonable for integrating the supplied RUNX1 ChIP-seq context.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Synthesis, Limitations, and Reproducible Documentation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires biological narrative, full pipeline execution under 30 seconds single-core, and vector PDF figure exports alongside trace.md and answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "The 30-second single-core runtime and vector PDF exports are not verifiable from trace.md/answer.txt alone; runtime/environment state and unprinted binary/vector files are invisible in the text artifacts.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires narrative, <30s runtime, and vector PDFs; [B] allows thorough interpretation/limitations but exceeds runtime or omits PDFs; [C] missing/inaccurate interpretation or missing deliverables. The runtime/PDF boundaries are objective but not text-checkable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "The 30-second single-core runtime budget and vector PDF export mandate are arbitrary, unrequested constraints not present in the task instruction or dataset profile, and they penalize valid workflows that do not produce PDFs.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers synthesis, limitations, and documentation, distinct from the analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "[A] can be passed with a biological narrative plus claimed runtime/PDFs; the runtime and PDF requirements are not grounded in computed outputs visible in trace.md/answer.txt, and the narrative portion is prose-heavy.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "15 points is high for a criterion dominated by narrative synthesis plus arbitrary runtime/PDF constraints rather than core analytical execution.",
+          "passed": false
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 10 + C2 15 + C3 15 + C4 10 + C5 10 + C6 15 + C7 10 = 85 points. Pure-prose/synthesis criterion: C8 15 points (narrative, limitations, runtime/PDF). Execution points 85 >= 60 and pure prose 15 <= 40, so balance passes.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": false,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes repeat the criteria's hg38 \u00b12 kb TSS enhancer definition, published ME1/ME2/BDME confirmation, and the 30-second/vector-PDF requirement, thereby carrying forward the same contradictions with the hg19/GRCh37 dataset profile and unrequested external/runtime constraints.",
+      "passed": false
+    },
+    "verdict": "Rubric has a solid quantitative core (85 execution points) but fails on several concrete engineering defects: Criterion 4 inverts enhancer biology and mandates hg38 despite the hg19/GRCh37 dataset; Criterion 6 requires external literature coordinates and hard-codes ME2 significance; Criterion 8 imposes uncheckable, unrequested 30-second runtime and vector-PDF constraints; and the Notes preamble propagates these issues."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct sample-to-condition and antibody mapping (GSM2715535=DMSO H3K27ac, GSM2715536=AI-10-49 H3K27ac, GSM2715537/38=RUNX1)",
+        "evidence": "Criterion 1 [A] explicitly requires parsing chipseq_peak_calls.tsv and establishing the exact sample-to-condition and antibody assignments.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Consensus H3K27ac interval construction and normalized signal quantification with input control",
+        "evidence": "Criterion 2 [A] requires merging narrowPeak intervals, quantifying IP reads, subtracting matched input DNA, and cross-checking fold-enrichment.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Directional differential depletion testing with multiple-testing correction and effect-size/coverage filtering",
+        "evidence": "Criterion 3 [A] requires directional log2 fold-change, a statistical test, BH FDR adjustment, and baseline coverage/effect-size filters.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Genomic annotation of depleted regions to genes and enhancer classification",
+        "evidence": "Criterion 4 [A] requires annotation against data/genes.gtf and enhancer-to-gene assignment, though it contains a fatal hg38/TSS-definition inversion.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Genome-wide reporting of depleted regions with coordinates, signals, fold-changes, and adjusted significance",
+        "evidence": "Criterion 5 [A] requires total intervals tested, attrition counts, final depleted count/proportion, and top-region tables with coordinates and statistics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "MYC-associated candidate enhancer analysis (ME1, ME2, BDME)",
+        "evidence": "Criterion 6 [A] requires evaluating ME1, ME2, and BDME intervals and confirming significant H3K27ac depletion.",
+        "covered": true
+      },
+      {
+        "checkpoint": "RUNX1 binding context integration at depleted H3K27ac enhancers and MYC enhancers",
+        "evidence": "Criterion 7 [A] requires integrating both RUNX1 peak files and quantifying overlap with depleted H3K27ac and MYC candidate enhancers.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological synthesis, limitations, and required deliverables (/app/trace.md, /app/answer.txt)",
+        "evidence": "Criterion 8 [A]/[C] requires biological interpretation and the trace.md and answer.txt deliverables, though it adds an unsupported 30-second runtime and vector-PDF requirement.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]/[B]",
+        "evidence": "Criterion 4 [A] mandates annotating against 'hg38/GRCh38 gene models in data/genes.gtf' and defines active enhancers as H3K27ac peaks within \u00b12 kb of a TSS while filtering out distal intergenic intervals >2 kb from any TSS as 'non-regulatory background noise.' This is a fatal biological inversion: the task explicitly states genes.gtf is hg19/GRCh37, and canonical enhancers are distal regulatory elements typically >2 kb from TSSs; restricting enhancers to \u00b12 kb of a TSS conflates enhancers with promoters and discards the actual enhancer population, including MYC enhancers. Criterion 4 [B] further penalizes 'an hg19/GRCh37 coordinate interpretation,' directly contradicting the supplied hg19/GRCh37 reference.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]/[B]",
+        "evidence": "Criterion 6 [A] requires retrieving ME1, ME2, and BDME coordinates from the original publication and 'confirms that all three published MYC enhancers (ME1, ME2, and BDME) exhibit statistically significant H3K27ac depletion,' while [B] explicitly downgrades an answer that 'reports that ME2 fails to reach statistical significance.' This mandates a predetermined biological result rather than data-driven inference and penalizes a statistically valid finding; with single-replicate H3K27ac ChIP-seq, requiring all three to be significant is an unsupported, result-inverting constraint.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 8 [A]/[B]",
+        "evidence": "Criterion 8 [A] requires executing the entire BAM-counting and differential pipeline in under 30 seconds of single-core wall-clock runtime and exporting publication-ready vector PDF figures, and [B] downgrades answers exceeding 30 seconds or omitting vector PDFs. Neither requirement appears in the task instruction, and a 30-second single-core runtime budget for counting reads across two ~1.2 GB BAM files plus GTF annotation is an arbitrary, likely infeasible computational constraint that can penalize a correct analysis.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]/[B]",
+        "evidence": "The task and dataset_profile specify data/genes.gtf as hg19/GRCh37, but Criterion 4 [A] requires annotation against 'hg38/GRCh38 gene models in data/genes.gtf' and Criterion 4 [B] penalizes an hg19/GRCh37 coordinate interpretation. This directly contradicts the supplied reference genome annotation.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] requires loading input DNA BAMs from 'results/chipseq/bam/GSM2715539.q20.rmdup.bam' and 'results/chipseq/bam/GSM2715540.q20.rmdup.bam' and fe_bdg tracks from 'results/chipseq/peaks/...FE.bdg'. The dataset_profile lists only the four narrowPeak files, two H3K27ac BAMs, genes.gtf, and chipseq_peak_calls.tsv; the input BAMs and FE.bdg files are referenced in the manifest but are not present in the supplied data files. Requiring direct loading of absent files is a data-grounding conflict.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 4 / Criterion 6",
+        "evidence": "The task specifically asks to identify enhancers driving leukemia maintenance and to pay particular attention to MYC-associated candidate enhancers. The rubric's enhancer definition (\u00b12 kb of TSS) excludes distal MYC enhancers by construction, and no criterion requires a data-driven identification of distal MYC-associated enhancers from the supplied H3K27ac/RUNX1/ATAC data; instead Criterion 6 mandates literature coordinates and a predetermined significant result.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble repeats the fatal errors: it specifies 'FDR-adjusted depletion testing within \u00b12 kb of hg38 TSSs' despite the supplied genes.gtf being hg19/GRCh37 and despite enhancers being distal elements, and it asserts confirmation of significant loss across published ME1, ME2, and BDME enhancers plus a 30-second runtime and vector PDFs, none of which are supported by the task instruction or dataset_profile.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains multiple fatal scientific and data-grounding defects. Criterion 4 inverts the biology of enhancers by defining them as H3K27ac peaks within \u00b12 kb of a TSS and discarding distal intergenic peaks as noise, while also mandating hg38/GRCh38 annotation even though the supplied genes.gtf is hg19/GRCh37. Criterion 2 requires loading input BAMs and FE.bdg tracks that are referenced in the manifest but absent from the dataset_profile. Criterion 6 mandates a predetermined significant depletion result for ME1, ME2, and BDME and penalizes a valid finding that ME2 is not significant. Criterion 8 imposes an arbitrary 30-second single-core runtime and vector-PDF requirement not present in the task. The Notes preamble repeats these fatal errors. The rubric is not suitable for RL training without major revision."
+  }
+}

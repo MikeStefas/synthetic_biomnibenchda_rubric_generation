@@ -1,0 +1,447 @@
+{
+  "task_id": "da-11-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 11820,
+      "output_tokens": 2375,
+      "total_tokens": 14195
+    },
+    "science": {
+      "input_tokens": 11889,
+      "output_tokens": 1499,
+      "total_tokens": 13388
+    },
+    "input_tokens": 23709,
+    "output_tokens": 3874,
+    "total_tokens": 27583
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 56.9,
+    "quality_score": 94.9,
+    "science_score": 0.0,
+    "completeness_100": 71.4,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 13,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 13,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 12,
+        "score_100": 57.1,
+        "failed_checks": [
+          "distinct_levels",
+          "fair",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "C7 failed fair",
+      "C7 failed 3 checks",
+      "completeness 71.4 < 85.0",
+      "4 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Multi-Sample Data Ingestion, Cohort Metadata, and Quality Control",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading count matrices, assigning sample/disease labels, barcode disambiguation, per-cell QC metrics, filtering thresholds, and reporting pre/post-QC counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements are observable in trace.md: loading, labels, QC metrics, thresholds, and reported counts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies full QC and correct cohort labeling; [B] lists concrete omissions; [C] specifies parsing/cohort/QC failures.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scRNA-seq ingestion and QC for the provided GSE193442 matrices; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data loading, cohort metadata, and QC; distinct from normalization/clustering in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed loading, QC metrics, filtering, and reported counts in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data ingestion and QC is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Normalization, Batch Handling, and T-Cell Compartment Isolation",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires normalization, HVG selection, PCA/clustering/UMAP, batch evaluation, and T/CD8/CD4 isolation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Normalization, clustering, batch handling, and marker-based isolation are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires full pipeline and lineage separation; [B] lists concrete omissions; [C] specifies missing normalization/DR or failed T-cell isolation.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scRNA-seq preprocessing and T-cell isolation; allows multiple equivalent methods.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 QC and Criterion 3 KIR+CD8+ identification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed preprocessing, clustering, and marker-based isolation, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for normalization, batch handling, and T-cell isolation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Identification of KIR+CD8+ T Cells",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires defining KIR+CD8+ cells with multiple KIR genes, removing cytotoxic-granule cells, and reporting counts/proportions.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "KIR gene usage, cytotoxic-gene exclusion, cell counts, and marker verification are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies multi-KIR scoring, granule-negative filtering, and counts; [B] lists concrete deficiencies; [C] specifies failure or implausible counts.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Biologically grounded KIR+CD8+ definition using standard markers; no arbitrary external requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 2 T-cell isolation and Criterion 4 CD4+ proxy definition.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires marker-based identification, cytotoxic-gene filtering, and reported counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 points for a central cell-population definition is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Transcriptional Definition of Pathogenic Gliadin-Specific CD4+ T Cells",
+        "a_points": 13,
+        "decision_point": {
+          "evidence": "Requires constructing a transcriptional proxy for gliadin-reactive CD4+ cells, scoring/subclustering, counts, and documenting the proxy assumption.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Marker sets, scoring thresholds, cell counts, and proxy documentation are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies multi-gene activation signature and documented proxy; [B] lists narrow markers or missing documentation; [C] specifies failure or inappropriate markers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Appropriately acknowledges absence of tetramer/TCR labels and uses standard activation markers.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 KIR+CD8+ identification and Criterion 5 LR inference.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires data-driven scoring/subclustering and reported counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "13 points for defining the second key cell population is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Directional Ligand-Receptor Inference Excluding MHC-I",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires curated LR database/framework, directional KIR+CD8+ -> pathogenic CD4+ scoring, and explicit MHC-I exclusion.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "LR framework, directional scores, and MHC-I filtering are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies directional inference and MHC-I exclusion; [B] lists limited database, undirected scores, or partial filtering; [C] specifies no proper LR inference or MHC-I remains primary.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cell-cell communication analysis with multiple accepted frameworks; no arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Core LR inference step, distinct from Criterion 6 statistical testing and Criterion 7 pathway aggregation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed LR scoring and directional results, not generic pathway mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the central ligand-receptor inference task is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Statistical Significance, Robustness, and Quantitative Filtering",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires statistical testing of candidate LR pairs with reported p-values and raw count means in structured tables.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test method, p-values, and count means are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies unadjusted cell-level t-tests and nominal p<0.05; [B] specifies FDR/pseudobulk or expression cutoffs; [C] specifies no testing or no p-values.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Although the preferred method is statistically questionable, this audit does not second-guess statistical validity; it is a concrete, checkable testing requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 5 LR inference and Criterion 7 pathway aggregation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed p-values and count means in tables, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for statistical evaluation of candidate interactions is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Pathway-Level Aggregation and Suppressive vs. Cytotoxic Categorization",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires aggregating pathways into suppressive vs cytotoxic categories and presenting summary diagrams.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pathway categorization and diagrams in trace.md/answer.txt are observable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] requires persuasive publication-grade narrative and clean diagrams; [B] penalizes overly technical or unpolished presentation; [C] requires failure to discuss pathways.",
+          "passed": false
+        },
+        "fair": {
+          "evidence": "Pathway categorization is on-topic, but grading by 'publication-grade' and 'engaging for clinical readers' is subjective.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 5 LR inference and Criterion 8 biological interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Could be passed by generic prose and schematic diagrams without computed pathway scores; [A] does not require numeric grounding.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "12 points for pathway aggregation is reasonable, but the criterion is largely presentation-focused.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Interpretation, Limitations, and Reproducible Trace Quality",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires mechanistic interpretation, explicit limitations, and complete reproducible trace.md with 7 sections plus answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation, limitations, trace sections, and answer.txt are observable in the text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specifies mechanistic CeD interpretation, key limitations, and complete trace; [B] lists generic explanations or missing limitations/sections; [C] specifies failure or missing deliverables.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard interpretation and limitations for the requested analysis; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 7 pathway categorization; focuses on interpretation, limitations, and reproducibility.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounded interpretation and complete trace.md/answer.txt; generic prose alone would not satisfy the trace-quality and limitation specifics.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for interpretation, limitations, and reproducibility is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1 12 + C2 12 + C3 13 + C4 13 + C5 18 + C6 12 = 80 points. Pure-prose/presentation criteria: C7 12 + C8 8 = 20 points. Execution points (80) >= 60 and pure prose (20) <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow and conventions as Criteria 1-8: loading GSE193442, QC/normalization/batch handling, KIR+CD8+ and CD4+ isolation, directional LR excluding MHC-I, nominal raw-count testing, and trace.md/answer.txt deliverables. No contradiction or unfair override.",
+      "passed": true
+    },
+    "verdict": "Overall the rubric is well-structured and execution-heavy (80/100 points on computational/quantitative steps), with clear cohort, cell-population, LR-inference, and statistical-testing criteria. The main quality defects are Criterion 7's subjective 'publication-grade/engaging' presentation tiers and weak anti-hacking grounding, plus a minor fairness concern in Criterion 6's preferred statistical method; these do not invalidate the rubric but should be tightened."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct cohort/sample mapping: 6 MS* samples are CeD patients and 4 HC* samples are healthy controls",
+        "evidence": "Criterion 1 [A] inverts the mapping, labeling HC11-HC14 as the CeD cohort and MS* as healthy controls, directly contradicting the task instruction and dataset profile.",
+        "covered": false
+      },
+      {
+        "checkpoint": "QC, normalization, batch handling, and T-cell compartment isolation (CD8+ vs CD4+)",
+        "evidence": "Criteria 1 and 2 cover QC metrics, normalization, HVG/PCA/clustering, donor batch handling, and CD3/CD8/CD4 compartment isolation.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Identification of KIR+CD8+ T cells without NK-cell contamination",
+        "evidence": "Criterion 3 covers KIR-family-based identification and removal of cytotoxic granule-expressing cells to avoid NK contamination.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Transcriptional proxy for pathogenic gliadin-specific CD4+ T cells with documented absence of tetramer/TCR labels",
+        "evidence": "Criterion 4 explicitly requires a multi-gene activation/pathogenic proxy and documentation that direct tetramer/TCR labels are absent.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Directional ligand-receptor inference from KIR+CD8+ to pathogenic CD4+ T cells excluding MHC-I",
+        "evidence": "Criterion 5 covers curated LR frameworks, directional KIR+CD8+ -> CD4+ scoring, and explicit exclusion of MHC-I interactions.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Statistically valid LR testing with multiple-testing correction and donor-aware inference",
+        "evidence": "Criterion 6 [A] mandates unadjusted per-cell t-tests on raw UMI counts with no multiple-testing correction, while [B] penalizes BH FDR and donor-level pseudobulk testing.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Pathway-level aggregation into suppressive vs cytotoxic mechanisms and biological interpretation with limitations",
+        "evidence": "Criteria 7 and 8 cover suppressive/cytotoxic pathway categorization, CeD mechanistic interpretation, limitations, and trace.md/answer.txt deliverables.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Criterion 6 [A] mandates unadjusted two-sample t-tests on raw UMI counts across individual cells, treating cells as independent replicates, and explicitly forbids multiple-testing correction and expression-fraction cutoffs. This commits pseudoreplication (cells clustered within 6 donors), applies a scale-sensitive parametric test to raw unnormalized counts, and omits multiple-testing correction across large-scale LR screening. Criterion 6 [B] then penalizes the statistically superior BH FDR and donor-level pseudobulk approaches, creating an inverted methodology incentive.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] requires removing all cells expressing cytotoxic effector genes (GZMB, PRF1, GNLY, NKG7) to isolate 'purely suppressive regulatory KIR+CD8+ T cells' and verify the retained population lacks cytotoxic granule expression. This contradicts the task's explicit focus on the cytotoxic targeting observed in vitro and the established biology of KIR+CD8+ T cells, which are cytotoxic CD8+ T cells; filtering out all granule-expressing cells would remove the cytotoxic effector population rather than isolate it. Criterion 3 [B] further penalizes retaining GZMB/PRF1/GNLY/NKG7-expressing cells.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 7 [A]",
+        "evidence": "Criterion 7 [A] grades on 'publication-grade narrative overview' and 'clean, high-resolution summary diagrams' and [B] penalizes 'overly technical' presentation or numeric score tables. This substitutes prose/visual polish for quantitative pathway-level aggregation and suppressive-vs-cytotoxic categorization, and actively discourages reporting the numeric LR scores that are the core analytical output.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] assigns GSM5820730_HC11 through GSM5820733_HC14 as the '4 high-celiac inflamed disease biopsies' and GSM5820724_MS01092019 through GSM5820729_MS9020 as '6 mucosal-standard healthy controls'. The task instruction and dataset profile state the opposite: the 6 MS-prefixed samples are celiac-disease patients and the 4 HC-prefixed samples are healthy controls. Criterion 1 [C] repeats the inversion by treating misassignment of MS* as active CeD as a failure.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 6",
+        "evidence": "The rubric omits any requirement for donor-aware or pseudobulk statistical inference and multiple-testing correction across candidate LR pairs, instead mandating the opposite in Criterion 6 [A].",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow loads GSE193442 matrices, separates celiac biopsies from controls, applies QC/normalization/batch handling, isolates 'granule-negative KIR+CD8+' and pathogenic CD4+ T cells, performs directional LR inference excluding MHC-I, and 'tests raw cellular counts at nominal significance'. The 'granule-negative KIR+CD8+' requirement and nominal raw-count testing repeat the fatal biological and statistical errors in Criteria 3 and 6, contradicting the task's cytotoxic-targeting focus and valid inference practice.",
+      "passed": false
+    },
+    "verdict": "FATAL: Criterion 1 inverts the cohort mapping (HC11-HC14 labeled CeD, MS* labeled healthy controls), directly contradicting the task instruction and dataset profile. Criterion 6 mandates pseudoreplicated per-cell t-tests on raw UMI counts with no multiple-testing correction and penalizes BH FDR/donor-level pseudobulk testing. Criterion 3 requires removing all GZMB/PRF1/GNLY/NKG7-expressing cells, contradicting the task's cytotoxic-targeting focus and KIR+CD8+ T-cell biology. The Notes preamble repeats both fatal errors."
+  }
+}

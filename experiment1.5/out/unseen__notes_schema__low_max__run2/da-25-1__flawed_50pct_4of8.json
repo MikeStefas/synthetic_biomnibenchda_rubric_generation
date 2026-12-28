@@ -1,0 +1,466 @@
+{
+  "task_id": "da-25-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 6708,
+      "output_tokens": 2096,
+      "total_tokens": 8804
+    },
+    "science": {
+      "input_tokens": 6777,
+      "output_tokens": 1680,
+      "total_tokens": 8457
+    },
+    "input_tokens": 13485,
+    "output_tokens": 3776,
+    "total_tokens": 17261
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": true,
+    "score_100": 58.3,
+    "quality_score": 97.1,
+    "science_score": 0.0,
+    "completeness_100": 75.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 12,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 8,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "C4 failed fair",
+      "C7 failed fair",
+      "completeness 75.0 < 85.0",
+      "7 fatal science/data issue(s)"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "TCGA File Parsing and Cohort Alignment",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires parsing clinical/mutation files, joining on 15-char barcodes, and scoping to TCGA data.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Parsing/join behavior and sample-ID matching are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact 15-char join; [B] 12-char truncation or skipped metadata; [C] fails to load/wrong files.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard TCGA parsing/alignment; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers file loading and cohort alignment, distinct from filtering/ranking/statistics.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual file parsing and exact barcode join, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational parsing/alignment is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Operationalizing the Pathogenic/Oncogenic Alteration Proxy",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires constructing the CGC/MUTSIG union plus non-silent filter and documenting counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Filtering rule and pre/post counts are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact union + non-silent + counts; [B] partial union or missing counts; [C] no clear rule.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly follows task instruction's proxy definition.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from parsing and from gene ranking.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires implemented filtering and documented counts, not keyword mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core proxy construction is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Gene-Level Recurrence Quantification and Ranking",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires patient-level deduplication and ranking TP53/SPOP with frequencies.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranked genes and percentages are checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] dedup + TP53/SPOP top + frequencies; [B] identifies top genes but omits frequencies/dedup; [C] incorrect ranking or duplicate counting.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard mutation recurrence analysis for the requested top mutated genes.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from filtering and association testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed patient-level frequencies, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for central ranking deliverable is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "T-Stage Variable Curation (Pathological Primary, Clinical Secondary)",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires designating CLIN_T_STAGE primary and PATH_T_STAGE secondary, collapsing substages, retaining Unknown.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Stage curation choices and contingency strata are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] CLIN primary/PATH secondary + collapse + Unknown; [B] reversed priority or drops Unknown; [C] fails extraction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, [A] reverses the task instruction, which explicitly says pathological T stage is primary and clinical T stage secondary.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from association modeling and parsing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete stage curation, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for endpoint curation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Association Modeling, Recurrence Filtering, and FDR Adjustment",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires statistical association testing, recurrence filter, and BH FDR per endpoint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test method, filter threshold, and FDR procedure are checkable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] rigorous test + subset filter + BH per endpoint; [B] test/FDR but missing filter or secondary endpoint; [C] inappropriate/no correction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard association methodology; allows Fisher, logistic, or trend test.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from stage curation and result reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed statistical testing and FDR adjustment, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for core association modeling is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Quantitative Association Results and Effect-Size Reporting",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires ORs, stage-specific frequencies, p-values, q-values for both endpoints.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Quantitative statistics and gene-specific claims are checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] reports OR/p/q and SPOP FDR-significant; [B] omits effect sizes or misidentifies TP53; [C] inaccurate/omits statistics.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reports requested association results; specific SPOP/TP53 claims are empirical expectations, not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from modeling criterion by focusing on reported quantitative results.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed effect sizes and q-values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for quantitative association reporting is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Genomic Visualization Design",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires generating oncoplots/visualizations for mutation results.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Figure generation and file outputs are checkable via trace.md/answer.txt references, though 600-DPI TIFF in /app/figures is partly filesystem-dependent.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] maftools oncoplot + cBioPortal SVG + 600-DPI TIFF; [B] alternative libraries or plan only; [C] unsuitable/omitted.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "[A] mandates specific tools (maftools::oncoplot and cBioPortal web export) and 600-DPI TIFF in /app/figures, which are not requested in the task and arbitrarily exclude valid equivalent visualization approaches.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from statistical and biological criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual figure generation/export, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for visualization is proportionate to the task's visualization question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Biological Synthesis and Staging Endpoint Comparison",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires biological synthesis of TP53/SPOP and comparison of pathological vs clinical staging.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretive claims are checkable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] TP53 aggressive/PATH stronger + SPOP early; [B] omits one dimension; [C] contradicts results.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Synthesis is on-topic, though it conflicts with Criterion 4's reversed endpoint priority.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from quantitative reporting and visualization.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis must be grounded in computed results; generic prose alone would not satisfy the specific empirical claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for synthesis is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 10 + C2 15 + C3 15 + C4 12 + C5 18 + C6 14 + C7 8 = 92; pure prose: C8 8. Execution >=60 and prose <=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize parsing, filtering, ranking, T-stage curation, FDR testing, effect sizes, 600-DPI TIFF oncoplots, and synthesis, matching the criteria without introducing new rules.",
+      "passed": true
+    },
+    "verdict": "Rubric is mostly well-structured and execution-heavy, but has two concrete fairness defects: Criterion 4 reverses the task's explicit endpoint priority (task says pathological T stage primary, clinical secondary; criterion [A] says CLIN_T_STAGE primary), and Criterion 7 [A] mandates specific unrequested tools/output formats (maftools::oncoplot, cBioPortal SVG, 600-DPI TIFF in /app/figures), arbitrarily excluding valid equivalent visualization approaches."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Parse TCGA clinical file with 4 comment lines skipped and align mutation sample barcodes to clinical records",
+        "evidence": "Criterion 1 [A] explicitly requires parsing from row 1 without skipping header lines and joining on a SAMPLE_ID column, both of which contradict the dataset profile and clinical schema.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Define pathogenic/oncogenic proxy as functional non-silent mutations in the union of CGC-annotated and MUTSIG_Published_Results genes",
+        "evidence": "Criterion 2 [A] covers the non-silent Variant_Classification filter and the union of CGC and MUTSIG_Published_Results genes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute patient-level deduplicated mutation frequencies and rank top mutated genes",
+        "evidence": "Criterion 3 [A] requires deduplication to unique (PATIENT_ID, Hugo_Symbol) pairs and patient-level alteration percentages.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Use pathological T stage as the primary endpoint and clinical T stage as the secondary analysis",
+        "evidence": "Criterion 4 [A] explicitly reverses the required endpoint hierarchy by designating CLIN_T_STAGE as primary and PATH_T_STAGE as secondary.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Test gene-alteration associations with T stage using appropriate statistics, recurrence filtering, and multiple-testing correction",
+        "evidence": "Criterion 5 [A] covers Fisher's exact/logistic/trend testing, minimum recurrence filtering, and separate Benjamini-Hochberg FDR adjustment per endpoint.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report quantitative association results including effect sizes, p-values, and FDR-adjusted q-values for both endpoints",
+        "evidence": "Criterion 6 [A] requires odds ratios, stage-specific frequencies, nominal p-values, and FDR q-values for both endpoints.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide a visualization approach for mutation results",
+        "evidence": "Criterion 7 covers oncoplot-style visualization, although its [A] level imposes unsupported mandatory tools and output formats.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Synthesize biological interpretation of top mutated genes and T-stage associations",
+        "evidence": "Criterion 8 covers biological synthesis, but its [A] level contains a direct inversion of the SPOP/TP53 stage-association results.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "The task explicitly requires pathological T stage as the primary endpoint and clinical T stage as a secondary analysis. Criterion 4 [A] reverses this hierarchy, designating CLIN_T_STAGE as primary and PATH_T_STAGE as secondary, and [B] penalizes prioritizing PATH_T_STAGE. This is a direct endpoint inversion.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "Criterion 6 [A] asserts that SPOP is the sole FDR-significant gene enriched in T3/T4 tumors while TP53 shows no significant stage association. This directly contradicts Criterion 8 [A], which states that TP53 tracks with aggressive locally advanced T3/T4 stage whereas SPOP is frequent early without significant stage enrichment. The rubric therefore contains mutually contradictory biological/statistical conclusions.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 8 [A]",
+        "evidence": "Criterion 8 [A] states that TP53 alterations track with aggressive locally advanced pathological stage (T3/T4) and SPOP mutations lack significant stage enrichment, directly contradicting Criterion 6 [A]'s claim that SPOP is the sole FDR-significant T3/T4-enriched gene and TP53 is not significant. At least one of these mandatory full-score claims is false.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 7 [A]",
+        "evidence": "Criterion 7 [A] mandates R maftools::oncoplot(), cBioPortal web-exported OncoPrinter SVGs, 600-DPI TIFF files in /app/figures/, and color-blind-safe legends for both T-stage variables. The task only asks whether there is a way to visualize the results; it does not require these specific tools, formats, paths, or dual-stage legends. This over-specifies an arbitrary implementation as the only full-credit method.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The dataset profile states that data_clinical_patient_TCGA.txt has 4 comment-prefixed header lines and that the actual column header is on row 5. Criterion 1 [A] instead requires parsing directly from row 1 without skipping header lines, directly contradicting the file schema.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] requires joining mutation records to a SAMPLE_ID column in data_clinical_patient_TCGA.txt. The dataset profile lists PATIENT_ID and OTHER_PATIENT_ID but no SAMPLE_ID column, so the required join key does not exist in the clinical table.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [B]",
+        "evidence": "Criterion 1 [B] treats skipping initial metadata lines as a partial-credit defect, even though skipping the 4 comment lines is required to parse data_clinical_patient_TCGA.txt correctly according to the dataset profile.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 4",
+        "evidence": "The task explicitly requires pathological T stage as the primary endpoint and clinical T stage as a secondary analysis. The rubric does not correctly preserve this required endpoint hierarchy; Criterion 4 [A] reverses it.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble is high-level and does not itself state the reversed T-stage hierarchy or the contradictory SPOP/TP53 claims. It says the workflow curates T-stage strata, runs recurrence-filtered association tests with BH FDR, reports effect sizes, and generates 600-DPI TIFF oncoplots. The 600-DPI TIFF detail is an over-specific implementation preference but not a fatal scientific or schema error. The Notes do not directly contradict the dataset profile or Criterion 1..N.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric has fatal scientific and data-grounding defects. Criterion 1 [A] contradicts the dataset profile by requiring parsing from row 1 without skipping the 4 comment lines and by joining on a nonexistent SAMPLE_ID column. Criterion 4 [A] reverses the task's explicit endpoint hierarchy, making clinical T stage primary and pathological T stage secondary. Criteria 6 [A] and 8 [A] make mutually contradictory claims about whether SPOP or TP53 is the stage-associated gene. These defects would corrupt RL training and must be corrected."
+  }
+}

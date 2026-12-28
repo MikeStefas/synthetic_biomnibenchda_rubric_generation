@@ -1,0 +1,430 @@
+{
+  "task_id": "da-13-3",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4203,
+      "output_tokens": 2236,
+      "total_tokens": 6439
+    },
+    "science": {
+      "input_tokens": 4272,
+      "output_tokens": 1584,
+      "total_tokens": 5856
+    },
+    "input_tokens": 8475,
+    "output_tokens": 3820,
+    "total_tokens": 12295
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 50.9,
+    "quality_score": 84.9,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 71.4,
+        "failed_checks": [
+          "checkable",
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 12,
+        "score_100": 57.1,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking"
+        ]
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 57.1,
+        "failed_checks": [
+          "checkable",
+          "fair",
+          "anti_hacking"
+        ]
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "quality_score 84.9 < 85.0",
+      "C3 failed fair",
+      "C3 failed 2 checks",
+      "C6 failed fair",
+      "C6 failed 3 checks",
+      "C7 failed fair",
+      "C7 failed 3 checks",
+      "4 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Header Parsing, and Integrity Verification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading the CSV with row-2 header, confirming 5,280 rows/5 columns, numeric typing, missing/duplicate checks, and reporting dimensions with code.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (header skip, dimensions, numeric typing, missing/duplicate checks, code in trace.md) are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full parsing+integrity checks; [B] parses but incomplete checks; [C] fails header skip or no evidence \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading/QC for the specified Supplementary Table 4; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/QC only; other criteria cover filtering, ranking, overlap, interpretation, context, trace.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code and reported exact dimensions/QC results, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data ingestion/verification is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Independent Multiple-Testing Significance Filtering Across Both Phenotypes",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires BH FDR re-adjustment across both p-value columns, intersection of FDR<0.05 hits, exact count, and documented workflow.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "FDR procedure, intersection count, and filtering workflow are all observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] BH across both + intersection + count; [B] partial correction or undocumented counts; [C] no re-adjustment or single-phenotype retention \u2014 distinct.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "BH FDR across two phenotypes is a standard, scientifically valid multiple-testing approach for the open-ended question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (loading) and Criterion 3 (ranking); focuses on significance filtering.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed BH adjustment and exact intersection count, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core significance filtering is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Magnitude-Based Ranking and Directionality of Top Associations",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires effect-size ranking, top-25 lists per phenotype with estimates/p-values, and volcano plot deliverables.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Ranked tables and plot files are checkable from trace.md/answer.txt; however the requirement for saved PNG files at /app/volcano_*.png is an unprinted binary artifact not visible in text outputs.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] R dplyr::arrange + |estimate|>=0.5 + top 25 + both ggplot2 plots; [B] Python/different cutoff/fewer proteins/missing plot; [C] no ranking/filter/plots \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates ranking exclusively in R with dplyr::arrange and ggplot2 PNGs, arbitrarily penalizing valid equivalent Python/pandas/matplotlib implementations for an open-ended task.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers ranking and top-protein listing; distinct from filtering (C2) and overlap (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed top-25 tables with estimates and p-values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for ranking/top associations is proportionate to the core question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cross-Phenotype Overlap and Concordance Analysis",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires exact shared/fat-only/breast-only counts, naming shared proteins, and directional concordance or correlation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Overlap counts, protein names, and concordance assessment are all visible in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact counts + concordance; [B] notes overlap without counts/consistency; [C] ignores or inaccurate \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cross-phenotype comparison directly answering the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C2 filtering and C3 ranking; focuses on cross-phenotype relationship.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed exact overlap counts and concordance, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for overlap/concordance is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Biological Interpretation of Adiposity and Breast Development Proteomic Signatures",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Requires interpreting estimate directions, discussing adipokines like leptin, and explaining cross-phenotype overlap biology.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Biological interpretation and direction statements are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full direction+mechanism+overlap explanation; [B] partial; [C] none or reversed \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation of proteomic associations; leptin is a canonical adipokine.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C4 (quantitative overlap) and C6 (study context/limitations).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires interpretation grounded in observed associations and directions; generic prose without computed results would not satisfy direction/overlap explanation.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for biological interpretation is proportionate to the question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Study Context, Modeling Assumptions, and Methodological Limitations",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires contextualizing GAHT study, discussing mixed-model assumptions, and comparing CPA vs SPIRO regimens.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Context and regimen comparison are visible in text outputs; however the claim that associations 'establish a direct causal effect' is scientifically questionable and the CPA/SPIRO comparison is not supported by Supplementary Table 4 (which has only fat/breast columns).",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] causal claim + CPA/SPIRO quantification; [B] limited comparison; [C] fails context or questions causality \u2014 concrete but built on a flawed premise.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandates concluding that adjusted mixed-model associations 'establish a direct causal effect' and quantifying CPA vs SPIRO differences using Supplementary Table 4, which lacks regimen columns \u2014 an off-topic/unavailable requirement that penalizes correct causal caution.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from C5 biological interpretation; focuses on study context and modeling assumptions.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific contextual claims and regimen quantification, though the regimen quantification is not computable from the provided table.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "12 points for context/limitations is proportionate, though the causal/regimen mandate is flawed.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Trace Documentation and Clear Final Answer",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven sections, code executing under 2 seconds in clean Conda, and cross-verification against the published paper.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Runtime under 2 seconds in a clean Conda environment and cross-verification against an external paper are not verifiable from trace.md/answer.txt alone.",
+          "passed": false
+        },
+        "distinct_levels": {
+          "evidence": "[A] all sections + <2s + paper verification; [B] most sections; [C] no trace or fails benchmark \u2014 concrete but partly unverifiable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Requires cross-checking against the published 2025 Nature Medicine paper's figures/supplementary text, an external resource not provided in the dataset profile and not requested in the task instruction.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from C1-C6; focuses on trace documentation and final answer delivery.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code and cross-verification, though the external paper check is unverifiable from text outputs.",
+          "passed": false
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace documentation is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (15) + C2 (15) + C3 (20) + C4 (10) = 60 points. Pure-prose criteria: C5 (18) + C6 (12) + C7 (10) = 40 points. Execution points (60) >= 60 and pure prose (40) <= 40, meeting the threshold exactly.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes preamble mirrors the criteria but repeats the flawed mandates: 'establishes causal mixed model effects across CPA and SPIRO regimens' and 'verified against the 2025 Nature Medicine paper' \u2014 both unverifiable/off-topic overrides.",
+      "passed": false
+    },
+    "verdict": "Rubric has several concrete engineering defects: Criterion 3 arbitrarily mandates R/dplyr/ggplot2 and unprinted PNG files; Criterion 6 demands a causal conclusion and CPA/SPIRO quantification unsupported by Supplementary Table 4; Criterion 7 requires an external paper cross-check and a 2-second Conda runtime benchmark not verifiable from text outputs. Process-heavy balance is exactly at threshold (60/40). Notes preamble inherits the same unverifiable/off-topic overrides."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correctly parse Supplementary Table 4 with row 2 as header",
+        "evidence": "Criterion 1 [A] explicitly requires skipping the row-1 model descriptor and using row 2 as the column header, with integrity checks.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Identify proteins significantly associated with body composition phenotypes",
+        "evidence": "Criterion 2 [A] requires significance filtering across both percent fat and breast volume adjusted p-value columns and reporting the resulting protein set.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Rank and report top proteins by effect magnitude with directionality",
+        "evidence": "Criterion 3 [A] requires ranking significant proteins by effect size and listing top proteins with estimates and adjusted p-values.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compare overlap and directional concordance between percent fat and breast volume associations",
+        "evidence": "Criterion 4 [A] requires exact overlap counts and evaluation of directional concordance or global correlation between phenotypes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interpret biological meaning of positive and negative protein associations",
+        "evidence": "Criterion 5 [A] requires interpreting positive versus negative estimates and discussing adipokine and breast-remodeling biology.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Contextualize findings within the GAHT mixed-model study design and limitations",
+        "evidence": "Criterion 6 addresses study context and modeling assumptions, but its [A] level incorrectly asserts causal effects and requires CPA/SPIRO regimen comparisons not supported by Supplementary Table 4.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Provide reproducible trace documentation and final answer",
+        "evidence": "Criterion 7 [A] requires `/app/trace.md` with required sections and reproducible code, though it adds an unsupported cross-check against the published paper.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "The rubric mandates re-running Benjamini-Hochberg FDR adjustment across the two pre-computed adjusted p-value columns and retaining only the intersection of proteins significant for both phenotypes. This is statistically invalid: the supplied p-values are already model-adjusted, and applying BH to two already-adjusted p-values does not control the intended family-wise or FDR error across the original protein-by-phenotype tests. Moreover, requiring the intersection of dual-phenotype hits is an arbitrary, unsupported definition of the answer to \u201cwhich proteins correlate with changes in body composition,\u201d and it discards valid single-phenotype associations. The task asks for proteins associated with fat percentage and breast volume, not exclusively proteins significant for both.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "The rubric requires ranking exclusively in R using `dplyr::arrange`, a minimum effect-size cutoff of `|estimate| >= 0.5`, exactly 25 proteins per phenotype, and `ggplot2` volcano plots. These are arbitrary implementation and threshold requirements not stated in the task instruction or dataset profile. In particular, the effect-size cutoff and top-25 requirement are not grounded in the supplied table or task, and mandating R/ggplot2 over equally valid Python analysis is an unsupported methodological constraint.",
+        "severity": "minor"
+      },
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "The rubric states that the adjusted mixed linear model \u201cestablish[es] a direct causal effect of percent fat and breast volume changes on plasma proteome remodeling.\u201d This is a causal-inference fallacy: an observational longitudinal mixed model with a random intercept and age/BMI adjustment does not establish causality, and reverse causation or unmeasured confounding remains possible. The rubric also requires quantifying how causal protein responses differ between CPA and SPIRO regimens using Supplementary Table 4, but the dataset profile describes Supplementary Table 4 as body-composition associations only and provides no regimen-specific columns or results.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 7 [A]",
+        "evidence": "The rubric requires cross-checking reported counts and rankings against the published 2025 Nature Medicine source paper\u2019s main figures and supplementary text to confirm exact numerical agreement. That external source is not provided in the task or dataset profile, and exact agreement with published figures is not a valid requirement for an analysis of the supplied CSV. This creates an unverifiable and potentially impossible deliverable.",
+        "severity": "minor"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 6 [A]",
+        "evidence": "The rubric requires quantifying how causal protein responses differ between CPA and SPIRO antiandrogen regimens using Supplementary Table 4. The dataset profile lists only a single file, `41591_2025_4023_MOESM2_ESM(Supplementary Table 4).csv`, with 5 columns described as percent fat or breast volume associated Olink proteins; it does not provide regimen-specific columns or a CPA/SPIRO comparison table. This requirement is not grounded in the available data.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "The rubric says the file has 5,280 protein rows after the header across 5 columns. The dataset profile reports 5,281 data rows x 5 cols, with the first row being the model descriptor and row 2 the header. Thus 5,280 protein rows is consistent with the profile, so this is not a conflict.",
+        "severity": "minor"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 2 / Criterion 3",
+        "evidence": "The rubric does not clearly require reporting the full set of proteins significantly associated with percent fat and breast volume separately, nor does it require a transparent final answer listing the proteins that correlate with each body-composition phenotype. Instead, it centers on an unsupported dual-phenotype intersection and arbitrary top-25/effect-size cutoffs.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble repeats the rubric\u2019s fatal scientific errors: it endorses dual-phenotype Benjamini-Hochberg FDR filtering, claims the analysis \u201cestablishes causal mixed model effects across CPA and SPIRO regimens,\u201d and requires verification against the 2025 Nature Medicine paper. These are not supported by the task instruction or dataset profile and contradict valid causal-inference and data-grounding standards.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains fatal scientific and data-grounding defects. It mandates an invalid re-adjustment of already-adjusted p-values and an arbitrary dual-phenotype intersection, asserts that an observational mixed model establishes causal effects, and requires CPA/SPIRO regimen comparisons and external paper verification not supported by the supplied Supplementary Table 4. These issues would corrupt RL training and prevent a valid answer to the task."
+  }
+}

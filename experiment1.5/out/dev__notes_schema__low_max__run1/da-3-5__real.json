@@ -1,0 +1,336 @@
+{
+  "task_id": "da-3-5",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5687,
+      "output_tokens": 1711,
+      "total_tokens": 7398
+    },
+    "science": {
+      "input_tokens": 5756,
+      "output_tokens": 617,
+      "total_tokens": 6373
+    },
+    "input_tokens": 11443,
+    "output_tokens": 2328,
+    "total_tokens": 13771
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 25,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 5,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading and Validation",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading specific sheets/files and verifying columns and sample sizes (TCGA 333, Hodis 121, Study 38).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (files loaded, columns present, sample sizes) are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full validation with sample sizes; [B] correct files but missing validation; [C] wrong files/missing sources \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses the exact files and sheets named in task_instruction and dataset_profile; no off-topic resources.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers data ingestion/validation only; other criteria cover nsSNV definition, filtering, testing, reporting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete column checks and sample-size verification from actual loaded data, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data loading/validation is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "nsSNV Definition and Background Frequency Calculation",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Specifies nsSNV variant classes, unique-patient counting, full_join of TCGA npat + Hodis counts, and npat/454 frequency.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Variant class lists, patient counts, join logic, and frequency values are all inspectable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct SNV-only classes and patient counting; [B] one material error (indels, mutation counts, denominator); [C] fundamental misinterpretation \u2014 observable boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard methodology matching the paper's described approach; no arbitrary tool bans.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 (loading) and Criterion 4 (statistical test); focuses on nsSNV definition and background frequency.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed patient counts and frequency values from actual data, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 points for the core background-frequency computation is central to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Response Classification and Filtering Criteria",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires irRECIST-based R/NR classification from S1A plus \u226525% recurrence and \u22641 opposite-group filters.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Classification lists, filter thresholds, and resulting gene sets are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] reads S1A and applies both filters; [B] hardcodes or miscounts; [C] omits filters \u2014 concrete tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Uses irRECIST and filtering criteria consistent with the study design; no off-topic requirements.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers response classification and gene filtering, distinct from nsSNV/background and Fisher testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual classification and filtered gene counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for classification/filtering is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Fisher's Exact Test Implementation",
+        "a_points": 25,
+        "decision_point": {
+          "evidence": "Specifies 2x2 contingency table cells, fisher.test, BH FDR, p\u22640.05, and BRCA2 identification.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Contingency tables, p-values, FDR values, and BRCA2 call are all reportable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct table/test/BH/BRCA2; [B] table or correction errors or misses BRCA2; [C] no correct test/correction \u2014 observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Fisher's exact test with BH FDR is a standard, appropriate method for small expected counts.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Statistical testing step distinct from background frequency and reporting criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed contingency tables and p-values from executed analysis, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "25 points for the core statistical test is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Results Reporting and Comparison with Paper",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires results table with gene, direction, raw p, FDR p, significance, overlap comparison, and CSV export.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Table contents, overlap discussion, and CSV export are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full table + overlap + CSV; [B] incomplete table or missing comparison/export; [C] no interpretable results \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Reporting and comparison with published findings is a standard deliverable for this task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on presentation/comparison of results, distinct from the test implementation itself.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual computed p-values and a results table/CSV, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for reporting/comparison is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Scientific Accuracy and Limitations",
+        "a_points": 5,
+        "decision_point": {
+          "evidence": "Requires acknowledging sample-size discrepancy (454 vs 469), pipeline differences, and BRCA2 interpretation caveats.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitations and caveats are stated in answer.txt and can be graded from text.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] discusses sample-size and pipeline differences plus caveats; [B] partial; [C] none/overclaims \u2014 observable.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scientific caveats tied to the actual analysis; no off-topic demands.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers limitations/caveats, distinct from results reporting and statistical testing.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Limitations criterion is synthesis; per process_heavy_balance it is governed there, and it is grounded in the computed 454 vs 469 discrepancy.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "5 points for limitations is appropriately minor.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 15 + C2 25 + C3 20 + C4 25 + C5 10 = 95 points (C5 includes computed table/CSV); pure-prose C6 = 5 points. Execution 95 \u2265 60 and prose 5 \u2264 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (TCGA 333 + Hodis 121 = 454, SNV-only nsSNV, \u226525%/\u22641 filters, Fisher+BH, BRCA2) and align with Criteria 1-6 without contradiction or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "All six criteria are checkable, distinct, fair, non-duplicative, and anti-hacking; weights are proportionate (95 execution vs 5 prose) and the Notes preamble is consistent with the scored criteria. PASS."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load S1D per-mutation calls and S1A irRECIST response annotations",
+        "evidence": "Criterion 1 [A] requires loading supplementary_tables.xls Table S1A for irRECIST and Table S1D for mutation calls.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Define nsSNVs as SNVs only, excluding indels",
+        "evidence": "Criterion 2 [A] explicitly defines nsSNVs as SNVs only and excludes Frame_Shift/In_Frame indels.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Count unique patients per gene (npat) rather than total mutations",
+        "evidence": "Criterion 2 [A] requires counting unique patients per gene for both Hodis and TCGA.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Combine TCGA and Hodis background frequencies with correct denominator",
+        "evidence": "Criterion 2 [A] combines TCGA npat + Hodis patient counts and uses 454 total samples.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Classify responders vs non-responders by irRECIST and apply gene filtering criteria",
+        "evidence": "Criterion 3 [A] defines CR+PR vs PD+SD and applies \u226525% recurrence and \u22641 opposite-group filters.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Perform Fisher's exact test against background with BH FDR correction",
+        "evidence": "Criterion 4 [A] specifies 2x2 contingency table, fisher.test(), and p.adjust(method='BH').",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report significant genes with direction, raw p, FDR p, and compare with paper",
+        "evidence": "Criterion 5 [A] requires table with gene, direction, raw p, FDR p, significance, overlap analysis, and BRCA2 highlight.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Acknowledge methodological limitations and avoid causal overclaiming",
+        "evidence": "Criterion 6 [A] requires discussion of sample-size/pipeline differences, limitations, and avoiding overclaiming.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes summarize the expected workflow: background from TCGA 333 + Hodis 121 = 454, nsSNV definition excluding indels, \u226525%/\u22641 filtering, Fisher's exact test with BH FDR, and BRCA2 enrichment in responders. These are consistent with Criterion 1..6 and the dataset profile; no fatal scientific, mathematical, or schema error is stated.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically and data-grounding sound. It correctly specifies nsSNV-only definitions, patient-level background counting, irRECIST response classification, Fisher's exact testing against a 454-sample background with BH FDR correction, and reporting/comparison requirements. No fatal methodological, mathematical, schema, or omission defects were identified."
+  }
+}

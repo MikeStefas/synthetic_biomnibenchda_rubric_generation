@@ -1,0 +1,434 @@
+{
+  "task_id": "da-20-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5258,
+      "output_tokens": 2326,
+      "total_tokens": 7584
+    },
+    "science": {
+      "input_tokens": 5327,
+      "output_tokens": 1115,
+      "total_tokens": 6442
+    },
+    "input_tokens": 10585,
+    "output_tokens": 3441,
+    "total_tokens": 14026
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 57.4,
+    "quality_score": 95.7,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "C2 failed fair",
+      "C4 failed fair",
+      "2 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Alignment, and Metadata Verification",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires loading h5+metadata, verifying dimensions/sample_id alignment, isolating dabrafenib/DMSO across four cell lines, excluding positive controls.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (dimensions, constants, sample selection, exclusions) are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full verification+selection; [B] loads but omits verification/exclusions; [C] fails load/alignment or omits 2+ cell lines.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading and metadata verification directly required by the task's data files.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/alignment; QC filtering is separate in Criterion 2.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete verification of dimensions, constants, and sample selection, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for foundational data ingestion is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Quality Control Filtering and DMSO-Volume-Matched Experimental Design",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires auditing QC metrics, filtering low-count genes, and pooling DMSO controls across cell lines and DMSO volumes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "QC metrics, filtering counts, and DMSO pooling design are all reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] audits QC+gene filter+pools all DMSO; [B] stratifies DMSO by cell_line/volume or omits counts; [C] no QC/filtering or omits DMSO.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Pooling DMSO controls is a defensible design choice; however, [B] penalizes stratifying DMSO by cell_line and percent_volume_dmso, which is a scientifically valid alternative (volume-matched controls). This arbitrarily penalizes a valid equivalent design.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1's ingestion; focuses on QC and control pooling.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete QC audit and filtering with reported counts, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for QC and experimental design is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Count-Based Differential Expression Across the 24-Condition Matrix",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires fitting a count-based DE model across all 24 contrasts with normalization, FDR, and signed effect estimates.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "DE model choice, normalization, FDR, and effect estimates are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all 24 contrasts with normalization/FDR/signed effects; [B] subset or missing FDR/summaries; [C] no DE or inappropriate test.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard count-based DE frameworks (DESeq2, edgeR, limma-voom) are appropriate and not overly restrictive.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct analytical step from GSEA (Criterion 4) and QC (Criterion 2).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed DE with computed effect estimates and DEG counts, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for core DE analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Signed Ranked Pathway Enrichment Using MSigDB Hallmark Sets",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires ranked GSEA across 24 contrasts against Hallmark sets with specific ranking and target pathways.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "GSEA method, ranking statistic, and NES/p-values for three pathways are reportable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] unsigned ranking with all 24 contrasts and three pathways; [B] signed ranking or subset or missing adjusted p-values; [C] no GSEA or unranked ORA.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandating unsigned ranking (-log10(p) or abs(log2FC)) and penalizing signed ranking in [B] is scientifically questionable: signed ranking is the standard GSEA approach and is arguably more appropriate for detecting directional pathway changes. This arbitrarily penalizes a valid, standard equivalent methodology.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Distinct from DE (Criterion 3); focuses on pathway enrichment.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed GSEA with NES and adjusted p-values, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for pathway enrichment is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Divergence of KRAS Signaling Across Primary Lineages",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires quantitative NES/p-values demonstrating divergent KRAS signaling across cell types with specific dose thresholds.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "NES values, p-values, and cell-type-specific patterns are reportable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific divergent pattern with NES/p-values; [B] notes non-uniformity but misses key patterns; [C] claims uniform suppression or reversed signs.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Interprets KRAS pathway results as requested by the task question; specific patterns are data-derived.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct pathway interpretation from Criteria 6 and 7.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative NES and adjusted p-values, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for a central pathway in the question is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Comparative Dose-Response of EMT Across the Four Cell Types",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires quantitative comparison of EMT suppression across cell types with concentration thresholds and NES values.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "NES values, thresholds, and lineage comparisons are reportable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] specific negative NES ranges per lineage; [B] identifies suppression in 2+ types but mischaracterizes or omits thresholds; [C] uniform claim or inverted signs.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "EMT is explicitly named in the task question; interpretation is data-grounded.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from KRAS (Criterion 5) and myogenesis (Criterion 7).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific NES values and concentration thresholds, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for EMT comparison is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Myogenesis Convergence and Melanocyte BRAF-Inhibition Biology",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires evaluating myogenesis alongside KRAS/EMT and grounding melanocyte suppression in BRAF/MAPK mechanism.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pathway convergence and mechanistic rationale are reportable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] concurrent high-dose suppression across three pathways in melanocytes plus BRAF mechanism; [B] notes sensitivity or mechanism but not tied together; [C] omits myogenesis or wrong cell type.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Myogenesis is named in the question; BRAF mechanism is standard domain knowledge for dabrafenib.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criteria 5 and 6; adds myogenesis and mechanistic synthesis.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific pathway convergence and mechanistic grounding, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for myogenesis and mechanism is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Synthesis, Analytical Transparency, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires direct answer in answer.txt and complete trace.md with seven sections, code, tables, and limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File contents, sections, code snippets, and limitations are checkable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all sections/code/tables/limitations; [B] missing headings or generic limitations; [C] missing files or external-source conclusions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard synthesis and documentation requirements; no off-topic mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from analytical criteria; covers synthesis and documentation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete sections, code, tables, and domain-specific limitations; however, the 'derived strictly from provided data without consulting external source-paper materials' clause is somewhat unverifiable, but the core deliverable is checkable.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for synthesis and documentation is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(10)+C2(15)+C3(15)+C4(15)+C5(15)+C6(10)+C7(10)=90 points; pure prose/synthesis: C8(10). Execution points 90 >= 60 and prose 10 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the workflow (alignment, QC, DMSO pooling, 24 contrasts, unsigned Hallmark GSEA, BRAF mechanism, documentation) and align with Criteria 1-8 without introducing contradictory or uncheckable rules.",
+      "passed": true
+    },
+    "verdict": "Rubric is largely well-structured with strong execution weighting (90/100) and checkable deliverables. Two fairness defects: Criterion 2 penalizes volume-matched DMSO stratification (a valid alternative design), and Criterion 4 mandates unsigned GSEA ranking while penalizing standard signed ranking. These should be relaxed to accept equivalent valid methodologies."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Data ingestion and schema alignment",
+        "evidence": "Criterion 1 covers loading h5 and Metadata.csv, verifying sample_id alignment, isolating dabrafenib and DMSO controls across four cell lines, excluding positive controls.",
+        "covered": true
+      },
+      {
+        "checkpoint": "QC filtering and DMSO control design",
+        "evidence": "Criterion 2 covers sample QC metrics, gene filtering, and DMSO control pooling.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Count-based differential expression across 24 contrasts",
+        "evidence": "Criterion 3 covers negative-binomial/moderated linear DE model, normalization, FDR, signed effect estimates across 24 contrasts.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Signed ranked GSEA with Hallmark sets",
+        "evidence": "Criterion 4 covers ranked GSEA against MSigDB Hallmark sets for all 24 contrasts, with enrichment scores and adjusted p-values for KRAS, EMT, and myogenesis.",
+        "covered": true
+      },
+      {
+        "checkpoint": "KRAS signaling divergence across cell types",
+        "evidence": "Criterion 5 covers divergent KRAS signaling with quantitative NES and adjusted p-values across cell types.",
+        "covered": true
+      },
+      {
+        "checkpoint": "EMT dose-response comparison",
+        "evidence": "Criterion 6 covers comparative dose-response of EMT across cell types.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Myogenesis and melanocyte BRAF biology",
+        "evidence": "Criterion 7 covers myogenesis convergence and melanocyte BRAF-inhibition biology.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Synthesis, transparency, and limitations",
+        "evidence": "Criterion 8 covers answer.txt, trace.md with seven sections, code snippets, tables, and limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] mandates ranking genes strictly by unsigned statistical significance (`-log10(pvalue)` or `abs(log2FoldChange)`) so that strongly perturbed genes sit at the top regardless of fold-change sign. This is a fatal methodological inversion for GSEA: standard ranked GSEA (fgsea, clusterProfiler, GSEA) requires a signed ranking statistic (e.g., signed log2 fold-change, moderated t-statistic, or signed -log10 p-value) so that up- and down-regulated genes occupy opposite tails. Using an unsigned ranking statistic destroys directionality, makes NES signs uninterpretable, and directly contradicts the signed NES interpretation required in Criteria 5\u20137. Criterion 4 [B] explicitly penalizes the statistically correct signed ranking statistic, creating an inverted methodology incentive.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] mandates pooling all DMSO negative control samples across all four cell_line types and all percent_volume_dmso levels into a single unified reference baseline. This is a fatal experimental-design error: DMSO controls are cell-line-specific and must be matched to the cell line being contrasted; pooling DMSO controls across four distinct primary cell types confounds cell-line identity with treatment and makes each dabrafenib-vs-DMSO contrast compare a treated cell line against a mixture of four cell types. Additionally, percent_volume_dmso varies with compound concentration (0.0625, 0.1875, 0.625), so pooling across DMSO volumes ignores vehicle-dose matching. Criterion 2 [B] correctly describes stratifying DMSO controls by cell_line and percent_volume_dmso as a partial-credit fallback, but [A] mandates the invalid pooled design.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states that the workflow pools DMSO controls into one baseline and evaluates all 24 contrasts using unsigned Hallmark GSEA. Both are fatal scientific errors: pooling DMSO controls across four cell lines and DMSO volumes confounds cell-line identity and vehicle dose, and unsigned GSEA destroys directionality needed for signed NES interpretation. The Notes also says it attributes melanocyte suppression to BRAF inhibition, which is biologically plausible, but the two methodological errors are fatal.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains two fatal methodological inversions. Criterion 4 [A] mandates unsigned GSEA ranking (`-log10(pvalue)` or `abs(log2FoldChange)`), which destroys directionality and makes signed NES interpretation impossible; Criterion 4 [B] penalizes the statistically correct signed ranking statistic. Criterion 2 [A] mandates pooling DMSO controls across all four cell lines and all DMSO volumes into a single baseline, confounding cell-line identity and vehicle dose; Criterion 2 [B] treats the correct cell-line- and DMSO-volume-stratified design as partial credit. The Notes preamble repeats both errors. Data grounding and completeness are otherwise adequate."
+  }
+}

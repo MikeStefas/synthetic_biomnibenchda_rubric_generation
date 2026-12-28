@@ -1,0 +1,435 @@
+{
+  "task_id": "da-1-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5372,
+      "output_tokens": 2278,
+      "total_tokens": 7650
+    },
+    "science": {
+      "input_tokens": 5441,
+      "output_tokens": 1759,
+      "total_tokens": 7200
+    },
+    "input_tokens": 10813,
+    "output_tokens": 4037,
+    "total_tokens": 14850
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": true,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 60.0,
+    "quality_score": 100.0,
+    "science_score": 0.0,
+    "completeness_100": 85.7,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 8,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "4 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Metadata Ingestion and Column Alignment",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading metadata with correct index/header handling, parsing Tumor Regression Ratio, and documenting dimensions/QC in trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (column alignment, header row, numeric parsing, documented dimensions) are verifiable from trace.md and answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full alignment+QC+documentation; [B] alignment but missing QC/dimensions; [C] uncorrected shift or wrong sheet. Concrete and non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion requirements directly tied to the provided files; no off-topic or arbitrary tool mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/alignment only; other criteria cover cohort selection, proportions, filtering, correlation, reporting, interpretation, limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual file loading with correct column alignment and documented QC, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational data ingestion is proportionate to task centrality.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Baseline Tumor Cohort Selection",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Specifies pooling all treatment stages and tissue compartments for patient-level subtype proportions and reporting cell/patient counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Pooling choices and reported cell/patient counts are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] pools all stages and tissues; [B] pools only Tumor tissue or only Treatment I; [C] restricts to Treatment I + Tumor. Clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Pooling all available cells is a defensible choice for stable proportions; however, note the question says 'baseline proportion' \u2014 pooling on-treatment samples could be questioned, but the rubric explicitly justifies it and [B] allows baseline-only as partial credit. Not an arbitrary off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 (proportion normalization/linkage) and Criterion 1 (ingestion).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual cohort filtering and reported counts, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for cohort selection is central to the analysis.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Patient-Level Subtype Proportions and Clinical Linkage",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires patient-by-SubCellType count matrix, row-wise normalization, 1-to-1 join to clinical metadata, and reporting matched n.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Proportion computation, join granularity, dropped patients, and matched n are all verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] normalized proportions + strict 1:1 join + documented n; [B] proportions+merge but missing verification/dropped documentation; [C] raw counts or MajorCellType only. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard compositional analysis requirement; no arbitrary tool or paradigm mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 2 (cohort selection) and Criterion 5 (correlation testing).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed normalized proportions and matched patient count, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core proportion-and-linkage step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Sparsity, Variance, and Quality Control Filtering",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires evaluating subtype abundance/prevalence, filtering rare/zero-variance subtypes, and documenting retained/excluded counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Thresholds and retained/excluded subtype counts are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both sparsity and zero-variance handling with documented counts; [B] only one or undocumented; [C] none. Clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Defensible QC step for correlation analysis; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 (proportion computation) and Criterion 5 (correlation methodology).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented thresholds and counts from actual data, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for QC filtering is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Correlation Methodology and Multiple-Testing Control",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires systematic subtype-level correlations with p-values and multiple-testing correction (e.g., BH FDR).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Correlation coefficients, p-values, and FDR-adjusted values are verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] systematic correlations + p-values + FDR; [B] correlations + nominal p but no FDR; [C] cherry-picked/no p-values/pseudoreplication. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows either Spearman or Pearson with optional sensitivity; standard methodology.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 6 (reporting consistency) and Criterion 3 (proportion computation).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed correlation statistics and adjusted p-values, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core statistical analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Quantitative Reporting and Trace Consistency",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires reporting strongest positive/negative subtypes with coefficients, p-values, n, and exact agreement between trace.md and answer.txt.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All reported numbers and consistency between files are directly checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full stats + exact consistency + both signs explained; [B] minor discrepancies or missing n/p; [C] fabricated/contradictory. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reporting requirement; no arbitrary constraints.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 5 (methodology) \u2014 this grades reporting consistency and completeness.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact numerical agreement with computed trace outputs, preventing fabrication.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for quantitative reporting consistency is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological and Clinical Interpretation",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires interpreting positive/negative correlation meaning and providing biologically grounded hypotheses for observed top subtypes.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation text in answer.txt can be checked against observed subtypes and direction.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct direction + subtype-specific mechanistic hypotheses + exploratory caveat; [B] correct direction but generic; [C] reversed or absent. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the 'What does this imply?' part of the question; standard biological interpretation.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 6 (quantitative reporting) and Criterion 8 (limitations).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires interpretation grounded in actually observed top subtypes, not generic prose; [C] penalizes unsupported narrative.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for biological interpretation is proportionate to the question's implication component.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Assumptions, Limitations, and Reproducible Documentation",
+        "a_points": 8,
+        "decision_point": {
+          "evidence": "Requires addressing sample size, compositional closure, multiple testing, clinical confounders, and structured trace.md with code.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitations, sections, code snippets, and output files are verifiable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] all core limitations + seven sections + code + answer.txt; [B] several limitations but missing key ones; [C] omits limitations/code/files. Concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard documentation and limitations requirement; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 7 (biological interpretation) \u2014 this covers methodological limitations and reproducibility.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets and structured documentation, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "8 points for limitations/documentation is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1 (12, ingestion/QC), C2 (14, cohort selection), C3 (15, proportions/linkage), C4 (10, filtering), C5 (15, correlation/FDR), C6 (14, quantitative reporting) = 80 points. Pure prose: C7 (12, biological interpretation) + C8 (8, limitations/documentation) = 20 points. 80 >= 60 and 20 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow as Criteria 1-8: metadata alignment, pooling all stages/tissues, filtering sparse/zero-variance subtypes, systematic correlations with p-values and multiple-testing correction, consistent reporting, biological interpretation, and reproducible limitations. No contradictions or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the 7 quality checks. The rubric is well-structured with concrete, checkable, non-overlapping tiers, fair standard methodologies, strong anti-hacking via required computed statistics and trace consistency, and proportionate weights (80 execution/quantitative vs 20 prose). Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correctly parse metadata with leading barcode index column and clinical.xlsx header row 2",
+        "evidence": "Criterion 1 [A] explicitly requires index_col=0 / header=TRUE alignment and header=1 for scRNA-seq patient meta.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Select baseline tumor cells (Treatment == 'I', Tissue == 'Tumor') for subtype proportions",
+        "evidence": "Criterion 2 [A] instead mandates pooling ALL treatment stages ('I'-'IV') and ALL tissues ('Tumor','Normal','TN','LN','Blood'), directly contradicting the question's 'baseline proportion' and the baseline tumor cohort; [C] is the only level that restricts to Treatment=='I' and Tissue=='Tumor' and is scored 0 points.",
+        "covered": false
+      },
+      {
+        "checkpoint": "Compute per-patient SubCellType proportions normalized within patient and link to Tumor Regression Ratio",
+        "evidence": "Criterion 3 [A] requires patient-by-SubCellType counts normalized row-wise per patient and joined 1:1 to scRNA-seq patient meta via Patient/Patient ID.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Filter sparse/zero-variance subtypes before correlation",
+        "evidence": "Criterion 4 [A] requires abundance/prevalence filtering and zero-variance removal with documented thresholds.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute patient-level correlations with p-values and multiple-testing correction",
+        "evidence": "Criterion 5 [A] requires systematic subtype-level correlations, two-sided p-values, and BH FDR correction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Report correlation direction and biological/clinical implications",
+        "evidence": "Criteria 6 and 7 require reporting coefficients, signs, p-values, and interpreting positive/negative implications for tumor regression.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Document limitations including small n, compositional closure, confounding, and reproducible trace/answer files",
+        "evidence": "Criterion 8 [A] requires limitations, seven trace.md sections, code snippets, and standalone answer.txt.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 2 [A]",
+        "evidence": "Criterion 2 [A] mandates pooling all treatment stages ('I','II','III','IV') and all tissue compartments ('Tumor','Normal','TN','LN','Blood') to compute 'baseline' subtype proportions, and awards 0 points to the only level ([C]) that restricts to Treatment=='I' and Tissue=='Tumor'. The question explicitly asks for the 'baseline proportion of cell subtypes' in the context of tumor regression; pooling on-treatment (II-IV) and non-tumor compartments (Normal, LN, Blood) contaminates the baseline tumor microenvironment measurement, mixes pre- and on-treatment biology, and makes the resulting correlation biologically uninterpretable. This is an inverted methodology incentive: the statistically and biologically correct baseline tumor cohort is penalized with 0 points while an invalid pooled cohort receives full credit.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 2 [A] / Criterion 3 [A]",
+        "evidence": "Criterion 2 [A]'s pooling across all tissues and timepoints also conflicts with Criterion 3 [A], which refers to 'filtered baseline tumor cells' and 'that patient's total baseline tumor cell count' \u2014 an internal contradiction in the rubric's definition of the analytical cohort. If all tissues and timepoints are pooled, the denominator is not a baseline tumor cell count, and the resulting proportions are not baseline tumor subtype proportions.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [
+      {
+        "criterion_ref": "Criterion 1 [A]",
+        "evidence": "Criterion 1 [A] states that GSE236581_CRC-ICB_metadata.txt has an unnamed leading cell-barcode row-index column requiring index_col=0, and that Treatment is in ['I','II','III','IV'], Tissue in ['Blood','LN','Normal','TN','Tumor'], MajorCellType in ['B','Epi','ILC','Mye','Stromal','T'], and SubCellType holds fine-grained annotations. The dataset_profile full scan reports 9 columns (orig.ident, nCount_RNA, nFeature_RNA, Ident, Patient, Treatment, Tissue, MajorCellType, SubCellType) with categorical values nCount_RNA=['SeuratProject'], Tissue=['I','II','III','IV'], MajorCellType=['Blood','LN','Normal','TN','Tumor'], SubCellType=['B','Epi','ILC','Mye','Stromal','T']. This indicates the file is shifted by one column relative to the documented header (the leading barcode column is unlabeled and the header names are offset), so the rubric's claim that index_col=0 restores the documented alignment is consistent with the observed shift, but the rubric's mapping of which column holds which values is inverted relative to the profile's column labels: the profile shows Treatment column containing ['I','II','III','IV'] and Tissue column containing ['Blood','LN','Normal','TN','Tumor'], whereas the rubric asserts Treatment in ['I','II','III','IV'] and Tissue in ['Blood','LN','Normal','TN','Tumor'] \u2014 which actually matches the profile's column labels, not an inversion. However, the profile's MajorCellType=['Blood','LN','Normal','TN','Tumor'] and SubCellType=['B','Epi','ILC','Mye','Stromal','T'] are swapped relative to the rubric's claim that MajorCellType is ['B','Epi','ILC','Mye','Stromal','T'] and SubCellType is fine-grained. This is a direct conflict with the dataset_profile's observed categorical values.",
+        "severity": "fatal"
+      }
+    ],
+    "omitted_critical_steps": [
+      {
+        "criterion_ref": "Criterion 2",
+        "evidence": "The task explicitly asks for the 'baseline proportion of cell subtypes' in tumor regression analysis. The rubric never requires restricting to baseline (Treatment == 'I') tumor (Tissue == 'Tumor') cells as the correct analytical cohort; instead it mandates pooling all timepoints and tissues and penalizes the baseline-tumor restriction with 0 points. This omits the core cohort-selection step required by the task instruction.",
+        "severity": "fatal"
+      }
+    ],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble states the workflow should 'pool all treatment stages and tissues to compute normalized subtype proportions,' which directly contradicts the task's requirement for baseline (pre-treatment) tumor subtype proportions and propagates the fatal cohort-selection error from Criterion 2 [A]. It also contradicts Criterion 3 [A]'s reference to 'baseline tumor cells.'",
+      "passed": false
+    },
+    "verdict": "FATAL: Criterion 2 [A] mandates pooling all treatment stages ('I'-'IV') and all tissue compartments ('Tumor','Normal','TN','LN','Blood') to compute 'baseline' subtype proportions, awarding 0 points to the only level ([C]) that correctly restricts to Treatment=='I' and Tissue=='Tumor'. This inverts the required baseline tumor cohort selection, contaminates the exposure variable with on-treatment and non-tumor cells, and internally contradicts Criterion 3 [A]'s 'baseline tumor cells' denominator. Additionally, Criterion 1 [A]'s claimed MajorCellType/SubCellType value mapping conflicts with the dataset_profile's observed categorical values (MajorCellType=['Blood','LN','Normal','TN','Tumor'], SubCellType=['B','Epi','ILC','Mye','Stromal','T']). The Notes preamble repeats the fatal pooling error."
+  }
+}

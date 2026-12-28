@@ -1,4 +1,4 @@
-"""Generator and judge prompt builders for BiomniBench-DA rubrics."""
+"""Generator and production dual-judge prompts for BiomniBench-DA rubrics."""
 
 from rubrics.prompts.rubric_generator_prompt import (
     ITER_1_PROMPT,
@@ -8,18 +8,26 @@ from rubrics.prompts.rubric_generator_prompt import (
     build_rubric_repair_messages,
     extract_instruction_core,
 )
-from rubrics.prompts.rubric_judge_prompt import (
-    JUDGE_SYSTEM_PROMPT,
-    build_rubric_comparison_messages,
+from rubrics.prompts.rubric_judge_dual_prompt import (
+    QUALITY_PROMPT,
+    SCIENCE_PROMPT,
+    build_quality_audit_messages,
+    build_science_audit_messages,
+    make_user_block,
+    split_rubric_and_notes,
 )
 
 __all__ = [
     "ITER_1_PROMPT",
-    "JUDGE_SYSTEM_PROMPT",
+    "QUALITY_PROMPT",
+    "SCIENCE_PROMPT",
     "TWO_SHOT_EXAMPLES",
     "TWO_SHOT_TEXT",
-    "build_rubric_comparison_messages",
+    "build_quality_audit_messages",
     "build_rubric_messages",
     "build_rubric_repair_messages",
+    "build_science_audit_messages",
     "extract_instruction_core",
+    "make_user_block",
+    "split_rubric_and_notes",
 ]

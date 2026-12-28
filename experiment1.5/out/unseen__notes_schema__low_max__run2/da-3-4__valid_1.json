@@ -1,0 +1,370 @@
+{
+  "task_id": "da-3-4",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4594,
+      "output_tokens": 2009,
+      "total_tokens": 6603
+    },
+    "science": {
+      "input_tokens": 4663,
+      "output_tokens": 598,
+      "total_tokens": 5261
+    },
+    "input_tokens": 9257,
+    "output_tokens": 2607,
+    "total_tokens": 11864
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion, Schema Grounding, and Cohort Verification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading S1B with skip=2, identifying TotalNonSyn/Response, verifying 21 R vs 17 NR counts, and documenting missingness/duplicates in trace.md.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (sheet choice, column names, cohort counts, QC checks) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full ingestion+QC+counts; [B] loads correct sheet/columns but omits verification/QC; [C] wrong sheet/columns or wrong counts \u2014 concrete boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading and cohort verification directly requested by the task and dataset profile.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/schema/cohort verification; distinct from distribution summaries (C2) and testing (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific sheet, columns, exact 21/17 counts, and documented QC in trace.md \u2014 not passable by generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data grounding is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Exploratory Distribution Characterization and Group Summaries",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires group-stratified medians/IQR/means/SD, skew/outlier documentation, and normality assessment.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Summary statistics and distributional diagnostics are text-observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full stratified stats+diagnostics; [B] partial summaries without dispersion/diagnostics; [C] omitted or incorrect \u2014 clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard exploratory analysis appropriate for skewed TMB data.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distribution characterization distinct from ingestion (C1) and hypothesis testing (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed numeric summaries and diagnostics, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for descriptive characterization is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Primary Hypothesis Testing Methodology and Execution",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Requires executing an unpaired two-sided Mann-Whitney U (or justified equivalent) with test statistic and p-value.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test name, statistic, p-value, and code are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct test+statistic+p-value+rationale; [B] test with p-value but missing statistic/sidedness; [C] inappropriate test or inconsistent results.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mann-Whitney U is the standard, defensible choice for skewed small-sample TMB comparison; alternatives allowed.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Primary hypothesis test is distinct from effect-size quantification (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed test with statistic and p-value consistent with S1B, not keyword mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core statistical test matches task centrality.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Association and Effect-Size Quantification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires at least one association metric (rank-biserial, Cliff's delta, AUC, Spearman, OR, etc.) with defined R/NR coding.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Metric value, coding direction, and interpretation are observable in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] metric with coding+uncertainty/benchmark; [B] metric without coding/interpretation or only mean difference; [C] omitted/incorrect/misstated direction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Multiple equivalent association metrics explicitly permitted; standard practice.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Effect-size quantification distinct from p-value testing (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires a computed metric with defined sign convention, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for effect-size reporting matches the task's explicit request for association metrics.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Secondary Mutational Load and Sensitivity Analyses",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires at least one quantitative sensitivity/secondary analysis (TotalNonSyn_Exp, indels, neoepitopes, outlier/log check, or confounders).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Secondary analysis results and distinction from primary test are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] quantitative secondary check with clear distinction; [B] qualitative mention only; [C] none or cherry-picked contradiction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Secondary metrics and covariates are present in the provided workbook; reasonable extension.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Sensitivity analyses distinct from primary test and effect size.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed quantitative secondary check, not mere mention.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for optional-but-valuable sensitivity analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation, Statistical Rigor, and Limitations",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires correct nonsignificant positive-trend conclusion, immuno-oncology context, and specific limitations (power, TMB metric, purity, IPRES).",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Conclusion, context, and limitations are text-observable in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] correct conclusion+grounded context+key limitations; [B] correct conclusion but superficial context/limitations; [C] misinterpreted p-value or direction.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Interpretation grounded in the dataset's actual result and standard immuno-oncology knowledge.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Interpretation/limitations distinct from statistical execution criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires correct conclusion tied to computed p-value and specific limitations; generic prose without correct result fails [A].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for interpretation and limitations is reasonable for an analysis task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Deliverable Completeness, Reproducibility, and Analytical Integrity",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven named sections plus code/counts and answer.txt with internally consistent numbers.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File presence, section headings, code snippets, and numeric consistency are observable in the text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files, all sections, consistent numbers; [B] both files but missing sections/code or minor gaps; [C] missing files or fabricated/external results.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility deliverable; no off-topic or arbitrary tool mandates.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Deliverable/reproducibility integrity distinct from analytical content criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executable code snippets and internally consistent computed numbers across files, preventing fabrication.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for deliverable completeness and integrity is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1 (15) + C2 (15) + C3 (20) + C4 (15) + C5 (10) = 75 points; pure-prose criteria: C6 (15) + C7 (10, includes code/reproducibility) \u2014 even counting C6+C7 as prose gives 25 <= 40, and execution 75 >= 60.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (S1B load, TotalNonSyn/Response verification, Mann-Whitney U, association metric, sensitivity checks, trace.md/answer.txt) and align with Criteria 1-7 without contradiction or unfair overrides.",
+      "passed": true
+    },
+    "verdict": "All 7 criteria pass the GRPO quality checks: they are substantive, text-checkable, have concrete non-overlapping tiers, are fair and unique, resist hacking via required computed outputs, and carry proportionate weights. Execution/quantitative points (75) exceed the 60-point threshold and pure-prose points (25) are within the 40-point cap. The Notes preamble is consistent with the criteria and introduces no unfair or uncheckable rules."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load S1B with skip=2 and identify TotalNonSyn and Response (R/NR)",
+        "evidence": "Criterion 1 [A] explicitly requires loading S1B with skip=2, identifying TotalNonSyn and Response, and verifying 38 patients (21 R, 17 NR).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Group-stratified descriptive statistics and distribution diagnostics",
+        "evidence": "Criterion 2 [A] requires medians, IQR/range, means/SD, skew/outlier documentation, and normality/skewness assessment.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Appropriate unpaired two-sided hypothesis test with test statistic and p-value",
+        "evidence": "Criterion 3 [A] mandates Mann-Whitney U or defensible equivalent, unpaired two-sided design, test statistic, and p-value.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Association/effect-size metric with unambiguous R/NR coding",
+        "evidence": "Criterion 4 [A] requires rank-biserial, Cliff's delta, ROC-AUC, Spearman/point-biserial, logistic OR, or Hodges-Lehmann with explicit coding.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Secondary/sensitivity analysis or confounder check",
+        "evidence": "Criterion 5 [A] requires at least one secondary analysis such as TotalNonSyn_Exp, TotalIndelNonSyn, neoepitope metrics, log transform, or confounders.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Correct biological interpretation and limitations",
+        "evidence": "Criterion 6 [A] requires nonsignificant positive trend conclusion, immuno-oncology context, power/TMB-metric/purity/IPRES limitations.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Reproducible deliverables trace.md and answer.txt with consistent numbers",
+        "evidence": "Criterion 7 [A] requires both files, seven trace headings, executable code, intermediate counts, and internal consistency.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes summarize loading S1B, verifying TotalNonSyn and data quality across R/NR, stratified distributions, unpaired two-sided Mann-Whitney U, coded association metric, sensitivity checks, nonsignificant positive trend, biological context, limitations, and reproducible outputs. This aligns with Criteria 1-7 and contains no fatal scientific, statistical, schema, or direction error.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically sound and data-grounded. It correctly specifies S1B ingestion with skip=2, TotalNonSyn and Response variables, appropriate unpaired two-sided testing, association metrics, sensitivity analyses, biological interpretation, and reproducible deliverables. No fatal methodological, mathematical, schema, or omission defects were identified."
+  }
+}

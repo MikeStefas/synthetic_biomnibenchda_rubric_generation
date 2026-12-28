@@ -1,0 +1,453 @@
+{
+  "task_id": "da-16-1",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 15772,
+      "output_tokens": 2349,
+      "total_tokens": 18121
+    },
+    "science": {
+      "input_tokens": 15841,
+      "output_tokens": 761,
+      "total_tokens": 16602
+    },
+    "input_tokens": 31613,
+    "output_tokens": 3110,
+    "total_tokens": 34723
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 11,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 11,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 11,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 16,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 7,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 9,
+        "a_points": 0,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Loading, Metadata Parsing, and Cohort Filtering",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires loading count files into gene x sample matrix, dropping HTSeq summary rows, parsing metadata, excluding controls \u2014 substantive data-prep checkpoint.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All steps (matrix, dropped summary rows, metadata fields, control exclusion) are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A=all four steps; B=misses exactly one of three named items; C=fails loading/linking \u2014 concrete, non-overlapping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-prep for the stated GSE135251 task; control exclusion is explicitly suggested in task_instruction.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers loading/filtering/metadata; normalization (C2) and clustering (C3) are separate stages.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual matrix construction and metadata linkage, not prose; verifiable from trace outputs.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for foundational data prep is proportionate to the task's data-loading burden.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Gene Expression Normalization and Low-Expression Filtering",
+        "a_points": 11,
+        "decision_point": {
+          "evidence": "Specifies count-appropriate normalization (VST/rlog, TMM log-CPM, voom) and low-expression filtering \u2014 substantive quantitative step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Normalization method and filtering are reported in trace.md/answer.txt and checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A=appropriate stabilized normalization + filtering; B=reasonable norm but no filtering or non-stabilized; C=raw counts/inappropriate \u2014 clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Lists multiple accepted standard pipelines (DESeq2, edgeR, limma voom); does not force one tool.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C1 (loading) and C3 (clustering); normalization is its own step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires naming and applying a real normalization; generic prose without executed transform would not satisfy A.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "11 points for normalization is reasonable relative to clustering and testing.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Unsupervised Clustering Method and Parameter Reporting",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires running hierarchical/PCA/k-means with reported PCs, distance, linkage/k, cluster-number decision, and robustness check.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Parameters and robustness discussion are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A=method+all parameters+robustness; B=method name only or no sensitivity; C=no real clustering \u2014 concrete tiers.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Accepts hierarchical, PCA, k-means, consensus \u2014 matches task_instruction's 'hierarchical clustering and/or PCA'.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Clustering execution distinct from normalization (C2) and characterization (C4).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual clustering with named parameters; prose alone cannot demonstrate parameter choices.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the core clustering step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Cluster Characterization (Sizes and Feature Distributions)",
+        "a_points": 11,
+        "decision_point": {
+          "evidence": "Requires cluster sizes plus distribution of multiple clinical features (fibrosis, NAS, NASH group) with table/visualization.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Contingency tables/summaries are text-observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A=sizes+multiple features+table/plot; B=sizes only or one feature; C=no quantitative characterization \u2014 clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly mirrors task_instruction's 'report the distribution of clinical features across clusters'.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Characterization distinct from statistical testing (C5) and answer (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed cluster sizes and feature distributions, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "11 points for descriptive characterization is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Statistical Testing of Cluster vs Clinical Feature",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires appropriate tests (KW/MW, chi-square/Fisher) across multiple features with p-values and multiple-testing correction.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Test names, p-values, and correction method are reported in text outputs.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A=tests+multiple features+p-values+correction; B=no correction; C=inappropriate/one feature/none \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard statistical practice for ordinal/categorical clinical features; correction is standard.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Testing distinct from characterization (C4) and interpretation (C6/C7).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires actual computed p-values from tests; cannot be satisfied by prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for the statistical assessment is proportionate to the task's explicit request.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Direct Answer to the Stratification Question",
+        "a_points": 11,
+        "decision_point": {
+          "evidence": "Requires a clear yes/no answer tied to specific p-values/distributions \u2014 study-specific synthesis.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Answer and cited evidence are in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A=plain answer tied to specific evidence; B=vague or one feature; C=no answer/hallucinated \u2014 clear.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the task's central question; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Synthesis answer distinct from C4/C5 evidence generation and C7 translational interpretation.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires tying conclusion to specific computed p-values/distributions, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "11 points for the central answer is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Clinical-Trial Enrichment Interpretation",
+        "a_points": 16,
+        "decision_point": {
+          "evidence": "Requires NAFLD-trial-specific interpretation grounded in actual cluster pattern plus a concrete next step.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation and next step are text-observable in answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A=grounded trial-specific interpretation+next step; B=general or missing next step; C=none/inconsistent \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Task explicitly frames the question around clinical-trial enrichment; interpretation is on-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Translational interpretation distinct from C6 direct answer and C8 limitations.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounding in the actual cluster-vs-feature pattern, not generic boilerplate; B tier penalizes generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "16 points for the translational interpretation is somewhat high but matches the task's clinical-trial framing.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Limitations Stated",
+        "a_points": 7,
+        "decision_point": {
+          "evidence": "Requires naming concrete design-specific limitations (single cohort, parameter sensitivity, confounding, power) with remediation.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Limitations are stated in answer.txt and checkable.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A=concrete limitations+remediation; B=generic; C=none \u2014 clear boundaries.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard scientific limitations for a single-cohort clustering screen; on-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Limitations distinct from interpretation (C7) and answer (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "A requires concrete design-specific limitations tied to this analysis, not generic disclaimers.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "7 points for limitations is modest and proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 9,
+        "criterion_title": "Source Reliability",
+        "a_points": 0,
+        "decision_point": {
+          "evidence": "Grades traceability of numbers, identifiers, methods, and citations \u2014 substantive grounding check.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Traceability and citations are verifiable from trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "A=traceable+real refs; B=some unsourced claims; C=hallucinated/unsourced \u2014 concrete.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Requires real references and traceable values; standard scientific grounding, not off-topic.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Grounding/attribution distinct from the analytical criteria it audits.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Penalizes hallucinated values/citations; rewards traceable computed results.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "Penalty scale A=0 B=-5 C=-10 matches the required Source Reliability scale.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(14)+C2(11)+C3(16)+C4(11)+C5(14)=66 points. Pure-prose criteria: C6(11)+C7(16)+C8(7)=34 points. Execution 66>=60 and prose 34<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow as Criteria 1-9 (loading, filtering, normalization, clustering, characterization, testing, answer, interpretation, citations) with no conflicting tool/scope rules or prose-only overrides.",
+      "passed": true
+    },
+    "verdict": "All 9 criteria pass the 7 quality checks; execution points (66) exceed the 60 threshold and pure-prose points (34) stay under 40; Notes preamble is consistent and introduces no unfair or uncheckable rules. Rubric is well-balanced, checkable, and anti-hacking."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load GSE135251 count files into gene x sample matrix and drop HTSeq summary rows",
+        "evidence": "Criterion 1 [A] explicitly requires loading count files into a gene x sample matrix and dropping HTSeq summary rows (__no_feature, __ambiguous, etc.).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Parse SOFT/series-matrix metadata and exclude healthy controls before clustering",
+        "evidence": "Criterion 1 [A] requires parsing SOFT/series-matrix metadata into per-sample clinical fields and excluding healthy controls (or justifying keeping them).",
+        "covered": true
+      },
+      {
+        "checkpoint": "Count-appropriate normalization (VST/rlog, TMM+logCPM, voom) and low-expression filtering",
+        "evidence": "Criterion 2 [A] requires DESeq2 VST/rlog, edgeR TMM+log-CPM, or limma voom plus low-expression filtering or justification.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Run hierarchical clustering and/or PCA with reported parameters and robustness assessment",
+        "evidence": "Criterion 3 [A] requires hierarchical clustering and/or PCA with reported PCs, distance metric, linkage/k, cluster-number decision, and sensitivity/robustness discussion.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Characterize clusters by size and distribution of fibrosis stage, NAS score, NASH group, early/moderate",
+        "evidence": "Criterion 4 [A] requires cluster sizes and distributions of multiple clinical features across clusters with a visualization or summary table.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply appropriate statistical tests across features with multiple-testing correction",
+        "evidence": "Criterion 5 [A] requires Kruskal-Wallis/Mann-Whitney for ordinal features, chi-square/Fisher for categorical features, p-values, and multiple-testing correction.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Give direct evidence-grounded answer to the stratification question",
+        "evidence": "Criterion 6 [A] requires a plain yes/no answer tied to specific cluster-vs-clinical-feature evidence.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Interpret results for NAFLD clinical-trial enrichment and state limitations",
+        "evidence": "Criterion 7 [A] covers trial-enrichment interpretation with concrete next steps; Criterion 8 [A] covers concrete limitations.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble accurately summarizes the required workflow: loading GSE135251 counts, dropping HTSeq summary rows, excluding controls, count-appropriate normalization with low-expression filtering, unsupervised clustering with reported parameters, cluster characterization, appropriate statistical tests with multiple-testing correction, direct stratification answer, clinical-trial interpretation, and source grounding. No fatal scientific, mathematical, schema, or direction errors; consistent with Criteria 1-9.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically sound and data-grounded. It correctly requires HTSeq summary-row removal, control exclusion, count-appropriate normalization (VST/rlog, TMM+log-CPM, voom) with low-expression filtering, parameterized unsupervised clustering with robustness assessment, cluster characterization across fibrosis stage/NAS/NASH group, appropriate ordinal/categorical tests with multiple-testing correction, a direct evidence-grounded stratification answer, clinical-trial enrichment interpretation, concrete limitations, and source traceability. No fatal methodological, mathematical, schema, or omission defects were found."
+  }
+}

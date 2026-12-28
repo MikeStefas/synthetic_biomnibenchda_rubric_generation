@@ -1,0 +1,414 @@
+{
+  "task_id": "da-6-2",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 4642,
+      "output_tokens": 2002,
+      "total_tokens": 6644
+    },
+    "science": {
+      "input_tokens": 4711,
+      "output_tokens": 818,
+      "total_tokens": 5529
+    },
+    "input_tokens": 9353,
+    "output_tokens": 2820,
+    "total_tokens": 12173
+  },
+  "score": {
+    "passed": true,
+    "passed_quality": true,
+    "passed_science": true,
+    "passed_notes": true,
+    "score_100": 100.0,
+    "quality_score": 100.0,
+    "science_score": 100.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 15,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 8,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": []
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Data Ingestion and SKM-VL Transcriptomics Filtering",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires loading the correct sheet, skipping comment rows, filtering to SKM-VL transcriptomics, and reporting row/feature counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All requirements (sheet parsing, filters, counts) are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] exact parsing+filter+counts; [B] partial filter or missing counts; [C] wrong tissue/assay or no filter.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-loading and filtering step directly implied by the task and dataset profile.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/filtering only; distinct from QC (C2) and dynamics (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires exact row/feature counts from executed filtering, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for foundational data ingestion/filtering is proportionate to task centrality.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "Feature-Level Data Quality and Longitudinal Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Audits missing values, duplicates, identifier consistency, and per-sex timepoint coverage with a completeness policy.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "QC checks and coverage counts are reportable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full audit+policy; [B] basic checks only; [C] no audit.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard QC for longitudinal multi-timepoint data; no off-topic requirement.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct QC/completeness step from ingestion (C1) and dynamics (C3).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires documented duplicate/missing/coverage findings, not generic statements.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for QC is reasonable relative to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Timepoint-Resolved Expression Dynamics Characterization",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Quantifies timepoint-specific up/down counts, effect sizes, and early-vs-late progression per sex.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Counts, effect-size summaries, and temporal breakdowns are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full directional/effect-size/early-late quantification; [B] omits one of these; [C] no characterization.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly answers the core question about dynamic change over 8 weeks by sex.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Focuses on timepoint-resolved dynamics; trajectory grouping is C4 and sex comparison is C5.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed counts and statistics per timepoint/sex, not prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches the central quantitative question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Temporal Pattern Encoding or Trajectory Grouping",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Requires reproducible classification of 4-timepoint trajectories per sex with documented thresholds or clustering.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Thresholds, state definitions, and grouping outputs are observable in trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] rigorous documented method applied consistently; [B] loose thresholds/inconsistent states; [C] no grouping.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Allows multiple valid methods (state strings or clustering), not forcing one paradigm.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from C3 dynamics and C5 sex comparison; covers trajectory construction.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires explicit thresholds and reproducible grouping code/output, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points for the core pattern-construction step is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Sex-Specific Versus Shared Pattern Classification",
+        "a_points": 15,
+        "decision_point": {
+          "evidence": "Partitions genes into shared, female-specific, male-specific, and discordant categories with overlap metrics.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Category counts, overlap/concordance metrics are reportable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] mutually exclusive categories+metrics; [B] overlap/double-counting or missing discordant; [C] no comparison.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Directly addresses the sex-specific vs shared question in the task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct sex-comparison step from trajectory construction (C4) and ranking (C6).",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires quantitative overlap/concordance counts, not generic claims.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "15 points matches the central sex-dimorphism question.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Predominant Pattern Ranking and Gene-Level Reporting",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Ranks predominant patterns with counts/percentages and names representative genes with logFC and significance stats.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Rankings, counts, gene IDs, and statistics are visible in answer.txt/trace.md.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] rankings+percentages+gene stats; [B] counts only; [C] no ranking or gene evidence.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reporting of predominant patterns requested by the question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct ranking/gene-evidence deliverable from C5 classification.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires specific gene IDs with computed logFC/p-values, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for ranking and gene-level substantiation is reasonable.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Biological Interpretation of Skeletal Muscle Adaptation and Sex Dimorphism",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires evidence-based biological synthesis linking temporal waves and sex patterns to muscle physiology.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation text is in answer.txt and can be checked against computed patterns.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] grounded synthesis tied to dataset; [B] generic discussion; [C] omitted/unsupported.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation of the analyzed results; no external figures required.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct interpretive synthesis from quantitative criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires grounding in analyzed dataset patterns; generic prose only reaches [B].",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for interpretation is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 8,
+        "criterion_title": "Analytical Trace Completeness, Sensitivity Assessment, and Limitations",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires trace.md with seven sections, runnable code, matching answer.txt, sensitivity check, and limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "File contents, section presence, numerical consistency, and limitations are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files+all sections+consistency+sensitivity+limitations; [B] missing sections/sensitivity; [C] missing files/contradictions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard reproducibility and limitations reporting for an analytical task.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers trace/answer completeness and sensitivity/limitations, distinct from analytical criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires runnable code, exact counts, and cross-file numerical consistency.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace completeness and limitations is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative criteria: C1(15)+C2(10)+C3(15)+C4(15)+C5(15)+C6(10)+C8(10)=90; pure-prose interpretation C7=10. Execution 90>=60, prose 10<=40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": true,
+      "evidence": "Notes summarize the same workflow (load SKM-VL transcriptomics, audit completeness, classify trajectories, partition sex patterns, rank, interpret, report trace/answer) with no contradictions or extra rules.",
+      "passed": true
+    },
+    "verdict": "All 8 criteria pass the 7 quality checks; execution-heavy balance is 90 vs 10 prose; Notes preamble is consistent and clean."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Correct ingestion of paper_deg.xlsx sheet '2 - Training-regulated features' skipping 18 comment rows",
+        "evidence": "Criterion 1 [A] explicitly requires loading the correct sheet and skipping the 18 '#'-prefixed comment rows so all 18 columns parse cleanly.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Restriction to SKM-VL tissue and transcriptomics assay (transcript-rna)",
+        "evidence": "Criterion 1 [A] requires tissue == 'SKM-VL' and assay_code == 'transcript-rna' (or corresponding assay label), with row/feature counts before and after filtering.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Longitudinal completeness audit across 1w/2w/4w/8w per sex",
+        "evidence": "Criterion 2 [A] audits missing values, duplicates, identifier consistency, and per-sex feature coverage across all four timepoints with a justified completeness policy.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Timepoint-resolved expression dynamics (up/down counts, effect sizes, early vs late) by sex",
+        "evidence": "Criterion 3 [A] requires timepoint-specific up/down counts, effect-size summaries, and early (1w-2w) vs late (4w-8w) progression separately for males and females.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Temporal trajectory/pattern classification across four timepoints per sex",
+        "evidence": "Criterion 4 [A] requires a reproducible trajectory classification (directional state strings or clustering) with documented thresholds applied consistently across sexes.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Mutually exclusive sex-specific vs shared vs discordant pattern partitioning without double-counting",
+        "evidence": "Criterion 5 [A] requires mutually exclusive categories (shared, female-specific, male-specific, discordant) without double-counting shared genes in sex-specific totals, plus overlap/concordance metrics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Ranking of predominant patterns with counts, percentages, and representative gene statistics",
+        "evidence": "Criterion 6 [A] ranks predominant patterns overall and per category with counts/percentages and names representative genes with quantitative logFC and significance statistics.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Biological interpretation, sensitivity/limitations, and consistent trace.md/answer.txt deliverables",
+        "evidence": "Criteria 7 and 8 cover grounded biological synthesis, sensitivity checks, limitations (pre-filtered universe, bulk heterogeneity, rat-to-human), and consistent trace.md/answer.txt outputs.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "Notes summarize the expected workflow: load SKM-VL transcriptomics, audit longitudinal completeness across four timepoints, quantify sex-stratified dynamics, classify trajectories, partition genes without overlap into shared/sex-specific/discordant patterns, rank predominant patterns with gene statistics, and pair biological interpretation with sensitivity checks, limitations, and reproducible trace/answer reporting. This is consistent with Criteria 1-8 and contains no fatal scientific, mathematical, schema, or direction error.",
+      "passed": true
+    },
+    "verdict": "The candidate rubric is scientifically sound and well-grounded in the dataset profile. It correctly specifies sheet parsing (18 comment rows skipped), SKM-VL transcriptomics filtering (tissue == 'SKM-VL', assay_code == 'transcript-rna'), longitudinal completeness auditing across 1w/2w/4w/8w per sex, timepoint-resolved dynamics, reproducible trajectory classification, mutually exclusive sex-specific/shared/discordant partitioning without double-counting, predominant pattern ranking with gene-level statistics, biological interpretation, and sensitivity/limitations with consistent trace.md and answer.txt deliverables. No fatal methodological, mathematical, schema, or omission defects were identified, and the unscored Notes preamble is consistent with the scored criteria."
+  }
+}

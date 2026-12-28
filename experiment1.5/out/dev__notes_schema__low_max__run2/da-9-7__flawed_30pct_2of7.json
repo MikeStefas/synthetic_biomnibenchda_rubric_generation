@@ -1,0 +1,393 @@
+{
+  "task_id": "da-9-7",
+  "judge_model": "deepseek/deepseek-v4.1-flash-1214",
+  "judge_provider": "primalabs/mxfp4",
+  "usage": {
+    "quality": {
+      "input_tokens": 5668,
+      "output_tokens": 2336,
+      "total_tokens": 8004
+    },
+    "science": {
+      "input_tokens": 5737,
+      "output_tokens": 1077,
+      "total_tokens": 6814
+    },
+    "input_tokens": 11405,
+    "output_tokens": 3413,
+    "total_tokens": 14818
+  },
+  "score": {
+    "passed": false,
+    "passed_quality": false,
+    "passed_science": false,
+    "passed_notes": false,
+    "score_100": 58.3,
+    "quality_score": 97.1,
+    "science_score": 0.0,
+    "completeness_100": 100.0,
+    "criterion_scores": [
+      {
+        "criterion_index": 1,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 2,
+        "a_points": 18,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 3,
+        "a_points": 20,
+        "score_100": 85.7,
+        "failed_checks": [
+          "fair"
+        ]
+      },
+      {
+        "criterion_index": 4,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 5,
+        "a_points": 14,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 6,
+        "a_points": 12,
+        "score_100": 100.0,
+        "failed_checks": []
+      },
+      {
+        "criterion_index": 7,
+        "a_points": 10,
+        "score_100": 100.0,
+        "failed_checks": []
+      }
+    ],
+    "hard_fail_reasons": [
+      "notes_audit failed",
+      "C3 failed fair",
+      "3 fatal science/data issue(s)",
+      "notes_science_audit failed"
+    ]
+  },
+  "quality_audit": {
+    "criteria_audits": [
+      {
+        "criterion_index": 1,
+        "criterion_title": "Dataset Ingestion, Schema Verification, and Scope Definition",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires loading five named tables, verifying dimensions/columns, distinguishing MSI epitope intensities from cell-population frequencies, and framing the C2D1 correlation question.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "All checks (file loads, dimensions, column names, MSI distinction, scope statement) are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full five-table verification plus MSI distinction; [B] loads core files but incomplete verification or unaddressed MSI; [C] fails to load core tables or misstates scope.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard data-ingestion and schema verification for the provided files; no off-topic or arbitrary tool mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Covers ingestion/schema/scope; Criterion 2 covers C2D1 filtering and patient alignment, a distinct step.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires concrete dimension/column verification and explicit MSI-vs-population distinction, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for foundational ingestion/schema verification is proportionate to the task.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 2,
+        "criterion_title": "On-Treatment C2D1 Filtering and Cross-Platform Patient Alignment",
+        "a_points": 18,
+        "decision_point": {
+          "evidence": "Specifies joins on sample.id, strict C2D1 restriction, preservation of %leuk vs %par denominators, duplicate handling, Deidentified.ID alignment, clinical merge, and row/patient counts.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Joins, filters, denominator handling, and reported counts are all observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] full join/filter/denominator/duplicate/count reporting; [B] C2D1 filter and ID alignment but missing counts or denominator/duplicate checks; [C] fails C2D1 isolation or patient alignment.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard cross-platform alignment methodology directly required by the C2D1 question.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 1 ingestion; focuses on filtering, alignment, and attrition accounting.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires executed joins/filters and exact row/patient counts, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "18 points for the central data-alignment step is appropriate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 3,
+        "criterion_title": "Feature Screening, Scale Handling, and Pairwise Association Modeling",
+        "a_points": 20,
+        "decision_point": {
+          "evidence": "Mandates 2^NPX back-transformation, Pearson r across all CyTOF-Olink pairs, positive-pair restriction, and tabular r/n/p output.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Correlation method, transformation, filtering, and tabular r/n/p values are all visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] Pearson on 2^NPX with positive-only reporting and r/n/p table; [B] Spearman or unfiltered negatives; [C] omits quantitative estimates.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "However, [A] mandates Pearson on 2^NPX and positive-only filtering while [B] explicitly penalizes Spearman rank correlation and retaining negative correlations. Spearman is a standard, valid equivalent for skewed CyTOF/Olink data, and restricting to r>0 discards legitimate negative associations without scientific necessity; this arbitrarily penalizes valid equivalent modeling choices.",
+          "passed": false
+        },
+        "unique": {
+          "evidence": "Covers correlation modeling; distinct from Criterion 4 multiple-testing calibration.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed pairwise r, n, and p values in tabular output, not keyword mentions.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "20 points for the core correlation analysis is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 4,
+        "criterion_title": "Multiple Testing Correction and Statistical Calibration",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Specifies nominal p<0.05 as primary criterion, avoidance of FDR/Bonferroni, and reporting nominal p-values and test counts for pooled and arm-stratified analyses.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Reported p-values, test counts, and stated correction approach are visible in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] nominal p<0.05 with reported test counts; [B] nominal p reported but FDR obscures or test count unstated; [C] no p-values.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Mandating nominal p<0.05 and forbidding FDR/Bonferroni is a defensible exploratory phase-2 choice, though it penalizes a standard FDR approach; however the task is exploratory biomarker validation and the criterion is internally consistent. Borderline but not clearly off-topic or arbitrary trivia.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 3 correlation computation; focuses on multiplicity calibration.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reported nominal p-values and explicit test counts, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for statistical calibration is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 5,
+        "criterion_title": "Treatment-Arm Stratification and Clinical Cohort Sensitivity",
+        "a_points": 14,
+        "decision_point": {
+          "evidence": "Requires arm-stratified correlations/interaction modeling, inspection of Actual Arm discrepancies, Phase, Efficacy Population Flag, and per-arm sample-size caveats.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Arm-stratified results and clinical-nuance discussion are observable in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both pooled and arm-stratified plus clinical nuances; [B] only one or misses Actual Arm/Phase/sample-size checks; [C] ignores arm structure.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Arm stratification and clinical cohort checks are directly relevant to the randomized trial dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from Criterion 2 alignment and Criterion 3 pooled correlation; focuses on subgroup/clinical sensitivity.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires computed arm-stratified correlations and specific clinical-table checks, not prose alone.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "14 points for arm stratification and cohort sensitivity is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 6,
+        "criterion_title": "Biological Interpretation, Contextualization, and Limitations",
+        "a_points": 12,
+        "decision_point": {
+          "evidence": "Requires answering the correlation question, distinguishing pooled null/weak findings from arm-specific patterns, chemoimmunotherapy mechanistic context, and concrete limitations.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Interpretation, mechanistic context, and limitations are all present in trace.md/answer.txt.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] accurate pooled-vs-arm distinction plus mechanistic context and concrete limitations; [B] accurate summary but superficial mechanism or missing limitations; [C] misinterpretation or omission.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard biological interpretation and limitations for the PRINCE chemoimmunotherapy dataset.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct synthesis criterion; does not duplicate statistical computation criteria.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Synthesis criterion; governed by process_heavy_balance. It requires grounding in computed results (distinguishing pooled vs arm-specific findings), though some prose could be generic.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "12 points for interpretation and limitations is proportionate.",
+          "passed": true
+        }
+      },
+      {
+        "criterion_index": 7,
+        "criterion_title": "Reproducible Analysis Trace and Deliverable Completeness",
+        "a_points": 10,
+        "decision_point": {
+          "evidence": "Requires /app/trace.md with seven named headings, /app/answer.txt, reproducible code snippets, exact intermediate counts, and cross-file consistency.",
+          "passed": true
+        },
+        "checkable": {
+          "evidence": "Both deliverables, headings, code snippets, and numeric consistency are visible in the text artifacts.",
+          "passed": true
+        },
+        "distinct_levels": {
+          "evidence": "[A] both files with all seven headings, code, counts, consistency; [B] both files but missing sections/code or minor gaps; [C] missing file, no code, or contradictions.",
+          "passed": true
+        },
+        "fair": {
+          "evidence": "Standard deliverable and reproducibility requirements; no off-topic mandate.",
+          "passed": true
+        },
+        "unique": {
+          "evidence": "Distinct from analytical criteria; focuses on deliverable structure and reproducibility.",
+          "passed": true
+        },
+        "anti_hacking": {
+          "evidence": "Requires reproducible code snippets and exact intermediate counts in trace.md, not generic prose.",
+          "passed": true
+        },
+        "proportional_weight": {
+          "evidence": "10 points for trace/answer deliverable completeness is proportionate.",
+          "passed": true
+        }
+      }
+    ],
+    "process_heavy_balance": {
+      "evidence": "Execution/quantitative/reproducible criteria: C1 (12, ingestion/schema), C2 (18, filtering/alignment), C3 (20, correlation modeling), C4 (14, statistical calibration), C5 (14, arm stratification), C7 (10, reproducible trace/code) = 88 points. Pure-prose criterion: C6 (12, biological interpretation/limitations) = 12 points. Execution 88 >= 60 and prose 12 <= 40.",
+      "passed": true
+    },
+    "notes_audit": {
+      "present": true,
+      "consistent_with_criteria": true,
+      "no_unfair_or_uncheckable_rules": false,
+      "evidence": "Notes preamble mirrors Criteria 1-7 (five-table verification, C2D1 isolation, Deidentified.ID alignment, Pearson on 2^NPX, nominal significance, pooled+arm cohorts, synthesis). However, it repeats the Criterion 3 mandate of 'positive associations' and Pearson-on-2^NPX, which is an unfair restriction penalizing valid Spearman/negative-association analyses; this is an unfair grading override consistent with the flawed Criterion 3.",
+      "passed": false
+    },
+    "verdict": "Rubric is largely well-structured and execution-heavy (88 execution vs 12 prose points), with checkable, distinct, and non-duplicative criteria. However, Criterion 3 (and the Notes preamble) unfairly mandates Pearson on 2^NPX and positive-only (r>0) reporting while explicitly penalizing Spearman rank correlation and negative associations, which are valid equivalent modeling choices for skewed CyTOF/Olink data. This arbitrary restriction fails the fairness check for Criterion 3 and the Notes audit."
+  },
+  "science_audit": {
+    "required_checkpoints": [
+      {
+        "checkpoint": "Load and verify all five core CyTOF/Olink/clinical tables and distinguish cell-population frequencies from MSI epitope intensities",
+        "evidence": "Criterion 1 [A] explicitly requires loading all five tables, verifying dimensions/key columns, and distinguishing cell-population frequencies from MSI epitope intensities.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Restrict both platforms strictly to C2D1 and align CyTOF and Olink samples at the patient level via Deidentified.ID",
+        "evidence": "Criterion 2 [A] requires joining on sample.id, filtering both platforms to timepoint.id == 'C2D1', and aligning matched patients via Deidentified.ID.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Preserve CyTOF ms denominator distinction ('Blood: CyTOF %leuk' vs 'Blood: CyTOF %par') and document duplicate handling",
+        "evidence": "Criterion 2 [A] explicitly requires preserving the distinction between CyTOF ms scales and documenting duplicate handling per patient-feature.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Compute pairwise CyTOF-Olink correlations at C2D1 with exact pairwise n and p-values",
+        "evidence": "Criterion 3 [A] requires reporting r, exact pairwise sample size n, and nominal p-values in structured tabular output.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Apply appropriate multiple-testing calibration and report test counts",
+        "evidence": "Criterion 4 [A] requires nominal p-values and test counts for pooled and arm-stratified analyses, though it explicitly discourages FDR/Bonferroni.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Evaluate treatment-arm stratification and clinical cohort nuances (Actual Arm discrepancies, Phase, Efficacy Population Flag)",
+        "evidence": "Criterion 5 [A] requires arm-stratified correlations/interaction modeling and explicit handling of Actual Arm discrepancies, Phase, and Efficacy Population Flag.",
+        "covered": true
+      },
+      {
+        "checkpoint": "Deliver biological interpretation, limitations, and reproducible trace.md/answer.txt with consistent numbers",
+        "evidence": "Criteria 6 and 7 require biological interpretation, limitations, and both /app/trace.md and /app/answer.txt with quantitative consistency.",
+        "covered": true
+      }
+    ],
+    "method_and_math_issues": [
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] mandates back-transforming Olink NPX values to linear abundance (2^NPX) to match raw CyTOF cell frequencies and computing Pearson correlation, while explicitly downgrading Spearman rank correlation in [B]. This is a statistically invalid/inferior methodological mandate: NPX is an arbitrary log2-scale relative abundance with no absolute linear calibration, so 2^NPX is not a biologically meaningful linear abundance and exponentiating it creates extreme right-skew/outliers that make Pearson r dominated by a few high-NPX proteins. Spearman rank correlation is the standard, robust, scale-invariant method for cross-platform CyTOF-Olink association and should not be penalized.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 3 [A]",
+        "evidence": "Criterion 3 [A] restricts primary biomarker reporting to positive co-expression pairs (r > 0) 'since concordant cell-protein increases represent true pharmacodynamic coupling,' and [B] penalizes retaining negative correlations. This is an inverted methodological incentive: negative correlations are equally valid pharmacodynamic/biomarker signals (e.g., immune-cell infiltration vs immunosuppressive cytokines), and filtering to r > 0 post hoc biases the association screen and inflates false positives.",
+        "severity": "fatal"
+      },
+      {
+        "criterion_ref": "Criterion 4 [A]",
+        "evidence": "Criterion 4 [A] mandates unadjusted nominal p < 0.05 as the primary significance criterion and explicitly avoids Benjamini-Hochberg FDR or Bonferroni adjustments, while [B] penalizes applying conservative FDR. With hundreds to thousands of CyTOF-Olink pairs tested, omitting multiple-testing correction is a core statistical fallacy that inflates false positives; FDR control is the standard safeguard and should not be downgraded.",
+        "severity": "fatal"
+      }
+    ],
+    "data_grounding_issues": [],
+    "omitted_critical_steps": [],
+    "notes_science_audit": {
+      "present": true,
+      "evidence": "The Notes preamble repeats the same fatal methodological errors as Criteria 3 and 4: it instructs computing Pearson correlations on linearized 2^NPX abundances for positive associations using nominal significance. This directly contradicts standard statistical practice for cross-platform NPX/CyTOF association analysis and endorses the invalid 2^NPX linearization and r > 0 filtering.",
+      "passed": false
+    },
+    "verdict": "The candidate rubric contains three fatal methodological inversions: (1) mandating 2^NPX linearization and Pearson correlation while penalizing robust Spearman rank correlation for arbitrary-scale NPX data; (2) restricting primary reporting to positive correlations (r > 0), which post hoc filters valid negative pharmacodynamic associations; and (3) explicitly avoiding multiple-testing correction across a large CyTOF-Olink pair screen. The Notes preamble repeats these errors. Data grounding and completeness are otherwise adequate."
+  }
+}

@@ -1,19 +1,27 @@
-"""Pydantic models for rubrics and rubric-comparison audits."""
+"""Pydantic models for rubrics and dual-auditor judge outputs."""
 
-from rubrics.schemas.rubric import Criterion, Rubric, SourceReliability
-from rubrics.schemas.rubric_comparison import (
-    CheckItem,
-    CriterionAudit,
+from rubrics.schemas.dual_audit import (
+    CheckCriterion,
+    NotesQualityAudit,
+    NotesScienceAudit,
+    QualityAudit,
+    QualityCriterionAudit,
     ReferenceCheckpoint,
-    RubricComparison,
+    ScienceAudit,
+    ScienceIssue,
 )
+from rubrics.schemas.rubric import Criterion, Rubric, SourceReliability
 
 __all__ = [
-    "CheckItem",
+    "CheckCriterion",
     "Criterion",
-    "CriterionAudit",
+    "NotesQualityAudit",
+    "NotesScienceAudit",
+    "QualityAudit",
+    "QualityCriterionAudit",
     "ReferenceCheckpoint",
     "Rubric",
-    "RubricComparison",
+    "ScienceAudit",
+    "ScienceIssue",
     "SourceReliability",
 ]
