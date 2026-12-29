@@ -40,8 +40,13 @@ def create_stage_dir(
     elif cached_profile.is_file():
         shutil.copy2(cached_profile, out / "dataset_profile.txt")
 
-    if include_paper and (task_dir / "paper.txt").is_file():
-        shutil.copy2(task_dir / "paper.txt", out / "paper.txt")
+    if include_paper:
+        paper_id = "-".join(task_id.split("-")[:2])
+        shared_paper = Path(data_dir).parent / "papers" / f"{paper_id}.txt"
+        local_paper = task_dir / "paper.txt"
+        src_paper = shared_paper if shared_paper.is_file() else local_paper
+        if src_paper.is_file():
+            shutil.copy2(src_paper, out / "paper.txt")
 
     if example_small or example_big:
         ex_dir = out / "examples"

@@ -19,9 +19,13 @@ mkdir -p "$HOME"
 if [ -d /agy-auth ] && [ "$(ls -A /agy-auth 2>/dev/null)" ]; then
   cp -a /agy-auth/. "$HOME"/
 fi
+EFFORT_ARGS=""
+if [ -n "$AGY_EFFORT" ]; then
+  EFFORT_ARGS="--effort $AGY_EFFORT"
+fi
 exec /usr/local/bin/agy --no-server \
   --model "$AGY_MODEL" \
-  --effort "$AGY_EFFORT" \
+  $EFFORT_ARGS \
   --dangerously-skip-permissions \
   --print-timeout "$AGY_TIMEOUT" \
   -p "$(cat /work/.prompt.txt)"
@@ -64,7 +68,7 @@ def run_agy_in_docker(
     prompt: str,
     out_path: Path | str,
     model: str = "gemini-helium-medium",
-    effort: str = "medium",
+    effort: str | None = None,
     timeout_sec: int = 300,
     image: str = DEFAULT_IMAGE,
     agy_bin: Path = DEFAULT_AGY_BIN,
@@ -91,7 +95,7 @@ def run_agy_in_docker(
     env = {
         "HOME": "/tmp/agy_home",
         "AGY_MODEL": model,
-        "AGY_EFFORT": effort,
+        "AGY_EFFORT": effort or "",
         "AGY_TIMEOUT": f"{timeout_sec}s",
     }
 

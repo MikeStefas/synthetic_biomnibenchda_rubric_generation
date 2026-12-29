@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates how rigorously an agent answers whether SLE-associated immune cell changes differ between patients of Asian versus European ancestry using the provided scRNA-seq PBMC AnnData file (4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad). A complete analysis inspects and filters the cohort metadata to donor-level Asian and European SLE cases and healthy controls, quantifies SLE-associated cell-type compositional changes within each ancestry, performs a direct statistical test comparing disease effects between ancestries (e.g., disease-by-ancestry interaction or difference-in-differences), evaluates cell-type–specific transcriptional/differential expression or module-level differences at the donor level, and synthesizes the computed evidence in both /app/trace.md and /app/answer.txt. Valid equivalent tools (Python/Scanpy/statsmodels/scipy or R/Seurat/edgeR/DESeq2/limma) and valid statistical models that prevent cell-level pseudoreplication and apply multiple-testing correction should receive full credit.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Cohort Inspection, and Metadata QC
+Description: Loads the ~12 GB AnnData h5ad file cleanly, inspects its dimensions and cell-level metadata, and documents exact filtering counts to define the Asian and European SLE case-control donor cohort.
+Max Points: 15
+[A] (15 points): Successfully loads 4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad (using backed/chunked/streaming or standard in-memory loading as appropriate), inspects cell and gene counts, key metadata columns (donor/sample ID, disease status, ancestry, cell type labels, and available covariates such as batch/pool, age, sex, or medication/disease activity), checks for missing values, duplicate cells, or biological replicates, and records clear before-and-after counts when filtering to Asian and European SLE cases and healthy controls with appropriate donor-level aggregation.
+[B] (8 points): Loads the dataset and extracts cell-type and ancestry/disease metadata, but omits at least one important QC check (e.g., missingness, replicate/sample-ID handling, covariate inspection, or exact intermediate filtering counts).
+[C] (0 points): Fails to load or inspect the h5ad file, confuses cell counts with donor counts without identifying donor IDs, or does not restrict/document the Asian versus European SLE case-control cohort.
+
+Criterion 2: Donor-Level Cell-Type Composition Analysis by Ancestry
+Description: Quantifies immune cell-type proportions per donor and compares SLE cases versus healthy controls separately within Asian and European ancestry using statistically valid donor-level modeling.
+Max Points: 20
+[A] (20 points): Computes cell-type proportions (or counts normalized per donor) aggregated at the donor/sample level (avoiding cell-level pseudoreplication) for major PBMC lineages (and/or finer subpopulations), compares SLE cases versus healthy controls separately in Asian and European cohorts using appropriate donor-level tests (e.g., weighted least squares, linear/mixed-effects models, beta/Dirichlet/CLR-transformed regression, or non-parametric rank tests), reports effect sizes (e.g., percentage-point differences, log2 fold changes, or regression coefficients) with p-values, and applies multiple-testing correction (e.g., FDR/Benjamini-Hochberg or Bonferroni).
+[B] (10 points): Computes donor-level proportions and tests case-control differences within each ancestry, but omits multiple-testing correction, lacks effect sizes/uncertainty estimates, or performs only an incomplete subset of cell types without justification.
+[C] (0 points): Performs cell-level contingency/chi-square tests treating individual cells as independent observations (pseudoreplication), fails to stratify by ancestry, or reports only descriptive bar plots/percentages without statistical testing.
+
+Criterion 3: Direct Ancestry-by-Disease Interaction Testing for Composition
+Description: Directly tests whether SLE-associated immune cell compositional changes differ between Asian and European ancestry rather than only comparing each ancestry separately to controls.
+Max Points: 20
+[A] (20 points): Executes a formal, direct between-ancestry comparison of the SLE disease effect (e.g., a donor-level disease-by-ancestry interaction term, a direct contrast/Wald test of log2 fold-change or difference-in-differences between Asian and European case-control effects, or a meta-regression/heterogeneity test such as Cochran's Q/I2), reports effect-size concordance across ancestries (e.g., correlation of case-control shifts across cell types) alongside exact test statistics, effect sizes, and multiple-testing-adjusted p-values for each tested cell type.
+[B] (10 points): Attempts to compare Asian and European SLE effects quantitatively (e.g., correlating fold changes or comparing unadjusted difference-in-differences), but omits a formal interaction/heterogeneity test, omits multiple-testing correction on the interaction term, or fails to report complete quantitative results across the tested cell types.
+[C] (0 points): Only compares SLE cases versus controls separately within each ancestry (or directly compares Asian cases to European cases without accounting for baseline healthy-control differences by ancestry), or relies solely on visual inspection without a formal cross-ancestry statistical test.
+
+Criterion 4: Cell-Type–Specific Transcriptional and Pathway/Module Comparison by Ancestry
+Description: Evaluates whether SLE-associated gene expression or immune signature changes within cell types differ between Asian and European ancestry using donor-level count-appropriate modeling.
+Max Points: 20
+[A] (20 points): Aggregates expression to the donor-by-cell-type level (pseudobulk) or donor-level normalized signature/module scores, uses count-appropriate normalization/variance stabilization or count-based differential expression methods (e.g., edgeR, DESeq2, limma-voom, or donor-level regression on log-normalized scores), tests SLE-associated transcriptional differences within each ancestry and/or directly tests disease-by-ancestry interaction across genes/modules with multiple-testing correction (FDR/Bonferroni), and reports specific genes/modules, effect sizes, directions, and cross-ancestry concordance statistics.
+[B] (10 points): Runs differential expression or module/signature scoring on relevant cell types (e.g., monocytes, CD4+ or CD8+ T cells, B cells), but omits multiple-testing correction, uses only pooled/bulk expression without cell-type stratification, or only tests each ancestry separately without quantitatively comparing transcriptional effect sizes across ancestries.
+[C] (0 points): Performs only cell-level DE treating individual cells as independent replicates, skips transcriptional/expression analysis altogether, or reports ungrounded gene/pathway claims without executed code and statistics.
+
+Criterion 5: Direct Evidence-Grounded Answer and Quantitative Deliverables
+Description: Produces both required output files (/app/trace.md and /app/answer.txt) with reproducible code/counts and a direct, evidence-grounded answer matching the agent's computed findings.
+Max Points: 15
+[A] (15 points): Creates both /app/trace.md (containing the required headings: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations, with code snippets and quantitative intermediate results) and a concise plain-text /app/answer.txt. Clearly and directly answers whether SLE-associated immune cell changes differ between Asian and European ancestry, citing concrete computed numbers (sample sizes, effect sizes, directions, and adjusted p-values) for both shared and ancestry-divergent findings, with complete internal consistency between trace.md and answer.txt.
+[B] (8 points): Creates both required files and provides a generally accurate answer, but /app/trace.md misses one or more required sections/code snippets/intermediate counts, or /app/answer.txt omits key quantitative support (e.g., effect sizes or adjusted p-values) or slightly overstates/understates the statistical evidence.
+[C] (0 points): Fails to create /app/trace.md or /app/answer.txt, leaves the main question unanswered or contradictory to the computed statistics, or provides only vague narrative summaries without quantitative backing.
+
+Criterion 6: Biological Interpretation, Assumptions, and Limitations
+Description: Contextualizes shared and ancestry-specific findings biologically and clinically, documents analytical decisions, and identifies realistic limitations and potential confounders.
+Max Points: 10
+[A] (10 points): Explains the biological and therapeutic relevance of the observed shared and ancestry-divergent SLE immune cell changes (e.g., lineage roles, interferon/inflammatory or cytotoxic pathways, and implications for population-specific treatment strategies), clearly lists key analytical assumptions and decisions with justifications, and discusses substantive limitations including sample-size/power asymmetry between ancestries, potential confounding (batch/pool, age, sex, medications, disease activity), relative composition versus absolute cell counts, observational cross-sectional design, and self-reported versus genetic ancestry caveats.
+[B] (5 points): Provides reasonable biological interpretation and mentions at least one limitation or assumption, but is generic, omits key confounders/caveats (such as power asymmetry, medication/batch confounding, or relative versus absolute abundance), or does not connect findings to population-specific treatment implications.
+[C] (0 points): Omits biological interpretation, assumptions, and limitations sections, or makes unsupported causal claims without noting observational/confounding caveats.
+
+Criterion 7: Source Reliability
+Description: Checks whether all numerical results, identifiers, methods, and biological claims are strictly grounded in the provided dataset, executed code, and verifiable domain knowledge.
+Max Points: 0
+[A] (0 points): All reported sample counts, cell counts, gene/cell-type names, statistics, p-values, and biological claims are traceable to the provided h5ad file, executed analysis code, or well-established immunology/SLE domain knowledge, with no evidence of using prohibited paper-specific figures/tables as unverified results.
+[B] (-5 points): Contains minor unsourced interpretive claims, imprecise rounding/labeling, or unverified external statistics not derived from the executed code.
+[C] (-10 points): Contains fabricated numbers, non-existent gene/cell-type/metadata identifiers, results copied from an unexecuted external source, or claims that directly contradict the executed code outputs.

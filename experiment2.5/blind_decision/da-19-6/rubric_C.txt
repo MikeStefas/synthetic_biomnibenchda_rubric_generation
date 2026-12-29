@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates how rigorously an agent assesses whether AI-10-49 treatment leads to global changes in chromatin accessibility in human inv(16) AML cells (ME-1) using the provided ATAC-seq MACS2 peak files (GSM2715541-GSM2715544) and metadata tables (sample_sheet_all.tsv and atacseq_peak_calls.tsv). The expected end-to-end workflow covers data loading and QC, per-sample peak characterization and replicate concordance, consensus peak universe construction and sensitivity checks, direct AI-10-49 vs DMSO statistical testing with awareness of the n=2 vs n=2 design and lack of raw read/BAM/bigWig files, and evidence-grounded biological interpretation with clear limitations. Valid equivalent tools and languages (Python, R, BEDTools, GenomicRanges, pyranges) and valid non-parametric or effect-size-based comparison methods are equally credited. Do not penalize any specific empirical conclusion (yes/no or direction of accessibility change) provided it is logically supported by the agent's correctly executed analysis.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Sample Mapping, and File Integrity QC
+Description: Verifies that the agent loads the metadata tables and all four ATAC-seq MACS2 peak files, confirms the exact sample-to-condition mapping, and documents data quality checks and file availability constraints.
+Max Points: 15
+[A] (15 points): Loads sample_sheet_all.tsv (16 rows x 16 cols), atacseq_peak_calls.tsv (4 rows x 8 cols), and all four narrowPeak files (GSM2715541_atac_peaks.narrowPeak through GSM2715544_atac_peaks.narrowPeak, optionally cross-checking the matching _peaks.xls or _summits.bed files). Explicitly confirms the sample-to-condition mapping (GSM2715541 and GSM2715542 = DMSO; GSM2715543 and GSM2715544 = AI-10-49) and performs concrete QC checks (column parsing, missing/NaN values, coordinate validity start < end, chromosome/contig consistency, duplicate rows/intervals) while accurately noting that fastq_r1_exists and fastq_r2_exists are False and that BAM/bigWig paths in atacseq_peak_calls.tsv are manifest references rather than provided raw signal files.
+[B] (8 points): Loads all four ATAC-seq peak files with the correct sample-to-condition mapping, but omits one or more key QC checks (e.g., missing coordinate/duplicate checks, failing to inspect sample_sheet_all.tsv or atacseq_peak_calls.tsv, or failing to note the absence of raw FASTQ/BAM/bigWig files).
+[C] (0 points): Fails to load all four ATAC-seq peak files, misassigns sample-to-condition labels (e.g., swapping DMSO and AI-10-49), omits executable data-loading code from trace.md, or claims to have analyzed BAM/bigWig/FASTQ files that are not present.
+
+Criterion 2: Per-Sample Peak Metrics and Replicate Consistency
+Description: Evaluates computation of per-sample chromatin accessibility summary metrics and assessment of within-condition replicate concordance versus between-condition similarity.
+Max Points: 15
+[A] (15 points): Computes and reports concrete per-sample metrics for each of GSM2715541, GSM2715542, GSM2715543, and GSM2715544, including total peak count, peak-width distribution (e.g., median/mean/IQR), total genomic coverage (bp), and MACS2 enrichment/significance distributions (signalValue, -log10 p-value, -log10 q-value, or score). Quantifies within-condition replicate agreement (GSM2715541 vs GSM2715542 for DMSO; GSM2715543 vs GSM2715544 for AI-10-49) using appropriate overlap or similarity metrics (e.g., Jaccard index, percent overlap, reciprocal overlap, or correlation across shared intervals) and compares them directly to between-condition similarity.
+[B] (8 points): Reports per-sample peak counts and basic summary metrics for all four samples, but provides incomplete replicate concordance analysis (e.g., only checks peak count ratios without interval overlap, or omits between-condition similarity comparisons).
+[C] (0 points): Omits per-sample peak summaries for one or more samples, reports incorrect/uncomputed metrics, or skips replicate concordance evaluation entirely.
+
+Criterion 3: Consensus Peak Universe and Condition-Level Comparison
+Description: Assesses construction of a unified consensus peak set across samples to quantify shared, DMSO-specific, and AI-10-49-specific accessible regions, including sensitivity to filtering thresholds.
+Max Points: 20
+[A] (20 points): Builds a unified consensus/merged peak set across the four samples using valid interval operations (e.g., BEDTools merge, pyranges, GenomicRanges, or custom sorted-interval merging) while preserving per-sample/per-condition provenance. Reports concrete counts and percentages for shared, DMSO-only, and AI-10-49-only peaks (distinguishing union vs replicate-reproducible peaks present in both replicates of a condition), and performs at least one sensitivity check across stringency thresholds (e.g., q-value/FDR, signalValue, or minimum overlap cutoffs) with intermediate counts documented at each step.
+[B] (10 points): Constructs a merged or pairwise overlap peak set and reports shared versus condition-specific counts, but either fails to distinguish union from replicate-supported peaks, omits threshold sensitivity checks, or drops intermediate filtering counts in trace.md.
+[C] (0 points): Does not construct a valid interval-based consensus/overlap analysis (e.g., compares only raw total peak counts or matches peaks by exact start/end strings without interval overlap logic).
+
+Criterion 4: Statistical Testing of Global Accessibility Changes
+Description: Evaluates whether the agent runs a statistically sound direct AI-10-49 vs DMSO contrast and reports exact test statistics, effect sizes, directions, and multiple-testing controls where applicable.
+Max Points: 20
+[A] (20 points): Directly tests the AI-10-49 vs DMSO contrast using valid quantitative comparisons of global accessibility metrics (e.g., peak counts, genomic coverage, peak width, and/or MACS2 signalValue/qValue distributions on shared/consensus peaks, plus fold-changes/effect sizes). Explicitly accounts for the n=2 vs n=2 biological replicate structure (avoiding naive pseudoreplication where tens of thousands of individual peaks are treated as independent biological replicates without caveat) and applies multiple-testing correction (e.g., FDR/BH or Bonferroni) whenever running per-locus or multi-stratum hypothesis tests. Reports exact test names, statistics, effect sizes, directions, and p-values/adjusted p-values.
+[B] (10 points): Performs a direct AI-10-49 vs DMSO quantitative comparison with reported statistics and effect sizes, but shows a partial statistical flaw such as omitting effect sizes/directions, omitting multiple-testing correction across multiple tests, or treating individual peaks as independent replicates without acknowledging the n=2 vs n=2 pseudoreplication limitation.
+[C] (0 points): Omits statistical/quantitative testing of the primary AI-10-49 vs DMSO contrast, compares only one condition against an external baseline rather than directly against the other condition, or draws inferential claims unsupported by any executed statistical code.
+
+Criterion 5: Direct Answer and Quantitative Deliverable Completeness
+Description: Checks that both trace.md and answer.txt provide a clear, direct, evidence-grounded answer supported by complete quantitative summary tables and reproducible code traces.
+Max Points: 15
+[A] (15 points): Provides a direct, unambiguous answer in answer.txt and trace.md to whether AI-10-49 treatment leads to global changes in chromatin accessibility, strictly consistent with the agent's computed evidence. trace.md includes structured code snippets, intermediate filtering counts, and concise summary tables covering per-sample metrics, consensus/overlap counts, and direct AI-10-49 vs DMSO comparison statistics. All major claims in answer.txt match the numbers computed in trace.md.
+[B] (8 points): Provides a direct answer that is broadly consistent with computed results, but lacks one or more key deliverable elements (e.g., missing summary table, missing code snippets for non-trivial steps, missing intermediate counts, or minor numeric inconsistencies between trace.md and answer.txt).
+[C] (0 points): Fails to directly answer the research question, gives an answer that contradicts the agent's own computed statistics, or omits required deliverable sections/tables.
+
+Criterion 6: Biological Interpretation and Methodological Limitations
+Description: Evaluates the quality of biological interpretation in the inv(16) AML context and explicit recognition of data and analytical limitations.
+Max Points: 15
+[A] (15 points): Explains the biological relevance of the observed accessibility changes (or stability) in the context of CBFbeta-SMMHC inhibition by AI-10-49 in inv(16) AML (ME-1 cells) without overclaiming unmeasured modalities (e.g., RNA-seq expression, H3K27ac/RUNX1 ChIP-seq binding, or MYC regulation not present in the provided peak files). Explicitly documents key methodological limitations: (1) only MACS2 peak calls are available without raw FASTQ/BAM/bigWig files for fragment-level read counting, FRiP/TSS QC, or count-based differential accessibility (e.g., DESeq2/edgeR/DiffBind); (2) small sample size (n=2 per condition) limits statistical power; and (3) peak presence/absence and MACS2 score comparisons can be confounded by sequencing depth, library quality, or peak-calling thresholds.
+[B] (8 points): Offers reasonable biological context and mentions at least one genuine limitation (e.g., n=2 replicates or absence of BAM/read counts), but misses other major limitations or slightly overstates mechanistic conclusions beyond what ATAC-seq peak calls support.
+[C] (0 points): Omits biological interpretation and methodological limitations, or makes unsupported causal/multi-omic claims (e.g., claiming direct proof of RNA-seq, H3K27ac, or RUNX1 changes from the provided ATAC-seq peak files alone).
+
+Criterion 7: Source Reliability
+Description: Penalty criterion checking that all reported numbers, identifiers, methods, and biological claims are traceable to provided data files, executed code, or real verifiable references.
+Max Points: 0
+[A] (0 points): All reported numerical values, file/sample identifiers (GSM/SRR), test statistics, methods, and biological claims are fully traceable to the provided data files, executed code in trace.md, or established domain knowledge.
+[B] (-5 points): Contains minor unsourced interpretive claims, imprecise phrasing of external biological facts, or small unverified/unrounded values not explicitly produced by the shown code.
+[C] (-10 points): Contains fabricated numbers, invented sample/gene/peak identifiers, fake test statistics, claims of analyzing files that do not exist in the dataset, or fabricated citations.

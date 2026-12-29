@@ -1,0 +1,61 @@
+Total Points: 100
+
+Notes: This rubric evaluates how rigorously an agent benchmarks phase-separation (PS) predictors across membraneless organelle (MLO) participant datasets versus membrane-bound organelle (and amyloid fiber-forming) controls using `List_of_proteins_for_comparing_MLO_enrichment.xlsx`, `h_combined_with_flags.xlsx`, and `sequence_prediction.xlsx`. Valid workflows load the true header row (row 2) of `List_of_proteins_for_comparing_MLO_enrichment.xlsx`, prioritize the `Training proteins removed` sheet to mitigate classifier leakage, construct a fixed non-PS negative/background set from `hNoPS`, merge predictor scores by UniProt ID (`UniprotEntry` / `<col1>`), and compare screening performance (e.g., AUROC, AUPRC, enrichment/odds ratio, or rank-based tests) directly between MLO and control datasets. Equivalent statistical implementations in Python or R (e.g., DeLong, bootstrap CIs, Mann-Whitney U, Fisher's exact test, rank-based comparisons) are credited equally as long as the primary MLO-versus-control contrast is explicitly computed and supported by the reported evidence.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Schema Handling, and Join Integrity
+Description: Correctly loads all three Excel workbooks, accounts for the title row in `List_of_proteins_for_comparing_MLO_enrichment.xlsx`, and accurately joins tables by UniProt identifier with documented dimensions and QC checks.
+Max Points: 15
+[A] (15 points): Loads `List_of_proteins_for_comparing_MLO_enrichment.xlsx` using row 2 as the header (recognizing both `Original data` and `Training proteins removed` sheets), `h_combined_with_flags.xlsx` (`sheet1`), and `sequence_prediction.xlsx` (`sheet1`, using its unnamed first column `<col1>` as UniProt ID); filters/checks organism consistency (human proteome), duplicate IDs, and missing values; reports exact row/column counts before and after merging.
+[B] (8 points): Loads the required files and performs a mostly valid merge, but omits explicit QC checks (e.g., duplicate ID handling, organism filtering, or missing-value counts) or uses only one sheet of `List_of_proteins_for_comparing_MLO_enrichment.xlsx` without noting the other.
+[C] (0 points): Fails to skip the title row (row 1) of `List_of_proteins_for_comparing_MLO_enrichment.xlsx`, merges on mismatched/wrong identifiers, omits `sequence_prediction.xlsx` or `h_combined_with_flags.xlsx` when required predictors/flags are needed, or provides no executable loading/merging code in `trace.md`.
+
+Criterion 2: Negative/Background Set Construction and Leakage Prevention
+Description: Defines the fixed non-PS negative/background set from `hNoPS` and prevents data leakage and positive/negative overlap across evaluation sets.
+Max Points: 15
+[A] (15 points): Clearly defines the fixed non-PS negative set using `hNoPS == 1` in `h_combined_with_flags.xlsx`, uses the `Training proteins removed` sheet as the primary (or explicitly compared) evaluation set to avoid SaPS/PdPS training leakage, checks and resolves any overlap between positive dataset indicators and the negative/background set, and reports exact positive and negative counts (n) for every dataset evaluated.
+[B] (8 points): Constructs a valid non-PS negative set from `hNoPS` and reports sample counts, but fails to use or check `Training proteins removed`, leaves minor positive-negative overlaps unaddressed without comment, or reports incomplete before/after filtering counts.
+[C] (0 points): Inverts the `hNoPS` flag (e.g., treating `hNoPS == 0` as the non-PS background), evaluates only positive sets without a fixed non-PS negative/background set, omits leakage considerations entirely, or fails to report cohort sizes.
+
+Criterion 3: Predictor Score Coverage and Screening Metric Computation
+Description: Evaluates multiple PS-predictor scores across every dataset indicator column against the fixed non-PS background using valid, directionally consistent screening metrics.
+Max Points: 20
+[A] (20 points): Computes valid screening/enrichment metrics (e.g., AUROC/ROC-AUC, AUPRC, enrichment/odds ratio with defined score thresholds, Mann-Whitney U / Cliff's delta, or rank-based enrichment) for multiple published predictors (`PLAAC`, `PScore`, `catGRANULE`) and the SaPS/PdPS classifiers (`SaPS-8fea`, `SaPS-10fea`, `PdPS-8fea`, `PdPS-10fea`, and optionally `DeepPhase` or `*_rnk` columns) across all dataset indicator columns (`OpenCell nuclear punctae`, `DACT1-particulate proteome`, `G3BP1 proximity labeling`, `PhaSepDB high-throughput`, `Proteomics of human mitochondri...`, and `Amyloid fiber-forming proteins`). Missing scores are handled transparently per predictor/dataset without silently dropping the entire cohort or inverting score polarity.
+[B] (11 points): Computes valid screening metrics for several predictors and datasets, but omits a major class of predictors (e.g., excludes all `SaPS`/`PdPS` columns or excludes legacy predictors), omits one or more dataset indicator columns, or applies inconsistent missing-value/threshold handling without justification.
+[C] (0 points): Computes invalid metrics (e.g., comparing raw unstandardized scores directly across different predictors without ranking/normalization/ROC), omits statistical screening calculations entirely, or evaluates only a single predictor or single dataset.
+
+Criterion 4: Direct Between-Group Comparison (MLO vs. Control Datasets)
+Description: Explicitly executes the primary analytical contrast comparing predictor screening performance on MLO participant datasets against membrane-bound organelle (and amyloid) controls, with appropriate statistical rigor.
+Max Points: 20
+[A] (20 points): Directly contrasts predictor performance on MLO participant datasets (`OpenCell nuclear punctae`, `DACT1-particulate proteome`, `G3BP1 proximity labeling`, `PhaSepDB high-throughput`) against the membrane-bound organelle control (`Proteomics of human mitochondri...`) and separately reports/discusses the amyloid fiber-forming protein control (`Amyloid fiber-forming proteins`). Uses appropriate comparative statistics (e.g., delta AUROC/enrichment, bootstrap/DeLong confidence intervals, or formal hypothesis tests) and applies multiple-testing correction (e.g., Benjamini-Hochberg FDR or Bonferroni) when testing multiple dataset-predictor pairs.
+[B] (11 points): Compares MLO and control datasets qualitatively or via side-by-side summary metrics without computing formal comparative statistics, confidence intervals, or multiple-testing correction across multiple comparisons.
+[C] (0 points): Evaluates each dataset only against the non-PS background without comparing MLO participant datasets against the membrane-bound organelle control, or conflates the membrane-bound control and amyloid control as MLO participant datasets.
+
+Criterion 5: Complete Quantitative Results Table and Sensitivity Checks
+Description: Delivers a complete, reproducible summary of computed metrics alongside at least one meaningful sensitivity or robustness check.
+Max Points: 15
+[A] (15 points): Reports a clear, well-labeled summary table in `trace.md` (and key figures in `answer.txt`) covering all evaluated datasets and predictors with exact sample counts, effect sizes/AUROCs (or enrichment ratios), p-values/adjusted p-values, and/or confidence intervals. Executes at least one concrete sensitivity check (e.g., comparing `Original data` vs. `Training proteins removed`, raw scores vs. percentile-rank `*_rnk` columns, removing overlapping proteins across datasets, or varying score thresholds) and reports whether findings remain consistent.
+[B] (8 points): Provides a summary table with most key metrics, but omits uncertainty/p-values or exact sample counts, or mentions sensitivity/robustness qualitatively without executing code for it.
+[C] (0 points): Fails to provide a structured quantitative results table, omits executable verification/sensitivity code, or reports metrics in `answer.txt` that are absent from or inconsistent with `trace.md`.
+
+Criterion 6: Evidence-Grounded Answer to the Primary Question
+Description: Provides a clear, direct final answer in `answer.txt` and `trace.md` determining whether predictors perform consistently better on MLO participant datasets than on membrane-bound organelle controls, strictly aligned with computed evidence.
+Max Points: 10
+[A] (10 points): Directly and unambiguously answers the primary question based on the agent's own computed results (without assuming an unverified direction), accurately summarizing consistency or heterogeneity across both MLO/control datasets and predictor families (e.g., legacy sequence predictors vs. `SaPS`/`PdPS` classifiers), with all cited statistics matching `trace.md`.
+[B] (5 points): Gives a generally plausible answer, but is overly vague, overgeneralizes across heterogeneous predictors/datasets, or contains minor numerical discrepancies relative to `trace.md`.
+[C] (0 points): Fails to answer the primary question, states a conclusion that contradicts the agent's own computed metrics, or relies on unsupported assertions with no quantitative backing.
+
+Criterion 7: Biological Context, Assumptions, and Limitations
+Description: Interprets findings using sound phase-separation biology and transparently documents methodological assumptions and limitations.
+Max Points: 5
+[A] (5 points): Connects results to relevant biological/biophysical context (e.g., self-assembling vs. partner-dependent phase separation, IDR/composition biases, proximity-labeling false positives, mitochondrial vs. MLO proteome properties, amyloid aggregation vs. liquid-liquid phase separation) and explicitly documents key assumptions and limitations (e.g., training leakage, incomplete ID overlap across files, non-PS reference definition, threshold dependence).
+[B] (2 points): Mentions generic limitations or brief biological context without tying them specifically to the dataset structure or predictor behaviors.
+[C] (0 points): Omits biological interpretation, assumptions, and limitations entirely, or includes major biological inaccuracies.
+
+Criterion 8: Source Reliability
+Description: Checks that all reported numbers, identifiers, methods, and biological claims are traceable to the provided data files, executed code, or legitimate domain knowledge.
+Max Points: 0
+[A] (0 points): All numerical results, protein/gene identifiers, column names, statistical outputs, and methods are accurately traceable to the provided files and executed code in `trace.md`.
+[B] (-5 points): Contains minor unsourced interpretive claims, imprecise references to column/sheet names, or unverified background statements that do not alter the core computed results.
+[C] (-10 points): Fabricates or hallucinates numerical results, p-values, sample counts, UniProt/gene identifiers, or citations not supported by the provided files or executed code.

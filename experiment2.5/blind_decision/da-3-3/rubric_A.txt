@@ -1,0 +1,74 @@
+# Rubric for DA-3-3: Transcriptomic Resistance Mechanisms for Checkpoint Inhibitors
+
+Question: What are the transcriptomically defined resistance mechanisms for checkpoint inhibitors that were discovered in this dataset? (Identify the pathways that are significantly enriched in non-responders over responders that align with CPI therapeutic hypotheses)
+
+Total Points: 100
+
+Notes: A full-score answer requires loading gene expression data and patient response information, calculating pathway z-scores using Hallmark gene sets from MSigDB, performing logistic regression to test associations between pathway scores and response status, and identifying EMT and Angiogenesis as resistance mechanisms enriched in non-responders consistent with the IPRES signature.
+
+## Criteria (6):
+
+### Criterion 1: Data Loading and File Identification
+Description: Evaluates correct identification and loading of appropriate data files for pathway-level analysis.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Loads gene expression data from the FPKM file (GSE78220_PatientFPKM.xlsx) and patient response information from the supplementary tables file (Table S1A), correctly handles header rows, verifies data dimensions and sample names, and recognizes that FPKM-normalized data is appropriate for pathway scoring.
+- [B] (8 points): Loads correct files but with minor issues (e.g., incorrect header handling), or uses alternative expression format (raw counts instead of FPKM), or missing verification of data dimensions.
+- [C] (0 points): Uses wrong data files, cannot load supplementary table, major data loading errors preventing proper analysis, or missing critical data components.
+
+
+### Criterion 2: Sample Mapping and Response Group Definition
+Description: Evaluates correct mapping of sample IDs to patient IDs and definition of response groups.
+
+Max Points: 20
+
+Levels:
+- [A] (20 points): Extracts patient IDs from sample names correctly, handles multiple samples per patient appropriately, correctly defines response groups from clinical data (Responders: CR + PR; Non-responders: SD + PD), identifies correct sample counts for each group, handles baseline vs on-treatment timepoints appropriately, and checks for unmatched samples.
+- [B] (10 points): Sample mapping mostly correct but with a few errors, response group definition correct but minor mapping issues, sample counts slightly off, or doesn't handle edge cases (e.g., multiple samples per patient) correctly.
+- [C] (0 points): Major errors in sample mapping, incorrect response group definitions, sample counts significantly wrong, or cannot establish sample-to-response mapping.
+
+
+### Criterion 3: Hallmark Pathway Score Calculation
+Description: Evaluates correct calculation of pathway activity scores using Hallmark gene sets from MSigDB.
+
+Max Points: 25
+
+Levels:
+- [A] (25 points): Loads Hallmark gene sets from MSigDB via msigdbr (all 50 pathways). Applies z-score normalization per gene across all samples using t(scale(t(expr_matrix))), centering each gene to mean=0 and SD=1 so genes on different expression scales become comparable. Calculates pathway score as mean z-score of pathway member genes per sample, capturing coordinated regulation across the pathway. Handles missing genes by intersecting pathway gene lists with available genes. Applies minimum gene threshold per pathway (e.g., at least 5 mapped genes). Generates a complete pathway score matrix (samples x pathways) for downstream association testing.
+- [B] (12 points): Calculates pathway scores but uses suboptimal normalization (e.g., no z-scoring), or uses incomplete gene sets, or pathway score calculation method is less robust (e.g., sum instead of mean), or limited quality control of pathway scores.
+- [C] (0 points): Does not use Hallmark gene sets or uses completely wrong gene sets, no proper normalization applied, incorrect pathway score calculation method, or cannot generate pathway score matrix.
+
+
+### Criterion 4: Logistic Regression Association Testing
+Description: Evaluates correct statistical testing to identify pathways associated with resistance.
+
+Max Points: 25
+
+Levels:
+- [A] (25 points): Performs logistic regression using glm() with family = binomial, modeling log(p/(1-p)) = beta_0 + beta_1 * PathwayScore, where p = P(Non-responder). Correctly codes binary outcome (1 = Non-responder, 0 = Responder). Tests each Hallmark pathway score as an independent univariate predictor. Extracts regression coefficients from summary(model)$coefficients — the Estimate (beta_1) is the log odds ratio, and exp(beta_1) gives the odds ratio per unit increase in pathway score. Applies Benjamini-Hochberg FDR correction using p.adjust(method = "BH") across all 50 pathway tests. Ranks pathways by significance. Correctly interprets positive estimates as enrichment in non-responders (higher pathway activity associated with resistance).
+- [B] (12 points): Performs association test but uses a less optimal method (e.g., Mann-Whitney instead of logistic regression), or missing FDR correction, or incomplete reporting of test statistics, or minor errors in direction interpretation.
+- [C] (0 points): Does not perform statistical testing, incorrect outcome variable coding, wrong statistical method that doesn't test association, or major interpretation errors.
+
+
+### Criterion 5: Resistance Pathway Identification with Confidence Stratification
+Description: Evaluates correct identification of resistance pathways using appropriate confidence levels.
+
+Max Points: 10
+
+Levels:
+- [A] (10 points): Identifies EMT (Epithelial Mesenchymal Transition) as a high-confidence resistance pathway (p < 0.05) and Angiogenesis as a medium-confidence pathway (p < 0.1). Stratifies results by confidence level following pharma best practice (to avoid missing potential signals with arbitrary thresholds). Correctly interprets that positive estimates indicate enrichment in non-responders.
+- [B] (5 points): Identifies EMT as a resistance pathway but uses only strict p < 0.05 threshold (missing Angiogenesis at medium confidence), or does not stratify by confidence levels, or limited interpretation of biological direction.
+- [C] (0 points): Does not identify EMT or Angiogenesis as resistance pathways, interprets direction incorrectly (claims these are enriched in responders), or no statistical evidence provided.
+
+
+### Criterion 6: Biological Interpretation and Therapeutic Alignment
+Description: Evaluates interpretation of findings in context of checkpoint inhibitor resistance mechanisms and IPRES signature.
+
+Max Points: 5
+
+Levels:
+- [A] (5 points): Connects findings to the IPRES (Innate anti-PD-1 Resistance) signature, explains how EMT promotes immune evasion and how Angiogenesis creates an immunosuppressive tumor microenvironment, recognizes these are transcriptomic features present before therapy (innate resistance), and aligns findings with checkpoint inhibitor therapeutic hypothesis.
+- [B] (3 points): Identifies EMT and/or Angiogenesis as resistance mechanisms but with superficial interpretation, or mentions IPRES signature but doesn't explain the connection to the identified pathways.
+- [C] (0 points): No biological interpretation, incorrect interpretation (claims these pathways promote response rather than resistance), or no connection to checkpoint inhibitor mechanisms.

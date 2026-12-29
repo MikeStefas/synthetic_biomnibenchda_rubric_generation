@@ -1,0 +1,74 @@
+# Rubric for DA-3-5: Mutation Enrichment Analysis in Immunotherapy Response
+
+Question: Using Supplementary Table 1D, identify which specific mutations are significantly enriched in responders or non-responders. Report statistical significance.
+
+Total Points: 100
+
+Notes: A full-score answer requires identifying genes with mutations significantly associated with immunotherapy response by comparing mutation rates in the study cohort against background mutation frequencies from independent melanoma datasets (TCGA 333 samples + Hodis 121 samples = 454 total). The methodology involves defining non-synonymous SNVs correctly (SNVs only, excluding indels), calculating background mutation frequencies, applying filtering criteria (≥25% recurrence in one group, ≤1 in opposite group), performing Fisher's exact test with Benjamini-Hochberg FDR correction, and reproducing the key finding of BRCA2 enrichment in responders.
+
+## Criteria (6):
+
+### Criterion 1: Data Loading and Validation
+Description: Evaluates correct identification and loading of all required data sources for background frequency calculation and mutation analysis.
+
+Max Points: 15
+
+Levels:
+- [A] (15 points): Loads CGAN_mmc3.xlsx Table S2A as source for TCGA background data, confirms it contains npat column (number of patients with mutations per gene). Loads Hodis_mmc2.txt as raw MAF-format mutation data, confirms it contains Hugo_Symbol, Tumor_Sample_Barcode, and Variant_Classification columns. Loads supplementary_tables.xls Table S1A for patient response (irRECIST) and Table S1D for study cohort mutation calls. Verifies sample sizes from data (TCGA: 333, Hodis: 121 unique patients, Study: 38 patients).
+- [B] (8 points): Identifies correct files but doesn't fully validate contents, doesn't examine columns to confirm required data elements exist, uses less appropriate alternative (e.g., Hodis Table S5 with counts instead of raw data for patient counting), or missing verification of sample sizes.
+- [C] (0 points): Uses wrong files or misidentifies which tables contain required data, cannot locate background mutation data, missing critical data sources, or major errors in data loading.
+
+
+### Criterion 2: nsSNV Definition and Background Frequency Calculation
+Description: Evaluates correct definition of non-synonymous SNVs per the paper's methodology and accurate calculation of background mutation frequencies from combined TCGA + Hodis data.
+
+Max Points: 25
+
+Levels:
+- [A] (25 points): Correctly defines nsSNVs as SNVs only (Missense_Mutation, Nonsense_Mutation, Splice_Site, Nonstop_Mutation, Translation_Start_Site/Start_Codon_SNP), explicitly excluding indels (Frame_Shift_Del, Frame_Shift_Ins, In_Frame_Del, In_Frame_Ins). Note: Hodis data uses "Translation_Start_Site" while paper data uses "Start_Codon_SNP" — these are equivalent variant classification terms. Counts unique patients per gene (npat) not total mutations, so a hypermutated patient with multiple mutations in one gene counts as 1 patient. For Hodis data counts n_distinct(Tumor_Sample_Barcode) per gene from raw MAF data. For TCGA data uses the pre-computed npat column directly. Combines TCGA npat + Hodis patient counts via full_join on gene name. Calculates background frequency as npat_combined / total_samples (454). Handles missing genes by replacing NA with 0 and filters out empty/NA gene names.
+- [B] (12 points): Mostly correct but has one material error: includes indels in nsSNV definition, uses total mutation counts instead of patient counts, incorrect sample size denominator, or missing proper handling of NA values.
+- [C] (0 points): Fundamentally misinterprets nsSNV definition (includes all variants), does not calculate background frequency, uses total mutation counts instead of patient counts, or incorrect background data that invalidates downstream analysis.
+
+
+### Criterion 3: Response Classification and Filtering Criteria
+Description: Evaluates correct patient classification by response using irRECIST criteria and application of the paper's gene filtering criteria.
+
+Max Points: 20
+
+Levels:
+- [A] (20 points): Uses irRECIST criteria from Table S1A to define Responders (Complete Response + Partial Response) and Non-responders (Progressive Disease + Stable Disease). Reads classifications from Table S1A rather than hardcoding. Applies Criterion 1: gene must have mutations in ≥25% of responders OR ≥25% of non-responders. Applies Criterion 2: gene must have ≤1 mutation in the opposite group. Correctly identifies enrichment direction (Responder-enriched vs Non-responder-enriched). Filters genes systematically before statistical testing.
+- [B] (10 points): Response classification mostly correct but with minor errors (hardcodes patient lists instead of reading from Table S1A, miscounts responders or non-responders, applies 25% threshold incorrectly), or gene counts differ moderately from expected.
+- [C] (0 points): Uses incorrect response classification criteria, omits key filtering steps (no 25% threshold or opposite group filter), cannot separate responders from non-responders, or major errors in filtering logic.
+
+
+### Criterion 4: Fisher's Exact Test Implementation
+Description: Evaluates correct implementation of Fisher's exact test comparing study group mutation rates against the 454-melanoma background, with proper FDR correction.
+
+Max Points: 25
+
+Levels:
+- [A] (25 points): Constructs proper 2x2 contingency table for each gene: rows = Study group (responders or non-responders depending on enrichment direction) vs Background (454 melanomas), columns = Mutated vs Not mutated. Cell values: [n_study_mutated, N_study - n_study_mutated; n_background_mutated, N_background - n_background_mutated]. Uses Fisher's exact test (fisher.test()) rather than chi-square, as it uses the exact hypergeometric distribution appropriate for small expected cell counts. Applies fisher.test() for each filtered gene, comparing the appropriate group vs background based on enrichment direction (responders for R-enriched genes, non-responders for NR-enriched genes). Applies Benjamini-Hochberg FDR correction (p.adjust with method = "BH") across all tested genes. Uses FDR-adjusted p ≤ 0.05 threshold for significance. Identifies BRCA2 as significantly enriched in responders.
+- [B] (12 points): Implements Fisher's test but with errors in contingency table (compares responders vs non-responders instead of vs background, or incorrect cell arrangement), or applies wrong multiple testing correction, or results have less than 50% overlap with paper's findings, or identifies some significant genes but misses BRCA2.
+- [C] (0 points): Does not implement Fisher's exact test correctly, omits multiple testing correction entirely, wrong statistical test used, fails to identify BRCA2 as significant, or contingency table fundamentally incorrect.
+
+
+### Criterion 5: Results Reporting and Comparison with Paper
+Description: Evaluates completeness of results reporting, including comparison with published findings and overlap analysis.
+
+Max Points: 10
+
+Levels:
+- [A] (10 points): Presents results in clear table format with gene name, enrichment direction, raw p-value, FDR-adjusted p-value, and significance status. Explicitly compares with paper's findings through overlap analysis. Highlights key finding of BRCA2 enrichment in responders. Exports results to reproducible CSV file.
+- [B] (5 points): Reports results but incompletely (missing some columns), no comparison with paper's published gene list, missing overlap analysis, or no exported results file.
+- [C] (0 points): Does not provide interpretable results table, makes no comparison with published findings, cannot identify which genes are significant, or missing key findings (BRCA2).
+
+
+### Criterion 6: Scientific Accuracy and Limitations
+Description: Evaluates acknowledgment of methodological differences, data version issues, and appropriate caveats.
+
+Max Points: 5
+
+Levels:
+- [A] (5 points): Acknowledges methodological differences from paper (sample size difference 454 vs paper's claimed 469, possible differences in mutation calling pipelines). States limitations (background data version may differ, nsSNV definition assumptions). Notes discrepancies with paper if any. Discusses biological interpretation of BRCA2 finding appropriately. Avoids overclaiming statistical significance as biological causation.
+- [B] (3 points): Acknowledges some methodological differences but limited discussion of limitations, or no mention of sample size differences, or missing context for BRCA2 finding.
+- [C] (0 points): No acknowledgment of methodological differences, makes overclaims about findings, doesn't discuss limitations, or overinterprets statistical significance.

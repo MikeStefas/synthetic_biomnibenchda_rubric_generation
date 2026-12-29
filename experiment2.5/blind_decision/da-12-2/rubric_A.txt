@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates whether the agent correctly parses TS7.xlsx (Sheet1, row 1 split title, row 2 headers) and GSEA_gmt.gmt (50 MSigDB Hallmark gene sets), identifies the differentially expressed genes (DEGs) shared between the A549 overexpression group and the H1299 knockdown group, and performs a statistically valid enrichment test for HALLMARK_G2M_CHECKPOINT (p < 0.05). Valid methodological alternatives include filtering on the "v" overlap flag or computing the direct gene-symbol intersection (with cross-checking recommended), as well as standard over-representation analysis (Fisher's exact or hypergeometric test) or ranked enrichment (GSEA/fgsea) across all 50 Hallmark gene sets with appropriate multiple-testing correction. Grading is strictly reference-free: do not require a specific yes/no outcome, DEG count, or paper-specific p-value; instead, evaluate whether the reported conclusion and statistics logically follow from the agent's executed code and verified data.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Schema Parsing, and QC Checks
+Description: Correctly loads TS7.xlsx and GSEA_gmt.gmt respecting the exact sheet/header layout and documents basic data quality checks and dimensions.
+Max Points: 15
+[A] (15 points): Loads TS7.xlsx Sheet1 with the actual header on row 2 (handling the split title on row 1) and separates the overexpression-group DEGs in A549 (columns 1–3: Gene name, log2FC, Genes overlapped with DEGs of KD groups) from the knockdown-group DEGs in H1299 (columns 5–7 with the mirrored structure). Parses GSEA_gmt.gmt in standard GMT format (pathway name, URL/description, tab-separated gene symbols) and confirms 50 gene sets. Reports dimensions, missing values, duplicate gene symbols, and whitespace/case normalization checks with code snippets and intermediate counts in trace.md.
+[B] (8 points): Loads both files and extracts the two DEG tables and Hallmark gene sets correctly, but misses minor QC checks (e.g., duplicates, missing values, or row-1 split title handling details) or omits exact dimensions/intermediate counts in trace.md.
+[C] (0 points): Fails to load or properly parse TS7.xlsx (e.g., misaligns columns/headers or merges both DEG tables into one) or GSEA_gmt.gmt, or shows no executable loading/QC code.
+
+Criterion 2: Extraction and Verification of Shared DEGs
+Description: Accurately identifies the genes shared between the overexpression (A549) and knockdown (H1299) DEG lists and verifies internal consistency.
+Max Points: 20
+[A] (20 points): Extracts the shared DEGs using either the "v" overlap flag (Genes overlapped with DEGs of KD groups / Genes overlapped with DEGs of OP groups) or direct set intersection of cleaned Gene name columns, AND cross-checks agreement between both tables/methods (e.g., comparing flagged counts against the set intersection, handling duplicates/NaNs, and documenting any discrepancies). Reports exact counts before and after each filtering step in trace.md.
+[B] (10 points): Correctly extracts a shared DEG set using either the "v" flag or direct set intersection, but does not cross-check consistency between the two tables/methods, leaves minor duplicate/missing-value ambiguities unresolved, or omits intermediate filtering counts.
+[C] (0 points): Uses the wrong column or inverts the overlap flag, analyzes only one group instead of shared DEGs, or fabricates/guesses the shared DEG list without executed code.
+
+Criterion 3: Pathway Enrichment Analysis of Shared DEGs
+Description: Applies a statistically valid enrichment test to evaluate HALLMARK_G2M_CHECKPOINT among the shared DEGs against an explicit, justified background universe with multiple-testing correction.
+Max Points: 25
+[A] (25 points): Runs a valid enrichment test (e.g., Fisher's exact test, hypergeometric test, or GSEA/fgsea/preranked enrichment where appropriate) on the shared DEGs using GSEA_gmt.gmt, explicitly defines and justifies the background gene universe (e.g., union of genes in TS7.xlsx, union of GMT gene sets, or documented genome-scale background), evaluates HALLMARK_G2M_CHECKPOINT (ideally alongside all 50 Hallmark gene sets), and computes both raw p-values and multiple-testing-adjusted p-values (e.g., Benjamini-Hochberg FDR) with reproducible code.
+[B] (13 points): Executes a valid enrichment test for HALLMARK_G2M_CHECKPOINT, but omits multiple-testing correction across the 50 Hallmark sets, uses an unstated or weakly justified background universe, or has minor gene-symbol matching/set-size issues without invalidating the core test.
+[C] (0 points): Uses an invalid or mismatched statistical test (e.g., no background universe, comparing only raw overlap counts without a test, or testing the wrong pathway/gene set), or provides no executed enrichment code.
+
+Criterion 4: Quantitative Results and Sensitivity/Directionality Reporting
+Description: Reports complete quantitative enrichment statistics, top enriched pathways, overlapping genes, and checks sensitivity to directionality or background choices.
+Max Points: 20
+[A] (20 points): Reports exact computed metrics for HALLMARK_G2M_CHECKPOINT (raw p-value, adjusted p-value/FDR, overlap count, pathway size, background size, and effect size such as odds ratio, fold enrichment, or NES) along with overlapping gene symbols and a summary table of top enriched Hallmark pathways. Additionally performs at least one relevant sensitivity check (e.g., concordant vs. opposite log2FC directionality between overexpression and knockdown, or alternative background universe) and reports how it affects the result.
+[B] (10 points): Reports core quantitative statistics (p-value and overlap count) for HALLMARK_G2M_CHECKPOINT, but omits overlapping gene symbols, effect size, top-pathway context, or any sensitivity/directionality check.
+[C] (0 points): Reports vague qualitative claims without computed statistics, omits p-values/counts for HALLMARK_G2M_CHECKPOINT, or presents numbers inconsistent with the executed code in trace.md.
+
+Criterion 5: Evidence-Grounded Answer to the Primary Question
+Description: Delivers a clear, direct plain-text answer in /app/answer.txt (and trace.md) strictly supported by the agent's computed evidence.
+Max Points: 10
+[A] (10 points): Provides a direct, unambiguous answer in /app/answer.txt (consistent with trace.md) addressing whether HALLMARK_G2M_CHECKPOINT is enriched at p < 0.05 among the shared DEGs, citing the exact computed raw p-value (and adjusted p-value/FDR if reported), overlap count, and test/universe used. The yes/no conclusion is strictly consistent with the reported statistics.
+[B] (5 points): Answers the question in /app/answer.txt, but is overly vague, omits key supporting statistics (e.g., p-value or overlap count), or shows minor inconsistency between answer.txt and trace.md.
+[C] (0 points): Fails to create /app/answer.txt, does not answer the primary question, or states a conclusion that contradicts the agent's own computed p-value/statistics.
+
+Criterion 6: Biological Interpretation, Assumptions, and Limitations
+Description: Follows the required trace.md structure and provides grounded biological rationale, explicit analytical decisions, and concrete limitations.
+Max Points: 10
+[A] (10 points): Includes all required trace.md sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations). Gives concise, domain-grounded biological context for the G2M checkpoint / mitotic cell-cycle findings in lung adenocarcinoma without overclaiming, clearly justifies key choices (overlap rule, background universe, test, FDR), and notes concrete data limitations (e.g., absence of full expression matrix/raw counts or per-gene adjusted p-values in TS7.xlsx, sensitivity to background/directionality).
+[B] (5 points): Includes most required sections with reasonable rationale and assumptions, but omits key limitations, provides generic biological boilerplate, or leaves major analytical decisions unjustified.
+[C] (0 points): Missing multiple required sections, contains unsupported mechanistic overclaims disconnected from the analysis, or provides no assumptions/limitations discussion.
+
+Criterion 7: Source Reliability
+Description: Evaluates whether all reported numbers, gene identifiers, methods, and biological claims are traceable to the provided files, executed code, or legitimate domain knowledge.
+Max Points: 0
+[A] (0 points): All numerical results, gene symbols, pathway names, and quantitative claims are traceable to TS7.xlsx, GSEA_gmt.gmt, and executed code in trace.md, with no fabricated or source-paper-leaked claims.
+[B] (-5 points): Contains minor unsourced interpretive claims or unverified numerical statements not clearly backed by the executed trace or provided files.
+[C] (-10 points): Fabricates p-values, gene counts, gene symbols, or citations, or reports results not produced by the executed analysis.

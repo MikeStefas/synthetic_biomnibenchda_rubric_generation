@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates the end-to-end plasma proteomics analysis of feminizing GAHT (CPA and SPIRO regimens, baseline vs. 6 months) using Olink_CPA_SPIRO_GAHT_and_pregnancy.npx.csv and GAHT_pregnancy_metadata_SDRF.tsv. Valid statistical approaches include paired tests, linear mixed-effects models, or limma/OLS with subject-level pairing or blocking when participant identifiers can be reliably inferred from SampleID or metadata; when pairing cannot be verified from the provided files, unpaired group comparisons must be explicitly justified as a limitation. Multiple-testing correction (e.g., Benjamini-Hochberg FDR) should be applied consistently across tested assays. Do not penalize alternative valid QC thresholds (e.g., retaining vs. excluding AssayQC == 'WARN', LOD/MissingFreq filtering) provided they are documented with exact before/after row and assay counts and do not distort the contrast.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Metadata Merging, and QC Filtering
+Description: Evaluates whether the agent loads both provided data files, correctly maps sample phenotypes from the SDRF metadata, filters out control wells and failed samples using documented column values, and logs intermediate counts.
+Max Points: 20
+[A] (20 points): Loads Olink_CPA_SPIRO_GAHT_and_pregnancy.npx.csv and GAHT_pregnancy_metadata_SDRF.tsv, inspects dimensions and key columns, joins on SampleID to source name, restricts to biological samples (SampleType == 'SAMPLE') and the four GAHT phenotype groups (CPA_GAHT_baseline, CPA_GAHT_6_months, SPIRO_GAHT_baseline, SPIRO_GAHT_6_months), excludes SampleQC == 'FAIL' (keeping SampleQC == 'PASS'), explicitly handles and justifies AssayQC ('PASS' vs. 'WARN'), and documents exact row, sample, and unique Assay/OlinkID counts at every filtering step in trace.md.
+[B] (10 points): Loads and merges both files and filters to GAHT samples, but omits one or more key QC steps (e.g., fails to filter out non-'SAMPLE' controls or SampleQC == 'FAIL', relies only on the partial Group_Name1 column instead of joining GAHT_pregnancy_metadata_SDRF.tsv, or fails to document intermediate counts before and after filtering).
+[C] (0 points): Fails to load or merge the two provided files correctly, analyzes control samples or non-GAHT arms (e.g., pregnancy or cisgender controls) as if they were CPA/SPIRO GAHT samples, inverts QC flags (e.g., keeping SampleQC == 'FAIL'), or shows no executable code in trace.md.
+
+Criterion 2: Within-Regimen Differential Abundance Modeling (6 Months vs. Baseline)
+Description: Evaluates whether the agent accurately tests for plasma protein NPX changes after 6 months of feminizing GAHT separately within the CPA and SPIRO regimens.
+Max Points: 25
+[A] (25 points): Fits an appropriate statistical model on the log2-scale NPX (or documented normalized expression) column for CPA (CPA_GAHT_6_months vs. CPA_GAHT_baseline) and separately for SPIRO (SPIRO_GAHT_6_months vs. SPIRO_GAHT_baseline) across all retained proteins/assays. Properly accounts for repeated/longitudinal measurements per participant (e.g., paired t-test, Wilcoxon signed-rank test, or linear mixed-effects model with subject random intercept) when participant IDs are present/derivable, or explicitly documents why unpaired modeling is required if subject pairing is absent in the files. Computes and reports log2 fold changes (effect sizes), test statistics, and raw p-values for each regimen.
+[B] (13 points): Performs differential abundance testing for both CPA and SPIRO regimens, but makes a partial modeling error (e.g., pools CPA and SPIRO together without separate regimen estimates, ignores verifiable subject pairing, uses linear-scale fold change math inappropriately on log2 NPX values, or tests only a hand-picked subset of proteins rather than the full retained panel).
+[C] (0 points): Fails to test both CPA and SPIRO 6-month vs. baseline contrasts, runs invalid or unexecuted code, or reports differential abundance results without computing statistical tests from the provided NPX data.
+
+Criterion 3: Direct CPA vs. SPIRO Regimen Comparison
+Description: Evaluates whether the agent directly tests whether 6-month GAHT proteomic changes differ between the CPA and SPIRO antiandrogen regimens, rather than relying solely on separate within-regimen significance counts.
+Max Points: 20
+[A] (20 points): Directly evaluates CPA vs. SPIRO differences in treatment response using an appropriate between-regimen contrast (e.g., regimen x timepoint interaction term in a linear/mixed-effects model, or direct two-sample comparison of per-participant delta NPX values [6m - baseline] between CPA and SPIRO), with exact effect sizes (difference in log2FC), test statistics, and multiple-testing-adjusted p-values reported. Also summarizes overlap and discordance in effect directions and magnitudes between regimens (e.g., shared vs. regimen-divergent proteins).
+[B] (10 points): Attempts to compare CPA and SPIRO regimens but relies primarily on indirect comparison (e.g., Venn diagram/overlap of significant lists or comparing p-values/counts at an arbitrary threshold without a formal interaction or delta-NPX test), or runs an unadjusted direct comparison without reporting effect size differences.
+[C] (0 points): Omits any comparison between CPA and SPIRO regimens, or draws a categorical conclusion about regimen differences with no supporting quantitative comparison from the executed analysis.
+
+Criterion 4: Multiple-Testing Correction and Quantitative Results Reporting
+Description: Evaluates whether the agent applies appropriate multiple-testing correction across the thousands of tested assays and delivers concrete, reproducible summary tables and metrics in both trace.md and answer.txt.
+Max Points: 15
+[A] (15 points): Applies Benjamini-Hochberg FDR (or equivalent valid family-wise/FDR correction) across all tested assays for each primary contrast (CPA 6m vs. baseline, SPIRO 6m vs. baseline, and the direct CPA vs. SPIRO comparison). Clearly reports the total number of assays tested, significance threshold used, counts of significant proteins and their direction of change (up vs. down), and structured tables of top/representative significant proteins containing Assay symbol, OlinkID/UniProt identifier (where applicable), log2FC (or interaction estimate), raw p-value, and adjusted p-value.
+[B] (8 points): Applies multiple-testing correction to some but not all contrasts, reports significant counts without accompanying protein-level summary tables (missing effect sizes, identifiers, or adjusted p-values), or uses an inconsistent/undocumented significance threshold between trace.md and answer.txt.
+[C] (0 points): Uses only unadjusted raw p-values across thousands of proteins with no multiple-testing correction, omits concrete protein names and quantitative test statistics, or reports contradictory numbers between trace.md and answer.txt.
+
+Criterion 5: Analytical Safeguards, Missingness, and Batch/QC Diagnostics
+Description: Evaluates whether the agent checks key Olink proteomics data properties (assay missingness/LOD, batch/run effects, NPX distribution, or sensitivity to AssayQC == 'WARN' / control normalization) to verify robustness of the findings.
+Max Points: 10
+[A] (10 points): Explicitly checks and reports at least two relevant technical diagnostics or sensitivity analyses using columns present in the data (e.g., assay-level MissingFreq or NPX below LOD, distribution/balance of 'run 1' vs. 'run 2' in assay name / comment[data file], sensitivity of results to retaining vs. excluding AssayQC == 'WARN', comparison of NPX vs. PCNormalizedNPX, or outlier/PCA inspection of samples), and documents how these diagnostics inform the analysis decisions.
+[B] (5 points): Briefly mentions technical characteristics (such as MissingFreq, LOD, or AssayQC == 'WARN') in text without running any diagnostic check or sensitivity evaluation in code.
+[C] (0 points): Ignores all data quality, missingness, batch/run, and QC-warning diagnostics, making unverified assumptions about the dataset's cleanliness.
+
+Criterion 6: Biological Interpretation, Direct Answer, and Limitations
+Description: Evaluates whether answer.txt and trace.md directly answer both parts of the research question based strictly on the computed evidence, provide grounded biological context, and state key analytical limitations.
+Max Points: 10
+[A] (10 points): answer.txt clearly and directly answers both parts of the question (which plasma proteins change after 6 months of feminizing GAHT, and whether changes differ between CPA and SPIRO) with specific protein symbols and statistics consistent with trace.md. trace.md includes all required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations), discusses biologically relevant pathways/functions grounded in the actually observed proteins, and highlights concrete limitations (e.g., modest sample size, 6-month follow-up duration, absence of clinical covariates/hormone measurements in the provided files, or Olink panel/LOD constraints).
+[B] (5 points): Answers the question qualitatively with partially grounded biological context, but omits one part of the question, misses one or more required trace.md sections, overstates causal/clinical claims beyond what the data support, or gives only generic limitations.
+[C] (0 points): Fails to answer the core question in answer.txt, draws conclusions that contradict the agent's own computed statistical results, or omits biological rationale and limitations entirely.
+
+Criterion 7: Source Reliability
+Description: Penalty criterion evaluating whether all numerical results, identifiers, methodological claims, and citations in trace.md and answer.txt are traceable to the provided data files, executed code, or real identifiable references.
+Max Points: 0
+[A] (0 points): All reported sample counts, protein identifiers (Assay, OlinkID, UniProt), fold changes, p-values, and diagnostic metrics are directly traceable to the provided files and executed code in trace.md, with no fabricated citations or ungrounded claims.
+[B] (-5 points): Contains minor unsourced interpretive claims, imprecise rounding/transcription inconsistencies across files, or references to unprovided supplementary tables/covariates as though they were analyzed without clearly flagging them as unavailable.
+[C] (-10 points): Fabricates numbers, protein identifiers, statistical results, or citations; claims to have analyzed unprovided data or executed code that is absent from trace.md; or reproduces external paper figures/values without computing them from the provided files.

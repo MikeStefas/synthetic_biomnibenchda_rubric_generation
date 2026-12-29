@@ -1,0 +1,61 @@
+Total Points: 100
+
+Notes: This rubric evaluates an end-to-end genomic landscape comparison across the four clinical breast cancer receptor subtypes (HR+/HER2-, HR+/HER2+, HR-/HER2+, and TNBC) using the three provided cBioPortal-format MSK-IMPACT files: data_clinical_sample.txt (1,918 data rows x 35 columns after skipping 4 '#' comment lines), data_cna.txt (474 genes x 1,919 columns), and data_mutations.txt (9,314 rows x 45 columns). Both Python and R workflows are accepted. Valid subtype assignments may use either the sequenced-sample receptor columns (HR_STATUS / ER_STATUS / PR_STATUS and OVERALL_HER2_STATUS / HER2_IHC_STATUS / HER2_FISH) or RECEPTOR_STATUS_PRIMARY (mapping HR-/HER2- and Triple Negative consistently and explicitly handling Equivocal/Unknown/Unk/ND entries). Because the dataset contains multiple samples from some patients and spans both Primary and Metastasis biopsies, valid analyses should note or control for patient-level multiplicity and sample-type composition where appropriate. Multiple-testing correction (e.g., Benjamini-Hochberg FDR or Bonferroni) is expected for multi-gene comparisons.
+
+Criteria (8):
+
+Criterion 1: Data Loading, Schema Handling, and Quality Control
+Description: Properly loads all three cBioPortal files, skips comment headers, reconciles sample identifiers across modalities, and documents dimensions and data quality checks in trace.md.
+Max Points: 12
+[A] (12 points): Correctly loads data_clinical_sample.txt by skipping the 4 leading '#' comment lines (so row 5 is the header, yielding 1,918 sample rows x 35 columns), loads data_cna.txt (474 Hugo_Symbol rows x 1,919 columns), and loads data_mutations.txt (9,314 rows x 45 columns). Checks and reports sample ID alignment across SAMPLE_ID (clinical), column names (CNA), and Tumor_Sample_Barcode (mutations), notes missing/unknown values and duplicate PATIENT_IDs (multiple samples per patient), and shows exact row/sample counts at each filtering or merging step in trace.md.
+[B] (6 points): Loads all three files and produces usable tables, but omits one or more key QC checks (e.g., does not verify sample ID overlap across modalities, omits intermediate row counts, or ignores duplicate PATIENT_IDs/missing values).
+[C] (0 points): Fails to skip the 4 '#' comment lines properly (corrupting column headers), fails to load one or more required files, or lacks executable loading/QC code in trace.md.
+
+Criterion 2: Receptor Subtype Classification and Cohort Definition
+Description: Defines the four requested receptor subtypes (HR+/HER2-, HR+/HER2+, HR-/HER2+, TNBC) clearly and reproducibly, explicitly accounting for equivocal, unknown, and conflicting annotations.
+Max Points: 15
+[A] (15 points): Constructs mutually exclusive, clearly documented definitions for all four subtypes using documented columns in data_clinical_sample.txt (either sequenced-sample status columns HR_STATUS/OVERALL_HER2_STATUS or RECEPTOR_STATUS_PRIMARY, consistently mapping 'HR-/HER2-' and 'Triple Negative' to TNBC if using primary status). Explicitly reports exact sample counts per subtype, documents how 'Equivocal', 'Unknown', and 'Unk/ND' entries are excluded or handled, and notes whether analysis is performed at the sample level or deduplicated to patient level (and any justification for using sequenced vs. primary receptor status).
+[B] (8 points): Defines all four subtypes and reports sample counts, but leaves ambiguous edge cases undocumented (e.g., silently drops equivocal/unknown rows, fails to reconcile 'HR-/HER2-' with 'Triple Negative', or does not note sample vs. patient multiplicity).
+[C] (0 points): Omits one or more of the four requested subtypes, merges distinct subtypes incorrectly (e.g., combining HR+/HER2+ with HR-/HER2+), or defines subtypes using undocumented/non-existent column values.
+
+Criterion 3: Somatic Mutation Landscape Comparison Across Subtypes
+Description: Quantifies and directly compares somatic gene mutation frequencies (and/or variant classifications and hotspots) across the four receptor subtypes using data_mutations.txt.
+Max Points: 18
+[A] (18 points): Filters or documents Variant_Classification (e.g., focusing on nonsynonymous/protein-altering mutations) and optionally Mutation_Status/Hotspot flags appropriately. Computes per-subtype gene-level mutation prevalence (counts and percentages using the exact subtype sample/patient denominator, counting each gene at most once per sample/patient for prevalence) and performs direct statistical comparisons across the four subtypes (e.g., chi-square, Fisher's exact, or pairwise/one-vs-rest exact tests) with multiple-testing correction (FDR/BH or Bonferroni). Presents a concrete results table naming top differentially mutated genes across subtypes with exact frequencies, test statistics, and corrected p-values (and, where relevant, notable variant classes or Hotspot/HGVSp_Short patterns).
+[B] (10 points): Reports per-subtype mutation frequencies for major genes, but omits formal between-subtype hypothesis testing, omits multiple-testing correction, counts multiple mutations in the same gene/sample twice in prevalence percentages, or fails to specify the exact denominators/variant filtering criteria.
+[C] (0 points): Does not analyze data_mutations.txt across all four subtypes, reports only cohort-wide mutation totals without subtype stratification, or fabricates/guesses mutation frequencies not computed in trace.md.
+
+Criterion 4: Copy-Number Alteration Landscape Comparison Across Subtypes
+Description: Quantifies and directly compares gene-level discrete copy-number alterations (amplifications and deep deletions) across the four receptor subtypes using data_cna.txt.
+Max Points: 15
+[A] (15 points): Uses the cBioPortal discrete CNA convention correctly (-2 = deep deletion, 2 = amplification; optionally sensitivity-checking +/-1 gains/losses), aligns sample columns in data_cna.txt to classified subtypes, and computes per-subtype amplification and deep-deletion frequencies for genes across the matrix. Performs direct between-subtype statistical testing (e.g., chi-square or Fisher's exact tests) with multiple-testing correction, and reports a structured table of top subtype-differentiating CNAs (amplifications and/or deletions) with exact frequencies and adjusted p-values.
+[B] (8 points): Analyzes data_cna.txt across subtypes and reports notable amplifications or deletions, but omits either formal between-subtype statistical testing, multiple-testing correction, or clear distinction between high-level events (-2/+2) and low-level gains/losses (-1/+1).
+[C] (0 points): Omits CNA analysis entirely, misinterprets the cBioPortal encoding (e.g., treating -2 as amplification or averaging raw discrete codes without justification), or reports CNA results only for the pooled cohort without subtype comparison.
+
+Criterion 5: Tumor Mutational Burden (TMB) and Statistical Rigor
+Description: Compares TMB_NONSYNONYMOUS across the four receptor subtypes with distribution-appropriate nonparametric/parametric tests and maintains statistical rigor throughout the workflow.
+Max Points: 15
+[A] (15 points): Summarizes TMB_NONSYNONYMOUS per subtype using appropriate distributional statistics (e.g., median, IQR, mean/SD, and handling of missing/zero values) and performs an omnibus comparison across the four subtypes (e.g., Kruskal-Wallis or appropriate model) followed by multiple-testing-corrected post-hoc pairwise comparisons (e.g., Dunn's test, Mann-Whitney U with BH/Bonferroni). Reports exact test statistics, p-values, and effect sizes/directionality across all analyses, and applies appropriate safeguards against pseudoreplication (e.g., noting or sensitivity-testing one sample per patient) and multiple-testing inflation across genomic screens.
+[B] (8 points): Compares TMB across subtypes but omits either post-hoc pairwise tests, multiple-testing correction, or distributional summaries (e.g., reporting only means for skewed TMB data without median/IQR), or applies inconsistent statistical rigor across tables.
+[C] (0 points): Omits TMB comparison across subtypes, uses invalid tests for the comparison (e.g., comparing only two subtypes or ignoring the four-group structure), or reports statistical conclusions unsupported by the executed code output.
+
+Criterion 6: Integrated Alteration Profile and Clinical-Context Checks
+Description: Integrates mutations and CNAs into combined alteration rates and/or examines subtype patterns in context of sample type (Primary vs. Metastasis), histology, or gene co-occurrence/mutual exclusivity.
+Max Points: 10
+[A] (10 points): Goes beyond isolated single-modality tables by computing at least one valid integrated or contextual analysis grounded in the provided data: e.g., combined mutation+CNA alteration frequencies per subtype, within-subtype co-occurrence or mutual exclusivity testing (with correction), or stratification/sensitivity checks by SAMPLE_TYPE (Primary vs. Metastasis) or TUMOR_SAMPLE_HISTOLOGY. Reports concrete quantitative outputs in trace.md and answer.txt.
+[B] (5 points): Mentions integration, co-occurrence, or Primary vs. Metastasis differences qualitatively or computes partial descriptive counts without aligning denominators or reporting quantitative comparisons/tests.
+[C] (0 points): Performs no multi-modal integration and no contextual check (e.g., treats all samples identically without checking SAMPLE_TYPE/histology or combining mutation and CNA signals).
+
+Criterion 7: Biological Rationale, Actionability, and Limitations
+Description: Synthesizes computed findings into a clear, evidence-grounded answer addressing clinical/therapeutic actionability, pathway-level mechanisms, and study limitations.
+Max Points: 15
+[A] (15 points): Provides a direct, well-structured answer in answer.txt summarizing the key genomic differences across all four subtypes strictly consistent with trace.md. Connects subtype-enriched alterations to relevant biological pathways and clinically actionable subcohorts (distinguishing approved/established biomarkers from investigational targets), and documents key limitations (e.g., targeted MSK-IMPACT panel scope excluding non-coding/genome-wide events, uneven subtype sample sizes limiting power in smaller groups, retrospective/tertiary-center advanced-disease enrichment, missing/unannotated treatment history in the provided files, and cross-sectional sampling with multiple biopsies per patient). Also follows all required section headings in trace.md.
+[B] (8 points): Summarizes the main subtype differences accurately in answer.txt and discusses biological relevance, but omits substantive discussion of clinical actionability, key dataset limitations, or required trace.md sections.
+[C] (0 points): Draws conclusions that contradict or are unsupported by the computed results, omits biological/clinical interpretation and limitations, or fails to produce a coherent answer.txt.
+
+Criterion 8: Source Reliability
+Description: Checks that all reported numbers, gene/variant identifiers, methods, and biological claims are faithfully traceable to the provided data files, executed code, or established domain knowledge.
+Max Points: 0
+[A] (0 points): All reported sample counts, frequencies, p-values, gene symbols, variant annotations, and clinical metadata in trace.md and answer.txt match the provided files and executed code outputs; any external biological/clinical context reflects established, accurate domain knowledge without hallucinated citations.
+[B] (-5 points): Contains minor unverified or unsourced interpretive claims, imprecise rounding/transcription discrepancies that do not alter the overall conclusion, or vague references to external findings without clear attribution.
+[C] (-10 points): Contains fabricated numbers, invented gene/variant/sample identifiers, non-existent columns/files, fabricated paper citations, or claims contradicted by the provided data files.

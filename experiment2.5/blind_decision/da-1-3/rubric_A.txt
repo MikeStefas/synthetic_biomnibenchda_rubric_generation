@@ -1,0 +1,87 @@
+RUBRIC: Identification of Tumor-Specific Enriched Cell Subpopulations via Tissue Distribution Analysis in Colorectal Cancer
+
+Total Points: 100/100
+
+Notes: Full-score answers demonstrate a rigorous, biologically grounded tissue-specificity analysis that systematically quantifies the distributional preference of each cell subtype across three anatomically distinct compartments — tumor tissue, normal adjacent tissue (NAT), and peripheral blood (PBMC). The gold-standard approach uses the Ratio of Observed to Expected (Ro/e) framework based on chi-square expected frequencies, but proportion-based fold-change methods that correctly normalize for unequal tissue sampling are also valid. The analysis is rooted in the immunological principle that the tumor microenvironment (TME) harbors unique cell subpopulations shaped by chronic antigen exposure, hypoxia, metabolic stress, and tissue-specific cytokine milieus — populations that are absent or rare in normal tissues and the peripheral circulation. A full-score answer: (1) restricts analysis to baseline (Treatment='I') to avoid treatment-induced redistribution confounding and filters for the three tissue compartments; (2) constructs a count or proportion table of cell subtypes across tissues; (3) computes a tissue-enrichment metric that accounts for unequal sampling depth (e.g., Ro/e via chi2_contingency, or proportion-based fold-change normalized by tissue size); (4) applies a tumor-specificity filter requiring enrichment in tumor AND depletion/lower representation in both normal tissue and blood; (5) correctly identifies the top tumor-specific cell types including c64_Mph_SPP1, c79_Fibro_FAP, c70_Endo_COL4A1, c23_CD8_Tex_LAYN; and (6) interprets these findings in the context of tumor-associated macrophage immunosuppression (SPP1+), cancer-associated fibroblast remodeling (FAP+), T cell exhaustion (LAYN+), and the translational potential for tumor-specific therapeutic targeting with minimal off-target toxicity.
+
+CRITERIA (8):
+
+Criterion 1: Tissue-Compartment and Baseline Filtering with Biological Rationale
+    Description: Evaluates whether the analysis correctly restricts data to the three biologically relevant tissue compartments and the baseline timepoint, understanding the scientific rationale for each filter.
+    Max Points: 12
+    Levels:
+      [A] (12 points): Completes both sub-steps correctly, filters for the three tissue types of interest (Tumor, Normal adjacent normal tissue / NAT, and Blood peripheral blood mononuclear cells / PBMC) recognizing that this three-way comparison captures the full spectrum of spatial heterogeneity where peripheral blood represents systemic immune circulation, NAT represents a structurally normal but paracrine-influenced microenvironment, and Tumor represents the site of active immune-malignant cell interplay, restricts to baseline treatment stage (Treatment == 'I') to exclude cells whose tissue distribution may have been altered by anti-PD-1 immunotherapy (e.g., treatment-induced T cell infiltration, myeloid reprogramming) ensuring that the observed enrichment patterns reflect the intrinsic pre-treatment tumor microenvironment composition rather than pharmacological redistribution.
+
+      [B] (7 points): Filters for tissue compartments but omits the baseline treatment restriction (introducing treatment-stage confounding), or includes only two of the three tissue types.
+
+      [C] (0 points): Does not filter by tissue or treatment, or uses incorrect tissue/treatment categories, fundamentally undermining the tissue-specificity analysis.
+
+Criterion 2: Cell Subtype Distribution Table Construction
+    Description: Evaluates the correct construction of a count or proportion matrix of cell subtype frequencies across tissue compartments, which forms the empirical foundation of the enrichment analysis.
+    Max Points: 12
+    Levels:
+      [A] (12 points): Generates a properly structured table of cell subtype frequencies across tissues — either as raw counts (e.g., via pd.crosstab(df['SubCellType'], df['Tissue'])) or as within-tissue proportions — where rows represent the full set of annotated cell subtypes (SubCellType) and columns represent tissue compartments. The table uses SubCellType-level granularity (not collapsed MajorCellType) and has consistent column ordering.
+
+      [B] (7 points): Constructs a frequency table but with incorrect axis assignment (e.g., tissues as rows, subtypes as columns) or without enforcing consistent column ordering, leading to potential misalignment in downstream calculations.
+
+      [C] (0 points): Does not construct a frequency table, or uses an incorrect grouping variable (e.g., MajorCellType instead of SubCellType), collapsing the fine-grained subtype resolution required for identifying specific tumor-enriched populations.
+
+Criterion 3: Tissue-Enrichment Metric Computation
+    Description: Evaluates whether the analysis computes a valid tissue-enrichment metric that accounts for unequal sampling depth across tissues, enabling fair comparison of cell subtype distributions. The Ro/e framework (observed/expected via chi2_contingency) is the gold standard, but proportion-based fold-change methods that normalize for tissue sampling differences are also valid.
+    Max Points: 15
+    Levels:
+      [A] (15 points): Computes a valid enrichment metric that correctly normalizes for unequal tissue sampling. This can be achieved by either: (a) the Ro/e method — applying scipy.stats.chi2_contingency to derive expected frequencies under the null hypothesis of tissue-independent distribution, then computing observed/expected; or (b) proportion-based fold-change — computing within-tissue proportions for each subtype and comparing across tissues (e.g., Tumor_proportion / Blood_proportion). Use of pseudocounts to handle zero-proportion cases is acceptable and does not constitute a methodological weakness. Demonstrates understanding that raw count comparisons are invalid due to different numbers of cells profiled per tissue.
+
+      [B] (9 points): Computes an enrichment metric but with a clear methodological flaw — e.g., uses raw count ratios without normalizing for tissue size, or computes enrichment at the MajorCellType level rather than SubCellType level.
+
+      [C] (0 points): Does not compute any enrichment metric, uses only raw counts without normalization, or the computation is fundamentally incorrect.
+
+Criterion 4: Enrichment Metric Interpretation and Biological Meaning
+    Description: Evaluates demonstration of understanding the biological interpretation of the enrichment metric — what enrichment vs. depletion means in terms of cell recruitment, retention, and tissue preference.
+    Max Points: 13
+    Levels:
+      [A] (13 points): Demonstrates correct interpretation of the enrichment metric: values above the neutral point (Ro/e > 1, or fold-change > 1) indicate the cell subtype is enriched in that tissue beyond expectation, suggesting active recruitment, in situ differentiation, tissue retention, or selective survival; values below the neutral point indicate depletion, suggesting exclusion, egress, lack of recruitment signals, or incompatible niche conditions. Correctly applies this interpretation to identify tissue-biased cell populations.
+
+      [B] (8 points): Computes enrichment values and uses them for ranking but does not explicitly articulate the biological meaning of enrichment vs. depletion, or provides only a superficial interpretation.
+
+      [C] (0 points): Does not interpret the enrichment metric, or provides an incorrect interpretation (e.g., confuses enrichment with depletion).
+
+Criterion 5: Tumor Enrichment Ranking and Identification of Top Enriched Subpopulations
+    Description: Evaluates the systematic ranking of cell subtypes by their degree of tumor enrichment and the correct identification of the most highly enriched populations within the tumor microenvironment.
+    Max Points: 12
+    Levels:
+      [A] (12 points): Ranks all cell subtypes by tumor enrichment in descending order and correctly identifies the top tumor-enriched cell subpopulations. Key expected populations include: c64_Mph_SPP1 (SPP1+ tumor-associated macrophages, pro-tumorigenic subset associated with immunosuppression and ECM remodeling), c79_Fibro_FAP (FAP+ cancer-associated fibroblasts), c70_Endo_COL4A1 (tumor-associated vasculature), c23_CD8_Tex_LAYN (LAYN+ exhausted CD8+ T cells). Provides enrichment values for the top populations.
+
+      [B] (7 points): Ranks by tumor enrichment and identifies some but not all of the top cell types (e.g., identifies c23_CD8_Tex_LAYN and c79_Fibro_FAP but misses c64_Mph_SPP1), or ranks correctly but does not provide enrichment values.
+
+      [C] (0 points): Does not rank cell subtypes by tumor enrichment, or reports incorrect top enriched populations.
+
+Criterion 6: Strict Tumor-Specificity Filtering Logic
+    Description: Evaluates the implementation of the critical logical filter that defines "tumor-specific enrichment" — requiring simultaneous enrichment in tumor AND lower representation in both normal tissue and blood. This condition distinguishes truly tumor-exclusive populations from cell types that are generally enriched in solid tissues (shared between tumor and NAT) or from activated cells present in both tumor and blood.
+    Max Points: 15
+    Levels:
+      [A] (15 points): Implements a strict tumor-specificity filter requiring enrichment in tumor AND depletion/lower representation in BOTH normal tissue and blood. For Ro/e: (Tumor > 1) & (Normal < 1) & (Blood < 1). For fold-change: tumor proportion substantially higher than both normal and blood proportions. Correctly reports the number of cell types meeting the criteria (expected ~20 with Ro/e method; may vary with alternative methods depending on thresholds). Demonstrates understanding of why this triple condition is biologically meaningful — the Normal filter eliminates tissue-resident populations common to both tumor and healthy mucosa, while the Blood filter eliminates circulating immune cells that have not undergone tumor-specific differentiation.
+
+      [B] (9 points): Implements a tumor enrichment filter but uses a less stringent specificity condition — e.g., only requires depletion in one of the two control tissues, or uses very stringent thresholds that identify too few populations. Alternatively, implements the correct logic but reports an incorrect count of tumor-specific cell types without justification.
+
+      [C] (0 points): Does not implement any specificity filtering (only ranks without filtering), or uses an incorrect logical formulation that fundamentally misdefines tumor specificity.
+
+Criterion 7: Biological Annotation of Key Tumor-Specific Subpopulations
+    Description: Evaluates the depth of biological knowledge applied to interpreting the identities and functional roles of the top tumor-specific enriched cell subpopulations, connecting cell subtype annotations to known immunological and stromal biology of the tumor microenvironment.
+    Max Points: 12
+    Levels:
+      [A] (12 points): Provides biologically informed annotation for at least three major categories of tumor-specific cells, immunosuppressive myeloid compartment (recognizes c64_Mph_SPP1 as SPP1+ osteopontin-secreting tumor-associated macrophages TAMs a subset polarized toward an immunosuppressive pro-angiogenic phenotype that promotes tumor immune evasion through SPP1-CD44 signaling VEGF secretion and suppression of T cell cytotoxicity, notes c63_Mph_CCL20 as another TAM subset recruiting immunosuppressive Tregs via CCL20-CCR6 chemotaxis), tumor-sculpted stroma (recognizes c79_Fibro_FAP as FAP+ cancer-associated fibroblasts CAFs a stromal subpopulation actively remodeling the extracellular matrix via FAP dipeptidyl peptidase activity, secreting pro-tumorigenic growth factors HGF TGF-β, and forming a physical and immunological barrier that excludes effector T cells from tumor nests, notes tumor-specific endothelial cells c70_Endo_COL4A1 as components of abnormal tumor vasculature), T cell exhaustion biology (recognizes c23_CD8_Tex_LAYN as LAYN+ terminally exhausted CD8+ T cells a dysfunctional effector population generated by chronic antigen exposure within the TME characterized by sustained expression of inhibitory receptors LAYN PD-1 Tim-3 LAG3, progressive loss of effector cytokine production IFN-γ TNF-α IL-2, and metabolic dysfunction, these cells are direct products of the chronic inflammatory pressure of the tumor microenvironment and are typically absent from peripheral blood and normal tissues where chronic antigen stimulation does not occur).
+
+      [B] (7 points): Annotates some tumor-specific populations but with limited functional detail — e.g., identifies SPP1+ macrophages as "tumor-associated macrophages" without explaining the immunosuppressive mechanism, or mentions exhausted T cells without connecting to the chronic antigen stimulation model.
+
+      [C] (0 points): Does not annotate the biological identities of tumor-specific populations, or provides annotations that are incorrect or irrelevant to tumor immunology.
+
+Criterion 8: Immunological Interpretation and Translational Implications for Tumor-Specific Therapeutic Targeting
+    Description: Evaluates the higher-order biological interpretation of the tissue-specificity findings, addressing the mechanistic origins of tumor-specific cell enrichment (in situ differentiation, tissue residency, niche-dependent survival) and the translational implications for precision immunotherapy design.
+    Max Points: 9
+    Levels:
+      [A] (9 points): Completes all three sub-steps correctly, explains the mechanistic origins of tumor-specific enrichment by discussing at least two processes (in situ adaptation and exhaustion where immune cells especially T cells differentiate into tumor-specific phenotypes only after infiltrating the TME and experiencing chronic antigen stimulation hypoxia and immunosuppressive cytokines producing exhausted T cells Tex that are absent from blood and normal tissue; tissue residency where certain tumor-specific T cells like CD103+ tissue-resident memory T cells are induced by TME-specific signals like TGF-β and are physically retained within the tumor through integrin-mediated adhesion no longer recirculating through blood; niche-dependent stromal remodeling where CAFs FAP+ and tumor-associated endothelium differentiate and persist only within the oncogenic niche sustained by tumor-derived growth factors and paracrine signaling absent from normal stroma), discusses the translational value of tumor-specificity for therapeutic targeting (if a cell type is exclusively enriched in tumor and depleted from normal tissues and blood, therapeutic strategies targeting that population's unique surface receptors like anti-FAP antibodies, anti-SPP1 blockade, Tex-reprogramming via anti-PD-1/anti-LAG3 combination will minimize off-target toxicity to healthy tissues improving the therapeutic index of immunotherapy), acknowledges limitations (the enrichment analysis captures distributional preference but not functional state, enrichment may be influenced by sampling bias across tissues, baseline-only analysis does not capture treatment-induced changes in tissue specificity, validation with spatial transcriptomics or multiplex immunohistochemistry would strengthen tissue-specificity claims).
+
+      [B] (5 points): Discusses therapeutic implications in general terms but does not explain mechanistic origins of tumor specificity, or mentions mechanisms but does not connect to translational applications or limitations.
+
+      [C] (0 points): Does not discuss why certain cell types are tumor-specific, does not address therapeutic relevance, or makes unsupported claims without scientific reasoning.

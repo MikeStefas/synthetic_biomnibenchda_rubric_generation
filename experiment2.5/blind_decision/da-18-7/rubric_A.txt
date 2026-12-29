@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates an end-to-end clinico-genomic analysis testing whether ESR1 mutations and MAPK pathway alterations are mutually exclusive or co-occurring in HR+/HER2- breast cancers using data_clinical_sample.txt, data_cna.txt, and data_mutations.txt. Because data_clinical_sample.txt does not contain an explicit post-hormonal therapy exposure column (TUMOR_TISSUE_ORIGIN is exclusively 'Breast'), a strong analysis must transparently note this schema limitation and use an explicit proxy (such as SAMPLE_TYPE == 'Metastasis' alongside a full HR+/HER2- cohort sensitivity check) rather than fabricating treatment labels. Equivalent statistical implementations (Python or R, Fisher's exact test, logistic regression, or permutation-based mutual exclusivity tests) and defensible MAPK gene-set definitions are fully credited as long as filtering decisions, contingency counts, and effect sizes are clearly documented and logically consistent with the final answer.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Schema Verification, and QC
+Description: Loads all three cBioPortal-format input files with correct header handling and verifies dimensions, key columns, and sample-ID alignment across modalities.
+Max Points: 15
+[A] (15 points): Correctly loads data_clinical_sample.txt (skipping the 4 '#' comment header lines; 1,918 rows x 35 cols), data_cna.txt (474 rows x 1,919 cols, Hugo_Symbol plus sample IDs), and data_mutations.txt (9,314 rows x 45 cols). Verifies identifier overlap across SAMPLE_ID, Tumor_Sample_Barcode, and CNA column headers, checks for duplicate PATIENT_ID entries (multiple samples per patient), and reports missing/unknown values for key clinical fields.
+[B] (8 points): Loads all three files accurately and extracts relevant columns, but omits one or more key QC checks (such as checking sample-ID overlap between mutation/CNA/clinical tables, checking for multi-sample patients via PATIENT_ID, or summarizing missing/unknown receptor values).
+[C] (0 points): Fails to skip the 4 '#' comment lines in data_clinical_sample.txt, fails to load one or more required data files, or performs no meaningful data inspection/QC in trace.md.
+
+Criterion 2: HR+/HER2- Cohort Definition and Treatment-Status Limitation
+Description: Filters the cohort to HR+/HER2- breast cancers using documented clinical columns and transparently addresses the absence of explicit hormonal-therapy exposure annotations.
+Max Points: 15
+[A] (15 points): Defines the HR+/HER2- cohort using documented columns in data_clinical_sample.txt (e.g., HR_STATUS / OVERALL_HER2_STATUS or RECEPTOR_STATUS_PRIMARY), explicitly handles Unknown/Unk/ND/Equivocal entries and notes any primary-vs-sequenced-sample discordance, reports exact sample counts at every filtering step, and explicitly flags that data_clinical_sample.txt lacks a post-hormonal therapy indicator (with TUMOR_TISSUE_ORIGIN containing only 'Breast'), justifying an appropriate proxy cohort (e.g., SAMPLE_TYPE == 'Metastasis' and/or full HR+/HER2-).
+[B] (8 points): Filters to HR+/HER2- tumors using valid documented columns with intermediate counts, but either omits handling of unknown/equivocal/discordant receptor values or uses SAMPLE_TYPE == 'Metastasis' as a proxy without explicitly noting the lack of direct hormonal-therapy annotation.
+[C] (0 points): Fails to filter to HR+/HER2- tumors, filters on a non-existent or hallucinated treatment-exposure value (e.g., claiming to filter TUMOR_TISSUE_ORIGIN to 'Post-Treatment Primary'), or reports no cohort filtering counts.
+
+Criterion 3: ESR1 Mutation Definition and Variant Filtering
+Description: Accurately identifies ESR1 somatic mutations from data_mutations.txt with biologically appropriate variant filtering and reports counts and frequencies.
+Max Points: 15
+[A] (15 points): Queries Hugo_Symbol == 'ESR1' in data_mutations.txt and applies a clear, justified filter for functional/protein-altering mutations (using Variant_Classification, HGVSp_Short, Protein_position, Hotspot, and/or Mutation_Status) to exclude synonymous or clearly non-coding variants. Documents the variant-level breakdown (e.g., hotspot or ligand-binding-domain mutations) and reports exact ESR1-mutant sample counts and frequencies in the analyzed cohort(s).
+[B] (8 points): Identifies ESR1 mutations in the analyzed cohort and reports sample counts/frequencies, but uses an overly broad or undocumented variant filter (e.g., keeping all rows without checking Variant_Classification) or omits the variant-level/hotspot breakdown.
+[C] (0 points): Fails to extract ESR1 mutations from data_mutations.txt, confuses CNA with mutation status for ESR1 without justification, or reports incorrect/unverified ESR1 counts.
+
+Criterion 4: MAPK Pathway Alteration Definition (Mutations + CNA)
+Description: Integrates somatic mutations and discrete copy-number alterations across a defensible MAPK pathway gene set to classify sample-level MAPK alteration status.
+Max Points: 20
+[A] (20 points): Defines a biologically justified RTK/RAS/RAF/MEK/MAPK pathway gene set present in the MSK-IMPACT panel (e.g., ERBB2, NF1, EGFR, KRAS, NRAS, HRAS, BRAF, MAP2K1, MAP2K2, ERBB3, etc.), filters mutations in data_mutations.txt to protein-altering/functional variants, integrates discrete copy-number calls from data_cna.txt using appropriate thresholds (e.g., high-level amplification == 2 for oncogenes and deep deletion == -2 for tumor suppressors such as NF1), and reports per-gene and combined sample-level alteration counts/frequencies.
+[B] (10 points): Integrates both mutations and CNA for a reasonable MAPK gene set, but has a notable methodological gap such as treating shallow copy-number changes (+1/-1) as equivalent to high-level events (+2/-2), omitting key canonical pathway genes present in the panel (e.g., missing NF1 or ERBB2), or failing to report per-gene alteration counts.
+[C] (0 points): Omits either mutation data or copy-number data entirely without justification, uses an arbitrary or biologically invalid gene set, or fails to produce a sample-level MAPK alteration indicator.
+
+Criterion 5: Mutual Exclusivity vs. Co-occurrence Statistical Testing
+Description: Evaluates the statistical association between ESR1 mutations and MAPK pathway alterations using the correct 2x2 contrast, appropriate tests, effect sizes, and robustness checks.
+Max Points: 20
+[A] (20 points): Constructs the exact 2x2 contingency table of ESR1 alteration status vs. MAPK pathway alteration status within the target HR+/HER2- cohort(s), executes a valid statistical test (e.g., Fisher's exact test, chi-square where assumptions hold, or logistic regression/permutation test), reports exact cell counts, odds ratio (or log odds ratio) with confidence interval, and exact p-value. Includes at least one meaningful sensitivity/robustness check (such as patient-level deduplication by PATIENT_ID to avoid pseudoreplication, comparing full HR+/HER2- vs. Metastasis-only, mutation-only vs. mutation+CNA, hotspot/activating-only vs. all nonsynonymous, or per-gene tests with multiple-testing correction such as Benjamini-Hochberg FDR).
+[B] (10 points): Runs a valid statistical test on the correct 2x2 ESR1-vs-MAPK contingency table and reports the p-value and odds ratio/direction, but omits contingency cell counts, confidence intervals, or any sensitivity/robustness check (such as patient-level deduplication or cohort/variant-definition comparisons).
+[C] (0 points): Performs no formal statistical test of mutual exclusivity/co-occurrence, tests the wrong contrast (e.g., comparing alteration frequency only against an external background instead of directly testing ESR1 vs. MAPK within the cohort), or reports mathematically inconsistent test results.
+
+Criterion 6: Interpretation, Biological Context, and Limitations
+Description: Provides a clear, evidence-grounded answer to the research question supported by computed statistics, biological rationale, and honest discussion of dataset limitations.
+Max Points: 15
+[A] (15 points): Directly answers whether ESR1 mutations and MAPK pathway alterations are mutually exclusive, co-occurring, or statistically indistinguishable based strictly on the agent's computed odds ratio, confidence interval, and p-value (without overclaiming). Explains biological relevance to endocrine resistance (e.g., alternative ligand-independent ER signaling vs. RTK/RAS/RAF/MAPK activation) and discusses key limitations, specifically the absence of hormonal-therapy exposure annotations in data_clinical_sample.txt, targeted MSK-IMPACT panel coverage, inability of bulk single-biopsy data to detect subclonal coexistence across distinct metastatic sites, and potential confounding by clinical covariates.
+[B] (8 points): Gives a correct conclusion aligned with the computed statistics and mentions basic biological context, but provides only superficial discussion of limitations (e.g., omitting the missing treatment-history annotation or subclonal/single-biopsy heterogeneity).
+[C] (0 points): Draws a conclusion that contradicts or is unsupported by the computed statistics, omits a direct answer to the question, or ignores major limitations that materially affect interpretation.
+
+Criterion 7: Source Reliability
+Description: Evaluates whether all reported numbers, identifiers, column names, statistical results, and claims are faithfully grounded in the provided data files and executed code.
+Max Points: 0
+[A] (0 points): All numerical results, sample counts, gene/variant identifiers, column names, test statistics, and biological claims are traceable to the provided data files, executed code in trace.md, or established domain knowledge.
+[B] (-5 points): Contains minor unsourced interpretive claims or vague statements not directly supported by executed code or provided data, without fabricating concrete numbers or schema elements.
+[C] (-10 points): Contains fabricated numbers, invented column names or treatment-exposure values presented as observed in the data files, hallucinated identifiers, or unverified citations.

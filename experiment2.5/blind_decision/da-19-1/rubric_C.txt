@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates a reference-free differential expression analysis of human inv(16) AML ME-1 cells treated with the CBFbeta-SMMHC inhibitor AI-10-49 versus DMSO control using the Cuffdiff output `gene_exp.diff`, `run.info`, and `rnaseq_alignment_manifest.tsv` (6 RNA-seq samples across `DMSO` and `AI-10-49`). A strong solution loads and inspects all three files, verifies Cuffdiff sample labels (`sample_1` = DMSO, `sample_2` = AI-10-49) and `log2(fold_change)` sign direction directly from `value_1`/`value_2`, filters to testable and FDR-significant downregulated genes, ranks the most significantly downregulated candidates with full statistics, and synthesizes their biological relevance alongside explicit assumptions and limitations. Equivalent scripting tools (Python or R) and well-justified complementary ranking strategies (e.g., sorting by `q_value`/`p_value`, `log2(fold_change)`, or a composite score) are credited equally provided the primary contrast, sign direction, and multiple-testing correction are handled rigorously.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Inspection, and Metadata Integration
+Description: Load and inspect `gene_exp.diff`, `run.info`, and `rnaseq_alignment_manifest.tsv`, documenting dimensions, key columns, Cuffdiff run parameters, and the RNA-seq sample-to-condition mapping.
+Max Points: 15
+[A] (15 points): `trace.md` shows executed code loading all three files (`gene_exp.diff`, `run.info`, `rnaseq_alignment_manifest.tsv`), reports row/column counts and key column schemas, records Cuffdiff parameters/version from `run.info`, and accurately maps the 6 RNA-seq samples (`GSM2715529`-`GSM2715534`) to `DMSO` and `AI-10-49` conditions using `rnaseq_alignment_manifest.tsv`.
+[B] (8 points): Loads `gene_exp.diff` with code and basic inspection, but omits or only superficially summarizes `run.info` or `rnaseq_alignment_manifest.tsv`, or misses dimensions/schema details for one or more files.
+[C] (0 points): Fails to show executed data-loading code, omits the provided metadata files entirely, or misreports sample counts/condition mappings.
+
+Criterion 2: QC Filtering and Fold-Change Direction Verification
+Description: Filter `gene_exp.diff` for testable entries and explicitly verify the `log2(fold_change)` sign convention and handling of infinite/zero FPKM values before selecting downregulated genes.
+Max Points: 20
+[A] (20 points): Explicitly checks and reports the `status` column distribution and filters to testable rows (e.g., `status == 'OK'`), verifies in code that `sample_1` is DMSO and `sample_2` is AI-10-49 so that negative `log2(fold_change)` corresponds to downregulation (`value_2 < value_1`), checks for missing/zero-FPKM/infinite fold-change values and missing or unannotated gene symbols, and documents exact row counts at every filtering step (e.g., total -> testable -> significant -> downregulated).
+[B] (10 points): Applies `status` filtering and selects negative `log2(fold_change)` rows, but omits either explicit verification of the `value_1`/`value_2` vs `log2(fold_change)` sign convention, handling of infinite/zero-FPKM edge cases, or intermediate row counts at each filtering step.
+[C] (0 points): Inverts the fold-change direction (reporting upregulated genes as downregulated), fails to filter untestable entries (`status != 'OK'`), or shows no filtering code or counts.
+
+Criterion 3: Differential Expression Analysis and Ranking of Downregulated Genes
+Description: Identify and rank the most significantly downregulated genes upon AI-10-49 treatment using FDR-corrected significance and effect size criteria.
+Max Points: 25
+[A] (25 points): Uses multiple-testing-corrected significance (`q_value` and/or `significant == 'yes'`, or a documented valid FDR threshold) together with negative `log2(fold_change)` to isolate downregulated genes on the DMSO vs AI-10-49 contrast, reports both summary counts (e.g., total tested, significant up vs. down) and exact ranking methodology (sorting by `q_value`, `p_value`, `test_stat`, and/or magnitude of `log2(fold_change)`), and checks sensitivity to infinite fold changes or minimum expression (FPKM) thresholds.
+[B] (13 points): Identifies downregulated genes using FDR-corrected `q_value` or `significant == 'yes'`, but relies on a single unexamined ranking rule without checking sensitivity to zero-FPKM/infinite fold-change or low-expression artifacts, or omits summary counts comparing upregulated versus downregulated genes.
+[C] (0 points): Ranks genes solely by raw unadjusted `p_value` without addressing FDR/multiple testing, fails to separate downregulated from upregulated genes, or provides no reproducible ranking code.
+
+Criterion 4: Quantitative Results Table and Direct Answer
+Description: Report a concrete, evidence-grounded table of top downregulated genes with full Cuffdiff statistics and deliver a direct plain-text answer in `answer.txt`.
+Max Points: 15
+[A] (15 points): Both `trace.md` and `answer.txt` present the top downregulated genes using exact gene symbols/identifiers and computed statistics (`value_1` [DMSO FPKM], `value_2` [AI-10-49 FPKM], `log2(fold_change)`, `test_stat`, `p_value`, `q_value`, and `locus` or `gene_id`), with numbers fully consistent between the executed code output, `trace.md`, and `answer.txt`, and `answer.txt` directly answers the task question.
+[B] (8 points): Reports top downregulated genes and directly answers the question, but omits several key quantitative fields (e.g., missing FPKM values, `q_value`, or `test_stat`), truncates the results without clear rationale, or shows minor rounding/formatting inconsistencies between `trace.md` and `answer.txt`.
+[C] (0 points): Fails to provide specific gene names with quantitative test statistics, leaves `answer.txt` missing or vague, or presents statistics that contradict the executed analysis.
+
+Criterion 5: Biological Interpretation and Mechanism
+Description: Contextualize the top downregulated genes in inv(16) AML biology, CBFbeta-SMMHC/RUNX1 inhibition, and potential therapeutic relevance.
+Max Points: 15
+[A] (15 points): Connects the empirically identified downregulated genes and pathways to inv(16) AML biology and CBFbeta-SMMHC inhibition (e.g., transcriptional dysregulation, apoptosis/survival, proliferation, or chromatin/enhancer-regulated targets as supported by the agent's computed results), clearly distinguishing data-supported findings from general domain knowledge and noting plausible therapeutic implications.
+[B] (8 points): Provides brief biological context for a subset of top genes or generic AML/apoptosis statements, without tying the interpretation closely to the specific downregulated gene list produced by the analysis.
+[C] (0 points): Offers no biological interpretation, misrepresents gene functions, or makes sweeping mechanistic claims (e.g., proving direct chromatin binding or synergy) from RNA-seq alone.
+
+Criterion 6: Assumptions, Limitations, and Deliverable Completeness
+Description: Document analytical assumptions, methodological limitations, and satisfy all required output files and section headers from `instruction.md`.
+Max Points: 10
+[A] (10 points): `trace.md` includes all seven required headings (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations), justifies key choices (e.g., FDR/fold-change thresholds, handling of `inf` fold changes and duplicate/unannotated loci), explicitly notes key limitations (e.g., RNA-seq alone cannot distinguish direct RUNX1/CBFbeta-SMMHC targets from secondary effects, small replicate count n=3 per group, Cuffdiff/FPKM limitations, single cell line ME-1, lack of protein/in vivo validation), and both `trace.md` and `answer.txt` are created in the required locations.
+[B] (5 points): Creates both `trace.md` and `answer.txt` and mentions at least some assumptions or limitations, but omits one or more required trace headings or leaves out major RNA-seq/Cuffdiff/cohort limitations.
+[C] (0 points): Missing required output files or omits both the Assumptions/Decisions and Limitations sections.
+
+Criterion 7: Source Reliability
+Description: Verify that all reported numerical values, gene identifiers, sample IDs, methods, and biological claims are traceable to the provided data files, executed code, or legitimate domain knowledge without fabrication.
+Max Points: 0
+[A] (0 points): Every reported statistic, gene symbol, sample identifier, and file detail is accurately traceable to the provided data files and executed code, and biological statements reflect accurate, verifiable domain knowledge.
+[B] (-5 points): Contains minor unsourced interpretive claims, unverified external statistics, or imprecise statements about the dataset/paper that are not supported by the executed trace.
+[C] (-10 points): Contains fabricated numerical results, invented gene or sample identifiers, hallucinated citations, or claims of having executed steps/analyses (e.g., ChIP-seq or ATAC-seq analysis) not supported by the provided files or trace.

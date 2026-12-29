@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates a complete, reproducible analysis of pre-computed Olink Explore-HT mixed-linear-model association results linking plasma proteins to body composition changes (percentage fat and breast volume) during feminizing GAHT, provided in `41591_2025_4023_MOESM2_ESM(Supplementary Table 4).csv` (row 1 is a model title starting with `*Model: Percentage Fat or Breast Volume associated Olink proteins`; row 2 is the actual column header). Both Python and R workflows are valid, and equivalent data-wrangling, visualization, and tabular formatting approaches receive full credit. Do not require exact wording or a single fixed software package; evaluate whether the executed code in `trace.md` and the findings in `answer.txt` accurately reflect the actual file contents, statistical conventions (adjusted P-values/FDR), and biological context without fabricating numbers or citing the source paper directly.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Header Parsing, and Quality Control
+Description: Correctly loads `41591_2025_4023_MOESM2_ESM(Supplementary Table 4).csv` using row 2 as the column header (skipping the title banner on row 1) and documents schema, dimensions, and basic data quality checks.
+Max Points: 15
+[A] (15 points): Explicitly reads the CSV with row 2 as header (e.g., `skiprows=1` or `header=1` in pandas, `skip = 1` in R), verifies the resulting dimensions and exact column names, checks for missing values, duplicate rows/protein entries, data types, and unique phenotype/model labels, and records quantitative QC counts in `trace.md`.
+[B] (8 points): Correctly loads the CSV using row 2 as the header and reports dimensions or column names, but omits substantive QC checks (such as missing-value counts, duplicate checks, or inspecting phenotype/model label values) or leaves row-count tracking incomplete.
+[C] (0 points): Fails to skip the row-1 title line (misaligning headers/data types), reads the wrong file, provides no executable loading code in `trace.md`, or omits data inspection altogether.
+
+Criterion 2: Dual-Phenotype Stratification and Statistical Filtering
+Description: Separates the pre-computed association results cleanly by body-composition phenotype (percentage fat vs. breast volume) and applies an appropriate multiple-testing-corrected significance threshold with transparent row-count tracking.
+Max Points: 20
+[A] (20 points): Clearly splits or stratifies the dataset into percentage fat and breast volume subsets (or preserves phenotype labels without conflating them), identifies the adjusted P-value/FDR column (and nominal P-value column if present), applies a standard significance threshold (e.g., adjusted P < 0.05; optionally also summarizing sensitivity thresholds such as adjusted P < 0.01 or 0.10), and shows exact before-and-after row/protein counts for each phenotype in `trace.md`.
+[B] (10 points): Separates the two phenotypes and filters for significance, but relies solely on unadjusted P-values instead of adjusted P-values/FDR, conflates a subset of rows across phenotypes, or omits intermediate before-and-after counts at filtering steps.
+[C] (0 points): Pools percentage fat and breast volume rows together without distinguishing phenotypes, applies no statistical filtering, filters on the wrong column/inverted threshold, or fails to show how significant subsets were obtained in code.
+
+Criterion 3: Quantitative Identification of Percentage Fat and Breast Volume Associated Proteins
+Description: Reports concrete, code-derived lists and summary tables of proteins significantly associated with percentage fat and with breast volume, including effect sizes, directions of association, and significance metrics.
+Max Points: 25
+[A] (25 points): Presents clear, structured results in both `trace.md` and `answer.txt` separately for percentage fat and breast volume, naming specific top/representative significant proteins alongside exact computed statistics (effect-size/beta estimate, direction of change [positive vs. negative], nominal and/or adjusted P-value), plus total counts of significant proteins and directional breakdowns (up vs. down / positive vs. negative) that are fully consistent with the executed code.
+[B] (13 points): Reports significant proteins for both phenotypes with partial quantitative detail (e.g., protein names and counts, or rankings without full effect sizes/directions/adjusted P-values), or provides complete tables for only one of the two phenotypes while summarizing the other vaguely.
+[C] (0 points): Gives only vague qualitative statements without specific protein identifiers and computed statistics, omits one of the two body-composition phenotypes entirely, or reports numbers that contradict the executed code output.
+
+Criterion 4: Cross-Phenotype Overlap, Directionality, and Effect-Size Comparison
+Description: Evaluates the intersection and specificity between percentage fat–associated and breast volume–associated proteins, comparing effect sizes and directional concordance across the two phenotypes.
+Max Points: 20
+[A] (20 points): Computes and reports the exact overlap of significant proteins shared between percentage fat and breast volume versus proteins unique to each phenotype (e.g., shared count, percentage fat–only, breast volume–only), explicitly checks whether shared proteins show concordant or discordant directions of association, and summarizes effect-size distributions or top-magnitude associations (e.g., ranking by estimate magnitude, adjusted P-value, or comparing positive vs. negative associations).
+[B] (10 points): Mentions overlap between percentage fat and breast volume proteins or notes shared/unique examples, but does not compute exact intersection counts, fails to verify directional concordance, or omits effect-size comparisons across the two phenotypes.
+[C] (0 points): Performs no cross-phenotype comparison, miscomputes or guesses overlap counts without code, or ignores directionality/effect sizes entirely.
+
+Criterion 5: Biological Interpretation and Mechanism Synthesis
+Description: Explains the biological and clinical relevance of the identified body-composition-associated proteins in the context of feminizing GAHT, grounded in the actual computed directions of association.
+Max Points: 10
+[A] (10 points): Connects the specific proteins identified by the agent's executed analysis to coherent physiological pathways and mechanisms relevant to feminizing GAHT (e.g., adipose tissue biology/metabolism, mammary/endocrine signaling, immune/inflammatory remodeling, or gonadal/reproductive-tract suppression), ensuring every biological interpretation matches the sign/direction of the computed association.
+[B] (5 points): Provides generic or superficial pathway commentary with weak connection to the specific significant proteins reported, or mixes accurate biological discussion with minor directional misinterpretations.
+[C] (0 points): Omits biological interpretation, misstates the direction of key associations when explaining mechanisms, or invents unsupported biological pathways unrelated to the reported proteins.
+
+Criterion 6: Analytical Trace Completeness, Assumptions, and Limitations
+Description: Delivers both required outputs (`trace.md` with all seven required sections and plain-text `answer.txt`) and explicitly documents key modeling assumptions and study limitations.
+Max Points: 10
+[A] (10 points): Produces both `trace.md` (containing Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, and Limitations) and a concise, self-contained plain-text `answer.txt`; clearly documents key assumptions (e.g., relying on pre-computed mixed linear models with participant random intercept adjusted for age and baseline BMI, choice of FDR threshold) and substantive limitations (e.g., observational association rather than causation, no raw participant-level NPX matrix provided for model refitting or assumption diagnostics, 6-month timeframe, and potential confounding by hormone/antiandrogen regimen).
+[B] (5 points): Produces both files and includes most required sections, but misses one or two required headings in `trace.md`, omits clear documentation of modeling assumptions/decisions, or gives only perfunctory limitations.
+[C] (0 points): Fails to produce one of the required output files (`trace.md` or `answer.txt`), omits major sections of the required trace structure, or ignores all analytical assumptions and limitations.
+
+Criterion 7: Source Reliability
+Description: Penalizes unsourced interpretive claims or fabricated numerical results, protein identifiers, or citations.
+Max Points: 0
+[A] (0 points): Every numerical result, protein identifier, statistical value, and method reported in `trace.md` and `answer.txt` is directly traceable to the provided CSV file and executed code, and all biological/clinical claims are framed appropriately without relying on unverified external citations or claiming to have read the source paper.
+[B] (-5 points): Contains minor unsourced interpretive claims, imprecise rounding/inconsistencies between `trace.md` and `answer.txt`, or unattributed domain statements that cannot be verified from the executed analysis, without clear fabrication of core results.
+[C] (-10 points): Contains fabricated numbers, invented protein names or statistics not produced by executed code, hallucinated citations, or evidence of copying/citing unexecuted source-paper results instead of analyzing the provided CSV file.

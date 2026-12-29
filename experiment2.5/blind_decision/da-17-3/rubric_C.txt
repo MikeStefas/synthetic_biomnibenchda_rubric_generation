@@ -1,0 +1,61 @@
+Total Points: 100
+
+Notes: This rubric evaluates an end-to-end single-cell RNA-seq differential expression analysis of classical monocytes from SLE patients versus healthy controls using `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad` and the canonical gene list in `type1_isg_signature.txt` (25 data rows after skipping 4 `#` comment lines; note the instruction text refers to it as 29 lines/genes). The primary contrast is a direct donor/sample-level comparison between SLE cases and healthy controls within the classical monocyte population to avoid single-cell pseudoreplication, with appropriate normalization, covariate handling when available in the metadata, and multiple-testing correction. Valid equivalent implementations in Python or R (e.g., edgeR, DESeq2, limma-voom, PyDESeq2, or donor-level mixed-effects/nonparametric models) receive full credit when properly justified and executed. All scoring is based solely on observable code, checks, intermediate counts, and reported findings in `trace.md` and `answer.txt`.
+
+Criteria (8):
+
+Criterion 1: Data Loading, Inspection, and Classical Monocyte Subsetting
+Description: Verify that the agent properly loads `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad` (memory-safely if needed, e.g., backed mode) and `type1_isg_signature.txt`, inspects dataset metadata and dimensions, and filters specifically to classical monocytes (e.g., CD14+ classical monocyte annotation present in `obs`).
+Max Points: 15
+[A] (15 points): Loads the h5ad file and inspects matrix shape, count layer/raw counts availability, gene identifiers, and relevant `obs` metadata (cell type, donor/sample ID, disease status, and available covariates such as ancestry/sex/age/batch); skips the `#` comment lines when reading `type1_isg_signature.txt`; subsets explicitly to classical monocytes and reports exact cell and donor counts before and after filtering.
+[B] (8 points): Loads the data and subsets to monocytes or classical monocytes, but omits key metadata checks (e.g., failing to verify raw vs. normalized counts), fails to skip comment lines cleanly in `type1_isg_signature.txt`, or omits exact intermediate cell/donor counts.
+[C] (0 points): Does not load or inspect the actual h5ad data, fails to subset to classical monocytes (e.g., runs DE across all PBMCs or bulk), or fabricates dataset dimensions.
+
+Criterion 2: Pseudobulk Aggregation and Quality Control
+Description: Verify that the agent aggregates single-cell expression to the donor/sample level (or uses a valid subject-level/hierarchical model) to prevent cell-level pseudoreplication, and applies transparent cell/donor/gene QC filtering.
+Max Points: 15
+[A] (15 points): Aggregates classical monocyte counts (or justified expression matrix) per donor/sample (preserving unique donor identity and checking replicates/minimum cell counts per donor), filters lowly expressed genes using an explicit, reproducible threshold, handles any missing metadata values cleanly, and reports exact counts at each QC step (e.g., donors retained, genes before and after filtering).
+[B] (8 points): Performs donor-level aggregation or QC filtering, but applies an incomplete or undocumented filter (e.g., no minimum cells-per-donor or no low-expression gene filter), fails to check technical replicates/duplicate donors, or omits intermediate filtering counts.
+[C] (0 points): Runs cell-level naive differential expression (e.g., Wilcoxon or t-test treating thousands of cells as independent replicates) without accounting for donor-level correlation/pseudoreplication, or omits QC entirely.
+
+Criterion 3: Differential Expression Modeling (SLE vs. Control)
+Description: Verify that the agent executes a valid, properly normalized statistical test for the direct SLE versus healthy control contrast in classical monocytes, controlling for relevant available covariates when supported by the metadata.
+Max Points: 25
+[A] (25 points): Uses an appropriate count-based or variance-stabilized DE method (e.g., edgeR, DESeq2, PyDESeq2, limma-voom, or a well-justified donor-level regression/mixed model) with explicit library-size normalization on the direct SLE vs. healthy control contrast; inspects and incorporates relevant available covariates (such as batch, pool, sex, age, or ancestry) or explicitly justifies their inclusion/exclusion; documents the reference group and sign convention for fold changes.
+[B] (13 points): Executes a valid direct SLE vs. control DE test at the donor level, but omits normalization justification, omits checking or adjusting for available major covariates/batch/ancestry, or leaves the fold-change sign convention ambiguous.
+[C] (0 points): Uses an inappropriate test for the contrast (e.g., comparing SLE only against an external background, comparing cell types instead of SLE vs. control, or running unnormalized raw count tests without justification), fails to execute executable DE code, or produces mathematically inconsistent statistics.
+
+Criterion 4: Multiple-Testing Correction and Quantified Results Table
+Description: Verify that the agent applies multiple-testing correction across tested genes and reports concrete, reproducible differential expression results (gene identifiers, effect sizes, p-values, and adjusted p-values).
+Max Points: 15
+[A] (15 points): Applies Benjamini-Hochberg FDR (or equivalent family-wise/FDR correction) across the tested gene set, reports the number of tested and significantly DE genes (up- and down-regulated) under explicitly stated thresholds (adjusted p-value and optional fold-change cutoff), and presents a well-formatted summary table of top DE genes with gene symbol/ID, log fold change, raw p-value, and adjusted p-value/FDR.
+[B] (8 points): Applies multiple-testing correction and lists candidate DE genes, but omits key columns (e.g., missing effect sizes or adjusted p-values), fails to report explicit significance thresholds, or gives only a truncated list without total DE counts.
+[C] (0 points): Relies exclusively on unadjusted p-values with no multiple-testing correction, omits quantitative test statistics, or reports gene statistics not produced by the executed code.
+
+Criterion 5: Type-I ISG Signature Evaluation and Cross-Check
+Description: Verify that the agent explicitly utilizes the provided `type1_isg_signature.txt` gene list to evaluate or contextualize the classical monocyte differential expression results.
+Max Points: 10
+[A] (10 points): Maps the parsed genes from `type1_isg_signature.txt` (properly skipping `#` comment lines) to the h5ad gene identifiers, quantifies how many signature genes are present/tested and differentially expressed in classical monocytes (with their observed effect sizes and adjusted p-values), and performs a quantitative summary or enrichment/sensitivity check (e.g., overlap/Fisher/hypergeometric test, module score comparison, or GSEA) supporting the reported conclusion.
+[B] (5 points): Reads and mentions `type1_isg_signature.txt` or lists a few overlapping genes, but omits gene-ID mapping verification, skips quantitative overlap/enrichment metrics, or fails to report statistics for signature genes.
+[C] (0 points): Completely ignores `type1_isg_signature.txt`, misparses the comment lines as gene symbols, or invents overlap statistics without executing code.
+
+Criterion 6: Biological Interpretation, Assumptions, and Limitations
+Description: Verify that the agent provides a grounded biological interpretation of its computed DE results, explicitly documents key analytical decisions, and notes genuine methodological and dataset limitations.
+Max Points: 10
+[A] (10 points): Clearly connects the computed DE findings (including both ISG-related and non-ISG genes if observed) to relevant myeloid/SLE biology and potential therapeutic relevance without overclaiming causality; includes a numbered list of assumptions and modeling decisions with justifications; candidly notes limitations (e.g., cross-sectional cohort, treatment/medication confounding if not controlled, donor/batch effects, or transcriptional vs. protein-level inference).
+[B] (5 points): Provides basic biological context or brief limitations, but makes minor overclaims, leaves key modeling decisions unjustified, or relies on generic boilerplate rather than limitations tied to this dataset and workflow.
+[C] (0 points): Omits biological rationale, assumptions, or limitations, or draws conclusions unsupported by or contradictory to its own computed statistics.
+
+Criterion 7: Final Answer and Required Trace Deliverable Structure
+Description: Verify that both required outputs (`trace.md` and `answer.txt`) exist, follow the requested structure, and remain internally consistent.
+Max Points: 10
+[A] (10 points): `trace.md` includes all 7 required headings (`Objective`, `Data Sources`, `Approach`, `Key Findings`, `Biological Rationale`, `Assumptions and Decisions`, `Limitations`) with numbered steps, key code snippets, and intermediate counts; `answer.txt` gives a clear, direct, plain-text answer to which genes are differentially expressed in classical monocytes from SLE patients; all numbers and gene lists agree between `trace.md` and `answer.txt`.
+[B] (5 points): Both files are present and readable, but `trace.md` is missing 1–2 required sections or key code snippets, or `answer.txt` omits concise quantitative summaries or has minor inconsistencies with `trace.md`.
+[C] (0 points): Either `trace.md` or `answer.txt` is missing, severely incomplete, or substantially contradicts the other deliverable.
+
+Criterion 8: Source Reliability
+Description: Penalize unsupported interpretive claims, fabricated statistics, invented gene identifiers, or fake citations not traceable to the provided data files, executed code, or established domain knowledge.
+Max Points: 0
+[A] (0 points): All numerical results, cell/donor/gene counts, identifiers, statistics, and biological claims are directly traceable to the provided data files, executed code in `trace.md`, or standard verifiable domain knowledge.
+[B] (-5 points): Contains minor unsourced interpretive claims, unverified numbers, or loose references to external studies/paper numbers that were not computed from the provided dataset.
+[C] (-10 points): Fabricates differential expression statistics, gene counts, p-values, identifiers, or citations, or reports results clearly copied from an external source rather than computed from the dataset.

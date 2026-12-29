@@ -149,25 +149,66 @@ def build_rubric_repair_messages(
     ]
 
 
-ITER_1_PROMPT = """Read ./instruction.md and ./dataset_profile.txt (if present).
+ITER_0_PROMPT = """Read ./instruction.md, ./dataset_profile.txt, and ./paper.txt (if present).
+Do NOT read anything outside the current directory and do NOT search the web.
+
+Write a grading rubric for the task in ./instruction.md and save it as plain text to ./rubric.txt.
+"""
+
+
+ITER_1_PROMPT = """Read ./instruction.md, ./dataset_profile.txt, and ./paper.txt (if present).
 Do NOT read anything outside the current directory and do NOT search the web.
 
 Write a grading rubric for the task in ./instruction.md and save it as plain text (no markdown fences) to ./rubric.txt.
-Use the BiomniBench-DA format shown in the examples:
+Format:
 - `Total Points: 100`
 - `Criteria (<N>):`
-- Each criterion with `Criterion K: <title>`, `Description: ...`, `Max Points: <int>`, and `[A] (<int> points):`, `[B] (<int> points):`, `[C] (0 points):` sections.
+- Each criterion with `Criterion K: <title>`, `Description: ...`, `Max Points: <int>`, and `[A] (<int> points):`, `[B] (<int> points):`, `[C] (0 points):`.
 - Positive criteria `[A]` points must sum to exactly 100.
 """
 
 
-# Held-out 2-shot (instruction, rubric) pairs from HuggingFace (phylobio/BiomniBench-DA).
-# Both da-24 (da-24-3, compact) and da-16 (da-16-1, full) are single-task papers (zero siblings in Dev or Held-Out Test).
+ITER_2_PROMPT = """Read ./instruction.md, ./dataset_profile.txt, and ./paper.txt (if present).
+Do NOT read anything outside the current directory and do NOT search the web.
+
+Write a rigorous, reference-free BiomniBench-DA grading rubric for the task in ./instruction.md and save it as plain text (no markdown fences) to ./rubric.txt.
+
+### Required Output Format
+- Header: `Total Points: 100`
+- `Notes:` — a concise 2–4 sentence unscored grader preamble summarizing the end-to-end analytical workflow, cohort/data conventions, and valid methodological alternatives. Keep it strictly consistent with the criteria below; do not introduce extra grading overrides or unverified numbers.
+- `Criteria (<N>):` containing 4–8 positive criteria (`[A] > [B] > [C] = 0`, with positive `[A]` points summing to **exactly 100**) PLUS a final penalty criterion `Criterion <N>: Source Reliability` (`Max Points: 0`, `[A] (0 points):`, `[B] (-5 points):`, `[C] (-10 points):`).
+- Format every criterion with:
+  - `Criterion K: <title>`
+  - `Description: <1–2 sentences>`
+  - `Max Points: <int>`
+  - `[A] (<int> points): ...`
+  - `[B] (<int> points): ...`
+  - `[C] (<int> points): ...`
+
+### Scientific & Schema Grounding Rules (CRITICAL)
+1. **Strict `<dataset_profile>` authority:** Treat `./instruction.md` and `./dataset_profile.txt` as the **single source of truth** for file names, sheet names, column names, allowed values, header rows, and column definitions. Use `./paper.txt` only for domain context — NEVER assign a paper's modality, table label, or filter to a file/sheet/column whose documented schema or definition in `./dataset_profile.txt` differs.
+2. **Verify filter/flag semantics:** Before requiring any filter on a binary flag, QC status, or indicator column (e.g., `== 0` vs `== 1`, `PASS`/`FAIL`), check its exact documented meaning in `./dataset_profile.txt` so you never invert the intended biological selection or contradict downstream criteria.
+3. **Never hard-code unverified empirical outcomes:** When `./instruction.md` asks an empirical question (e.g., yes/no, positive vs. negative correlation, which features are enriched), NEVER mandate a specific unverified yes/no answer, sign/direction, or paper-specific p-value/count as the only passing `[A]` result or penalize the opposite outcome in `[C]`. Instead, grade whether the agent executes a valid analysis on the right contrast, accurately reports the computed test statistics/effect sizes/directions, and draws a conclusion logically supported by its computed evidence.
+4. **Statistical & mathematical self-consistency:**
+   - Explicitly specify the exact primary contrast required by `./instruction.md` (e.g., direct between-group comparison, not only one group against an external background).
+   - Enforce essential statistical safeguards where applicable: pairing or subject/donor-level modeling to avoid pseudoreplication, count-appropriate normalization/variance stabilization before distance/PCA, multiple-testing correction (FDR/Bonferroni) for multi-feature screening, censoring-aware survival analysis, and leakage-free validation.
+   - NEVER assert numerical p-values, odds ratios, or sample counts that are not directly verified in `./dataset_profile.txt` or mathematically consistent with the stated test.
+5. **Complete deliverable coverage:** Map every explicit question, exclusion, caveat, and output deliverable in `./instruction.md` to a distinct criterion requiring concrete reported outputs (e.g., candidate/results table, quantitative statistics, direct evidence-grounded answer).
+
+### Rubric-Engineering & Anti-Hacking Rules
+- **Execution-heavy weighting:** Allocate at least 70 of the 100 positive points to data loading/QC, filtering, modeling, statistical testing, and computed quantitative deliverables (at most 30 points to narrative interpretation/limitations).
+- **Observable & fair tiers:** Make `[A]`, `[B]`, and `[C]` concrete, non-overlapping, and gradable solely from `trace.md` and `answer.txt`. Credit valid equivalent tools/languages/methods in `[A]`; list concrete partial mistakes in `[B]`; catch missing code, statistical fallacies, or hallucinated/ungrounded claims in `[C]`.
+- **Source Reliability (`A=0, B=-5, C=-10`):** `[A]` requires all numerical results, identifiers, methods, and biological claims to be traceable to provided data files, executed code, or real identifiable references; `[B]` penalizes unsourced interpretive claims; `[C]` penalizes fabricated numbers, identifiers, or citations.
+"""
+
+
+# Dev 2-shot (instruction, rubric) pairs from data/real_rubrics/ (unanimous 3/3 Dev single-task papers).
+# Both da-25 (da-25-1) and da-16 (da-16-1) are single-task Dev papers excluded from Dev scoring (zero Eval leakage).
 TWO_SHOT_EXAMPLES: list[dict[str, str]] = [
     {
-        "task_id": 'da-24-3',
-        "instruction": '<!-- TASK_ID: da-24-3 -->\n\nUse the gwas summary to find share genetic factors among different metabolites.\n\n## Data Files\n\nNeonatal-metabolites GWAS summary data from the "Genome-wide association study of neonatal metabolites" paper (Cell Genomics). Discovery and replication cohort summary statistics from heel-prick newborn screening, covering ~75 amino-acid / acylcarnitine metabolites and their pairwise ratios.\n\n- `discovery.summary.gz` — GWAS summary statistics from the discovery cohort. Whitespace-separated, no header. Columns (in order): `chr`, `pos`, `ref`, `alt`, `EAF` (effect-allele frequency), `beta`, `SE`, `p_value`, `trait` (metabolite or ratio identifier, e.g. `C0`, `C16`, `PHE/TYR`).\n- `replication.summary.gz` — GWAS summary statistics from the replication cohort. Same schema as `discovery.summary.gz`.\n- `metabolite.gz` — Per-sample metabolite abundance matrix (tab-separated). Row index `IID` (individual ID); remaining ~75 columns are individual metabolites and metabolite ratios (e.g., `ALA`, `PHE`, `C0`, `C16-OH`, `PHE/TYR`, `(C4DC+C5-OH)/C8`).\n\nFor cohort-level allele-frequency weighting, use the published cohort totals: discovery N = 8,744 and replication N = 19,041. These are cohort-level weights, not per-variant or per-trait effective sample sizes.',
-        "rubric": 'Total Points: 100\n\nCriteria (8):\n\nCriterion 1:\nDescription: Evaluates the calculation of inverse-variance weights and the combined standard error for the fixed-effects meta-analysis.\n\nLevels:\n[A] (10 points):\nCorrectly calculates inverse-variance weights and accurately computes the weighted effect size (Beta).\n[B] (8 points):\nCalculates the meta-Beta by Sample Size Weighted.\n[C] (0 points):\nFails to calculate weights.\n\n\nCriterion 2:\nDescription: Assesses the computation meta-P-value using a Z-test.\n\nLevels:\n[A] (10 points):\nCalculates the meta-P-value using the appropriate Z-score and normal distribution function.\n[B] (8 points):\nCalculates the meta-P-value using sample size weight.\n[C] (0 points):\nFails to compute the P-value correctly.\n\n\nCriterion 3:\nDescription: Evaluates the calculation of the weighted allele frequency, minor allele frequency (MAF), and the definition of genomic loci based on chromosome and position.\n\nLevels:\n[A] (10 points):\nCorrectly computes weighted allele frequency based on sample sizes, accurately derives MAF, and correctly defines loci using appropriate genomic windows.\n[B] (5 points):\nCalculates allele frequency but misses the sample size weighting, or defines loci with incorrect window sizes.\n[C] (0 points):\nFails to calculate allele frequency or define loci.\n\n\nCriterion 4:\nDescription: Assesses the application of strict P-value thresholds for discovery, replication, and meta-analysis, as well as checking for effect direction consistency.\n\nLevels:\n[A] (10 points):\nApplies strict and correct P-value thresholds across all cohorts and ensures the effect direction (Beta sign) is consistent between discovery and replication.\n[B] (8 points):\nApplies other genome-wide significant thresholds of P-value filtering or Applies FDR methods for multiple-test.\n[C] (0 points):\nFails to filter the data at genome-wide significance or Fails to FDR methods for multiple-test or forgets to check for effect direction consistency.\n\nCriterion 5:\nDescription: Evaluates the logic used to identify loci that are significantly associated with more than one phenotype.\n\nLevels:\n[A] (10 points):\nCorrectly aggregates filtered data to count unique phenotypes per locus and accurately identifies target loci shared across multiple phenotypes.\n[B] (5 points):\nAggregates data but makes minor errors in counting or selects loci that do not strictly meet the shared criteria.\n[C] (0 points):\nFails to identify shared loci or uses flawed logic for aggregation.\n\n\nCriterion 6:\nDescription: Assesses the loading of raw metabolite data and the calculation of standard deviations required for colocalization analysis.\n\nLevels:\n[A] (10 points):\nSuccessfully loads raw metabolite data and correctly calculates the standard deviation for each phenotype, handling NA values appropriately.\n[B] (2 points):\nLoads the data but makes errors in standard deviation calculation, such as failing to exclude non-numeric columns or mishandling NAs.\n[C] (0 points):\nFails to load raw data or calculate standard deviations.\n\nCriterion 7:\nDescription: Evaluates the preparation of dataset lists (pvalues, beta, varbeta, snp, MAF, sdY) and the execution of the pairwise coloc.abf function.\n\nLevels:\n[A] (20 points):\nPerfectly formats the input lists for coloc.abf with all required parameters and successfully runs the pairwise colocalization loop.\n[B] (5 points):\nRuns colocalization but misses or incorrectly formats some parameters in the input lists, such as missing MAF or sdY.\n[C] (0 points):\nFails to format the data correctly or the colocalization function crashes due to invalid inputs.\n\nCriterion 8:\nDescription: Assesses the extraction of the top hypothesis (H0-H4) from the colocalization results and the accuracy of the final written conclusion.\n\nLevels:\n[A] (20 points):\nCorrectly extracts the hypothesis with the highest posterior probability and provides a clear, accurate final answer identifying the shared locus and the H4 conclusion.\n[B] (10 points):\nExtracts results but misinterprets the posterior probabilities, or provides a vague final answer that misses specific metabolite names.\n[C] (0 points):\nFails to extract the correct hypothesis or provides an entirely incorrect final conclusion.',
+        "task_id": 'da-25-1',
+        "instruction": '<!-- TASK_ID: da-25-1 -->\n\n# Background\nIn real world setting, we would like to leverage as many datasets as possible to address biology questions. Combining datasets from different sources are always very challenging. We picked 4 mRNA datasets of different disease state (TCGA primary prostate cancer, GSE120741 primary prostate cancer, GSE126078 castration-resistant prostate cancer, GSE118435 castration-resistant prostate cancer) and 1 DNA-seq dataset from TCGA which are from the same samples in TCGA mRNA dataset.\n\n# Question\nFor TCGA dataset, if we want to focus on only Pathogenic/Oncogenic alterations, what are the top mutated genes? Is there any way to visualize the results? Are any gene alterations associated with T stage? Use pathological T stage as the primary endpoint and clinical T stage as a secondary analysis.\n\nFor this task, use functional non-silent mutations in the union of CGC-annotated and MUTSIG_Published_Results genes in the supplied mutation file as a proxy for pathogenic/oncogenic alterations.\n\n## Data Files\n\nProstate-cancer transcriptome + mutation cohort from the "Dynamic prostate cancer transcriptome analysis delineates the trajectory to disease" paper (Nature Communications). Four independent mRNA datasets spanning primary prostate cancer and castration-resistant prostate cancer (CRPC) plus matched TCGA mutation calls.\n\n- `GSE118435_RAW.tar` — GEO raw tarball for GSE118435 (castration-resistant prostate cancer bulk RNA-seq). Contains per-sample count/expression files.\n- `GSE120741_Porto_ge_table.txt.gz` — GSE120741 primary prostate cancer gene-expression table (tab-separated, genes × samples).\n- `GSE126078_CRPC.zip` — Zipped archive of GSE126078 CRPC gene-expression data.\n- `data_clinical_patient_TCGA.txt` — TCGA prostate cancer (PRAD) patient-level clinical file in cBioPortal format. **Rows 1-4 are comment-prefixed header lines; actual column header is on row 5.** Columns include `PATIENT_ID`, demographics, clinical T/N/M stage, Gleason score, and outcome fields.\n- `data_mrna_seq_v2_rsem_TCGA.txt` — TCGA PRAD mRNA expression (RSEM-normalized). Tab-separated gene × sample matrix. First two columns: `Hugo_Symbol`, `Entrez_Gene_Id`; remaining columns are TCGA sample IDs.\n- `data_mutations_TCGA.txt` — TCGA PRAD somatic mutations in MAF format (tab-separated). Key columns: `Hugo_Symbol`, `Variant_Classification`, `Variant_Type`, `HGVSp_Short`, `Tumor_Sample_Barcode`. Functional annotations include CGC and MUTSIG gene-level annotations.',
+        "rubric": 'Total Points: 100\n\nCriteria (8):\n\nCriterion 1:\nDescription: Evaluates the model\'s ability to correctly identify the dataset\'s structure, dimensions, and limitations, specifically recognizing the absence of explicit pathogenicity annotations in the MAF file.\nA (15 points):\nStates that the MAF contains 40,731 mutations, 499 tumor samples, and 97 columns, and explicitly notes that there is no direct pathogenic / oncogenic annotation field; for example, Hotspot is all 0 and the file does not provide an explicit mutation-level oncogenicity label.\n\nB (8 points):\nCorrectly describes the mutation dataset in general and notes the lack of clear pathogenicity labels, but misses one of the required structural details above.\n\nC (0 points):\nFails to describe the dataset structure correctly or incorrectly claims that explicit pathogenicity annotations are already available in the MAF.\n\nCriterion 2:\nDescription: Assesses the methodology used to filter mutations, specifically how the model defines pathogenic/oncogenic alterations in the absence of explicit pathogenic/oncogenic annotation.\nA (15 points):\nStates that pathogenic / oncogenic mutations were defined using a proxy rule, not a direct label:\n(1) keep functional non-silent variant classes;\n(2) retain mutations in CGC-annotated genes and/or MUTSIG_Published_Results genes;\n(3) use the union of those filtered sets as the final oncogenic/pathogenic mutation set.\n\nB (8 points):\nUses a reasonable proxy definition based on functional mutations plus CGC or MUTSIG information, but does not clearly state the final combined rule.\n\nC (0 points):\nUses no clear rule for defining pathogenic / oncogenic mutations, or incorrectly treats all mutations as pathogenic.\n\nCriterion 3:\nDescription: Evaluates the accuracy of calculating and ranking the most frequently mutated genes based on the defined pathogenic/oncogenic criteria.\nA (15 points):\nCalculates mutation frequency at the patient level using the filtered oncogenic/pathogenic set and correctly identifies the top genes, including TP53 (12.05%), SPOP (11.45%), followed by genes such as SYNE1, LRP1B, ATM, CSMD3, and PTEN.\n\nB (8 points):\nCorrectly ranks the major top genes but misses the patient-level frequency logic or omits the leading frequencies.\n\nC (0 points):\nRanks genes incorrectly or bases the ranking on the wrong mutation set.\n\nCriterion 4:\nDescription: Assesses the proposed methods for visualizing the genomic results, ensuring they are standard and appropriate for somatic mutation data.\nA (5 points):\nProposes standard somatic-mutation visualizations consistent with the trace, including an oncoprint for top mutated genes and an association plot such as a lollipop / volcano-style plot plus a mutation-frequency bar chart by T stage.\n\nB (3 points):\nProposes only one appropriate genomic visualization or gives a partly appropriate set of plots.\n\nC (0 points):\nSuggests nonstandard or clearly unsuitable plots for this mutation-analysis task.\n\nCriterion 5:\nDescription: Evaluates the handling of clinical data, specifically the extraction and grouping of T stage information for downstream statistical analysis.\nA (15 points):\nExtracts CLIN_T_STAGE and PATH_T_STAGE, removes invalid entries such as [Not Available] / [Discrepancy] / [Unknown], simplifies stages to T1 / T2 / T3 / T4, and uses PATH_T_STAGE as the main analysis variable because it is more complete; for the main test, compares T2 vs T3/T4.\n\nB (8 points):\nHandles T stage in a generally correct way, but misses one of the required steps above or does not clearly justify using PATH_T_STAGE as the primary variable.\n\nC (0 points):\nDoes not extract or group T stage correctly, or uses an invalid stage grouping.\n\nCriterion 6:\nDescription: Assesses the statistical methodology used to test associations between gene mutations and T stage, including the use of multiple testing correction.\nA (15 points):\nUses Fisher’s exact test on 2×2 mutation-by-stage tables, tests only genes mutated in at least 5 patients within the relevant clinical subset, and applies multiple-testing correction using FDR / Benjamini–Hochberg.\n\nB (8 points):\nUses an appropriate association test and multiple-testing correction, but misses either the subset-specific mutation filter or the exact binary testing setup.\n\nC (0 points):\nUses an inappropriate test, omits multiple-testing correction, or does not define the tested gene set properly.\n\nCriterion 7:\nDescription: Evaluates the association results of gene mutations and T stage.\nA (15 points):\nReports the main result correctly: for PATH_T_STAGE (T2 vs T3/T4), TP53 is the only FDR-significant gene (OR = 3.08, p = 0.000601, FDR = 0.0379), with higher mutation frequency in T3/T4 than T2; for CLIN_T_STAGE, no gene remains FDR-significant.\n\nB (8 points):\nGets the overall result pattern right but misses one required anchor, such as the exact significant gene, the endpoint distinction, or the fact that CLIN_T_STAGE yields no FDR-significant genes.\n\nC (0 points):\nReports association results inconsistent with the reference answer.\n\nCriterion 8:\nDescription: Evaluates the quality of the biological insights provided in the final answer, specifically regarding prostate cancer biology and the clinical significance of the findings.\nA (5 points):\nProvides the correct biological interpretation: TP53 mutation is associated with more advanced pathological local stage and more aggressive prostate cancer biology, while common mutations such as SPOP are frequent but not stage-associated here; also recognizes that pathological T stage gives a clearer signal than clinical T stage.\n\nB (3 points):\nGives a generally correct biological interpretation, but misses one of the key points above.\n\nC (0 points):\nProvides biological conclusions that are unsupported or inconsistent with the trace.',
     },
     {
         "task_id": 'da-16-1',
@@ -181,5 +222,42 @@ TWO_SHOT_TEXT: str = "\n\n".join(
     f"<example_instruction>\n{ex['instruction']}\n</example_instruction>\n\n"
     f"<example_rubric>\n{ex['rubric']}\n</example_rubric>"
     for i, ex in enumerate(TWO_SHOT_EXAMPLES, start=1)
+)
+
+
+ITER_1_TWO_SHOT_PROMPT: str = (
+    ITER_1_PROMPT.strip()
+    + "\n\n### Reference Examples\n"
+    + TWO_SHOT_TEXT
+)
+
+
+ITER_3_PROMPT: str = (
+    ITER_2_PROMPT.strip()
+    + "\n\n### Reference Exemplars (from other BiomniBench-DA papers)\n"
+    "Below are two real BiomniBench-DA reference rubrics illustrating criterion decomposition, "
+    "level specificity, and biological/statistical depth. Follow the **Required Output Format** and "
+    "**Scientific & Schema Grounding Rules** above for the target task (always include `Notes:` and "
+    "`Source Reliability`, and never hard-code unverified empirical numbers or copy exemplar-specific details):\n\n"
+    + TWO_SHOT_TEXT
+)
+
+
+ITER_4_PROMPT: str = ITER_2_PROMPT.replace(
+    "Write a rigorous, reference-free BiomniBench-DA grading rubric for the task in ./instruction.md and save it as plain text (no markdown fences) to ./rubric.txt.",
+    "Write a rigorous, reference-free BiomniBench-DA grading rubric for the task in ./instruction.md and save it as plain text (no markdown fences) to ./rubric.txt.\n"
+    "This rubric will be used by a grader (human or LLM judge) to evaluate an AI data-analysis agent's `trace.md` (the code, checks, and steps it executed) and `answer.txt` (its final reported findings) on how well it completes the analysis requested in ./instruction.md.",
+    1,
+)
+
+
+ITER_4_TWO_SHOT_PROMPT: str = (
+    ITER_4_PROMPT.strip()
+    + "\n\n### Reference Exemplars (from other BiomniBench-DA papers)\n"
+    "Below are two real BiomniBench-DA reference rubrics illustrating criterion decomposition, "
+    "level specificity, and biological/statistical depth. Follow the **Required Output Format** and "
+    "**Scientific & Schema Grounding Rules** above for the target task (always include `Notes:` and "
+    "`Source Reliability`, and never hard-code unverified empirical numbers or copy exemplar-specific details):\n\n"
+    + TWO_SHOT_TEXT
 )
 

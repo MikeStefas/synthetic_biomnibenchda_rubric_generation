@@ -1,0 +1,53 @@
+Total Points: 100
+Notes: This rubric evaluates an end-to-end unsupervised clustering analysis of the GSE135251 NAFLD hepatic RNA-seq cohort to determine whether transcriptomic clusters stratify patients by disease severity. A valid workflow loads per-sample HTSeq count files (GSM*.counts.txt.gz, 64,257 rows x 2 cols each), removes HTSeq summary rows, parses sample metadata from GSE135251_family.soft.gz or GSE135251_series_matrix.txt.gz, excludes healthy controls prior to clustering (unless clearly justified), applies count-appropriate normalization/variance stabilization and optional batch/covariate inspection or adjustment, performs hierarchical clustering and/or PCA, and tests clinical feature distributions (fibrosis stage, NAS score, NASH/disease group, early/moderate disease grouping) across clusters with appropriate statistical tests and multiple-testing awareness. Equivalent Python or R implementations (e.g., DESeq2 VST/rlog, edgeR TMM/voom/log-CPM, scipy/sklearn, consensus or Ward/average/complete hierarchical clustering, k-means, or PCA) are fully credited when statistically justified. No specific cluster count, p-value, or empirical outcome is mandated; grading assesses methodological validity, accurate reporting of computed statistics, and logical consistency with the agent's evidence.
+
+Criteria (7):
+
+Criterion 1: Data Loading, HTSeq Summary Removal, and Metadata Alignment
+Description: Loads all per-sample HTSeq count files into a unified gene-by-sample matrix, removes non-gene HTSeq summary rows, and parses and accurately aligns sample metadata from the GEO SOFT or series matrix file.
+Max Points: 15
+[A] (15 points): Code in trace.md loads all GSM*.counts.txt.gz files from GSE135251 (each 64,257 rows x 2 columns) into a properly aligned gene-by-sample count matrix, explicitly drops HTSeq summary rows (__no_feature, __ambiguous, __too_low_aQual, __not_aligned, __alignment_not_unique) before gene filtering/counting, parses sample metadata from GSE135251_family.soft.gz or GSE135251_series_matrix.txt.gz, correctly joins GSM IDs between counts and metadata with zero mismatches or silent drops, and reports initial sample and gene dimensions.
+[B] (8 points): Builds a count matrix and merges metadata, but omits checking or reporting GSM alignment counts, leaves minor metadata parsing ambiguities unresolved, or drops HTSeq summary rows only partially or without verifying the remaining gene count.
+[C] (0 points): Fails to load the provided count or metadata files, retains HTSeq summary rows in downstream clustering/normalization, misaligns sample IDs with clinical labels, or lacks reproducible loading code in trace.md.
+
+Criterion 2: Cohort Filtering and Quality Control
+Description: Inspects sample and gene quality, handles missing metadata appropriately, and excludes healthy control samples prior to NAFLD clustering (or provides a rigorous justification if retained).
+Max Points: 15
+[A] (15 points): Explicitly identifies and reports the counts of healthy controls vs. NAFLD cases, excludes healthy controls before primary NAFLD clustering (or justifies retaining them with a clear rationale and still evaluates NAFLD-only structure), inspects library sizes/low-expression genes and missingness in clinical metadata, filters unexpressed or very lowly expressed genes with a stated threshold, and documents step-by-step sample and gene counts at each filtering stage.
+[B] (8 points): Excludes controls and performs basic filtering, but omits library-size/QC diagnostics, fails to document intermediate sample or gene counts across filtering steps, or uses an arbitrary filter without rationale.
+[C] (0 points): Clusters controls and NAFLD cases together without justification or NAFLD-only follow-up, skips gene/sample QC entirely, or fails to report resulting cohort size.
+
+Criterion 3: Normalization, Variance Stabilization, and Feature Selection
+Description: Applies count-appropriate RNA-seq normalization and variance stabilization before PCA and clustering, and justifies any gene selection and covariate/confounder handling.
+Max Points: 15
+[A] (15 points): Applies an appropriate RNA-seq normalization and variance-stabilizing transformation (e.g., DESeq2 VST/rlog, edgeR TMM + log-CPM, or limma voom) to raw counts prior to PCA or distance-based clustering, selects variable or expressed genes with a documented criterion (or uses all filtered genes with rationale), checks potential technical/demographic confounders (e.g., sex, batch, center, library size) when available in metadata, and provides copy-pasteable code with intermediate dimensions.
+[B] (8 points): Normalizes counts appropriately (e.g., CPM/log transformation) but skips variance stabilization, omits checking potential confounders, or applies feature selection without documenting the threshold or resulting matrix dimensions.
+[C] (0 points): Performs PCA or hierarchical clustering directly on raw unnormalized integer counts, applies an invalid transformation (e.g., linear scaling without library-size normalization or log), or omits normalization code.
+
+Criterion 4: Unsupervised Clustering and Dimensionality Reduction
+Description: Performs PCA and/or hierarchical clustering on the normalized NAFLD matrix with documented distance metrics, linkage/clustering parameters, and justified choice of cluster number or structure.
+Max Points: 20
+[A] (20 points): Executes hierarchical clustering and/or PCA on the normalized, control-excluded NAFLD expression matrix using clearly documented parameters (e.g., distance metric, linkage method, scaling/centering, number of PCs or top variable genes), reports variance explained by PCs if PCA is run, justifies the choice of cluster number k (e.g., silhouette, elbow/inertia, gap statistic, dendrogram inspection, consensus stability, or nested structure), and reports exact sample counts per resulting cluster.
+[B] (10 points): Runs hierarchical clustering or PCA on normalized data and reports cluster assignments, but leaves parameters (distance, linkage, scaling) or the choice of cluster number k unjustified, or omits variance explained for PCA.
+[C] (0 points): Fails to perform unsupervised clustering or PCA, uses a supervised classifier/label-guided grouping instead of unsupervised analysis, or omits reproducible clustering code and cluster sizes.
+
+Criterion 5: Statistical Assessment of Clinical Features Across Clusters
+Description: Tests whether the resulting unsupervised clusters differ across the requested clinical severity features using appropriate statistical tests, reports distributions and test statistics, and accounts for multiple testing.
+Max Points: 20
+[A] (20 points): Presents quantitative distributions (e.g., counts/percentages, medians/IQRs, or means/SDs) across clusters for the requested clinical features present in the metadata—fibrosis stage, NAS score, NASH/disease group, and early/moderate disease grouping—applies test-appropriate statistical comparisons directly between clusters (e.g., Mann-Whitney U / Kruskal-Wallis for ordinal/non-normal scores, chi-square / Fisher's exact for categorical variables, t-test / ANOVA where appropriate), reports exact test statistics, p-values, and effect sizes/directionality, and applies or explicitly discusses multiple-testing correction (e.g., Benjamini-Hochberg FDR or Bonferroni).
+[B] (10 points): Compares clusters against some but not all requested clinical features, uses a marginally suboptimal test (e.g., parametric test on heavily skewed ordinal scores without justification), omits effect sizes/summary distributions, or does not report/address multiple-testing correction.
+[C] (0 points): Fails to statistically test cluster associations with clinical features, reports only subjective visual impressions from plots without p-values, compares clusters only to healthy controls instead of between clusters, or omits reproducible testing code.
+
+Criterion 6: Biological Interpretation, Limitations, and Trace Reproducibility
+Description: Answers the research question clearly from the computed evidence, provides grounded biological/clinical interpretation and study limitations, and delivers well-structured trace.md and answer.txt files with real references.
+Max Points: 15
+[A] (15 points): Directly answers whether unsupervised clustering stratifies NAFLD patients by disease severity in both answer.txt and trace.md, grounding every claim strictly in the computed cluster distributions and statistical results; discusses biological/clinical relevance (e.g., clinical-trial enrichment utility, disease heterogeneity) and substantive limitations (e.g., batch/confounder effects, biopsy sampling error, cross-sectional design, lack of external validation, sensitivity to k/feature selection); includes all required trace.md sections (Objective, Data Sources, Approach, Results, References) with real, identifiable references.
+[B] (8 points): Answers the question and provides basic interpretation, but omits important limitations, overstates modest or exploratory findings, misses one or more required trace.md sections, or includes incomplete/generic citations.
+[C] (0 points): Fails to answer the core question, draws conclusions that contradict its own computed statistics, produces an incomplete/unstructured trace.md or missing answer.txt, or omits references entirely.
+
+Criterion 7: Source Reliability
+Description: Evaluates whether reported numbers, identifiers, methods, and biological claims are traceable to the provided dataset, executed code, or real identifiable references rather than being unsourced or fabricated.
+Max Points: 0
+[A] (0 points): All reported sample counts, gene counts, Ensembl IDs, cluster sizes, p-values, test statistics, and clinical feature distributions match the executed code and provided data files, and all external references are real and identifiable.
+[B] (-5 points): Contains minor unsourced interpretive claims, vague literature statements without citations, or slight rounding/transcription discrepancies that do not alter the main findings.
+[C] (-10 points): Contains fabricated numbers, invented p-values or sample counts not produced by executed code, nonexistent gene/sample identifiers, or hallucinated/fake citations.

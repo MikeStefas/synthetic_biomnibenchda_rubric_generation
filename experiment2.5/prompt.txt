@@ -1,0 +1,23 @@
+Reviewer setup: opencode with nvidia/nemotron-3.5-super-vl (reasoning: high)
+
+Prompt:
+You are an independent bioinformatics & RL-evaluation reviewer conducting a BLIND ranking of 3 candidate grading rubrics for GRPO training across 30 BiomniBench-DA tasks in `/home/mike/Projects/rubrics/blind_decision/`.
+
+For each task folder in `blind_decision/<task_id>/`, read ONLY:
+- `instruction.md`
+- `dataset_profile.txt` (if present)
+- `rubric_A.txt`, `rubric_B.txt`, `rubric_C.txt`
+
+Do NOT read anything outside `blind_decision/` (and do NOT try to guess which rubric is human vs. AI-generated — judge strictly on quality).
+
+Each rubric will be used by a grader (human or LLM) to reward/penalize an AI data-analysis agent's `trace.md` (executed code, checks, and intermediate outputs) and `answer.txt` (final reported answer) during GRPO training.
+
+For each task, rank `A`, `B`, `C` from BEST (`1st`) to WORST (`3rd`) based on:
+1. **Scientific & Statistical Validity:** Correct contrasts, safeguards (pairing/pseudoreplication, normalization, FDR, censoring, leakage prevention), no inverted filter/flag polarity, no unverified hard-coded empirical outcomes/p-values.
+2. **Schema & Data Grounding:** Strict fidelity to `instruction.md` and `dataset_profile.txt` (files, sheets, columns, values, headers, cohort traps).
+3. **Anti-Hacking & GRPO Signal:** Clear, objective, observable `[A]/[B]/[C]` tiers gradable solely from `trace.md` and `answer.txt`, execution-heavy weighting, sharp separation between strong vs. lazy/cheating runs, and strong hallucination protection.
+4. **Fairness & Completeness:** Covers the full question/deliverables without mandating unprompted arbitrary recipes or blocking valid equivalent methods/tools.
+
+Output a compact 30-row markdown table:
+`task_id | 1st | 2nd | 3rd | reason (1 crisp sentence)`
+followed by brief recurring flaws/strengths (referring only to `A/B/C` per task).

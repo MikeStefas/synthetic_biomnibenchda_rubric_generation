@@ -1,0 +1,54 @@
+Total Points: 100
+Notes:
+This rubric evaluates an end-to-end analysis comparing amino-acid composition between self-assembling (PS-Self: SaPS/hSaPS) and partner-dependent (PS-Part: PdPS/hPdPS) phase-separating proteins relative to non-phase-separating (NoPS/hNoPS) proteins, and evaluating phase-separation predictors in distinguishing each PS class from non-PS proteins using sequence_prediction_filtered.xlsx (sheet1) and optionally idr_ranges.xlsx (sheet1). Because sequence_prediction_filtered.xlsx contains catGRANULE, PLAAC, PScore, and SaPS/PdPS 8- and 10-feature scores (plus _rnk columns) but does not contain FuzDrop scores, a valid solution must evaluate the three available requested predictors (PScore, PLAAC, catGRANULE), explicitly report that FuzDrop is absent from the provided dataset, and avoid fabricating FuzDrop metrics. Equivalent statistical frameworks (e.g., Python or R; Mann-Whitney U, Welch's t-test, or permutation tests; Benjamini-Hochberg FDR or Bonferroni correction; raw or ranked predictor scores with directionality noted) are accepted as long as contrasts, counts, and effect sizes are accurately computed from the provided files and logically interpreted.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Schema Inspection, and Cohort Verification
+Description: Verifies that the agent loads sequence_prediction_filtered.xlsx (sheet1) correctly, documents the unnamed first identifier column and key columns, reports dataset dimensions and missingness, and verifies exact protein counts for the binary membership flags (SaPS, hSaPS, PdPS, hPdPS, NoPS, hNoPS).
+Max Points: 15
+[A] (15 points): Loads sequence_prediction_filtered.xlsx (sheet1) accurately (and inspects idr_ranges.xlsx if used), explicitly notes the unnamed UniProt ID column (<col1>) and schema (48,505 rows x 23 cols in sequence_prediction_filtered.xlsx), verifies binary 0/1 coding and checks for missing values/duplicates/overlap across SaPS, hSaPS, PdPS, hPdPS, NoPS, and hNoPS, and logs intermediate counts after every filtering step in trace.md.
+[B] (8 points): Loads the dataset and extracts the six protein groups, but omits one or more key QC checks (e.g., missing value counts, duplicate IDs, overlap checks between SaPS/PdPS/NoPS, or exact intermediate filtering counts).
+[C] (0 points): Fails to load sequence_prediction_filtered.xlsx properly, misuses column/sheet names, misinterprets the 0/1 binary group indicators, or omits cohort-size reporting.
+
+Criterion 2: Amino-Acid Composition Quantification and Statistical Comparison (All-Species)
+Description: Computes per-protein or residue-level amino-acid frequencies for all 20 standard amino acids across SaPS, PdPS, and NoPS, calculates fold-changes (or log2 fold-changes) relative to NoPS, and performs direct statistical comparisons with multiple-testing correction.
+Max Points: 20
+[A] (20 points): Computes amino-acid frequencies cleanly from the Sequence column across all 20 standard amino acids (handling any non-standard residues/missing sequences transparently), reports mean/median frequencies and fold-changes of SaPS vs. NoPS and PdPS vs. NoPS, performs direct statistical testing (including SaPS vs. PdPS as well as each PS class vs. NoPS, e.g., two-sided Mann-Whitney U or Welch's t-test) with multiple-testing correction (FDR/BH or Bonferroni), and reports quantitative summary tables in trace.md and answer.txt.
+[B] (10 points): Computes amino-acid frequencies and fold-changes against NoPS for SaPS and PdPS, but omits either the direct SaPS-vs-PdPS comparison, statistical significance tests, or multiple-testing correction, or fails to handle non-standard amino acids transparently.
+[C] (0 points): Fails to compute amino-acid frequencies from Sequence, confuses amino-acid counts with proportions without length normalization, or reports only qualitative claims without computed values.
+
+Criterion 3: Human Proteome Validation of Amino-Acid Composition (hSaPS, hPdPS, hNoPS)
+Description: Repeats the amino-acid composition and fold-change/statistical comparison specifically on the human subsets (hSaPS, hPdPS, hNoPS) and evaluates consistency with the all-species findings.
+Max Points: 15
+[A] (15 points): Filters accurately to hSaPS, hPdPS, and hNoPS using the binary indicator columns (and verifies Organism consistency), computes amino-acid frequencies, fold-changes relative to hNoPS, and statistical tests with multiple-testing correction, and quantitatively compares the human results to the all-species SaPS/PdPS/NoPS results (noting agreements and any divergences).
+[B] (8 points): Performs the human-subset amino-acid composition analysis accurately, but omits either statistical testing/multiple-testing correction or the explicit comparison against the all-species findings.
+[C] (0 points): Omits the human proteome (hSaPS/hPdPS/hNoPS) amino-acid comparison entirely, or mixes all-species and human rows when defining the human subsets.
+
+Criterion 4: ROC/AUC Evaluation of Phase-Separation Predictors
+Description: Evaluates the discriminative performance (ROC curves and AUCs) of the available requested predictors (PScore, PLAAC, catGRANULE) in distinguishing SaPS vs. NoPS and PdPS vs. NoPS, as well as hSaPS vs. hNoPS and hPdPS vs. hNoPS.
+Max Points: 25
+[A] (25 points): Computes ROC-AUC (with valid handling of missing scores, documented score counts per predictor/subset, and appropriate directionality) for PScore, PLAAC, and catGRANULE on all four required contrasts (SaPS vs. NoPS, PdPS vs. NoPS, hSaPS vs. hNoPS, and hPdPS vs. hNoPS), clearly reports all AUC values in structured tables, and optionally reports SaPS/PdPS 8-feature/10-feature predictor AUCs or _rnk equivalents as clearly labeled supplemental context.
+[B] (13 points): Computes valid ROC-AUCs for PScore, PLAAC, and catGRANULE, but misses one or two of the four contrasts (e.g., omits the human subsets), fails to document missing-score handling/effective sample sizes, or conflates _rnk columns with raw scores without explanation.
+[C] (0 points): Fails to compute valid ROC-AUC values, evaluates predictors on the wrong contrast (e.g., SaPS vs. PdPS only without NoPS), drops/imputes missing scores silently with major bias, or reports fabricated/uncomputed AUC values.
+
+Criterion 5: Handling of Missing FuzDrop Predictor and Data Limitations
+Description: Explicitly verifies and reports that FuzDrop is absent from the provided dataset, avoids fabricating FuzDrop scores, and documents other material limitations of the data and analysis.
+Max Points: 10
+[A] (10 points): Explicitly checks the columns of sequence_prediction_filtered.xlsx (and idr_ranges.xlsx if inspected), accurately states that FuzDrop scores are not present in the provided files, clearly separates what can be evaluated (PScore, PLAAC, catGRANULE) from what cannot (FuzDrop), and documents substantive limitations (e.g., class imbalance, sequence/species confounding, missing predictor scores, potential absence of independent test splits).
+[B] (5 points): Mentions that FuzDrop is missing or mentions general limitations, but lacks either explicit column-verification evidence in trace.md or concrete dataset-specific limitations.
+[C] (0 points): Silently omits FuzDrop with no explanation, hallucinates/fabricates FuzDrop results, or fails to note dataset limitations.
+
+Criterion 6: Biological Interpretation, Synthesis, and Trace/Answer Completeness
+Description: Synthesizes the amino-acid composition and predictor performance findings into a coherent, evidence-grounded biological narrative and delivers complete, well-structured trace.md and answer.txt files matching the required format.
+Max Points: 15
+[A] (15 points): Connects the computed amino-acid enrichment/depletion patterns (e.g., disorder-promoting, polar/PLD-like, charged, aromatic residues as supported by the agent's computed results) to biophysical driving forces and predictor behavior (why sequence-based predictors differ between PS-Self and PS-Part), clearly distinguishes computed evidence from domain interpretation, and includes all required trace.md sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) plus a concise, self-contained answer.txt.
+[B] (8 points): Provides accurate results and a reasonable interpretation, but either leaves the biological rationale superficial/disconnected from the computed predictor differences or omits one or two required sections in trace.md / key numbers in answer.txt.
+[C] (0 points): Provides no coherent biological synthesis linking composition to predictor performance, makes claims contradicted by the computed numbers, or fails to produce structured trace.md and answer.txt outputs.
+
+Criterion 7: Source Reliability
+Description: Checks that all reported numbers, identifiers, protein names, statistics, and method descriptions are traceable to the provided files, executed code, or real identifiable references.
+Max Points: 0
+[A] (0 points): All numerical results, protein counts, statistics, column names, and methodological claims are traceable to the provided dataset files, executed code in trace.md, or established domain knowledge without fabrication.
+[B] (-5 points): Contains minor unsourced interpretive claims, imprecise citations, or rounded/unverified numbers that do not materially alter the core conclusions.
+[C] (-10 points): Contains fabricated numbers (e.g., invented FuzDrop AUCs or uncomputed p-values), nonexistent identifiers/columns, or invented citations.

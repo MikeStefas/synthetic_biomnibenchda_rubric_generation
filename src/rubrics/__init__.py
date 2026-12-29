@@ -21,6 +21,9 @@ from rubrics.evals.parse_rubric_test import (
 )
 from rubrics.prompts import (
     ITER_1_PROMPT,
+    ITER_1_TWO_SHOT_PROMPT,
+    ITER_2_PROMPT,
+    ITER_3_PROMPT,
     QUALITY_PROMPT,
     SCIENCE_PROMPT,
     TWO_SHOT_EXAMPLES,
@@ -55,6 +58,9 @@ __all__ = [
     "DEFAULT_QUALITY_EFFORT",
     "DEFAULT_SCIENCE_EFFORT",
     "ITER_1_PROMPT",
+    "ITER_1_TWO_SHOT_PROMPT",
+    "ITER_2_PROMPT",
+    "ITER_3_PROMPT",
     "NotesQualityAudit",
     "NotesScienceAudit",
     "QUALITY_PROMPT",

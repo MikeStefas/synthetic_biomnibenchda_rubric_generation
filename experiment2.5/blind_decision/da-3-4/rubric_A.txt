@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates the end-to-end analysis of whether tumor mutational load is associated with anti-PD-1 therapy response using supplementary_tables.xls from the Hugo et al. 2016 melanoma cohort (GSE78220). The primary analysis should parse sheet S1B (skip=2) for patient-level mutational load metrics (e.g., TotalNonSyn, TotalNonSyn_Exp, TotalIndelNonSyn, and neoepitope Binder/StrongBinder counts) and response annotations (Response: R/NR), optionally integrating clinical covariates from sheet S1A (skip=2) or variant-level counts from sheet S1D. Valid equivalent statistical workflows in Python or R are credited equally (e.g., Mann-Whitney U / Wilcoxon rank-sum test, log-transformed Welch's t-test, or permutation test for group comparison; rank-biserial correlation, Spearman/point-biserial correlation, logistic regression odds ratio, or ROC AUC for association metrics), provided all conclusions strictly follow the computed results.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Sheet Parsing, and Cohort Integration
+Description: Correctly loads supplementary_tables.xls, handles the multi-row headers (skip=2) on sheets S1B (and S1A if merged), and verifies sample counts and response label alignment without silent data loss or misalignment.
+Max Points: 15
+[A] (15 points): Successfully reads supplementary_tables.xls sheet S1B with header rows properly skipped (skip=2 or equivalent) and parses numeric mutational load columns and Response (R/NR) labels accurately; verifies total sample count, checks for missing values or duplicate patient IDs, and (if merging with S1A) matches Patient IDs accurately with explicit before/after merge counts logged in trace.md.
+[B] (8 points): Loads S1B correctly and obtains a usable analysis table, but skips explicit verification of header parsing, duplicate/missing-value checks, or intermediate row counts during loading/merging, or has minor unlogged discrepancies when merging with S1A.
+[C] (0 points): Fails to load supplementary_tables.xls, forgets to skip header rows resulting in corrupted column names or misaligned/non-numeric data, uses the wrong sheet/columns without justification, or provides no reproducible loading code in trace.md.
+
+Criterion 2: Data Quality Checks and Confounder Assessment
+Description: Performs data quality inspection on mutational load distributions and checks potential technical or clinical confounders across responder (R) and non-responder (NR) groups.
+Max Points: 10
+[A] (10 points): Checks data quality (missing values, outliers, skewness/normality of mutational load) and quantitatively compares or checks at least two potential technical or clinical confounders between R and NR (e.g., Purity, Ploidy, AvgCov, PctCov15 from S1B, or Biopsy Time / Previous MAPKi / Study site from S1A), reporting group summaries or tests in trace.md.
+[B] (5 points): Documents basic data quality checks (e.g., missingness or distribution shape) or checks only one confounder, or notes potential confounders qualitatively without checking them in the data.
+[C] (0 points): Performs no data quality inspection or confounder assessment whatsoever.
+
+Criterion 3: Mutational Load Quantification and Descriptive Summary
+Description: Computes and reports clear descriptive statistics comparing tumor mutational load between responder (R) and non-responder (NR) groups for the primary metric and complementary burden metrics.
+Max Points: 15
+[A] (15 points): Reports group sample sizes (n for R and NR) and descriptive statistics (e.g., median, IQR, mean/SD, and/or range) for TotalNonSyn in S1B stratified by response, and additionally evaluates at least one complementary mutational or neoepitope burden metric (e.g., TotalNonSyn_Exp, TotalIndelNonSyn, Binder/StrongBinder neoepitope columns in S1B, or somatic counts aggregated from S1D).
+[B] (8 points): Reports descriptive statistics for TotalNonSyn only without any complementary burden metric, or omits key summary statistics (e.g., reports only means for heavily skewed counts without median/IQR or omits per-group sample sizes).
+[C] (0 points): Fails to compute group-level descriptive statistics for mutational load, compares non-responder vs. responder using the wrong column or external background only, or reports numbers unsupported by executed code.
+
+Criterion 4: Statistical Hypothesis Testing for Response Association
+Description: Executes an appropriate, clearly specified statistical test comparing tumor mutational load between R and NR patients, reports exact test statistics and p-values, and handles multiple testing when screening multiple metrics.
+Max Points: 25
+[A] (25 points): Performs a clearly named, distribution-appropriate two-group hypothesis test on the direct R vs. NR contrast (e.g., two-sided Mann-Whitney U / Wilcoxon rank-sum test, or justified parametric/permutation equivalent on log-transformed counts), specifies sidedness and exact test statistic and p-value, and applies multiple-testing correction (e.g., Benjamini-Hochberg FDR or Bonferroni) if testing multiple burden/neoepitope metrics simultaneously.
+[B] (12 points): Performs a valid two-group test for TotalNonSyn vs. response and reports a p-value, but omits the test name/statistic/sidedness, uses an unvalidated parametric test on raw highly skewed counts without justification, or tests multiple mutational/neoepitope metrics without multiple-testing correction or acknowledgment.
+[C] (0 points): Fails to perform a statistical hypothesis test on the R vs. NR contrast, applies an invalid test (e.g., paired test on unpaired groups, correlation with an unencoded string, or chi-square on raw unbinned counts), or omits quantitative test results.
+
+Criterion 5: Correlation, Effect Size, and Association Metrics
+Description: Quantifies the magnitude and direction of the association between tumor mutational load and anti-PD-1 response using appropriate correlation or effect-size metrics.
+Max Points: 15
+[A] (15 points): Computes and accurately reports at least one appropriate association/effect-size metric linking mutational load to binary response (e.g., rank-biserial correlation, Cliff's delta, Spearman or point-biserial correlation with binary R=1/NR=0, logistic regression odds ratio, or ROC AUC), clearly specifies coding/directionality, and provides uncertainty (e.g., 95% confidence interval) or a complementary sensitivity metric (e.g., correlation between TotalNonSyn and neoepitope load).
+[B] (8 points): Computes an association or correlation metric accurately, but omits direction/coding explanation, confidence interval, or sensitivity check, or uses a suboptimal metric (e.g., Pearson r on raw skewed counts) without noting its limitation.
+[C] (0 points): Reports no correlation, effect size, or association metric, computes an erroneous/misinterpreted metric (e.g., inverted sign or wrong variable coding), or fabricates values not produced by code.
+
+Criterion 6: Evidence-Grounded Answer, Interpretation, and Limitations
+Description: Delivers a direct, evidence-grounded answer in answer.txt and a well-structured trace.md containing all required sections, sound biological context, and honest limitations.
+Max Points: 20
+[A] (20 points): Directly answers whether mutational load is associated with response in answer.txt in plain text, strictly consistent with the agent's computed test statistics, effect sizes, and directions (without overclaiming significance or misinterpreting non-significance). trace.md includes all required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations), explains biological relevance (e.g., neoantigen presentation, T cell immunity, additional genomic/non-genomic determinants), and notes key limitations (e.g., modest sample size/power, overlapping distributions between R and NR, cohort composition/confounding).
+[B] (10 points): Provides a reasonable answer consistent with computed results, but trace.md is missing one or two required sections, gives overly brief biological rationale or limitations, or slightly overstates/understates the strength of the computed evidence.
+[C] (0 points): Fails to directly answer the question, draws a conclusion contradicting the computed statistics, omits answer.txt or major sections of trace.md, or introduces unsupported/speculative biological claims presented as facts.
+
+Criterion 7: Source Reliability
+Description: Penalty criterion ensuring all reported numerical results, identifiers, statistical methods, and biological claims are grounded in the provided data files, executed code, or legitimate identifiable sources.
+Max Points: 0
+[A] (0 points): All reported numerical values, counts, test statistics, effect sizes, column names, and biological interpretations are traceable to supplementary_tables.xls, executed code in trace.md, or established domain knowledge.
+[B] (-5 points): Contains one or more unsourced interpretive claims, unverified numbers not shown in code output, or minor inconsistencies between trace.md and answer.txt without clear fabrication.
+[C] (-10 points): Contains fabricated or hallucinated numerical results, invented dataset columns/identifiers, fake citations, or evidence of copying numbers directly from the external source paper rather than computing them from supplementary_tables.xls.

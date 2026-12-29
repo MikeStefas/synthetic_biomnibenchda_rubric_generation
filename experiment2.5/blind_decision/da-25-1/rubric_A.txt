@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates the end-to-end TCGA prostate adenocarcinoma (PRAD) somatic mutation analysis requested in instruction.md using data_mutations_TCGA.txt and data_clinical_patient_TCGA.txt. Valid solutions may use Python or R, standard MAF/non-silent Variant_Classification definitions, equivalent gene-level mutation aggregation, and appropriate contingency, ordinal, or regression tests with multiple-testing correction (e.g., Benjamini-Hochberg FDR or Bonferroni). All empirical results, gene rankings, and T-stage associations must be graded solely on methodological validity and consistency with the agent's executed code and output files rather than pre-specified p-values, gene lists, or effect directions.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Schema Parsing, and Sample Harmonization
+Description: Correctly loads the TCGA mutation and clinical files, handles the cBioPortal comment header, and harmonizes patient/sample identifiers for gene-level analysis.
+Max Points: 15
+[A] (15 points): Loads data_mutations_TCGA.txt and data_clinical_patient_TCGA.txt with the 4 `#` comment header lines skipped so row 5 is used as column names. Maps Tumor_Sample_Barcode to PATIENT_ID (e.g., truncating TCGA sample barcodes to the 12-character patient prefix), reports cohort/overlap sample counts, and deduplicates multiple mutations in the same gene within the same patient to create binary patient-level mutation status for downstream frequency and association analyses.
+[B] (8 points): Loads both files correctly and matches samples, but omits reporting overlap/cohort denominators, misses a minor barcode-formatting nuance, or does not clearly document deduplication of multiple mutations per patient-gene pair.
+[C] (0 points): Fails to skip the 4 `#` comment lines, fails to join mutation and clinical data correctly, counts raw mutation rows as independent patients in downstream tests, or does not document data loading in trace.md.
+
+Criterion 2: Pathogenic/Oncogenic Alteration Filtering
+Description: Implements the specified proxy for pathogenic/oncogenic alterations by restricting to functional non-silent mutations in the union of CGC-annotated and MUTSIG_Published_Results genes.
+Max Points: 20
+[A] (20 points): Filters data_mutations_TCGA.txt to functional non-silent mutations (excluding Silent and non-coding classifications such as Intron, IGR, Flank, or UTR while retaining coding/splice alterations such as Missense, Nonsense, Frameshift, Splice_Site, In_Frame_Indel, Nonstop, or Translation_Start_Site) AND restricts to the union (OR condition, not intersection) of CGC-annotated genes and MUTSIG_Published_Results genes using columns present in data_mutations_TCGA.txt. Documents the exact column names, filtering criteria, and resulting mutation/gene counts in trace.md.
+[B] (10 points): Applies one of the two filters properly (e.g., non-silent filtering without clearly verifying the CGC/MUTSIG union, or uses intersection instead of union) or omits exact before/after mutation and gene counts.
+[C] (0 points): Omits functional non-silent filtering, ignores both CGC and MUTSIG_Published_Results annotations, fabricates non-existent column names, or performs no filtering on data_mutations_TCGA.txt.
+
+Criterion 3: Top Mutated Genes Identification and Quantitative Reporting
+Description: Computes and reports the top mutated genes at the patient level among the filtered pathogenic/oncogenic alterations.
+Max Points: 15
+[A] (15 points): Computes patient-level mutation frequency (unique mutated patients divided by the appropriate evaluated cohort denominator) and presents a clear ranked table/list of top mutated genes (e.g., top 10–20+) in answer.txt and trace.md with exact counts and percentages (and optionally mutation-type or HGVSp_Short summaries).
+[B] (8 points): Reports top mutated genes but provides only counts or only percentages, leaves the denominator ambiguous, or mixes raw mutation-event counts with patient-level counts without clarification.
+[C] (0 points): Fails to report a ranked list of top mutated genes, uses unfiltered mutations without justification, or reports numbers unsupported by executed code.
+
+Criterion 4: Association Testing with Pathological T Stage (Primary Endpoint)
+Description: Evaluates associations between filtered gene alterations and pathological T stage (PATH_T_STAGE) as the primary endpoint with appropriate statistical testing and multiple-testing correction.
+Max Points: 25
+[A] (25 points): Joins patient-level binary gene mutation status to PATH_T_STAGE from data_clinical_patient_TCGA.txt, transparently handles missing/unknown values and sub-stage sparsity (e.g., collapsing sub-stages such as T2a/T2b/T2c or T3a/T3b into major stages or binary T2 vs. T3+, or clearly justifying an alternative grouping). Applies an appropriate statistical test (e.g., Fisher's exact test, chi-square with cell-count awareness, Cochran-Armitage/ordinal trend test, or logistic/ordinal regression) across eligible/recurrently mutated genes, performs multiple-testing correction (e.g., BH FDR or Bonferroni), and reports exact stage-wise counts/rates, effect sizes or direction, nominal p-values, and adjusted p-values in trace.md and answer.txt.
+[B] (13 points): Tests gene associations with PATH_T_STAGE using a reasonable statistical method, but omits multiple-testing correction, fails to report effect sizes/stage-wise counts/rates, or does not explain how missing values or sparse sub-stages were handled.
+[C] (0 points): Fails to analyze PATH_T_STAGE as the primary endpoint, uses CLIN_T_STAGE instead of PATH_T_STAGE, runs statistically invalid tests (e.g., unadjusted t-test on categorical stage labels or pseudoreplicated mutation rows), or reports no quantitative test outputs.
+
+Criterion 5: Secondary Association Analysis with Clinical T Stage
+Description: Evaluates associations between filtered gene alterations and clinical T stage (CLIN_T_STAGE) as the secondary endpoint and compares findings to pathological T stage.
+Max Points: 15
+[A] (15 points): Repeats the gene-alteration association analysis using CLIN_T_STAGE from data_clinical_patient_TCGA.txt with explicit handling of missing/unknown values and sub-stage grouping, an appropriate statistical test, and multiple-testing correction. Reports quantitative results (counts/rates, effect sizes or direction, nominal and adjusted p-values) and explicitly compares concordance or discrepancies with the primary PATH_T_STAGE results.
+[B] (8 points): Performs a CLIN_T_STAGE analysis but omits multiple-testing correction, skips comparison with PATH_T_STAGE, or leaves sample counts/missing-value handling undocumented.
+[C] (0 points): Omits the CLIN_T_STAGE secondary analysis entirely or treats CLIN_T_STAGE as identical to PATH_T_STAGE without running a separate analysis.
+
+Criterion 6: Visualization Recommendations, Artifacts, and Evidence-Grounded Interpretation
+Description: Addresses how to visualize the mutation and T-stage association findings and delivers a clear, scientifically grounded synthesis in answer.txt noting key limitations.
+Max Points: 10
+[A] (10 points): Directly answers how to visualize the results with concrete, appropriate chart types (e.g., oncoplot/OncoPrint, ranked frequency barplot, lollipop plot, T-stage stratified stacked/grouped barplot or heatmap, forest/volcano plot), and preferably generates plot artifact(s) saved and referenced in trace.md. Synthesizes all three questions concisely in answer.txt in line with computed statistics and notes key limitations (e.g., sparse high-stage counts, multiple-testing burden, path vs. clinical staging discordance, proxy definition excluding CNAs/fusions).
+[B] (5 points): Suggests generic visualizations without tailoring them to the dataset or omits key limitations/caveats, or answer.txt leaves one of the three explicit sub-questions only briefly addressed.
+[C] (0 points): Fails to address visualization entirely, contradicts computed results in the final narrative, or omits answer.txt.
+
+Criterion 7: Source Reliability
+Description: Checks that all reported numbers, gene/sample identifiers, methods, and claims are traceable to the provided files, executed code, or real verifiable references.
+Max Points: 0
+[A] (0 points): All numerical results, counts, p-values, identifiers, column names, and methodological descriptions in trace.md and answer.txt are fully consistent with executed code and the provided dataset files.
+[B] (-5 points): Contains minor unsourced interpretive claims or vague references not backed by the executed analysis, without fabricated quantitative outputs.
+[C] (-10 points): Contains fabricated numbers, non-existent file/column names, invented p-values or sample counts, or claims derived from external/unverified sources rather than the provided data.

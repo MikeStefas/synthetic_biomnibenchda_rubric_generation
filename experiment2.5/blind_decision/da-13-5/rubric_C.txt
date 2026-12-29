@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates how rigorously the agent tests whether feminizing GAHT-associated plasma proteins overlap with sex-associated proteins from the general population using `41591_2025_4023_MOESM2_ESM(Supplementary Table 1).csv` (5,281 data rows x 7 cols; `n_CPA` = 20, `n_SPIRO` = 20) and `41591_2025_4023_MOESM2_ESM(Supplementary Table 5).csv` (2,713 data rows x 17 cols; containing `GAHT_effect` coded `0`/`1` and Sun et al. Nature 2023 age/BMI/sex statistics joined to CPA-GAHT and SPIRO-GAHT estimates). Both CSVs place a descriptive title on row 1 and the actual column header on row 2, so valid solutions must skip row 1 when loading. Equivalent programming languages (Python or R), statistical enrichment tests (hypergeometric, Fisher's exact, or chi-square), correlation metrics (Pearson or Spearman), and reasonable significance/top-N definitions for sex-associated proteins are credited when clearly justified and applied consistently against the shared-platform background.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Header Parsing, and Quality Checks
+Description: Loads both supplementary CSV files with row 2 as the header, inspects dimensions and column schemas, and documents data quality checks (missing values, duplicates, and cross-table identifier alignment).
+Max Points: 15
+[A] (15 points): `trace.md` shows executable code loading both `41591_2025_4023_MOESM2_ESM(Supplementary Table 1).csv` and `41591_2025_4023_MOESM2_ESM(Supplementary Table 5).csv` using row 2 as the header (skipping row 1), reports table dimensions and key column names, checks for missing values/duplicates/data types, verifies the exact meaning of the `GAHT_effect` indicator (`0`/`1`) in Supplementary Table 5, and tracks exact row/protein counts before and after any filtering or merging.
+[B] (8 points): Both files are loaded with row 2 as the header and basic dimensions are reported, but one or more data quality checks (missing values, duplicates, `GAHT_effect` flag verification, or intermediate filtering/merge counts) are incomplete or missing.
+[C] (0 points): Fails to skip the row 1 title header when parsing the CSVs, omits one of the required files, lacks executable loading code in `trace.md`, or misinterprets column/flag definitions (e.g., inverting `GAHT_effect`).
+
+Criterion 2: Defining GAHT-Associated and Sex-Associated Protein Sets
+Description: Properly defines CPA-GAHT and SPIRO-GAHT significant protein sets and sex-associated protein sets using consistent multiple-testing-corrected thresholds and the correct shared-platform background.
+Max Points: 20
+[A] (20 points): Separately defines CPA-GAHT and SPIRO-GAHT significant proteins using adjusted p-values (e.g., FDR/Benjamini-Hochberg) and documents exact counts both in Supplementary Table 1 and within the shared-platform universe in Supplementary Table 5; defines sex-associated proteins clearly (e.g., top-N sex-associated proteins and/or FDR-significant sex-associated proteins) with a justified threshold and consistent comparison against the appropriate shared-platform background rather than an unmatched denominator.
+[B] (11 points): Defines GAHT-associated and sex-associated protein sets and reports counts, but pools CPA and SPIRO without reporting regimen-specific sets, uses unadjusted p-values without FDR/multiple-testing justification, or leaves minor inconsistencies between Supplementary Table 1 and Supplementary Table 5 protein universes.
+[C] (0 points): Uses arbitrary/unjustified subsets, fails to separate GAHT-associated from non-associated proteins, fails to apply multiple-testing correction when screening, or performs no reproducible filtering code in `trace.md`.
+
+Criterion 3: Quantitative Overlap and Enrichment Testing
+Description: Quantifies the overlap between feminizing GAHT-associated proteins (CPA and SPIRO) and general-population sex-associated proteins using formal statistical enrichment testing against the shared-platform background.
+Max Points: 20
+[A] (20 points): Executes formal statistical enrichment testing (e.g., hypergeometric test, Fisher's exact test, or chi-square test) separately for CPA-GAHT and SPIRO-GAHT against the shared-platform background in Supplementary Table 5, reporting overlap counts, percentages/proportions, background denominators, odds ratios or fold enrichments, and exact p-values (with multiple-testing correction where multiple sets or comparators such as age/BMI are tested).
+[B] (11 points): Reports raw overlap counts and percentages between GAHT-associated and sex-associated proteins, but omits a formal enrichment test, omits effect size/background context, or evaluates only one regimen (CPA or SPIRO) without justifying why the other is omitted.
+[C] (0 points): Fails to compute quantitative overlap between GAHT-associated and sex-associated proteins, uses an invalid background universe (e.g., testing against a hardcoded number unrelated to the loaded data), or reports uncomputed/fabricated test statistics.
+
+Criterion 4: Effect-Size Concordance and Directionality Analysis
+Description: Tests whether feminizing GAHT-induced protein changes align in direction and magnitude with cis-male vs cis-female sex-associated estimates in the general population.
+Max Points: 20
+[A] (20 points): Quantitatively evaluates the relationship between GAHT effect estimates (CPA and SPIRO separately) and general-population sex effect estimates using appropriate methods (e.g., Pearson/Spearman correlation of estimates, quadrant/sign concordance counts, and/or binomial test of directional agreement), clearly interprets the sign convention (confirming whether higher sex estimates correspond to male-biased or female-biased expression from the data), and highlights specific concordant and discordant proteins with computed statistics.
+[B] (11 points): Checks directionality or correlation for only one regimen or reports qualitative directional statements without formal correlation/concordance statistics, exact counts, or verification of the sign convention in Supplementary Table 5.
+[C] (0 points): Omits directionality and effect-size concordance analysis entirely, misinterprets the sign convention without checking the data, or makes directional claims unsupported by computed results.
+
+Criterion 5: Direct Evidence-Grounded Answer and Concrete Deliverables
+Description: Provides a clear, direct plain-text answer in `answer.txt` supported by concrete statistics, protein names, and summary tables across `trace.md` and `answer.txt`.
+Max Points: 10
+[A] (10 points): `answer.txt` directly answers the research question in plain text with a conclusion logically supported by the agent's computed evidence, citing exact overlap counts, enrichment/correlation statistics, and representative named proteins for both CPA and SPIRO; `trace.md` includes all required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) with consistent numbers matching `answer.txt`.
+[B] (5 points): `answer.txt` answers the question with partial quantitative support, or `trace.md` is missing minor required sections or contains small rounding/reporting discrepancies between `trace.md` and `answer.txt`.
+[C] (0 points): `answer.txt` is missing, vague, or contradicts the computed results in `trace.md`, or `trace.md` omits most required sections and concrete protein-level results.
+
+Criterion 6: Biological Interpretation, Assumptions, and Limitations
+Description: Interprets findings in appropriate biological context and documents key analytical assumptions and study limitations without overclaiming.
+Max Points: 15
+[A] (15 points): Provides grounded biological interpretation explaining why GAHT-associated and sex-associated proteins overlap (e.g., hormonal regulation of circulating proteins, differences between CPA and SPIRO regimens, or reproductive vs non-reproductive proteins if supported by computed results), explicitly lists key analytical assumptions and decisions, and addresses concrete limitations (e.g., modest longitudinal sample size of `n_CPA` = 20 and `n_SPIRO` = 20, 6-month follow-up window, restriction to proteins measured on both Olink platforms, pre-computed mixed-model summary statistics rather than participant-level data, and observational nature of UK Biobank associations).
+[B] (8 points): Includes basic biological interpretation and at least one or two generic limitations, but omits key dataset-specific constraints (e.g., small regimen sample sizes, platform overlap restriction, or inability to infer causality/long-term outcomes) or gives thin rationale for analytical choices.
+[C] (0 points): Omits biological interpretation and limitations, overclaims clinical/causal conclusions unsupported by the summary-table analysis, or misrepresents the study design.
+
+Criterion 7: Source Reliability
+Description: Evaluates whether all reported numbers, protein identifiers, statistical results, and methodological/biological claims are strictly traceable to the provided data files, executed code, or real verifiable domain knowledge.
+Max Points: 0
+[A] (0 points): All numerical results, protein names, statistics, and methods in `trace.md` and `answer.txt` are accurately derived from the provided CSV files and executed code, and any external biological claims are accurate and non-fabricated.
+[B] (-5 points): Contains minor unsourced interpretive claims, imprecise references, or minor numeric transcription errors that do not alter the main statistical conclusion.
+[C] (-10 points): Contains fabricated statistics, invented protein identifiers, fake citations, or claims that contradict the provided data files or executed code.

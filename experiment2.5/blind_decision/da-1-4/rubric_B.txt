@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates an end-to-end patient-level correlation analysis linking baseline (pre-treatment, stage I) cell subtype proportions from GSE236581_CRC-ICB_metadata.txt to Tumor Regression Ratio in clinical.xlsx (sheet `scRNA-seq patient meta`, header row 2). Graders should verify that the agent properly accounts for the column-header offset observed in GSE236581_CRC-ICB_metadata.txt (where treatment stage values ['I', 'II', 'III', 'IV'] appear under `Tissue`, tissue labels ['Blood', 'LN', 'Normal', 'TN', 'Tumor'] appear under `MajorCellType`, and major cell lineages ['B', 'Epi', 'ILC', 'Mye', 'Stromal', 'T'] appear under `SubCellType`). Both Pearson and Spearman correlations (or equivalent linear regression models) computed at the patient level are valid, provided one value per patient is used per subtype/tissue and multiple-testing correction is applied when screening multiple subtypes.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Column-Shift Resolution, and Quality Checks
+Description: Loads the cell-level metadata and clinical patient metadata accurately, detects and corrects any column-header misalignment in `GSE236581_CRC-ICB_metadata.txt`, and performs basic data quality checks.
+Max Points: 15
+[A] (15 points): Loads `GSE236581_CRC-ICB_metadata.txt` (975,275 rows) and `clinical.xlsx` (`scRNA-seq patient meta`, using header row 2; optionally cross-checking `scRNA-seq sample meta`). Explicitly detects and resolves the shifted column alignment in `GSE236581_CRC-ICB_metadata.txt` (e.g., verifying that `['I', 'II', 'III', 'IV']` is treatment stage, `['Blood', 'LN', 'Normal', 'TN', 'Tumor']` is tissue, and `['B', 'Epi', 'ILC', 'Mye', 'Stromal', 'T']` is major cell type) and maps cell subtypes to the true values. Documents file dimensions, data types, missing/non-numeric values, and patient ID matching checks in `trace.md`.
+[B] (8 points): Loads both files and performs basic inspection, but fails to fully document data quality checks or handles the column-header offset only partially/implicitly without verifying all shifted fields.
+[C] (0 points): Fails to load required files, reads the wrong sheet or header row of `clinical.xlsx` without correction, or treats shifted metadata columns literally (e.g., filtering `Treatment == 'I'` when stage labels reside under `Tissue`, or analyzing tissue labels as cell types).
+
+Criterion 2: Baseline Filtering and Patient-Level Proportion Calculation
+Description: Filters cells to baseline (pre-treatment) samples, separates tissues appropriately, computes per-patient cell subtype proportions with a clearly defined denominator, and merges with clinical outcomes.
+Max Points: 20
+[A] (20 points): Correctly filters to baseline/pre-treatment stage (`I`) using the aligned treatment-stage column, restricts to a clearly specified and biologically justified tissue (e.g., `Tumor`; optionally stratifying `Normal`, `Blood`, `LN`, or `TN` separately rather than pooling incompatible tissues), and computes per-patient subtype proportions using a clearly defined denominator (e.g., total baseline cells in that tissue per patient, or within-lineage total). Merges cleanly with `scRNA-seq patient meta` on patient ID and reports exact intermediate filtering counts (total cells -> baseline cells -> tissue-filtered cells -> matched patients) in `trace.md`.
+[B] (10 points): Performs baseline filtering and merges with clinical metadata, but omits intermediate cell/patient counts, leaves the proportion denominator ambiguous, or mixes minor unaligned/non-target tissue samples without clear stratification.
+[C] (0 points): Fails to filter to baseline (includes on-treatment stages II-IV), computes cell-level rather than patient-level proportions (pseudoreplication), pools all tissues indiscriminately without justification, or fails to merge with `Tumor Regression Ratio`.
+
+Criterion 3: Correlation Analysis and Statistical Rigor
+Description: Quantifies the patient-level association between baseline cell subtype proportions and `Tumor Regression Ratio` with appropriate statistical tests, multiple-testing correction, and sensitivity checks.
+Max Points: 25
+[A] (25 points): Computes patient-level correlations (n = matched patients, one observation per patient) between `Tumor Regression Ratio` and baseline cell subtype proportions using appropriate statistical methods (e.g., Pearson r and/or Spearman rho, or linear regression with effect size/R^2), reporting exact coefficients and two-sided p-values. Applies multiple-testing correction (e.g., Benjamini-Hochberg FDR or Bonferroni) when testing multiple subtypes and includes at least one relevant robustness check (e.g., comparing Pearson vs. Spearman, checking influential outliers, stratifying by MSI/MSS or dMMR/pMMR, or testing an alternative proportion denominator).
+[B] (13 points): Computes valid patient-level correlation coefficients and raw p-values, but omits multiple-testing correction when screening multiple subtypes, omits robustness/sensitivity checks, or uses only a subset of available subtypes without clear justification.
+[C] (0 points): Missing executable correlation code, uses invalid statistical tests (e.g., cell-level correlations inflating sample size, treating continuous `Tumor Regression Ratio` as binary without also analyzing it continuously), or reports statistically inconsistent test statistics.
+
+Criterion 4: Quantitative Results, Direction, and Direct Answer
+Description: Reports complete quantitative correlation outputs and directly answers whether the correlation is positive or negative based strictly on the computed evidence.
+Max Points: 20
+[A] (20 points): Presents a clear, reproducible summary table or structured results list in `trace.md` and `answer.txt` containing subtype names, matched patient count (n), correlation coefficients with sign, raw p-values, and adjusted p-values (or clearly states when a single pre-specified subtype is tested). Directly and unambiguously answers whether the correlation is positive or negative for the analyzed subtype(s) in strict agreement with the computed statistics, notes heterogeneity in sign across subtypes if present, and properly distinguishes statistically significant findings from non-significant trends.
+[B] (10 points): Reports computed correlation values and gives a directional answer, but omits key summary columns (e.g., missing n, p-values, or adjusted p-values) or gives an overly vague summary that obscures differences across subtypes.
+[C] (0 points): Fails to directly answer whether the correlation is positive or negative, contradicts its own computed table/statistics, or reports fabricated/uncomputed numbers.
+
+Criterion 5: Biological Interpretation and Clinical Implications
+Description: Interprets what the computed correlation(s) imply for anti-PD-1 immunotherapy response and tumor microenvironment biology in CRC.
+Max Points: 10
+[A] (10 points): Clearly connects the agent's own computed positive and/or negative subtype correlations to plausible CRC immunotherapy mechanisms (e.g., baseline immune infiltration, cytotoxic vs. immunosuppressive or exhausted T cell states, myeloid/stromal remodeling, or systemic immunity) and discusses potential clinical implications (e.g., predictive biomarker value complementing MSI/MSS status), without overstating non-significant trends as definitive discoveries.
+[B] (5 points): Provides brief or generic biological commentary that is only loosely tied to the specific subtypes and signs computed by the agent, or slightly overstates weak/non-significant associations.
+[C] (0 points): Omits biological/clinical interpretation altogether or makes claims that directly contradict the direction of the agent's computed correlations.
+
+Criterion 6: Assumptions, Methodological Transparency, and Limitations
+Description: Documents key analytical choices and fairly acknowledges dataset and methodological limitations.
+Max Points: 10
+[A] (10 points): Explicitly lists numbered assumptions and decisions with justifications (e.g., handling of the metadata column offset, tissue scope, cell-type granularity, proportion denominator, correlation metric, and missing/excluded patients). Identifies concrete limitations relevant to this task, including small patient sample size (low power, outlier sensitivity), compositional dependence of cell proportions, correlation not implying causation, baseline-only scope (no on-treatment dynamics or TCR clonality), and potential confounding by clinical covariates (e.g., MSI/MSS, dMMR/pMMR, TMB, tumor stage, or treatment regimen).
+[B] (5 points): Documents some analytical decisions or generic limitations, but misses multiple dataset-specific constraints (such as small patient n, compositional effects, or confounding by MSI/MSS).
+[C] (0 points): Omits the assumptions/decisions and limitations sections entirely, or fails to disclose major methodological choices affecting the results.
+
+Criterion 7: Source Reliability
+Description: Checks that all reported numbers, file names, column names, identifiers, and methodological claims are traceable to the provided dataset, executed code, or real scientific knowledge without fabrication.
+Max Points: 0
+[A] (0 points): All numerical results, cell/patient counts, column names, subtype identifiers, test statistics, and biological references are traceable to the provided data files, executed code in `trace.md`, or established domain knowledge.
+[B] (-5 points): Contains minor unsourced interpretive claims, imprecise citations, or small unverified numerical discrepancies not directly supported by the executed code output.
+[C] (-10 points): Contains fabricated numbers, invented cell subtype or patient identifiers, unexecuted pseudo-results, or hallucinated citations/sources.

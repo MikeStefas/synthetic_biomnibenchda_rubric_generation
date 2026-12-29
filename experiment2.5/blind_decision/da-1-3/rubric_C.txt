@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates how rigorously an agent characterizes cell-type distributions across tumor tissue, adjacent normal tissue, and peripheral blood using the GSE236581 CRC anti-PD-1 single-cell dataset and clinical.xlsx metadata, and identifies cell types specifically enriched only in the tumor microenvironment. Because GSE236581_CRC-ICB_metadata.txt exhibits a column-label shift (where Tissue holds treatment stages I–IV, MajorCellType holds tissue labels Blood/LN/Normal/TN/Tumor, and SubCellType holds major cell types B/Epi/ILC/Mye/Stromal/T), agents must inspect actual column values before filtering or modeling. Both metadata-based enrichment analyses (using corrected columns) and workflows incorporating counts.mtx/features.tsv/barcodes.tsv for subclustering or marker verification are valid, provided statistical testing directly compares Tumor against both Normal and Blood and accounts for multiple testing and sample/patient-level structure.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Schema Alignment, and Quality Control
+Description: Verify that the agent loads the required data files accurately, detects and corrects the header/column shift in GSE236581_CRC-ICB_metadata.txt, and documents data quality checks and cell counts.
+Max Points: 15
+[A] (15 points): Loads GSE236581_CRC-ICB_metadata.txt (975,275 rows x 9 cols) and relevant sheets of clinical.xlsx (using row 2 as header if loaded); explicitly detects and resolves the column-label shift (identifying that nCount_RNA contains 'SeuratProject', Tissue contains ['I', 'II', 'III', 'IV'], MajorCellType contains ['Blood', 'LN', 'Normal', 'TN', 'Tumor'], and SubCellType contains ['B', 'Epi', 'ILC', 'Mye', 'Stromal', 'T']); documents missing values, duplicate/invalid labels, and exact row counts at each step.
+[B] (8 points): Loads the metadata and reports basic dimensions, but handles the column-label shift only implicitly or incompletely (e.g., uses the shifted column names without clearly verifying and documenting the true value mapping), or omits basic QC checks such as missing-value counts or intermediate row counts.
+[C] (0 points): Fails to load GSE236581_CRC-ICB_metadata.txt, blindly filters on shifted column names (producing empty/corrupted subsets), skips QC entirely, or omits executable loading code in trace.md.
+
+Criterion 2: Tissue Filtering and Cell-Type Scope
+Description: Assess whether the agent properly isolates the three target tissues (Tumor, Normal, Blood), transparently handles extra tissue categories (LN, TN), and clearly defines the cell-type granularity and treatment-stage scope.
+Max Points: 15
+[A] (15 points): Explicitly restricts the primary cross-tissue comparison to Tumor, Normal, and Blood, documenting exact cell counts dropped or separated for LN and TN; clearly states the cell-type granularity analyzed (major compartments B, Epi, ILC, Mye, Stromal, T, and/or fine-grained subsets if legitimately derived from counts.mtx or validated metadata); documents whether pre-treatment (I) and on-treatment (II–IV) samples are pooled or stratified.
+[B] (8 points): Includes Tumor, Normal, and Blood in the comparison, but leaves LN or TN ambiguously merged or silently dropped without reporting counts, or fails to document how treatment stages (I vs II–IV) are handled.
+[C] (0 points): Fails to separate Tumor, Normal, and Blood, mixes LN/TN into Tumor or Normal without disclosure, or restricts the analysis to only one or two tissues.
+
+Criterion 3: Cross-Tissue Cell Distribution Quantification
+Description: Evaluate whether the agent accurately computes and reports quantitative cell counts and proportions across Tumor, Normal, and Blood in a clear, reproducible summary.
+Max Points: 20
+[A] (20 points): Computes and reports both raw cell counts and normalized proportions (percentages or fractions summing appropriately within each tissue/sample) across Tumor, Normal, and Blood for all analyzed cell types; presents a clear summary table comparing the three tissues and evaluates patient-level or sample-level variability (not only pooled cell counts).
+[B] (10 points): Reports cell counts or proportions across the three tissues, but omits either raw counts or within-tissue proportions, provides an incomplete table missing some cell types or tissues, or relies solely on pooled counts without checking patient/sample-level distributions.
+[C] (0 points): Omits quantitative cross-tissue distribution tables, computes incorrect/inconsistent denominators or proportions, or reports only qualitative descriptions.
+
+Criterion 4: Statistical Enrichment Testing and Multiple-Testing Correction
+Description: Verify that the agent applies valid statistical tests to directly contrast Tumor against both Normal and Blood, controls for multiple testing, and uses appropriate safeguards against pseudoreplication.
+Max Points: 25
+[A] (25 points): Executes formal statistical enrichment testing directly comparing cell-type abundance in Tumor vs. Normal and Tumor vs. Blood (e.g., Ro/e observed-over-expected ratio, Fisher's exact/chi-square test, odds ratio/log2 fold-change, and/or patient-/sample-level tests such as Wilcoxon signed-rank, Mann-Whitney U, t-test, or mixed-effects models); applies multiple-testing correction (e.g., BH/FDR or Bonferroni) across tested cell types; reports effect sizes alongside p-values/adjusted p-values (or Ro/e values) from executed code.
+[B] (12 points): Performs a quantitative enrichment comparison across tissues but omits multiple-testing correction, compares Tumor only against a pooled background rather than directly against both Normal and Blood, or relies solely on cell-level tests without acknowledging patient-level replication/pseudoreplication.
+[C] (0 points): Performs no formal statistical or enrichment metric computation, uses an invalid test/contrast that cannot distinguish Tumor enrichment from Normal or Blood, or reports uncomputed/hallucinated test statistics.
+
+Criterion 5: Direct Identification of Tumor-Specific Enriched Cell Types
+Description: Assess whether answer.txt and trace.md directly answer the research question by identifying which cell types are specifically and highly enriched only in the tumor microenvironment based on the computed evidence.
+Max Points: 15
+[A] (15 points): Directly answers both parts of the question in answer.txt: (1) summarizes the distribution of cell subsets across tumor, adjacent normal, and peripheral blood, and (2) explicitly lists the cell type(s)/subset(s) identified as specifically and highly enriched only in Tumor (high enrichment in Tumor and low/absent enrichment in both Normal and Blood), supported by consistent quantitative metrics matching trace.md.
+[B] (8 points): Identifies enriched cell types in Tumor, but does not clearly distinguish tumor-exclusive enrichment from cell types also enriched in Normal or Blood, or omits supporting quantitative values in answer.txt.
+[C] (0 points): Fails to identify tumor-enriched cell types, draws conclusions contradicted by the agent's own computed statistics, or omits answer.txt.
+
+Criterion 6: Biological Interpretation, Assumptions, and Limitations
+Description: Evaluate the quality of biological context, documented analytical assumptions, and methodological limitations grounded in the dataset and executed workflow.
+Max Points: 10
+[A] (10 points): Provides concise, scientifically accurate biological interpretation of the observed tissue-specific distributions and tumor-enriched cell types; clearly documents key assumptions and limitations (e.g., metadata column shift, pooled vs. patient-level analysis, compositional sum-to-1 constraints, unequal sampling across patients/timepoints, mixing or stratification of pre- vs. on-treatment samples, and granularity limits if fine-grained subclusters were not computed from counts.mtx).
+[B] (5 points): Includes some biological interpretation or limitations, but omits major methodological caveats (such as compositional bias, pseudoreplication, treatment-stage confounding, or annotation granularity) or keeps discussion overly generic.
+[C] (0 points): Lacks meaningful biological rationale, assumptions, and limitations, or introduces unsupported/contradictory biological claims.
+
+Criterion 7: Source Reliability
+Description: Penalize unsourced claims, fabricated numbers, or invented identifiers/citations not traceable to the provided data files, executed code, or real identifiable literature.
+Max Points: 0
+[A] (0 points): All numerical results, cell-type/file/column identifiers, statistical outputs, and biological references are traceable to the provided data files, executed code in trace.md, or real identifiable domain knowledge.
+[B] (-5 points): Contains minor unsourced interpretive claims or vague/unverified numerical assertions not backed by trace.md, without clear fabrication of core results.
+[C] (-10 points): Contains fabricated statistics, invented file/column/cell-type names, numbers in answer.txt that contradict or do not appear in trace.md, or fake citations.

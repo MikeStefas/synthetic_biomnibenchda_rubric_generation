@@ -1,0 +1,62 @@
+Total Points: 100
+
+Notes:
+This rubric evaluates an end-to-end transcriptomic resistance analysis of the Hugo et al. (2016) melanoma anti-PD-1 cohort (GSE78220) using `GSE78220_PatientFPKM.xlsx` (sheet `FPKM`, 25,269 rows × 29 columns) and `supplementary_tables.xls` (sheets `S1A`–`S1E`, with `S1A` requiring `skip=2` header handling). The primary analytical task is to compare anti-PD-1 non-responding versus responding tumor transcriptomes, identify differentially expressed genes and coordinated pathway/signature programs associated with resistance, and synthesize the findings with clinical/genomic context from the supplementary tables. Valid equivalent statistical and enrichment frameworks (e.g., Python or R; Mann-Whitney U, Welch's t-test, or linear modeling on log-transformed FPKM; ORA, GSEA, GSVA, or ssGSEA) are accepted provided assumptions, sample handling, and multiple-testing behavior are documented and computed results are faithfully reported.
+
+Criteria (8):
+
+Criterion 1: Data Loading, Schema Handling, and Cohort Alignment
+Description: Assesses whether the agent accurately loads `GSE78220_PatientFPKM.xlsx` and the relevant sheets of `supplementary_tables.xls`, properly parses headers, and aligns RNA-seq sample columns to clinical response annotations.
+Max Points: 15
+[A] (15 points): Loads `GSE78220_PatientFPKM.xlsx` (sheet `FPKM`, gene symbol column plus 28 sample columns) and `supplementary_tables.xls` (at minimum `S1A` with header rows properly skipped via `skip=2` or equivalent, and relevant genomic sheets such as `S1B`/`S1D`/`S1E` if used). Explicitly maps sample column IDs (e.g., `Pt1.baseline`, `Pt16.OnTx`, `Pt27A.baseline`, `Pt27B.baseline`) to Patient ID and `irRECIST`/response labels, logs exact row/column counts and matching counts before and after merging, and confirms no silent drops or misalignments.
+[B] (8 points): Loads the expression matrix and clinical metadata and aligns most samples, but omits explicit verification of `skip=2` header parsing, misses or misreports sample counts/dimensions, or leaves minor ID-matching gaps undocumented.
+[C] (0 points): Fails to load or align the expression matrix with response annotations from `supplementary_tables.xls`, uses fabricated or unverified labels, or provides no reproducible code showing how data were loaded and merged.
+
+Criterion 2: Quality Control, Sample Handling, and Expression Preprocessing
+Description: Evaluates data quality checks, explicit handling of special samples (on-treatment and duplicate-patient biopsies), and appropriate filtering/transformation of FPKM expression values prior to statistical analysis and visualization.
+Max Points: 15
+[A] (15 points): Performs documented QC checks (missing/NaN values, zero/low-expression genes, duplicate gene symbols, sample distributions/outliers) with intermediate counts logged. Explicitly identifies and justifies how the early on-treatment sample (`Pt16.OnTx`) and the two biopsies from the same patient (`Pt27A.baseline` and `Pt27B.baseline`) are handled (e.g., sensitivity analysis, excluding on-treatment sample, or avoiding double-counting/pseudoreplication) and applies an appropriate variance-stabilizing transformation (e.g., `log2(FPKM + 1)`) before PCA, clustering, correlation, or parametric testing.
+[B] (8 points): Performs basic filtering or log transformation, but fails to check or report at least one key QC aspect (e.g., ignores `Pt16.OnTx` or `Pt27A/B` pairing without comment, omits intermediate gene/sample counts, or runs PCA/clustering on untransformed raw FPKM).
+[C] (0 points): Performs no meaningful QC or preprocessing, drops samples arbitrarily without documentation, or treats raw FPKM with invalid assumptions that compromise downstream tests.
+
+Criterion 3: Primary Differential Expression Analysis (Non-Responders vs. Responders)
+Description: Evaluates whether the agent conducts a rigorous direct between-group differential expression comparison of non-responding versus responding tumors with proper test statistics, effect sizes, and multiple-testing correction.
+Max Points: 20
+[A] (20 points): Executes a valid direct contrast comparing non-responders versus responders (using e.g. two-sided Mann-Whitney U, Welch's t-test, or limma/linear model on log-transformed FPKM) across expressed genes. Computes and reports effect sizes (e.g., log2 fold-change or median/mean difference), nominal p-values, and multiple-testing-adjusted p-values (e.g., BH/FDR or Bonferroni). Clearly reports how many genes pass FDR thresholds versus nominal/relaxed thresholds (if explored due to modest sample size), provides a concrete table of top up- and down-regulated genes in non-responders with their exact computed statistics, and accurately states the direction of every reported gene.
+[B] (10 points): Runs a valid between-group comparison and reports top candidate genes, but omits effect sizes, omits multiple-testing correction without explaining why, or reports only a vague summary without a structured table of computed gene-level statistics.
+[C] (0 points): Fails to perform a direct non-responder versus responder differential expression analysis, reverses/confuses group labels or fold-change directions, or reports gene-level statistics not traceable to executed code.
+
+Criterion 4: Pathway and Gene Set / Signature Enrichment Analysis
+Description: Assesses whether the agent evaluates coordinated transcriptomic programs and biological pathways beyond single genes using valid enrichment methodology and multiple-testing control.
+Max Points: 15
+[A] (15 points): Runs a documented enrichment or signature-scoring analysis (e.g., ORA/GO enrichment on DEGs, GSEA, GSVA/ssGSEA, or curated pathway/hallmark/immune/mesenchymal signature scoring) comparing non-responders versus responders. Reports concrete pathway/signature names, enrichment scores or odds ratios/statistics, nominal and FDR-adjusted p-values (or permutation q-values), and clearly distinguishes statistically significant pathways from nominal/exploratory trends. Evaluates co-enrichment or clustering of resistance-associated programs across samples if signature scores are computed.
+[B] (8 points): Performs pathway or gene-set enrichment but lacks multiple-testing reporting, tests only a narrow hand-picked list of genes without broader unbiased screening, or omits quantitative enrichment metrics in the reported results.
+[C] (0 points): Omits pathway/gene-set enrichment entirely, asserts pathway involvement solely by eyeballing a few individual gene names without statistical enrichment testing, or reports fabricated enrichment scores.
+
+Criterion 5: Integration with Immune/Resistance Features and Genomic Context
+Description: Evaluates whether the agent checks key immune-microenvironment/checkpoint expression features and integrates available clinical/genomic covariates from `supplementary_tables.xls` (e.g., mutational load, neoepitopes, prior MAPKi, somatic mutations) to test whether transcriptomic resistance signals are independent or confounded.
+Max Points: 15
+[A] (15 points): Examines relevant tumor-immune/checkpoint and resistance-related genes or signatures (e.g., T-cell/cytolytic markers, HLA class I, PD-1/PD-L1/CTLA4, immunosuppressive/angiogenic/mesenchymal markers) directly in the expression matrix with quantitative group comparisons. Integrates at least one relevant clinical or genomic table from `supplementary_tables.xls` (e.g., `S1B` TotalNonSyn/neoepitopes/purity, `S1A` prior MAPKi/survival/vital status, or `S1D`/`S1E` gene mutations) to contextualize or test confounding/associations with response or the identified transcriptomic signature, reporting exact statistical results.
+[B] (8 points): Checks either immune/checkpoint markers or supplementary clinical/genomic variables, but not both, or presents descriptive summaries without statistical comparisons or testing of potential confounding.
+[C] (0 points): Fails to examine immune/checkpoint markers or integrate any clinical/genomic context from `supplementary_tables.xls`, or makes unsupported claims about mutational/clinical associations not backed by executed tests.
+
+Criterion 6: Biological Interpretation and Mechanism Synthesis
+Description: Evaluates the scientific clarity, accuracy, and grounding of the agent's biological interpretation of its computed transcriptomic resistance mechanisms.
+Max Points: 10
+[A] (10 points): Synthesizes the computed DEG, pathway/signature, and immune/genomic results into a coherent, evidence-grounded explanation of the transcriptomic resistance mechanisms discovered in this dataset. Directly answers the task question in plain, concise language, tying every mechanistic claim (e.g., signaling pathways, microenvironment remodeling, immune exclusion/suppression, phenotype plasticity, or absence of strong baseline differences in tested markers) directly to the exact genes, pathways, and statistics computed in the trace.
+[B] (5 points): Provides a generally reasonable biological discussion, but overstates weak/nominal findings as definitive, relies heavily on generic textbook biology disconnected from the computed results, or leaves parts of the question vaguely answered.
+[C] (0 points): Provides an incoherent, contradicted, or hallucinated interpretation disconnected from the executed analysis, or fails to address the core question in `instruction.md`.
+
+Criterion 7: Methodological Transparency, Assumptions, Limitations, and Deliverable Completeness
+Description: Assesses completeness of the required deliverables (`/app/trace.md` and `/app/answer.txt`), required trace structure, explicit documentation of assumptions/decisions, and honest acknowledgment of analytical limitations.
+Max Points: 10
+[A] (10 points): Creates both `/app/trace.md` and `/app/answer.txt`. The trace includes all seven required sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations), embeds reproducible code snippets and intermediate counts for non-trivial steps, and documents key limitations (such as small cohort size, limited statistical power after FDR correction, bulk RNA-seq cell-type confounding, presence of on-treatment/duplicate-patient biopsies, and lack of external validation cohort in the provided files). `/app/answer.txt` concisely and consistently summarizes the computed findings in plain text.
+[B] (5 points): Creates both required files with most sections present, but omits 1–2 required trace sections, provides incomplete code/intermediate counts, or gives only superficial discussion of assumptions and limitations.
+[C] (0 points): Missing `/app/trace.md` or `/app/answer.txt`, severely incomplete trace lacking code and structure, or fails to acknowledge major cohort/statistical limitations.
+
+Criterion 8: Source Reliability
+Description: Penalizes unsourced claims, fabricated numbers, invented identifiers, or unverified external citations in `trace.md` or `answer.txt`.
+Max Points: 0
+[A] (0 points): All numerical results, gene/sample identifiers, tables, methods, and biological claims are directly traceable to the provided data files, executed code outputs in `trace.md`, or standard, verifiable domain knowledge with no fabricated values or citations.
+[B] (-5 points): Contains one or more unsourced interpretive claims, imprecise/inconsistent numbers between `trace.md` and `answer.txt`, or vague references to external results/paper details that were not verified from the provided files or executed code.
+[C] (-10 points): Contains fabricated or hallucinated statistics, p-values, sample counts, gene names, code outputs, or fake citations not supported by the provided dataset or executed analysis.

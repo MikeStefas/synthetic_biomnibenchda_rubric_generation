@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates a donor-level differential cell-type abundance analysis comparing SLE patients against healthy controls using the provided single-cell RNA-seq PBMC file (`4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad`). Because `dataset_profile.txt` does not enumerate the AnnData `obs` schema, agents must inspect the file directly to identify the cell-type annotation, donor/sample identifier, disease status, and any available covariate or replicate columns. Valid statistical frameworks include weighted or ordinary least squares, non-parametric tests (e.g., Mann-Whitney U / Wilcoxon rank-sum), generalized linear models, beta/Dirichlet regression, or compositional log-ratio approaches (e.g., CLR/ALR), provided comparisons are performed at the donor/sample level with multiple-testing correction. Do not require specific empirical outcomes, effect directions, or paper-derived p-values; grade purely on methodological validity, traceability to executed code, and internal consistency between `trace.md` and `answer.txt`.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Inspection, and Quality Control
+Description: Loads `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad` safely (e.g., backed mode or metadata-only inspection appropriate for a ~12 GB file), reports dataset dimensions and key metadata columns, and documents cell- and donor-level quality checks.
+Max Points: 15
+[A] (15 points): Successfully loads or inspects `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad` using reproducible code (e.g., Python `anndata`/`scanpy`/`h5py` or equivalent R tooling); records total cell and gene counts, inspected metadata columns (cell-type labels, donor/sample IDs, disease/case-control status, and available covariates), missing/unassigned values, and any filtering steps with exact before-and-after counts.
+[B] (8 points): Loads the file and inspects metadata, but omits one or more important checks (e.g., missing/unknown label inspection, donor count verification, or before-and-after filtering counts) or leaves key schema details ambiguous in `trace.md`.
+[C] (0 points): Fails to load or inspect `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad` properly, relies on assumptions from the paper rather than actual file inspection, or omits code and dataset dimensions.
+
+Criterion 2: Donor-Level Compositional Aggregation and Cohort Deduplication
+Description: Aggregates cell counts into per-donor/per-sample cell-type counts and proportions/frequencies, explicitly avoiding cell-level pseudoreplication, and handles any duplicate/replicate samples or non-primary groups documented in the metadata.
+Max Points: 20
+[A] (20 points): Clearly identifies the unit of analysis as the donor/sample (not individual cells); computes cell-type proportions/frequencies (or valid compositional transforms) per donor across all annotated immune cell populations present at the chosen granularity; checks for and appropriately handles technical/biological replicates, longitudinal/flare samples, or missing disease-status labels with exact sample counts reported for SLE and healthy control groups.
+[B] (10 points): Aggregates to the donor/sample level and computes cell-type frequencies, but overlooks minor cohort details (e.g., does not check for replicates/duplicate donor IDs, omits a justification for excluding/including specific subgroups, or fails to report exact SLE vs. control donor counts after aggregation).
+[C] (0 points): Performs statistical testing directly on pooled single cells (pseudoreplication) without donor/sample-level aggregation, mixes incompatible denominators without explanation, or fails to separate SLE cases from healthy controls cleanly.
+
+Criterion 3: Between-Group Statistical Testing and Multiple-Testing Correction
+Description: Conducts the direct primary contrast comparing SLE patients versus healthy controls for every evaluated immune cell population using appropriate statistical tests and applies multiple-testing correction.
+Max Points: 25
+[A] (25 points): Executes a direct SLE-versus-healthy-control comparison for each cell population using a statistically valid donor-level method (e.g., WLS/OLS, Wilcoxon rank-sum/Mann-Whitney U, t-test on transformed proportions, GLMs, or compositional/CLR-based models); computes and reports effect sizes (e.g., mean/median difference, fold change, log-fold change, or regression coefficient), raw p-values, and multiple-testing-adjusted p-values (e.g., Benjamini-Hochberg FDR or Bonferroni) across all tested cell types.
+[B] (13 points): Runs a valid direct SLE-versus-control test per cell population, but omits multiple-testing correction, omits effect sizes/directions, tests only a cherry-picked subset of cell populations without justification, or leaves test assumptions/definitions unclear.
+[C] (0 points): Fails to perform a direct SLE-versus-healthy-control statistical test, uses an invalid test that violates data structure (e.g., treating cells as independent replicates or comparing proportions only visually/descriptively), or reports fabricated/uncomputed test statistics.
+
+Criterion 4: Covariate, Confounder, and Sensitivity Assessment
+Description: Evaluates potential technical or biological confounders present in the dataset metadata (such as ancestry, processing batch/pool, sex, age, or minimum cells per donor) via stratified analysis, covariate-adjusted modeling, or sensitivity checks.
+Max Points: 15
+[A] (15 points): Checks available metadata covariates in `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad` and runs at least one substantive robustness or confounder check (e.g., ancestry-stratified analysis and meta-analysis, covariate-adjusted regression for batch/age/sex/ancestry, sensitivity check excluding low-cell-count donors or replicates, or alternative statistical test/compositional transform) with quantitative comparison to the primary results.
+[B] (8 points): Mentions potential confounders (e.g., ancestry, batch, age, sex, or sample size) or inspects their distributions, but performs only a partial check without quantitative comparison to the primary SLE-versus-control results.
+[C] (0 points): Ignores all available metadata covariates and performs no sensitivity, stratification, or robustness checks despite analyzing a large multi-batch, multi-ancestry cohort.
+
+Criterion 5: Quantitative Results Reporting and Required Deliverables
+Description: Produces both required output files (`trace.md` and `answer.txt`) with complete structured sections, code snippets, intermediate counts, and a clear results table summarizing every evaluated immune cell population.
+Max Points: 10
+[A] (10 points): Provides both `trace.md` (with all seven required headings: Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations) and plain-text `answer.txt`; includes a structured summary table of all tested cell populations showing group frequencies/summaries, effect size/direction, raw p-value, and adjusted p-value; numbers in `answer.txt` strictly match `trace.md`.
+[B] (5 points): Provides both files with substantial quantitative results, but omits one or two required `trace.md` headings, omits non-significant cell types from the summary table, lacks key code snippets/intermediate counts, or has minor formatting/consistency discrepancies between `trace.md` and `answer.txt`.
+[C] (0 points): Missing `trace.md` or `answer.txt`, lacks a quantitative summary table of the tested immune cell populations, or exhibits major contradictions between the trace and final answer.
+
+Criterion 6: Biological Interpretation, Evidence-Grounded Answer, and Limitations
+Description: Directly answers which circulating immune cell populations show significantly altered frequencies in SLE vs. healthy controls, grounded strictly in computed statistics, and discusses biological relevance and key analytical limitations.
+Max Points: 15
+[A] (15 points): `answer.txt` directly and unambiguously answers the task question by listing the significantly altered cell populations with their exact computed directions and statistics; `trace.md` explains plausible immunological relevance for the identified populations (e.g., roles in SLE pathogenesis, immune homeostasis, or biomarker potential) and discusses concrete limitations (e.g., relative/compositional nature of scRNA-seq frequencies vs. absolute counts, observational confounding such as medication/disease activity if unmodeled, cross-sectional design, cell-type annotation granularity).
+[B] (8 points): Answers the question using the computed results, but provides only generic/brief biological rationale or omits important methodological limitations (such as compositional closure or unmeasured confounding).
+[C] (0 points): Answer fails to match the agent's own statistical evidence, makes unsupported causal/diagnostic claims (e.g., claiming absolute cell depletion from relative proportions alone without caveat), or omits biological context and limitations.
+
+Criterion 7: Source Reliability
+Description: Penalizes unsourced interpretive claims and fabricated numbers, identifiers, or citations not traceable to the provided dataset, executed code, or real identifiable domain knowledge.
+Max Points: 0
+[A] (0 points): Every numerical result, sample/cell count, column name, cell-type label, and test statistic in `trace.md` and `answer.txt` is traceable to executed code on `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad`, and all biological statements reflect real, accurately characterized domain knowledge.
+[B] (-5 points): Contains minor unsourced interpretive claims, imprecise citations, or loose numerical rounding/assertions that are not clearly supported by executed code output or provided files.
+[C] (-10 points): Contains fabricated statistics, invented column names or cell-type labels not present in the dataset, hallucinated citations, or claims copied from external sources/the source paper without being computed from `4118e166-34f5-4c1f-9eed-c64b90a3dace.h5ad`.

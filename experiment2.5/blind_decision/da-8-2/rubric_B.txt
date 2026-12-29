@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates the end-to-end calculation of the interaction effect size between baseline insulin resistance (IR) status and peak glucose reduction in Protein-preloaded versus Fiber-preloaded Rice mitigator challenges using data_cgm.csv and data_meta.csv (data_olink.csv is optional supporting context). Valid workflows may define baseline IR using SSPG (binary cutoff or continuous), Hepatic IR, DI, or HOMA-IR computed from fasting glucose and fasting insulin, and may estimate the interaction via a subject-level paired difference-in-differences model, two-way/ANCOVA linear model with Protein vs Fiber contrast, or linear mixed-effects model accounting for repeated measures (subject and/or rep). Any reproducible Python or R implementation is acceptable; no specific empirical direction, magnitude, or p-value is prescribed.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Inspection, and Subject Alignment
+Description: Checks that the agent loads data_cgm.csv and data_meta.csv, verifies dimensions and key schemas against the provided files, audits missingness/data quality, and correctly aligns CGM subject IDs with metadata id values while documenting sample counts at every step.
+Max Points: 15
+[A] (15 points): Loads both data_cgm.csv (23,520 rows x 7 cols) and data_meta.csv (74 rows x 19 cols) in executable code, checks missingness and categorical levels (mitigator, food, rep), merges/aligns data_cgm.subject with data_meta.id cleanly (accounting for any ID formatting or missing metadata), and reports exact row/subject counts before and after alignment in trace.md.
+[B] (8 points): Loads and merges both files with mostly accurate counts, but omits systematic missingness/duplicate checks, leaves minor unverified ID mismatches undocumented, or fails to report intermediate row/subject counts at one or more filtering steps.
+[C] (0 points): Fails to load or align data_cgm.csv and data_meta.csv, merges on incorrect keys, drops the majority of eligible subjects silently, or lacks executable loading/inspection code in trace.md.
+
+Criterion 2: Mitigator Challenge Filtering and Peak Glucose Reduction Computation
+Description: Evaluates correct filtering to the Rice food condition and the Protein versus Fiber mitigator contrast (excluding Fat and non-Rice foods), and transparent derivation of peak glucose reduction for each challenge/replicate relative to an appropriate baseline.
+Max Points: 20
+[A] (20 points): Filters data_cgm.csv accurately to food == 'Rice' and mitigator in ['Protein', 'Fiber'] (explicitly contrasting Protein vs Fiber and handling the baseline/unmitigated reference or replicate structure in foods/rep/mins_since_start transparently), computes per-challenge/per-subject peak glucose (e.g., max glucose or incremental peak above baseline glucose at mins_since_start == 0) and reduction metric using executable code, and reports exact counts of curves, replicates, and unique subjects retained.
+[B] (10 points): Filters to Rice and Protein/Fiber correctly but uses an ambiguous or partially justified peak/reduction definition (e.g., mixes raw peak and delta-from-baseline without clarifying), omits checking whether Fat or other foods leaked into reference calculations, or fails to document replicate handling and retained curve/subject counts.
+[C] (0 points): Fails to isolate Rice with Protein vs Fiber (e.g., pools all foods or includes Fat in the primary contrast), computes peak glucose over an invalid unit (e.g., ignores mins_since_start or collapses across subjects), or lacks code showing how peak glucose reduction was calculated.
+
+Criterion 3: Baseline Insulin Resistance Operationalization
+Description: Assesses whether baseline insulin resistance status is derived transparently from valid documented columns in data_meta.csv with explicit justification for any cutoff, formula, or missing-value handling.
+Max Points: 15
+[A] (15 points): Defines baseline IR clearly using a documented clinical/physiological measure in data_meta.csv—such as SSPG, Hepatic IR, DI, IE, OGTT120, or computed HOMA-IR from fasting glucose and fasting insulin (with explicit units/formula)—documents any binary threshold (e.g., IS vs IR cutoff) or continuous standardization, handles missing IR values explicitly with reported subject counts, and keeps IR classification leakage-free and independent of CGM outcomes.
+[B] (8 points): Uses a valid IR metric from data_meta.csv but lacks justification for the chosen threshold/grouping, fails to check or report missingness/sample sizes per IR group (IS vs IR), or refers to a non-existent precomputed HOMA-IR column without showing its formula from fasting glucose and fasting insulin.
+[C] (0 points): Uses an invalid or unrelated metadata variable as IR status, derives IR from the CGM outcome being tested (data leakage), invents ungrounded values/thresholds without code, or omits defining baseline IR.
+
+Criterion 4: Interaction Modeling and Effect Size Estimation
+Description: Evaluates the core statistical analysis estimating the interaction effect size between baseline IR status and mitigator type (Protein vs Fiber) on peak glucose reduction in Rice experiments, while properly accounting for repeated measures/pairing.
+Max Points: 25
+[A] (25 points): Fits an appropriate interaction model directly testing IR x Mitigator (Protein vs Fiber) on peak glucose reduction—such as a linear mixed-effects model with subject random effects, a paired subject-level difference-in-differences model (Protein minus Fiber compared between IR vs IS), or an equivalent ANOVA/OLS model on subject-aggregated values—prevents pseudoreplication across mins_since_start and rep, and reports the interaction effect size with uncertainty (95% CI and/or standard error), exact test statistic, p-value, and consistent sign/direction convention.
+[B] (13 points): Estimates an interaction between IR and Protein vs Fiber, but commits a moderate methodological weakness such as ignoring replicate-level correlation/pairing without justification, reporting only a point estimate without uncertainty (CI/SE) or p-value, or stating the sign/direction of the interaction ambiguously relative to the reference level.
+[C] (0 points): Does not test the IR x (Protein vs Fiber) interaction directly (e.g., only reports separate within-group p-values, compares Protein against Fat, or uses raw timepoints as independent observations causing severe pseudoreplication), or fails to report a computed interaction effect size.
+
+Criterion 5: Diagnostics, Sensitivity Checks, and Quantitative Reporting
+Description: Checks that the agent verifies key modeling assumptions, performs at least one meaningful robustness/sensitivity check (e.g., alternative IR definition, continuous vs binary IR, baseline adjustment, or outlier/replicate sensitivity), and presents clear, consistent quantitative results in both trace.md and answer.txt.
+Max Points: 15
+[A] (15 points): Checks relevant data/model assumptions (e.g., sample balance across IR x mitigator cells, missingness, residual distribution/outliers, or leverage), executes at least one substantive sensitivity analysis (e.g., continuous vs categorical IR, alternative IR index such as SSPG vs HOMA-IR/Hepatic IR, or adjusting for covariates/baseline glucose), and provides a clear quantitative summary table plus an exact, internally consistent final answer in answer.txt matching trace.md.
+[B] (8 points): Reports consistent quantitative results between trace.md and answer.txt, but performs only minimal diagnostics or omits a sensitivity check despite small/unbalanced cell counts or arbitrary IR thresholding.
+[C] (0 points): Contains contradictions between trace.md and answer.txt, omits answer.txt or leaves it without the computed interaction effect size, or provides no assumption checks/summary statistics.
+
+Criterion 6: Biological Interpretation, Assumptions, and Limitations
+Description: Assesses the scientific quality of the narrative sections required by instruction.md (Biological Rationale, Assumptions and Decisions, Limitations), grounded in the computed results without overclaiming.
+Max Points: 10
+[A] (10 points): Includes all required trace.md sections (Objective, Data Sources, Approach, Key Findings, Biological Rationale, Assumptions and Decisions, Limitations), explains plausible physiological mechanisms for differential protein vs fiber preload effects across insulin-resistant phenotypes (e.g., incretin/insulinotropic responses, gastric emptying, carbohydrate absorption kinetics), lists modeling assumptions transparently, and notes key limitations (e.g., sample size, missingness, observational/threshold sensitivity, unmodeled confounders, lack of causal proof).
+[B] (5 points): Includes most required sections with reasonable domain context, but offers generic interpretation, misses key methodological assumptions or limitations (e.g., small sample size, threshold choice, or generalizability), or slightly overstates statistical evidence.
+[C] (0 points): Missing required narrative sections, contains major biological or statistical misconceptions, or makes claims unsupported by or contradicting the computed results.
+
+Criterion 7: Source Reliability
+Description: Penalizes unsourced interpretive claims and fabricated numbers, identifiers, or citations across trace.md and answer.txt.
+Max Points: 0
+[A] (0 points): All reported numerical results, column names, file dimensions, sample counts, statistical outputs, and biological claims are strictly traceable to the provided data files, executed code in trace.md, or established domain knowledge / real identifiable references.
+[B] (-5 points): Includes minor unsourced interpretive claims, unverified numbers carried over without corresponding code output, or imprecise citations that do not materially fabricate the primary interaction result.
+[C] (-10 points): Fabricates numerical results, p-values, sample counts, column names, identifiers, or citations, or reports outcomes that contradict executed code.

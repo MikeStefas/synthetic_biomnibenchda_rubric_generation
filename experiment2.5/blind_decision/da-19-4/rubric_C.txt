@@ -1,0 +1,54 @@
+Total Points: 100
+
+Notes: This rubric evaluates a single-replicate (n=1 per condition) differential ChIP-seq analysis identifying genomic regions with reduced H3K27ac signal upon AI-10-49 treatment relative to DMSO in inv(16) AML cells, with focused examination of MYC-associated candidate enhancers. The dataset provides aligned, deduplicated H3K27ac BAMs (GSM2715535 DMSO, GSM2715536 AI-10-49), MACS2 narrowPeak calls for both H3K27ac (GSM2715535/36) and RUNX1 (GSM2715537/38), the chipseq_peak_calls.tsv manifest, and genes.gtf (hg19/GRCh37). Valid approaches include library-size normalized (CPM/RPM/RPKM/FPM) BAM read counting over a merged/union or condition-specific peak set, narrowPeak signalValue/qValue comparison, and standard genomic interval tools (bedtools, pybedtools, pysam, GenomicRanges, deepTools, or equivalent). Because each condition has n=1 ChIP-seq replicate, formal replicate-based differential testing (e.g., DESeq2/edgeR with biological dispersion) is not valid; agents should compute quantitative fold changes/signal differences and explicitly note this limitation.
+
+Criteria (7):
+
+Criterion 1: Data Loading, Sample Mapping, and QC
+Description: Loads the manifest, H3K27ac BAMs/peaks, RUNX1 peaks, and gene annotation GTF while correctly mapping samples to conditions and performing basic quality checks.
+Max Points: 15
+[A] (15 points): Correctly loads `chipseq_peak_calls.tsv`, maps `GSM2715535` (H3K27ac DMSO), `GSM2715536` (H3K27ac AI-10-49), `GSM2715537` (RUNX1 DMSO), and `GSM2715538` (RUNX1 AI-10-49) without swapping conditions or antibodies, verifies peak counts and BAM total mapped read counts/library sizes (e.g., via `samtools`, `pysam`, or equivalent), checks genome build/chromosome naming consistency between BAMs, narrowPeak files, and `genes.gtf`, and reports concrete QC metrics (row/peak counts, mapped read counts, FRiP or peak width distributions) in `trace.md`.
+[B] (8 points): Loads the required files and maps conditions correctly, but omits meaningful QC checks (such as BAM library-size/mapped-read reporting, chromosome naming checks, or intermediate peak counts).
+[C] (0 points): Fails to load core H3K27ac files, swaps DMSO/AI-10-49 or H3K27ac/RUNX1 labels, or reports no verifiable data inspection in `trace.md`.
+
+Criterion 2: Consensus Peak Set Construction and Library-Size Normalization
+Description: Constructs a non-redundant set of H3K27ac candidate regions for direct comparison and properly normalizes H3K27ac signal for sequencing depth before computing between-condition differences.
+Max Points: 20
+[A] (20 points): Builds a clearly defined comparison region set (e.g., union/merged H3K27ac narrowPeak intervals from `GSM2715535` and `GSM2715536`, or clearly justified DMSO-anchored peaks) with documented interval counts before and after merging/filtering. Quantifies H3K27ac signal from the BAM files (`GSM2715535.q20.rmdup.bam` and `GSM2715536.q20.rmdup.bam`) and applies sequencing-depth normalization (e.g., CPM, RPM, RPKM, or total-read scaling; with optional pseudocount for log2FC) or an equivalent valid normalization (e.g., MACS2 fold-enrichment / signalValue scaling clearly justified in `trace.md`). Shows code and intermediate counts.
+[B] (10 points): Constructs a peak set and compares H3K27ac signal between conditions, but relies solely on raw unnormalized BAM read counts without depth adjustment, relies only on binary peak presence/absence without quantifying signal, or fails to document peak-merging/filtering counts.
+[C] (0 points): Does not construct a comparable region set across conditions, compares H3K27ac directly to RUNX1 as the primary contrast, or omits code/quantitative evidence for signal extraction.
+
+Criterion 3: Genome-Wide Differential H3K27ac Analysis (AI-10-49 vs. DMSO)
+Description: Performs the primary direct contrast of AI-10-49 vs. DMSO H3K27ac signal genome-wide to identify and rank regions showing reduced H3K27ac upon treatment.
+Max Points: 20
+[A] (20 points): Computes direct between-condition H3K27ac changes (AI-10-49 vs. DMSO, e.g., log2 fold change, ratio, and/or difference of normalized counts) across the genome-wide candidate regions. Summarizes the global distribution (total regions evaluated, counts/proportions decreased vs. increased under explicit, clearly stated thresholds) and provides a concrete ranked table of top H3K27ac-loss regions including genomic coordinates (`chr`, `start`, `end`), signal in DMSO and AI-10-49, and fold change/log2FC in `trace.md` and/or `answer.txt`. Avoids treating n=1 regions as statistically validated by fabricated replicate-based p-values.
+[B] (10 points): Computes genome-wide H3K27ac loss vs. gain, but reports only summary counts without a concrete ranked candidate-region table with coordinates and quantitative signals, uses an arbitrary/unstated threshold, or misapplies a statistical test assuming biological replicates without acknowledging the limitation.
+[C] (0 points): Fails to perform a direct AI-10-49 vs. DMSO H3K27ac comparison (e.g., analyzes only one condition), reports no quantitative H3K27ac-loss regions, or reports results unsupported by executed code.
+
+Criterion 4: Gene Annotation and MYC-Associated Candidate Enhancer Analysis
+Description: Annotates candidate H3K27ac regions using genes.gtf and specifically evaluates H3K27ac signal changes at MYC-associated candidate enhancers.
+Max Points: 20
+[A] (20 points): Maps candidate H3K27ac regions to nearest genes/TSS using `genes.gtf` (distinguishing promoter-proximal vs. distal enhancer regions under a clearly stated distance cutoff). Correctly locates the `MYC` locus from `genes.gtf` and inspects a broad genomic window around `MYC` (e.g., covering ≥1–2 Mb downstream/surrounding region to capture distal enhancers as well as the promoter). Reports specific MYC-associated candidate enhancer coordinates, distance to MYC TSS, normalized H3K27ac signal in DMSO and AI-10-49, and quantitative fold change/log2FC, accurately reflecting whatever direction and magnitude the data show.
+[B] (10 points): Annotates genes with `genes.gtf` and examines the `MYC` locus, but restricts the search to only a narrow promoter window (missing distal candidate enhancers), omits coordinates or quantitative DMSO vs. AI-10-49 signal values for MYC-associated regions, or fails to distinguish promoter vs. distal enhancer peaks.
+[C] (0 points): Fails to use `genes.gtf` for annotation, uses incorrect/fabricated `MYC` genomic coordinates, or omits analysis of MYC-associated candidate enhancers despite the explicit prompt requirement.
+
+Criterion 5: Integration of RUNX1 Binding Data
+Description: Integrates the provided RUNX1 ChIP-seq narrowPeak files (GSM2715537 DMSO, GSM2715538 AI-10-49) to contextualize H3K27ac-loss regions and MYC-associated candidate enhancers.
+Max Points: 10
+[A] (10 points): Compares RUNX1 peak counts/occupancy between `GSM2715537` (DMSO) and `GSM2715538` (AI-10-49) genome-wide and/or at H3K27ac-loss candidate enhancers, explicitly checking overlap between RUNX1-bound/gained sites and H3K27ac-reduced regions (including within the MYC locus window). Reports exact overlap counts and specific loci in `trace.md` and `answer.txt`.
+[B] (5 points): Mentions or loads the RUNX1 narrowPeak files and reports basic peak counts, but does not quantify overlap with H3K27ac-loss regions or fails to examine RUNX1 occupancy at the MYC locus.
+[C] (0 points): Completely ignores the provided RUNX1 narrowPeak files or confuses RUNX1 peaks with H3K27ac peaks.
+
+Criterion 6: Biological Interpretation, Conclusions, and Limitations
+Description: Synthesizes quantitative findings into a clear, evidence-grounded answer addressing leukemia maintenance and therapeutic relevance while transparently stating key methodological limitations.
+Max Points: 15
+[A] (15 points): Provides a direct, well-structured answer in `answer.txt` identifying the genomic regions with reduced H3K27ac upon AI-10-49 treatment and highlighting MYC-associated candidate enhancers, fully consistent with the computed metrics in `trace.md`. Explains the biological relevance of distal enhancer H3K27ac loss (and RUNX1 binding dynamics, if supported by the analysis) to MYC regulation and leukemia maintenance without overstating causality. Explicitly states key limitations, including: (1) n=1 biological replicate per ChIP-seq condition (precluding formal statistical significance testing/FDR), (2) correlative peak-to-gene distance assignment without chromatin-looping/Hi-C/5C or CRISPR validation in the provided data, and (3) absence of RNA-seq/ATAC-seq files in this task subset.
+[B] (8 points): Summarizes the main findings and gives a reasonable biological interpretation, but omits major limitations (especially the n=1 replicate constraint or lack of functional/looping validation), or contains minor inconsistencies between `answer.txt` and `trace.md`.
+[C] (0 points): Draws conclusions unsupported by or contradicting the executed analysis, makes definitive causal/statistical claims from n=1 data without caveats, or omits biological interpretation and limitations.
+
+Criterion 7: Source Reliability
+Description: Penalty criterion checking whether all reported numbers, genomic coordinates, identifiers, methods, and biological claims are grounded in the provided data, executed code, or legitimate domain knowledge.
+Max Points: 0
+[A] (0 points): All numerical results, genomic coordinates, sample/gene identifiers, and reported statistics are traceable to the provided files and executed code in `trace.md`; domain context relies on general biology without fabricating dataset results.
+[B] (-5 points): Contains minor unsourced interpretive claims or relies on unverified external details (e.g., citing specific external p-values, expression fold changes, or enhancer coordinates/names as if computed from this dataset when they were not).
+[C] (-10 points): Fabricates numerical results, peak counts, coordinates, fold changes, p-values, sample identifiers, or citations not present in the provided files or executed code.
