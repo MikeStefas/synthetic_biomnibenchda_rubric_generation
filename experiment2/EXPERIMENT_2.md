@@ -47,9 +47,11 @@
 |---|---|---:|---:|---:|---:|---:|---|
 | **Iter 2 (Dev)** | `z-ai/glm-5.3-flash` | **`28/28` (`100.0%`)** | `98.4` | `100.0` | `96.1` | `23/28` | `experiment2/outputs/iter_2_glm53flash_judge/` |
 
-## Blind GRPO Ranking on Dev (`Iter 3` vs `Iter 2` vs `real_human`)
+## Blind GRPO Ranking on Dev — Experiment 2.5 (`Iter 2` Low vs `Iter 3` Medium vs `real_human`)
 
-- **3-way blind (`29/30` tasks — omitted `da-19-6`):**
+After both `iter_2` (`gemini-helium-low`) and `iter_3` (`gemini-helium-medium`) saturated the dual judge at `30/30` (`100.0%`), we ran a **separate blind ranking later on** (see `experiment2.5/` — `opencode` with `nvidia/nemotron-3.5-super-vl` at `high`, shuffled `A/B/C` per task):
+
+- **3-way blind (`29/30` Dev tasks — omitted `da-19-6`):**
   - **`iter_3` (`gemini-helium-medium`):** **`28/29` 1st**, `1` 2nd, `0` 3rd — AvgRank **`1.03`**, Borda **`57`**
   - `iter_2` (`gemini-helium-low`): `0/29` 1st, `27` 2nd, `2` 3rd — AvgRank **`2.07`**, Borda **`27`**
   - `real_human`: `1/29` 1st, `1` 2nd, `27` 3rd — AvgRank **`2.90`**, Borda **`3`**

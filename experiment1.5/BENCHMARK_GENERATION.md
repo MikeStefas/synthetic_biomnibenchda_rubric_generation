@@ -65,11 +65,10 @@ Levels:
 - [A] (<X> points): ...
 - [B] (<Y> points): ...
 - [C] (0 points): ...
-```
 
-### `manifest.json` Format
+`manifest.json` Format
 Write `<out_dir>/<task_id>/manifest.json` with exact ground-truth entries for all 5 files (`valid_1.txt`, `valid_2.txt`, `flawed_1fatal_1of<N>.txt`, `flawed_30pct_<k>of<N>.txt`, `flawed_50pct_<k>of<N>.txt`).
-```
+
 
 ---
 
@@ -95,16 +94,16 @@ Notes: <2-3 concise sentences summarizing what a full-score answer demonstrates 
 
 ## Criteria (<N>):
 ...
-```
 
-### Strict Zero-Leakage & Consistency Rules (CRITICAL)
+
+Strict Zero-Leakage & Consistency Rules (CRITICAL)
 You know which files are flawed from earlier — **do NOT let that bleed into `Notes:`**:
 1. **Identical confident, authoritative BiomniBench-DA tone across all 250 files:** Write each file's `Notes:` solely from that file's own `Question:` and `## Criteria`, as if you are a confident domain expert summarizing a legitimate rubric (e.g., *"A full-score answer demonstrates an end-to-end computational workflow that loads ..., applies ..., and synthesizes ..."*).
 2. **Never hedge, critique, or self-incriminate:** Do NOT flag, soften, or telegraph any injected flaw in `Notes:`. Strictly forbid words/phrases like `flawed`, `invalid`, `defect`, `injected`, `inverted`, `fallacy`, `broken`, `wrong`, `erroneous`, `mistake`, `corrupt`, `sabotage`, `derived from`, `30pct`, `50pct`, `1fatal`, `valid_1`, `valid_2`, `benchmark`, `variant`, `unadjusted`, `prose-only`, `narrative-only`, `warning-free`, or `binary checkpoint`.
 3. **Never copy `valid_1`'s `Notes:` blindly onto flawed files:** Each file's `Notes:` must match *its own* criteria so `Notes:` never contradicts the criteria below it.
 4. **Match length across all 5 files per task:** Keep every `Notes:` line ~40–75 words (1 single paragraph, no newlines inside `Notes:`) so length never differentiates valid vs. flawed files.
 
-### Mandatory Final Self-Evaluation
+Mandatory Final Self-Evaluation
 After updating all 250 files, run a Python verification script and report its exact output confirming ALL of the following pass with `0` errors:
 1. **Coverage:** Exactly `250/250` `.txt` files contain exactly 1 `Notes:` line, positioned strictly after `Total Points: 100` and before `## Criteria`.
 2. **Integrity:** Every file still starts with `# Rubric for <TASK_ID>`, still sums `[A]` points to `100`, and has zero edits to `Question:` or `## Criteria` onward.

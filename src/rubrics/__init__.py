@@ -1,6 +1,6 @@
 """BiomniBench-DA structured rubric models, converters, validators, prompts, and production dual judge."""
 
-from rubrics.evals.dual_judge import (
+from rubrics.evals.dual_judge_rubric import (
     CHECK_FIELDS,
     DEFAULT_QUALITY_EFFORT,
     DEFAULT_SCIENCE_EFFORT,
@@ -12,7 +12,15 @@ from rubrics.evals.dual_judge import (
     score_quality,
     score_science,
 )
-from rubrics.evals.majority_vote import judge_rubric_majority_vote
+from rubrics.evals.judge_instruction import (
+    DEFAULT_INSTRUCTION_EFFORT,
+    build_instruction_judge,
+    invoke_instruction_judge,
+    judge_instruction,
+    score_instruction_audit,
+)
+from rubrics.evals.majority_vote_instruction import judge_instruction_majority_vote
+from rubrics.evals.majority_vote_rubric import judge_rubric_majority_vote
 from rubrics.evals.parse_rubric_test import (
     check_criteria_count,
     check_criterion_points,
@@ -20,6 +28,7 @@ from rubrics.evals.parse_rubric_test import (
     validate_rubric,
 )
 from rubrics.prompts import (
+    INSTRUCTION_JUDGE_PROMPT,
     ITER_1_PROMPT,
     ITER_1_TWO_SHOT_PROMPT,
     ITER_2_PROMPT,
@@ -28,17 +37,22 @@ from rubrics.prompts import (
     SCIENCE_PROMPT,
     TWO_SHOT_EXAMPLES,
     TWO_SHOT_TEXT,
+    build_instruction_audit_messages,
     build_quality_audit_messages,
     build_rubric_messages,
     build_rubric_repair_messages,
     build_science_audit_messages,
     extract_instruction_core,
+    make_instruction_user_block,
     make_user_block,
     split_rubric_and_notes,
 )
 from rubrics.schemas import (
     CheckCriterion,
     Criterion,
+    INSTRUCTION_CHECK_FIELDS,
+    InstructionAudit,
+    InstructionChecks,
     NotesQualityAudit,
     NotesScienceAudit,
     QualityAudit,
@@ -55,12 +69,17 @@ __all__ = [
     "CHECK_FIELDS",
     "CheckCriterion",
     "Criterion",
+    "DEFAULT_INSTRUCTION_EFFORT",
     "DEFAULT_QUALITY_EFFORT",
     "DEFAULT_SCIENCE_EFFORT",
+    "INSTRUCTION_CHECK_FIELDS",
+    "INSTRUCTION_JUDGE_PROMPT",
     "ITER_1_PROMPT",
     "ITER_1_TWO_SHOT_PROMPT",
     "ITER_2_PROMPT",
     "ITER_3_PROMPT",
+    "InstructionAudit",
+    "InstructionChecks",
     "NotesQualityAudit",
     "NotesScienceAudit",
     "QUALITY_PROMPT",
@@ -74,6 +93,8 @@ __all__ = [
     "SourceReliability",
     "TWO_SHOT_EXAMPLES",
     "TWO_SHOT_TEXT",
+    "build_instruction_audit_messages",
+    "build_instruction_judge",
     "build_judges",
     "build_quality_audit_messages",
     "build_rubric_messages",
@@ -84,12 +105,17 @@ __all__ = [
     "check_criterion_points",
     "check_total_points",
     "extract_instruction_core",
+    "invoke_instruction_judge",
+    "judge_instruction",
+    "judge_instruction_majority_vote",
     "judge_rubric",
     "judge_rubric_majority_vote",
+    "make_instruction_user_block",
     "make_user_block",
     "rescore_audit_json",
     "rubric_to_txt",
     "score_audit",
+    "score_instruction_audit",
     "score_quality",
     "score_science",
     "split_rubric_and_notes",

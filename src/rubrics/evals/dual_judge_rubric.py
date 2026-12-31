@@ -21,7 +21,7 @@ from rubrics.prompts.rubric_judge_dual_prompt import (
     SCIENCE_USER_SUFFIX,
     make_user_block,
 )
-from rubrics.schemas.dual_audit import QualityAudit, ScienceAudit
+from rubrics.schemas.dual_audit_rubric import QualityAudit, ScienceAudit
 
 CHECK_FIELDS: tuple[str, ...] = (
     "decision_point",

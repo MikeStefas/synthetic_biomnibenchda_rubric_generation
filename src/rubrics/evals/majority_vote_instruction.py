@@ -1,4 +1,4 @@
-"""Production majority-vote & batch wrappers for the reference-free 2-Auditor rubric judge."""
+"""Production majority-vote wrapper for the single-LLM BiomniBench-DA instruction judge."""
 
 from __future__ import annotations
 
@@ -6,54 +6,54 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from langchain_core.runnables import Runnable
+
 from rubrics.config import DEFAULT_JUDGE_MODEL, DEFAULT_JUDGE_PROVIDER
-from rubrics.evals.dual_judge import (
-    DEFAULT_QUALITY_EFFORT,
-    DEFAULT_SCIENCE_EFFORT,
-    build_judges,
-    judge_rubric,
+from rubrics.evals.judge_instruction import (
+    DEFAULT_INSTRUCTION_EFFORT,
+    build_instruction_judge,
+    judge_instruction,
 )
+from rubrics.schemas.audit_instruction import INSTRUCTION_CHECK_FIELDS
 
 
-def judge_rubric_majority_vote(
+def judge_instruction_majority_vote(
+    paper_text: str,
+    dataset_profile: str,
     instruction_md: str,
-    rubric_txt: str,
-    dataset_profile: str | None = None,
+    paper_id: str | None = None,
     task_id: str | None = None,
     n_runs: int = 3,
     min_votes: int = 2,
     early_stop: bool = True,
-    q_judge=None,
-    s_judge=None,
+    seeds: tuple[int, ...] = (42, 43, 44),
+    judges: list[Runnable] | None = None,
+    env_path: Path = Path(".env"),
+    effort: str = DEFAULT_INSTRUCTION_EFFORT,
     out_path: Path | str | None = None,
     retries: int = 3,
     max_workers: int | None = None,
-    **score_kwargs,
 ) -> dict:
-    """Production majority-vote judge.
+    """Production majority-vote instruction judge.
 
     With `early_stop=True` (default), runs the minimum deciding batch in parallel (2 runs for 2-of-3)
     and only runs a tiebreaker if they disagree — identical verdict at ~30% lower cost.
     """
-    if q_judge is None or s_judge is None:
-        q_judge, s_judge = build_judges()
+    if judges is None:
+        run_seeds = [seeds[i] if i < len(seeds) else 42 + i for i in range(n_runs)]
+        judges = [build_instruction_judge(env_path=env_path, effort=effort, seed=s) for s in run_seeds]
 
-    def _run_one(_: int) -> dict:
-        quality, science, score = judge_rubric(
-            instruction_md=instruction_md,
-            rubric_txt=rubric_txt,
-            q_judge=q_judge,
-            s_judge=s_judge,
+    def _run_one(idx: int) -> dict:
+        audit, score = judge_instruction(
+            paper_text=paper_text,
             dataset_profile=dataset_profile,
+            instruction_md=instruction_md,
+            judge=judges[idx],
+            paper_id=paper_id,
             task_id=task_id,
             retries=retries,
-            **score_kwargs,
         )
-        return {
-            "score": score,
-            "quality_audit": quality.model_dump(),
-            "science_audit": science.model_dump(),
-        }
+        return {"run_index": idx, "score": score, "audit": audit.model_dump()}
 
     def _is_decided(runs_so_far: list[dict]) -> bool:
         vp = sum(1 for r in runs_so_far if r["score"]["passed"])
@@ -73,23 +73,28 @@ def judge_rubric_majority_vote(
     n_executed = len(runs)
     votes_passed = sum(1 for r in runs if r["score"]["passed"])
     passed = votes_passed >= min_votes
-    hard_fail_reasons = list(dict.fromkeys(reason for r in runs for reason in r["score"]["hard_fail_reasons"]))
+    fatal_issues = list(dict.fromkeys(issue for r in runs for issue in r["score"]["fatal_issues"]))
+    checks = {
+        k: sum(r["score"]["checks"][k] for r in runs) >= min_votes
+        for k in INSTRUCTION_CHECK_FIELDS
+    }
+    failed_checks = [k for k in INSTRUCTION_CHECK_FIELDS if not checks[k]]
 
     result = {
         "task_id": task_id,
+        "paper_id": paper_id,
         "judge_model": DEFAULT_JUDGE_MODEL,
         "judge_provider": DEFAULT_JUDGE_PROVIDER,
-        "efforts": {"quality": DEFAULT_QUALITY_EFFORT, "science": DEFAULT_SCIENCE_EFFORT},
+        "effort": effort,
         "passed": passed,
         "votes_passed": votes_passed,
         "n_runs": n_executed,
         "max_runs": n_runs,
         "min_votes": min_votes,
         "early_stopped": n_executed < n_runs,
-        "mean_score_100": round(sum(r["score"]["score_100"] for r in runs) / n_executed, 1),
-        "mean_quality_score": round(sum(r["score"]["quality_score"] for r in runs) / n_executed, 1),
-        "mean_science_score": round(sum(r["score"]["science_score"] for r in runs) / n_executed, 1),
-        "hard_fail_reasons": hard_fail_reasons,
+        "checks": checks,
+        "failed_checks": failed_checks,
+        "fatal_issues": fatal_issues,
         "runs": runs,
     }
 
@@ -99,4 +104,3 @@ def judge_rubric_majority_vote(
         out_file.write_text(json.dumps(result, indent=2), encoding="utf-8")
 
     return result
-
